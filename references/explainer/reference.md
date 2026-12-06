@@ -65,9 +65,18 @@ Only **two** font families:
 
 ---
 
-## 5. High-Quality Cutaway Asset Creation (Image-to-3D First)
+## 5. Photo-to-2D Isometric Cutaway Pipeline (WAJIB)
 
-To match `kitabedah.id`'s solid, proportioned, non-AI-slop look:
-1. **Start from real product photos** (no brand logos) to measure real proportions and internal layout.
-2. **Convert image → 3D model** via **Blender MCP `generate_3d(image=<path_or_url>)`** (see `flow.md` & `references/explainer-3d/reference.md`) or build precision mechanical internals in Blender / `forma-3d`, slice a clean cutaway, apply `kitabedah` semantic colors + crisp `#16171B` outlines, and inspect every joint at **4× zoom**.
-3. Render clean orthographic/isometric PNG/WebP layers (base cutaway + removable front shell + animated internal parts) with transparent background for 2D `explainer` compositing, or load the `.glb` directly in `explainer-3d`.
+To match `kitabedah.id`'s solid, proportioned, non-AI-slop look, **never draw complex objects from imagination** — always start from real product photos and convert them into a measured 2D isometric cutaway design:
+
+1. **Step 1 — Search Real Product Images:**
+   - Search real product photos (front view, side view, 3/4 isometric view, and internal teardown/diagram photos) via `search_web`, browser, or Magnific MCP (`mcp__magnific__stock_search` → `stock_download`).
+   - Save collected photos to `public/videos/<slug>-explainer/refs/` (`real-front.jpg`, `real-34.jpg`, `real-teardown.jpg`) and measure real proportions (aspect ratios, wall thickness, port/fastener layout, internal parts).
+2. **Step 2 — Convert Image → 2D Isometric Cutaway Design:**
+   - Rebuild the object in clean **isometric 3/4 perspective** (parallel lines, solid shaded forms, crisp thin `#16171B` ink outlines, zero brand logos) as multi-layer SVG/React components or layered transparent PNG/WebP assets:
+     - `Base_Cutaway` / `Shell_Back` (interior housing & cross-section with solid wall thickness)
+     - `Shell_Front` (removable front casing for smooth in-place cutaway reveal)
+     - Individual animatable internal parts (`Impeller`, `Magnet`, `Gear`, `Bimetal`, `Roller`, `Valve`, etc.) driven by `useCurrentFrame()` and coupled 1:1 to `<TelemetryBar />` numbers.
+   - Apply `kitabedah` semantic colors only (neutral base + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active part).
+3. **Step 3 — 4× Zoom Joint QA:**
+   - Inspect every joint, shaft, wall edge, and overlap at **4× zoom** before rendering — zero floating parts, zero broken seams, zero logo marks.

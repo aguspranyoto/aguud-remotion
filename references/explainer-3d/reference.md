@@ -1,7 +1,7 @@
-# Reference: `explainer-3d` — 100% kitabedah.id Image-to-3D Cutaway Style
+# Reference: `explainer-3d` — 100% kitabedah.id Photo-Measured `forma-3d` Cutaway Style
 
 This document defines the `explainer-3d` video type in `aguud-remotion`.
-It uses the **exact `kitabedah.id` visual grammar** (`references/explainer/reference.md` + `src/kits/explainer/`), powered by **Image-to-3D + Blender cutaway `.glb` models** rendered inside `<BlenderScene3D />` + `<BlenderModel />`, while preserving this repo's **`<CaptionBar />`** and **`<Watermark />`**.
+It uses the **exact `kitabedah.id` visual grammar** (`references/explainer/reference.md` + `src/kits/explainer/`), powered by **Photo-Measured `forma-3d` `.glb` cutaway models** rendered inside `<BlenderScene3D />` + `<BlenderModel />`, while preserving this repo's **`<CaptionBar />`** and **`<Watermark />`**.
 
 ---
 
@@ -13,36 +13,34 @@ It uses the **exact `kitabedah.id` visual grammar** (`references/explainer/refer
 | **Target Length** | **35–45 s** (≈ 95–130 words, ~10 tight beats; every scene ≤ 5 s / 150 frames per `flow.md`) |
 | **Language** | Casual Indonesian, 1-breath explanations, zero filler |
 | **2D HUD Kit** | `src/kits/explainer/` (`KitabedahStage`, `KitabedahHeader`, `KitabedahHud`, `TelemetryBar`, `PartTag`, `ImpactStamp`, `MicroDataCard`, `CompactChecklistCard`) |
-| **3D Kit** | `src/kits/blender/` (`BlenderScene3D`, `BlenderModel`, `BlenderClip`) |
+| **3D Kit** | `forma-3d` (`.forma` → `.glb`) + `src/kits/blender/` (`BlenderScene3D`, `BlenderModel`, `BlenderClip`) |
 | **Preserved Core** | `<VideoShell />` with `<CaptionBar />` + `<Watermark />` + `<SfxTrack />` (unchanged) |
 
 ---
 
-## 2. Image-to-3D Model Pipeline (Wajib agar Kualitas Model Realistis)
+## 2. Photo-to-3D Model Pipeline (`forma-3d`, Wajib agar Kualitas Model Realistis)
 
-Never build complex real-world housings from crude primitive boxes when a real product silhouette is needed. Follow this 4-step **Image → 3D Model → Cutaway `.glb`** pipeline:
+Never build complex real-world housings from rough guesswork. Follow this 4-step **Search Real Product Image → Measure → `forma-3d` Cutaway `.glb`** pipeline:
 
-### Step 1 — Foto Produk Asli / Clean Studio Reference Image
-- Collect real product photo(s) (front, 3/4 isometric, and internal diagram/teardown photo) to lock real proportions and internal parts.
-- If the photo has clutter or brand logos, generate a clean, logo-free studio product reference image (using `image-generator` or Blender MCP `generate_image`) on a plain neutral background from a crisp 3/4 angle.
-- Save the reference image to `public/videos/<slug>-explainer-3d/refs/product-ref.png`.
+### Step 1 — Search Foto Produk Asli & Ukur Proporsi (WAJIB)
+- Search real product photos (front view, side view, 3/4 isometric view, and internal teardown/diagram photos) via `search_web`, browser, or Magnific MCP (`mcp__magnific__stock_search` → `stock_download`) to lock exact real-world proportions and internal part layout.
+- Save downloaded reference photos to `public/videos/<slug>-explainer-3d/refs/` (`real-front.jpg`, `real-34.jpg`, `real-teardown.jpg`).
+- Measure exact ratios (height:width:depth, wall thickness, bezel depth, port diameters, shaft/gear placement) directly from the photos before writing a single line of `.forma`.
 
-### Step 2 — Ubah Gambar Jadi 3D Model (`generate_3d(image=...)`)
-- Call Blender MCP **`generate_3d`** passing the absolute path of the reference image:
-  ```text
-  generate_3d(image="/abs/path/to/product-ref.png", name="<HeroObject>", provider="auto")
+### Step 2 — Ubah Foto Referensi Jadi Model 3D (`forma-3d` + `forma-cad-pro`)
+- Write declarative `Forma-Pipe` source in `src/videos/<slug>-explainer-3d/<model>.forma` following the **`forma`** + **`forma-cad-pro`** skills:
+  - **3-Tier CAD Detail (Macro / Meso / Micro):** beveled multi-shell housings with solid wall thickness, gaskets, recessed bezels, fasteners via `inst()`, precision gears/impellers/coils/valves, PCB SMD parts, and `bezier`+`tube` wires.
+  - **In-place cutaway:** Split the outer housing into `Shell_Back` (cutaway body) and `Shell_Front` (removable cutaway cap) so `Shell_Front` can slide/fade away cleanly in Remotion.
+  - **Named animatable parts:** Name every moving component cleanly (`Shell_Front`, `Shell_Back`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, `Active_Part`) with origins aligned to rotational/sliding axes.
+  - **Semantic `kitabedah` materials:** Neutral matte/semi-matte base colors (studio white, brushed aluminium, muted steel/brass) + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active part. Zero brand logos.
+
+### Step 3 — Export `.glb`, `--critique` & 4× Zoom Joint QA
+- Compile & export all named parts into a single Y-up `.glb` + high-res 4-view preview:
+  ```bash
+  npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
   ```
-  *(Supports Tripo, Hunyuan3D, Hyper3D, Meshy via Blender MCP.)*
-- Use Image-to-3D for the **outer body / complex organic or molded housings** (water meter body, rice cooker shell, scooter CVT casing, pressure cooker pot, prepaid meter enclosure) so proportions and silhouettes match the real object.
-- For **precision moving internal mechanisms** (impellers, gears, magnetic couplings, rollers, V-belts, bimetal strips, solenoid coils, valves, PCBs), model them cleanly in Blender (`execute_blender_code`) or `forma-3d` measured directly against the Image-to-3D shell's bounding box so every shaft, gear tooth, and wall fits tightly.
-
-### Step 3 — Clean Cutaway, Part Naming, Semantic Coloring & 4× Joint Inspection
-Inside Blender (`execute_blender_code` + `look`):
-1. **In-place cutaway:** Separate the outer shell into `Shell_Back` (or `Body_Cutaway`) and `Shell_Front` (removable cutaway cap) using clean Boolean slices with solid wall thickness — never paper-thin open faces.
-2. **Name every animatable part** in the Outliner (`Shell_Front`, `Shell_Back`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, `Active_Part`) and set each rotating part's Origin to its exact rotational axis.
-3. **Apply `kitabedah` semantic colors** (neutral matte/semi-matte base materials + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active highlighted part). Remove all brand logos.
-4. **4× Zoom Joint Check:** Inspect every connection/seam in Blender with `look` at close range before exporting — zero floating parts, zero clipping, zero z-fighting.
-5. **Export `.glb`:** Export `glTF Binary (.glb)` (`+Y Up: ON`, `Apply Modifiers: ON`) to `public/videos/<slug>-explainer-3d/models/<model>.glb`.
+- Inspect `out/<model>-preview.png` and verify every joint/seam at **4× zoom** — zero floating parts, zero clipping, zero z-fighting, and proportions must match the real product photos in `refs/`.
+- *(Optional Blender fallback only for organic sculpting or custom UV painting that `forma-3d` cannot express; still export `+Y Up` `.glb` into `models/`.)*
 
 ### Step 4 — Frame-Accurate Remotion Rendering (`<BlenderScene3D />` + `<BlenderModel />`)
 - Render `<BlenderScene3D>` inside `<KitabedahStage hud={...}>` so `#FBFCFA` studio white sits behind the transparent 3D canvas and the top soft gradient fade keeps `KitabedahHeader` + `TelemetryBar` razor-sharp.

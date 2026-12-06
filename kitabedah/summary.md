@@ -155,11 +155,11 @@ Setiap film `kitabedah` punya struktur 4 zona vertikal yang **konsisten dari det
 ## 5. Gaya Ilustrasi (`explainer`) & 3D (`explainer-3d`)
 
 Dari section `#skill` dan 6 film asli:
-- **Benda asli, diukur dari foto produk nyata, diubah jadi model 3D, lalu dibelah (cutaway):**
-  - **Pipeline Image-to-3D (wajib agar kualitas bentuk & proporsi realistis):**
-    1. Ambil foto produk asli (depan, 3/4, dan referensi bagian dalam) — atau buat gambar referensi studio bersih tanpa logo merek.
-    2. Konversi gambar referensi menjadi model 3D via **Blender MCP `generate_3d(image=...)`** (Tripo / Hunyuan3D / Hyper3D / Meshy) untuk bodi/housing utama yang kompleks & organik, lalu gabungkan dengan part mekanis presisi (`forma-3d` / Blender boolean: roda gigi, baling-baling, kumparan, bimetal, katup, PCB) yang diukur dari proporsi foto asli.
-    3. Lakukan pemotongan *cutaway* bersih di Blender (boolean slice + ketebalan dinding solid), pisahkan & beri nama tiap part yang bergerak (`Shell_Front`, `Shell_Back`, `Impeller`, `Magnet_Lower`, dll.), terapkan warna semantik `kitabedah`, cek tiap sambungan di zoom **4×**, lalu ekspor `.glb` (`+Y Up`) untuk Remotion (`explainer-3d`) atau render layer cutaway isometrik (`explainer`).
+- **Benda asli, dicari foto produknya, diukur proporsinya, lalu diubah jadi desain 2D (`explainer`) atau model 3D `forma-3d` (`explainer-3d`) dan dibelah (cutaway):**
+  - **Pipeline Photo-Measured Design (wajib untuk `explainer` & `explainer-3d`):**
+    1. **Search foto produk asli:** Cari foto produk asli (tampak depan, samping, 3/4 isometrik, dan foto bongkaran/diagram dalam) via `search_web` / browser / Magnific MCP, simpan di `public/videos/<slug>-<type>/refs/`, lalu ukur proporsi aslinya tanpa menebak.
+    2. **Untuk `explainer` (Image → 2D Isometric Cutaway Design):** Bangun desain cutaway isometrik 2D multi-layer (`Shell_Back`, `Shell_Front`, part internal bergerak) yang diukur dari foto asli, warna semantik `kitabedah`, outline `#16171B`, tanpa logo merek, lalu cek sambungan di zoom **4×**.
+    3. **Untuk `explainer-3d` (Image → `forma-3d` 3D Cutaway Model):** Bangun model `.forma` (`forma-3d` + `forma-cad-pro` 3-tier CAD detail) yang diukur dari foto asli dengan part bernamakan jelas + cutaway solid + warna semantik `kitabedah`, validasi `--strict --critique`, cek 4-view preview di zoom **4×**, lalu ekspor `.glb` (`+Y Up`) untuk Remotion.
   - Perspektif **isometrik / orthographic 3/4** (paralel rapi, tanpa distorsi lensa wide-angle yang norak).
   - Puluhan part solid yang rapi dan saling tersambung dengan presisi mekanis.
   - **Shading:** Clean technical / cel-shaded lighting (terang, rata, bayangan lembut terarah, **tanpa** kilap plastik berlebihan, **tanpa** tekstur AI yang aneh, **tanpa** logo merek produk asli).

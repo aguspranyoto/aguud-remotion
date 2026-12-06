@@ -36,30 +36,31 @@ Every video lives under `src/videos/<slug>-<type>/` with its static media in `pu
    - Never draw humans or animals in code (except sourced Pixabay/Magnific/news screenshots, or `viral-case` flat single-colour paper-cutout silhouettes via `<SilhouetteCutout />` with mandatory ALL-CAPS name labels).
    - Never reuse the same image more than 3 times total or within a 2-scene radius.
 
-## Image-to-3D & Cutaway Pipeline (`explainer` & `explainer-3d` — kitabedah style)
+## Photo-Measured Design Pipeline (`explainer` 2D & `explainer-3d` `forma-3d` — kitabedah style)
 
-To achieve real-world proportions and studio-grade cutaway quality (matching `kitabedah.id`), **always convert real product reference images into 3D models** instead of guessing complex outer shells from crude primitives:
+To achieve real-world proportions and studio-grade cutaway quality (matching `kitabedah.id`), **always start with real product image search**, measure exact proportions from the photos, and then convert those reference images into either a **2D isometric cutaway design (`explainer`)** or a **`forma-3d` 3D cutaway model (`explainer-3d`)**:
 
-1. **Step 1 — Reference Product Image:**
-   - Capture/source real product photo(s) (front, 3/4 isometric, and internal cutaway/diagram) or generate a clean, logo-free studio product reference image (`image-generator` / Blender MCP `generate_image`) and save to `public/videos/<slug>-<type>/refs/product-ref.png`.
-2. **Step 2 — Image-to-3D Conversion (Blender MCP `generate_3d`):**
-   - Convert the reference image into a 3D mesh using Blender MCP:
-     ```text
-     generate_3d(image="/abs/path/to/public/videos/<slug>-<type>/refs/product-ref.png", name="<HeroObject>", provider="auto")
-     ```
-   - Use the Image-to-3D mesh for the **hero outer shell / complex body** so proportions and silhouettes match the real product.
-   - For **precision moving internal mechanisms** (gears, impellers, magnetic couplings, rollers, coils, bimetal strips, valves, PCBs), model them in Blender (`execute_blender_code`) or `forma-3d` measured against the Image-to-3D shell's bounding box:
+1. **Step 1 — Search & Measure Real Product Images (WAJIB untuk `explainer` & `explainer-3d`):**
+   - Search real product photos (front view, side view, 3/4 isometric view, and internal teardown/diagram photos) via `search_web`, browser, or Magnific MCP (`mcp__magnific__stock_search` → `stock_download`).
+   - Save the collected photos to `public/videos/<slug>-<type>/refs/` (e.g. `real-front.jpg`, `real-34.jpg`, `real-teardown.jpg`).
+   - Measure real-world proportions (height:width:depth ratio, wall thickness, port/fastener placement, internal part layout) directly from the photos before drawing or modeling. Strip all brand logos.
+2. **Step 2A — `explainer` (Image → 2D Isometric Cutaway Design):**
+   - Convert the measured product photos into a crisp **2D isometric cutaway design** (multi-layer SVG / React isometric assembly or layered transparent PNG/WebP):
+     - Separate `Shell_Back` / `Base_Cutaway`, removable `Shell_Front` (for smooth in-place cutaway reveal), and every moving internal part (`Impeller`, `Magnet`, `Gear`, `Bimetal`, `Roller`, etc.).
+     - Apply `kitabedah` semantic colors (neutral base + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active part) + crisp `#16171B` thin outlines + clean directional shading.
+     - Inspect every joint/seam at **4× zoom** before wiring into Remotion.
+3. **Step 2B — `explainer-3d` (Image → `forma-3d` 3D Cutaway Model):**
+   - Convert the measured product photos into declarative `Forma-Pipe` source in `src/videos/<slug>-explainer-3d/<model>.forma` following the `forma` + `forma-cad-pro` skills (3-tier Macro/Meso/Micro CAD detail: beveled multi-shell housings with solid wall thickness, gaskets, recessed bezels, fasteners via `inst()`, PCB SMD parts, `bezier`+`tube` wires).
+   - Separate and name every animatable part (`Shell_Back`, `Shell_Front`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, etc.) and apply `kitabedah` semantic material colors.
+   - Export all named parts into one Y-up `.glb` + high-res 4-view PNG preview and verify with `--strict --critique`:
      ```bash
-     npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<internals>.glb --render out/<internals>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<internals>.forma
+     npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
      ```
-3. **Step 3 — Cutaway, Semantic Coloring & 4× Joint QA (Blender):**
-   - Slice the shell cleanly into `Shell_Back` + `Shell_Front` with solid wall thickness (Boolean cutaway), name every animatable part in the Outliner, and set each rotating part's Origin to its pivot axis.
-   - Apply `kitabedah` semantic colors (neutral base + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active part). Strip all brand logos.
-   - Inspect every joint at **4× zoom** (`look`) to verify zero floating/clipping parts.
-   - Export `+Y Up` `.glb` into `public/videos/<slug>-explainer-3d/models/<model>.glb` (or render clean transparent isometric cutaway PNG/WebP layers for 2D `explainer`).
-4. **Step 4 — Remotion Composition (`<KitabedahStage />` + `<BlenderScene3D />`):**
+   - Inspect the 4-view preview and every joint at **4× zoom** (zero floating/clipping parts). *(Optional Blender fallback only for organic sculpting or custom UV painting that `forma-3d` cannot express.)*
+4. **Step 3 — Remotion Composition (`<KitabedahStage />` + `<BlenderScene3D />`):**
    - Render on pure `#FBFCFA` studio backdrop (`<KitabedahStage />`) with `<KitabedahHud>` (`<KitabedahHeader />` + physics-coupled `<TelemetryBar />`), `<PartTag />`, `<ImpactStamp />`, and `<MicroDataCard />`.
-   - Animate camera (`fov={28}` portrait / `22` landscape) and per-part transforms + `highlightColor` deterministically via `useCurrentFrame()` / `interpolate()` / `spring()` inside `<BlenderScene3D />` + `<BlenderModel />`.
+   - Keep `<CaptionBar />` and `<Watermark />` via `<VideoShell />`.
+   - For `explainer-3d`, animate camera (`fov={28}` portrait / `22` landscape) and per-part transforms + `highlightColor` deterministically via `useCurrentFrame()` / `interpolate()` / `spring()` inside `<BlenderScene3D />` + `<BlenderModel />`.
 
 ## Investigation research capture (`investigation` / `viral-case` ONLY)
 
@@ -87,13 +88,17 @@ When a project needs stock video footage, use the Pixabay Video API:
 
 Voice-over is **never generated locally on this device**. It runs in Google Colab using `vo-generator/voxcpm2_vo_generator.ipynb` (with saved voice profiles in `profiles/`):
 
-### Stage 1 — Script prep (AI stops here)
-1. Research the topic, plan scenes (≤ 5 s per scene), and prepare visual assets / Image-to-3D cutaway `.glb` models.
-2. Write the narration script to `public/videos/<slug>-<type>/audio/vo/script.txt` with **one sentence per line**:
+### Stage 1 — Research, Image Search, 2D/3D Cutaway Build & Script Prep (AI stops here)
+1. **Riset fakta:** Kumpulkan spesifikasi/angka dari sumber resmi (manual/datasheet/SNI) dan beri label (*Resmi* / *Dari media* / *Dimodelkan*).
+2. **Search image produk asli (WAJIB untuk `explainer` & `explainer-3d`):** Cari foto produk asli (tampak depan, samping, 3/4 isometrik, dan foto bongkaran/diagram dalam) via `search_web` / browser / Magnific MCP, simpan di `public/videos/<slug>-<type>/refs/`, dan ukur proporsi nyatanya.
+3. **Ubah image → desain cutaway + QA zoom 4×:**
+   - **`explainer` (2D):** Ubah foto referensi menjadi **2D isometric cutaway design** multi-layer (`Shell_Back`, `Shell_Front`, dan part internal bergerak) dengan warna semantik `kitabedah`, outline `#16171B`, tanpa logo merek, lalu cek sambungan di zoom 4×.
+   - **`explainer-3d` (3D `forma-3d`):** Ubah foto referensi menjadi model `.forma` (`forma-3d` + `forma-cad-pro` 3-tier CAD detail) dengan part bernamakan jelas + cutaway solid + warna semantik `kitabedah`, jalankan `npx forma-3d eval --strict --critique --scene --out ... --render ...`, lalu cek 4-view preview & sambungan di zoom 4×.
+4. **Scene plan & narration script:** Susun scene plan (≤ 5 s per scene, total 35–45 s) dan tulis naskah ke `public/videos/<slug>-<type>/audio/vo/script.txt` (**one sentence per line**):
    - Spell out all numbers as Indonesian words (`delapan dari sepuluh`, not `8/10`; `dua ribu dua puluh enam`, not `2026`).
    - Rewrite English words phonetically in Indonesian (`lowbet`, not `lowbat`; `be pe es`, not `BPS`).
    - Plain text only (no emotion tags or numbering prefixes).
-3. **Stop here** and send `script.txt` (path + contents) to the user for Colab VO generation.
+5. **Stop here** and send `script.txt` (path + contents) to the user for Colab VO generation.
 
 ### Stage 2 — VO import & final production
 1. User drops the Colab output `.zip` (e.g. `<slug>-<type>.zip`, containing `audio_concat.wav`, `vo/line_XXX.wav`, and `vo/raw_whisper.json`) into `public/videos/<slug>-<type>/audio/` — AI unzips it in place (or accepts already-extracted files).
