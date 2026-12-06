@@ -39,10 +39,11 @@ Every video lives under `src/videos/<slug>-<type>/` with its static media in `pu
 ## 3D Model Pipeline (`forma-3d` + optional Blender → `src/kits/blender/`)
 
 - **Primary `explainer-3d` workflow — `forma-3d` (pure-Rust WASM, zero Blender needed) → `.glb` → `<BlenderScene3D />` + `<BlenderModel />`:**
+  - Follow the `forma` + `forma-cad-pro` skills (3-tier Macro/Meso/Micro CAD detail: beveled multi-shell housings, gaskets, recessed bezels, fasteners via `inst()`, PCB SMD parts, `bezier`+`tube` wires, and `--critique` QA).
   - Write declarative `Forma-Pipe` source in `src/videos/<slug>-explainer-3d/<model>.forma` with named parts (`Back_Housing`, `Front_Cover`, `Fan_Rotor`, `Copper_Coil`).
-  - Export all named parts into one Y-up `.glb` + 4-view PNG preview in ~25 ms:
+  - Export all named parts into one Y-up `.glb` + high-res 4-view PNG preview in ~25–80 ms:
     ```bash
-    npx forma-3d eval --strict --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<model>-preview.png < src/videos/<slug>-explainer-3d/<model>.forma
+    npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
     ```
   - Animate camera (`cameraPosition` / `cameraLookAt`) and named parts (`parts`) frame-by-frame in Remotion via `<BlenderModel />`.
 - **Optional Blender (GUI / MCP) fallback:** For organic sculpting, UV painting, or heavy Cycles/Eevee renders, export `.glb` into `models/` or `.mp4`/`.webm` into `blender/` and composite with `<BlenderModel />` or `<BlenderClip />`.

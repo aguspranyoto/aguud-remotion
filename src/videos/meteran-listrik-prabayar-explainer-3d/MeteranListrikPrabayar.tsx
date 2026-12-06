@@ -47,11 +47,15 @@ function frontAssemblyCutaway(
   };
   return {
     Front_Cover: part,
+    LCD_Bezel: part,
     LCD_Screen: part,
+    Front_Label: part,
     Keypad_Buttons: part,
     Keypad_Enter: part,
     Keypad_Back: part,
+    LED_Collar: part,
     Status_LED: part,
+    Front_Screws: part,
   };
 }
 
@@ -64,7 +68,7 @@ const Scene01Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const orbitX = interpolate(frame, [0, 149], [-1.1, 0.85]);
   const dollyZ = interpolate(frame, [0, 149], [6.4, 5.5]);
-  const ledPulse = Math.sin(frame * 0.55) > 0 ? 1.35 : 0.85;
+  const ledOpacity = Math.sin(frame * 0.55) > 0 ? 1 : 0.35;
 
   return (
     <PaperStage>
@@ -83,7 +87,7 @@ const Scene01Hook: React.FC = () => {
           src={METER_MODEL}
           matteEditorial
           parts={{
-            Status_LED: { scale: ledPulse },
+            Status_LED: { opacity: ledOpacity },
           }}
         />
       </BlenderScene3D>
@@ -857,7 +861,7 @@ const Scene13RejectLCD: React.FC = () => {
   const frame = useCurrentFrame();
   const orbitX = interpolate(frame, [0, 135], [0.8, -0.8]);
   const dollyZ = interpolate(frame, [0, 135], [5.2, 4.4]);
-  const ledBlink = Math.sin(frame * 0.7) > 0 ? 1.45 : 0.75;
+  const ledBlink = Math.sin(frame * 0.7) > 0 ? 1 : 0.3;
 
   return (
     <PaperStage>
@@ -876,7 +880,7 @@ const Scene13RejectLCD: React.FC = () => {
           src={METER_MODEL}
           matteEditorial
           parts={{
-            Status_LED: { scale: ledBlink },
+            Status_LED: { opacity: ledBlink },
           }}
         />
       </BlenderScene3D>
@@ -1027,7 +1031,7 @@ const Scene15bReuseRejected: React.FC = () => {
           src={METER_MODEL}
           matteEditorial
           parts={{
-            Status_LED: { scale: 1.45 },
+            Status_LED: { opacity: Math.sin(frame * 0.8) > 0 ? 1 : 0.3 },
           }}
         />
       </BlenderScene3D>

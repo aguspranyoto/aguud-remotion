@@ -1,34 +1,78 @@
-# STS 66-bit Cryptography & Shared Key Metaphor - explainer-3d secondary model
+# STS 66-bit Cryptography & Shared Key Metaphor - forma-cad-pro 3-Tier CAD Detail
+# Keeps all Remotion part names: Chip_Base, Decoder_IC, IC_Pins, Secret_Key, Token_Shell, CRC_Seal
 
-Chip_Base = box(1.90, 1.50, 0.16)
-  | bevel(vertical, 0.06)
+# --- Reusable Micro Prototypes (prefixed with _) ---
+_pin_x = box(0.16, 0.042, 0.048)
+_pin_y = box(0.042, 0.16, 0.048)
+_smd_cap = box(0.085, 0.048, 0.045)
+_screw_top = cyl(0.055, 0.032, segs=12)
+  | cut(box(0.088, 0.018, 0.025) | move(0, 0, 0.012))
+_rib = box(0.032, 0.44, 0.035)
+_edge_pad = box(0.055, 0.11, 0.018)
+
+# 1. Enlarged PCB Carrier Board with corner mounting cutouts
+Chip_Base = box(2.04, 1.62, 0.16)
+  | bevel(vertical, 0.08, segs=2)
+  | cut(cyl(0.052, 0.24, segs=16), at=[(-0.88, -0.68, 0), (0.88, -0.68, 0), (-0.88, 0.68, 0), (0.88, 0.68, 0)])
   | move(0, 0, -0.45)
-  | mat("pcb_green", color=(0.18, 0.50, 0.34), metallic=0.0, roughness=1.0)
+  | mat("pcb_green", color=(0.16, 0.48, 0.32), metallic=0.0, roughness=1.0)
 
-Decoder_IC = box(1.12, 1.12, 0.26)
-  | bevel(vertical, 0.04)
+# 2. Corner Steel Mounting Screws + Crystal Can + Gold Edge Fingers
+PCB_Hardware = _screw_top | move(-0.88, -0.68, -0.36)
+  | add(_screw_top, at=[(0.88, -0.68, -0.36), (-0.88, 0.68, -0.36), (0.88, 0.68, -0.36)])
+  | add(box(0.16, 0.30, 0.09) | bevel(vertical, 0.03) | move(0.76, 0.0, -0.33))
+  | mat("steel", color=(0.66, 0.70, 0.72), metallic=0.0, roughness=1.0)
+
+Edge_Contacts = _edge_pad | move(-0.54, -0.75, -0.365)
+  | add(_edge_pad, at=[(-0.42 + i * 0.12, -0.75, -0.365) for i in range(9)])
+  | mat("gold_pads", color=(0.92, 0.76, 0.30), metallic=0.0, roughness=1.0)
+
+PCB_SMDs = _smd_cap | move(-0.78, -0.30, -0.35)
+  | add(_smd_cap, at=[(-0.78, -0.15, -0.35), (-0.78, 0.0, -0.35), (-0.78, 0.15, -0.35), (-0.78, 0.30, -0.35)])
+  | mat("smd_dark", color=(0.24, 0.25, 0.26), metallic=0.0, roughness=1.0)
+
+# 3. 32-Pin QFP Copper Leadframe (8 fine gull-wing pins on ALL 4 sides!)
+IC_Pins = _pin_x | move(-0.62, -0.42, -0.31)
+  | add(_pin_x, at=[(-0.62, -0.30 + i * 0.12, -0.31) for i in range(7)])
+  | add(_pin_x, at=[( 0.62, -0.42 + i * 0.12, -0.31) for i in range(8)])
+  | add(_pin_y, at=[(-0.42 + i * 0.12, -0.62, -0.31) for i in range(8)])
+  | add(_pin_y, at=[(-0.42 + i * 0.12,  0.62, -0.31) for i in range(8)])
+  | mat("copper", color=(0.86, 0.60, 0.35), metallic=0.0, roughness=1.0)
+
+# 4. Dark Silicon QFP-32 Decoder Chip with Recessed Die Pocket & Pin-1 Dimple
+Decoder_IC = box(1.14, 1.14, 0.26)
+  | bevel(vertical, 0.05, segs=2)
+  | cut(box(0.76, 0.76, 0.04) | move(0, 0, 0.12))
+  | cut(cyl(0.055, 0.05, segs=16) | move(-0.42, -0.42, 0.12))
   | move(0, 0, -0.24)
-  | mat("ic_dark", color=(0.17, 0.18, 0.19), metallic=0.0, roughness=1.0)
+  | mat("ic_dark", color=(0.15, 0.16, 0.17), metallic=0.0, roughness=1.0)
 
-IC_Pins = box(1.42, 0.09, 0.08) | move(0, 0.36, -0.31)
-  | add(box(1.42, 0.09, 0.08) | move(0, 0.12, -0.31))
-  | add(box(1.42, 0.09, 0.08) | move(0, -0.12, -0.31))
-  | add(box(1.42, 0.09, 0.08) | move(0, -0.36, -0.31))
-  | mat("copper", color=(0.84, 0.56, 0.36), metallic=0.0, roughness=1.0)
+# 5. Embossed Laser Marking on Decoder IC Die ("STS")
+IC_Mark = text3d("STS", height=0.18, depth=0.022)
+  | move(0.0, 0.0, -0.128)
+  | mat("ic_gold", color=(0.94, 0.80, 0.32), metallic=0.0, roughness=1.0)
 
-Secret_Key = torus(0.24, 0.075)
-  | move(-0.62, 0, 0.24)
-  | add(cyl(0.065, 0.88) | rot(0, 90, 0) | move(0.02, 0, 0.24))
-  | add(box(0.10, 0.08, 0.20) | move(0.22, 0, 0.11))
-  | add(box(0.10, 0.08, 0.26) | move(0.38, 0, 0.08))
+# 6. Machined 3D Secret Decoder Key (beveled bow, collar shoulder, fluted shaft, 3-step teeth)
+Secret_Key = torus(0.25, 0.072)
+  | move(-0.66, 0, 0.24)
+  | add(cyl(0.115, 0.07, segs=16) | rot(0, 90, 0) | move(-0.37, 0, 0.24))
+  | add(cyl(0.062, 0.94, segs=16) | rot(0, 90, 0) | move(0.08, 0, 0.24))
+  | add(box(0.085, 0.075, 0.16) | bevel(vertical, 0.015) | move(0.12, 0, 0.13))
+  | add(box(0.085, 0.075, 0.22) | bevel(vertical, 0.015) | move(0.26, 0, 0.10))
+  | add(box(0.095, 0.075, 0.28) | bevel(vertical, 0.015) | move(0.41, 0, 0.07))
   | mat("key_yellow", color=(0.96, 0.83, 0.30), metallic=0.0, roughness=1.0)
 
-Token_Shell = box(1.24, 0.42, 0.34)
-  | bevel(vertical, 0.08)
-  | move(0, 0, 0.88)
-  | mat("token_blue", color=(0.18, 0.55, 0.78), metallic=0.0, roughness=1.0)
-
-CRC_Seal = box(0.22, 0.46, 0.38)
-  | bevel(vertical, 0.03)
+# 7. Red Tamper-Evident CRC Security Seal Band with Top Security Fastener
+CRC_Seal = box(0.24, 0.48, 0.40)
+  | bevel(vertical, 0.035, segs=2)
+  | add(cyl(0.055, 0.04, segs=12) | move(0, 0, 0.205))
   | move(0.36, 0, 0.88)
   | mat("crc_red", color=(0.88, 0.28, 0.23), metallic=0.0, roughness=1.0)
+
+# 8. Armored 66-bit Encrypted Token Cartridge with Grip Ribs & Recessed Channel (last part)
+Token_Shell = box(1.28, 0.44, 0.34)
+  | bevel(vertical, 0.08, segs=2)
+  | cut(_rib, at=[(-0.46 + i * 0.09, 0, 0.165) for i in range(6)])
+  | cut(box(1.18, 0.06, 0.08) | move(0, -0.21, 0))
+  | move(0, 0, 0.88)
+  | mat("token_blue", color=(0.18, 0.55, 0.78), metallic=0.0, roughness=1.0)
