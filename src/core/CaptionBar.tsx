@@ -46,25 +46,26 @@ export const CaptionBar: React.FC<CaptionBarProps> = ({
   }
 
   const isLandscape = width > height;
-  const scale = isLandscape ? width / 1080 : 1;
+  // Keep 16:9 captions sleek and slightly smaller than portrait
+  const scale = isLandscape ? 0.9 : 1;
 
   // Shrink slightly if 4 words are long so bar never wraps
   const totalChars = activeChunk.words.reduce((n, w) => n + w.word.length, 0);
   const baseFontSize = totalChars > 26 ? 34 : 37;
   const fontSize = Math.round(baseFontSize * scale);
 
-  const barRadius = Math.round(24 * scale);
-  const padX = Math.round(24 * scale);
-  const padY = Math.round(18 * scale);
+  const barRadius = Math.round(22 * scale);
+  const padX = Math.round(22 * scale);
+  const padY = Math.round(14 * scale);
   const chipRadius = Math.round(10 * scale);
   const chipPadX = Math.round(8 * scale);
   const chipPadY = Math.round(4 * scale);
   const wordGap = Math.round(10 * scale);
 
-  // Position per flow.md §3:
-  // 9:16 -> y ≈ 1595..1685 (bottom ≈ 235px free)
-  // 16:9 -> y ≈ 890..1050 (bottom ≈ 30px free)
-  const bottomOffset = isLandscape ? 36 : 235;
+  // Position:
+  // 9:16 -> y ≈ 1595..1685 (bottom ≈ 235px free for platform UI)
+  // 16:9 -> aligned with bottom watermark baseline (44px margin)
+  const bottomOffset = isLandscape ? 44 : 235;
 
   return (
     <AbsoluteFill
