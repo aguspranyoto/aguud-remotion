@@ -1,0 +1,162 @@
+[
+  {
+    "line": 1,
+    "file": "line_001.wav",
+    "text": "Di film aksi, begitu kabel lift putus, kabin langsung meluncur bebas kayak batu jatuh.",
+    "dur": 5.92,
+    "globalStart": 0.0,
+    "globalEnd": 5.92
+  },
+  {
+    "line": 2,
+    "file": "line_002.wav",
+    "text": "Padahal di dunia nyata, skenario ngeri kayak gitu hampir mustahil terjadi di lift modern.",
+    "dur": 5.6,
+    "globalStart": 5.92,
+    "globalEnd": 11.52
+  },
+  {
+    "line": 3,
+    "file": "line_003.wav",
+    "text": "Kok bisa lift tetap selamat meski semua kabel utamanya putus sekaligus?",
+    "dur": 3.84,
+    "globalStart": 11.52,
+    "globalEnd": 15.36
+  },
+  {
+    "line": 4,
+    "file": "line_004.wav",
+    "text": "Kita bongkar.",
+    "dur": 0.96,
+    "globalStart": 15.36,
+    "globalEnd": 16.32
+  },
+  {
+    "line": 5,
+    "file": "line_005.wav",
+    "text": "Lapis pengaman pertama, lift modern nggak pernah digantung pakai satu kabel baja saja.",
+    "dur": 5.28,
+    "globalStart": 16.32,
+    "globalEnd": 21.6
+  },
+  {
+    "line": 6,
+    "file": "line_006.wav",
+    "text": "Di atas kabin ada empat sampai delapan kabel baja pilin yang menopang beban bersama bandul penyeimbang.",
+    "dur": 6.08,
+    "globalStart": 21.6,
+    "globalEnd": 27.68
+  },
+  {
+    "line": 7,
+    "file": "line_007.wav",
+    "text": "Kerennya, satu kabel saja sudah dirancang sanggup menahan seluruh berat kabin penuh penumpang.",
+    "dur": 5.44,
+    "globalStart": 27.68,
+    "globalEnd": 33.12
+  },
+  {
+    "line": 8,
+    "file": "line_008.wav",
+    "text": "Lapis pengaman kedua ada di mesin penggerak atas, yaitu rem elektromagnetik yang bekerja terbalik.",
+    "dur": 5.6,
+    "globalStart": 33.12,
+    "globalEnd": 38.72
+  },
+  {
+    "line": 9,
+    "file": "line_009.wav",
+    "text": "Rem ini justru butuh listrik buat terbuka, jadi pas mati lampu pegasnya langsung menjepit roda mesin sampai berhenti.",
+    "dur": 6.08,
+    "globalStart": 38.72,
+    "globalEnd": 44.8
+  },
+  {
+    "line": 10,
+    "file": "line_010.wav",
+    "text": "Tapi gimana kalau skenario terburuk kejadian dan semua kabel utama beneran putus?",
+    "dur": 4.48,
+    "globalStart": 44.8,
+    "globalEnd": 49.28
+  },
+  {
+    "line": 11,
+    "file": "line_011.wav",
+    "text": "Di sinilah lapis pengaman ketiga bekerja, namanya governor pengatur kecepatan di puncak lorong.",
+    "dur": 5.28,
+    "globalStart": 49.28,
+    "globalEnd": 54.56
+  },
+  {
+    "line": 12,
+    "file": "line_012.wav",
+    "text": "Ada kabel terpisah yang ikut berputar mengikuti kecepatan gerak kabin lift setiap detik.",
+    "dur": 4.8,
+    "globalStart": 54.56,
+    "globalEnd": 59.36
+  },
+  {
+    "line": 13,
+    "file": "line_013.wav",
+    "text": "Kalau kabin turun terlalu cepat sekitar dua puluh lima persen di atas batas normal, gaya sentrifugal melempar bandul di dalam governor.",
+    "dur": 7.2,
+    "globalStart": 59.36,
+    "globalEnd": 66.56
+  },
+  {
+    "line": 14,
+    "file": "line_014.wav",
+    "text": "Bandul itu langsung mengunci roda governor dan menahan kabel pengamannya mendadak.",
+    "dur": 4.32,
+    "globalStart": 66.56,
+    "globalEnd": 70.88
+  },
+  {
+    "line": 15,
+    "file": "line_015.wav",
+    "text": "Tarikan mendadak ini menarik tuas di atap kabin yang mengaktifkan rem jepit baji di bawah lantai lift.",
+    "dur": 5.92,
+    "globalStart": 70.88,
+    "globalEnd": 76.8
+  },
+  {
+    "line": 16,
+    "file": "line_016.wav",
+    "text": "Dua blok baja berbentuk baji langsung menggigit rel pemandu di kiri dan kanan lorong sekuat tenaga.",
+    "dur": 5.6,
+    "globalStart": 76.8,
+    "globalEnd": 82.4
+  },
+  {
+    "line": 17,
+    "file": "line_017.wav",
+    "text": "Makin keras gravitasi menarik lift ke bawah, makin kencang juga bajinya menjepit rel baja.",
+    "dur": 4.96,
+    "globalStart": 82.4,
+    "globalEnd": 87.36
+  },
+  {
+    "line": 18,
+    "file": "line_018.wav",
+    "text": "Sistem mekanis buatan Elaisa Otis sejak seribu delapan ratus lima puluh dua ini bekerja murni tanpa listrik.",
+    "dur": 6.08,
+    "globalStart": 87.36,
+    "globalEnd": 93.44
+  },
+  {
+    "line": 19,
+    "file": "line_019.wav",
+    "text": "Bahkan di dasar lorong masih ada peredam hidrolik raksasa sebagai bantalan pengaman terakhir.",
+    "dur": 4.8,
+    "globalStart": 93.44,
+    "globalEnd": 98.24
+  },
+  {
+    "line": 20,
+    "file": "line_020.wav",
+    "text": "selamat! kamu sudah tahu gimana lift nggak jatuh bebas meskipun kabelnya putus.",
+    "dur": 4.32,
+    "globalStart": 98.24,
+    "globalEnd": 102.56
+  }
+]

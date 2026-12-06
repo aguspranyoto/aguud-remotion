@@ -12,10 +12,34 @@ import {
   METERAN_TOTAL_FRAMES,
   MeteranListrikPrabayar,
 } from "./videos/meteran-listrik-prabayar-explainer-3d/MeteranListrikPrabayar";
+import {
+  LIFT_EXPLAINER_TOTAL_FRAMES,
+  LiftKabelPutusExplainer,
+} from "./videos/lift-kabel-putus-explainer/LiftKabelPutusExplainer";
+import {
+  LIFT_EXPLAINER_3D_TOTAL_FRAMES,
+  LiftKabelPutusExplainer3D,
+} from "./videos/lift-kabel-putus-explainer-3d/LiftKabelPutusExplainer3D";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="lift-kabel-putus-explainer"
+        component={LiftKabelPutusExplainer}
+        durationInFrames={LIFT_EXPLAINER_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="lift-kabel-putus-explainer-3d"
+        component={LiftKabelPutusExplainer3D}
+        durationInFrames={LIFT_EXPLAINER_3D_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="meteran-listrik-prabayar-explainer-3d"
         component={MeteranListrikPrabayar}

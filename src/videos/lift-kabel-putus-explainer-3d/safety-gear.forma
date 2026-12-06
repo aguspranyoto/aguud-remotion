@@ -1,0 +1,129 @@
+# safety-gear.forma — High-detail Otis Wedge Safety Clamp + Centrifugal Overspeed Governor
+# Coordinate convention: Z-up in Forma (auto Y-up in .glb), front faces -Y -> +Z in Remotion
+
+def hex_bolt_y(r=0.038, h=0.032) = cyl(r, h, segs=6) | rot(90, 0, 0)
+
+# --- 1. Precision T-Section Steel Guide Rail (vertical through lower clamp pocket, stops cleanly below governor) ---
+_rail_flange = box(0.68, 0.10, 2.02, at=(0, 0.24, -0.82))
+_rail_blade  = box(0.14, 0.44, 2.02, at=(0, 0.00, -0.82))
+T_Guide_Rail = _rail_flange
+  | add(_rail_blade)
+  | mat("steel_rail", color=(0.62, 0.66, 0.70), metallic=0.0, roughness=1.0)
+
+# Rail mounting hex bolts on back flange
+_rail_bolt_proto = hex_bolt_y(0.036, 0.035)
+  | mat("bolt_steel", color=(0.36, 0.39, 0.42), metallic=0.0, roughness=1.0)
+Rail_Bolts_L = inst(_rail_bolt_proto, at=[(-0.24, 0.18, -1.62 + i * 0.56) for i in range(4)])
+Rail_Bolts_R = inst(_rail_bolt_proto, at=[( 0.24, 0.18, -1.62 + i * 0.56) for i in range(4)])
+
+# --- 2. Tapered Cast-Steel Safety Clamp Housing (cutaway front so wedges are clearly visible) ---
+_housing_outer = box(1.24, 0.56, 0.96, at=(0, -0.08, -0.78))
+  | bevel(vertical, 0.05, segs=2)
+  # Central vertical rail slot
+  | cut(box(0.22, 0.72, 1.12, at=(0, -0.02, -0.78)))
+  # Cutaway front pocket revealing tapered wedge cavity
+  | cut(box(0.86, 0.36, 0.72, at=(0, -0.22, -0.78)))
+
+_mount_ear_l = box(0.22, 0.42, 0.14, at=(-0.70, -0.04, -0.44))
+_mount_ear_r = box(0.22, 0.42, 0.14, at=( 0.70, -0.04, -0.44))
+
+Clamp_Housing = _housing_outer
+  | add(_mount_ear_l)
+  | add(_mount_ear_r)
+  | mat("housing_dark", color=(0.25, 0.28, 0.30), metallic=0.0, roughness=1.0)
+
+# Corner structural bolts on clamp housing
+_hbolt_proto = hex_bolt_y(0.04, 0.035)
+  | mat("brass_bolt", color=(0.92, 0.76, 0.30), metallic=0.0, roughness=1.0)
+Clamp_Bolts = inst(_hbolt_proto, at=[
+  (-0.50, -0.37, -0.40), (0.50, -0.37, -0.40),
+  (-0.50, -0.37, -1.16), (0.50, -0.37, -1.16)
+])
+
+# --- 3. Dual Hardened Steel Wedges (animatable: slide up & inward to bite T_Guide_Rail) ---
+# Left wedge: angled outer back face, vertical inner serrated face facing rail blade
+_wedge_l_poly = extrude2d([(-0.34, -0.32), (-0.11, -0.32), (-0.11, 0.28), (-0.22, 0.28)], -0.15, 0.15)
+  | rot(90, 0, 0)
+  | move(0, -0.14, -0.82)
+_wedge_l_pin = cyl(0.032, 0.14, segs=12, axis=y, at=(-0.22, -0.26, -0.62))
+Wedge_Left = _wedge_l_poly
+  | add(_wedge_l_pin)
+  | mat("wedge_red", color=(0.88, 0.28, 0.23), metallic=0.0, roughness=1.0)
+
+# Right wedge: mirror of left wedge
+_wedge_r_poly = extrude2d([(0.11, -0.32), (0.34, -0.32), (0.22, 0.28), (0.11, 0.28)], -0.15, 0.15)
+  | rot(90, 0, 0)
+  | move(0, -0.14, -0.82)
+_wedge_r_pin = cyl(0.032, 0.14, segs=12, axis=y, at=(0.22, -0.26, -0.62))
+Wedge_Right = _wedge_r_poly
+  | add(_wedge_r_pin)
+  | mat("wedge_red", color=(0.88, 0.28, 0.23), metallic=0.0, roughness=1.0)
+
+# --- 4. Mechanical Pull Linkage (lever + clevis bar lifting wedges upward) ---
+_yoke_bar = box(0.62, 0.08, 0.08, at=(0, -0.34, -0.28))
+_link_l   = box(0.06, 0.06, 0.38, at=(-0.22, -0.32, -0.45))
+_link_r   = box(0.06, 0.06, 0.38, at=( 0.22, -0.32, -0.45))
+_pull_rod = cyl(0.034, 1.18, segs=14, at=(-0.50, -0.22, 0.28))
+_rod_arm  = box(0.14, 0.18, 0.08, at=(-0.50, -0.28, -0.26))
+_lever_arm = box(0.60, 0.07, 0.09, at=(-0.24, -0.34, -0.26))
+_rope_jaw = box(0.16, 0.16, 0.14, at=(-0.50, -0.14, 0.88))
+Pull_Linkage = _yoke_bar
+  | add(_link_l)
+  | add(_link_r)
+  | add(_pull_rod)
+  | add(_rod_arm)
+  | add(_lever_arm)
+  | add(_rope_jaw)
+  | mat("linkage_gold", color=(0.94, 0.78, 0.28), metallic=0.0, roughness=1.0)
+
+# --- 5. Spring Tension Block (heavy U-spring behind housing) ---
+_spring_plate_l = box(0.08, 0.34, 0.56, at=(-0.68, -0.06, -0.78))
+_spring_plate_r = box(0.08, 0.34, 0.56, at=( 0.68, -0.06, -0.78))
+Spring_Block = _spring_plate_l | add(_spring_plate_r)
+  | mat("copper_spring", color=(0.84, 0.56, 0.36), metallic=0.0, roughness=1.0)
+
+# --- 6. Centrifugal Overspeed Governor Assembly (upper section, centered at z = 0.88) ---
+_gov_backplate = box(1.28, 0.14, 1.18, at=(0, 0.14, 0.88))
+  | bevel(vertical, 0.06, segs=2)
+_gov_pedestal = box(0.96, 0.28, 0.14, at=(0, 0.08, 0.26))
+Governor_Housing = _gov_backplate
+  | add(_gov_pedestal)
+  | mat("gov_chassis", color=(0.82, 0.81, 0.78), metallic=0.0, roughness=1.0)
+
+# Toothed Ratchet Ring (fixed inside governor housing)
+Ratchet_Ring = pipe(0.56, 0.47, 0.16, segs=32)
+  | rot(90, 0, 0)
+  | move(0, -0.02, 0.88)
+  | mat("ratchet_blue", color=(0.18, 0.55, 0.78), metallic=0.0, roughness=1.0)
+
+# Rotating Governor Sheave Wheel (centered at (0, -0.08, 0.88))
+_sheave_rim = pipe(0.42, 0.30, 0.12, segs=32) | rot(90, 0, 0) | move(0, -0.08, 0.88)
+_sheave_hub = cyl(0.12, 0.22, segs=20, axis=y, at=(0, -0.08, 0.88))
+_spoke_1 = box(0.68, 0.07, 0.07, at=(0, -0.08, 0.88))
+_spoke_2 = box(0.07, 0.07, 0.68, at=(0, -0.08, 0.88))
+Governor_Sheave = _sheave_rim
+  | add(_sheave_hub)
+  | add(_spoke_1)
+  | add(_spoke_2)
+  | mat("sheave_cream", color=(0.97, 0.96, 0.93), metallic=0.0, roughness=1.0)
+
+# Centrifugal Flyweight Arms (separate named parts so they swing outward in Remotion!)
+_fw_a_body = box(0.28, 0.08, 0.12, at=(0.24, -0.19, 1.06)) | bevel(vertical, 0.02, segs=1)
+_fw_a_tip  = cyl(0.065, 0.09, segs=14, axis=y, at=(0.38, -0.19, 1.06))
+Flyweight_A = _fw_a_body
+  | add(_fw_a_tip)
+  | mat("flyweight_red", color=(0.88, 0.28, 0.23), metallic=0.0, roughness=1.0)
+
+_fw_b_body = box(0.28, 0.08, 0.12, at=(-0.24, -0.19, 0.70)) | bevel(vertical, 0.02, segs=1)
+_fw_b_tip  = cyl(0.065, 0.09, segs=14, axis=y, at=(-0.38, -0.19, 0.70))
+Flyweight_B = _fw_b_body
+  | add(_fw_b_tip)
+  | mat("flyweight_red", color=(0.88, 0.28, 0.23), metallic=0.0, roughness=1.0)
+
+# Governor housing corner mounting bolts
+_gbolt_proto = hex_bolt_y(0.036, 0.03)
+  | mat("gov_bolt", color=(0.30, 0.33, 0.35), metallic=0.0, roughness=1.0)
+Governor_Bolts = inst(_gbolt_proto, at=[
+  (-0.52, 0.06, 1.36), (0.52, 0.06, 1.36),
+  (-0.52, 0.06, 0.40), (0.52, 0.06, 0.40)
+])

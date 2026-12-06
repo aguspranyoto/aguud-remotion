@@ -1,0 +1,20 @@
+Di film aksi, begitu kabel lift putus, kabin langsung meluncur bebas kayak batu jatuh.
+Padahal di dunia nyata, skenario ngeri kayak gitu hampir mustahil terjadi di lift modern.
+Kok bisa lift tetap selamat meski semua kabel utamanya putus sekaligus?
+Kita bongkar.
+Lapis pengaman pertama, lift modern nggak pernah digantung pakai satu kabel baja saja.
+Di atas kabin ada empat sampai delapan kabel baja pilin yang menopang beban bersama bandul penyeimbang.
+Kerennya, satu kabel saja sudah dirancang sanggup menahan seluruh berat kabin penuh penumpang.
+Lapis pengaman kedua ada di mesin penggerak atas, yaitu rem elektromagnetik yang bekerja terbalik.
+Rem ini justru butuh listrik buat terbuka, jadi pas mati lampu pegasnya langsung menjepit roda mesin sampai berhenti.
+Tapi gimana kalau skenario terburuk kejadian dan semua kabel utama beneran putus?
+Di sinilah lapis pengaman ketiga bekerja, namanya governor pengatur kecepatan di puncak lorong.
+Ada kabel terpisah yang ikut berputar mengikuti kecepatan gerak kabin lift setiap detik.
+Kalau kabin turun terlalu cepat sekitar dua puluh lima persen di atas batas normal, gaya sentrifugal melempar bandul di dalam governor.
+Bandul itu langsung mengunci roda governor dan menahan kabel pengamannya mendadak.
+Tarikan mendadak ini menarik tuas di atap kabin yang mengaktifkan rem jepit baji di bawah lantai lift.
+Dua blok baja berbentuk baji langsung menggigit rel pemandu di kiri dan kanan lorong sekuat tenaga.
+Makin keras gravitasi menarik lift ke bawah, makin kencang juga bajinya menjepit rel baja.
+Sistem mekanis buatan Elaisa Otis sejak seribu delapan ratus lima puluh dua ini bekerja murni tanpa listrik.
+Bahkan di dasar lorong masih ada peredam hidrolik raksasa sebagai bantalan pengaman terakhir.
+selamat! kamu sudah tahu gimana lift nggak jatuh bebas meskipun kabelnya putus.

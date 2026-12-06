@@ -1,0 +1,206 @@
+# elevator-shaft.forma — Cutaway modern traction elevator shaft assembly
+# Coordinate convention: Z-up in Forma (auto Y-up in .glb), front faces -Y -> +Z in Remotion
+
+# --- Reusable macros ---
+def hex_bolt_y(r=0.028, h=0.024) = cyl(r, h, segs=6) | rot(90, 0, 0)
+def hex_bolt_z(r=0.028, h=0.024) = cyl(r, h, segs=6)
+
+# --- 1. Concrete Shaft Cutaway Walls + Machine Deck + Pit Floor ---
+_wall_back  = box(2.80, 0.16, 4.80, at=(0, 0.92, 0))
+_wall_left  = box(0.16, 1.84, 4.80, at=(-1.32, 0.08, 0))
+_wall_right = box(0.16, 1.84, 4.80, at=( 1.32, 0.08, 0))
+_pit_floor  = box(2.80, 1.84, 0.18, at=(0, 0.08, -2.31))
+_mach_deck  = box(2.80, 1.84, 0.14, at=(0, 0.08, 1.48))
+  | cut(box(0.55, 0.60, 0.30, at=(-0.10, -0.05, 1.48)))
+  | cut(box(0.35, 0.45, 0.30, at=(0.82, 0.48, 1.48)))
+  | cut(box(0.24, 0.24, 0.30, at=(-0.82, -0.15, 1.48)))
+_top_cap    = box(2.80, 1.84, 0.14, at=(0, 0.08, 2.33))
+
+Shaft_Walls = _wall_back
+  | add(_wall_left)
+  | add(_wall_right)
+  | add(_pit_floor)
+  | add(_mach_deck)
+  | add(_top_cap)
+  | mat("concrete_wall", color=(0.85, 0.84, 0.81), metallic=0.0, roughness=1.0)
+
+# --- 2. Removable Front Wall (slides forward for in-place cutaway) ---
+_front_slab = box(2.80, 0.12, 4.80, at=(0, -0.86, 0))
+  | bevel(vertical, 0.03, segs=2)
+  | cut(box(1.16, 0.28, 1.62, at=(-0.10, -0.86, -0.22)))
+_door_frame_l = box(0.08, 0.16, 1.72, at=(-0.71, -0.87, -0.22))
+_door_frame_r = box(0.08, 0.16, 1.72, at=( 0.51, -0.87, -0.22))
+_door_frame_t = box(1.30, 0.16, 0.10, at=(-0.10, -0.87, 0.62))
+_call_plate   = box(0.14, 0.04, 0.28, at=(0.74, -0.93, -0.22))
+
+Shaft_Front_Wall = _front_slab
+  | add(_door_frame_l)
+  | add(_door_frame_r)
+  | add(_door_frame_t)
+  | add(_call_plate)
+  | mat("front_facade", color=(0.94, 0.92, 0.88), metallic=0.0, roughness=1.0)
+
+# Floor indicator display bezel on front facade
+Front_Indicator = box(0.42, 0.05, 0.16, at=(-0.10, -0.94, 0.84))
+  | mat("dark_bezel", color=(0.18, 0.20, 0.22), metallic=0.0, roughness=1.0)
+
+# --- 3. Steel T-Section Guide Rails + Bolted Wall Brackets ---
+_rail_l_base = box(0.04, 0.14, 3.66, at=(-1.20, -0.12, -0.40))
+_rail_l_web  = box(0.10, 0.035, 3.66, at=(-1.14, -0.12, -0.40))
+_rail_r_base = box(0.04, 0.14, 3.66, at=( 1.00, -0.12, -0.40))
+_rail_r_web  = box(0.10, 0.035, 3.66, at=( 0.94, -0.12, -0.40))
+
+Guide_Rails = _rail_l_base
+  | add(_rail_l_web)
+  | add(_rail_r_base)
+  | add(_rail_r_web)
+  | mat("steel_rail", color=(0.56, 0.60, 0.64), metallic=0.0, roughness=1.0)
+
+_bracket_proto = box(0.16, 0.18, 0.08)
+  | mat("rail_bracket", color=(0.30, 0.33, 0.35), metallic=0.0, roughness=1.0)
+Rail_Brackets_L = inst(_bracket_proto, at=[(-1.22, -0.12, -1.85 + i * 0.72) for i in range(5)])
+Rail_Brackets_R = inst(_bracket_proto, at=[( 1.12, -0.12, -1.85 + i * 0.72) for i in range(5)])
+
+# --- 4. Elevator Car (3-tier CAD: steel sling frame, beveled shell, roof box, hitch, safety gear) ---
+_car_shell = box(1.62, 1.08, 1.72, at=(-0.10, -0.12, -0.18))
+  | bevel(vertical, 0.04, segs=2)
+  | cut(box(1.36, 0.92, 1.50, at=(-0.10, -0.26, -0.20)))
+_crosshead = box(1.96, 0.24, 0.14, at=(-0.10, -0.12, 0.74))
+  | bevel(vertical, 0.02, segs=1)
+_safety_plank = box(1.96, 0.24, 0.14, at=(-0.10, -0.12, -1.10))
+  | bevel(vertical, 0.02, segs=1)
+_stile_l = box(0.10, 0.18, 1.88, at=(-1.02, -0.12, -0.18))
+_stile_r = box(0.10, 0.18, 1.88, at=( 0.82, -0.12, -0.18))
+_roof_box = box(0.42, 0.32, 0.16, at=(0.38, 0.08, 0.76))
+_hitch_plate = box(0.56, 0.28, 0.08, at=(-0.10, -0.12, 0.84))
+
+Elevator_Car = _car_shell
+  | add(_crosshead)
+  | add(_safety_plank)
+  | add(_stile_l)
+  | add(_stile_r)
+  | add(_roof_box)
+  | add(_hitch_plate)
+  | mat("car_body", color=(0.97, 0.96, 0.93), metallic=0.0, roughness=1.0)
+
+# Under-car red safety gear clamp housings (visibly gripping the guide rails)
+_clamp_l = box(0.22, 0.26, 0.24, at=(-1.04, -0.12, -1.10)) | bevel(vertical, 0.02, segs=1)
+_clamp_r = box(0.22, 0.26, 0.24, at=( 0.84, -0.12, -1.10)) | bevel(vertical, 0.02, segs=1)
+Car_Safety_Clamps = _clamp_l | add(_clamp_r)
+  | mat("safety_red", color=(0.88, 0.28, 0.23), metallic=0.0, roughness=1.0)
+
+# Car sliding doors (separate L/R parts for animation)
+Car_Doors_L = box(0.62, 0.06, 1.48, at=(-0.42, -0.64, -0.20))
+  | bevel(vertical, 0.012, segs=1)
+  | mat("car_door", color=(0.74, 0.78, 0.80), metallic=0.0, roughness=1.0)
+
+Car_Doors_R = box(0.62, 0.06, 1.48, at=(0.22, -0.64, -0.20))
+  | bevel(vertical, 0.012, segs=1)
+  | mat("car_door", color=(0.74, 0.78, 0.80), metallic=0.0, roughness=1.0)
+
+# Car roof handrail + hitch shackle springs
+_shackle_proto = cyl(0.024, 0.14, segs=10)
+  | mat("brass_shackle", color=(0.92, 0.76, 0.30), metallic=0.0, roughness=1.0)
+Car_Hitch_Shackles = inst(_shackle_proto, at=[(-0.30 + i * 0.08, -0.12, 0.93) for i in range(6)])
+
+# --- 5. Six Redundant Braided Steel Hoist Cables ---
+_cable_car_proto = cyl(0.014, 1.06, segs=10)
+  | mat("steel_cable", color=(0.34, 0.37, 0.40), metallic=0.0, roughness=1.0)
+Hoist_Cables = inst(_cable_car_proto, at=[(-0.30 + i * 0.08, -0.12, 1.46) for i in range(6)])
+
+_cable_cw_proto = cyl(0.014, 2.24, segs=10)
+  | mat("steel_cable", color=(0.34, 0.37, 0.40), metallic=0.0, roughness=1.0)
+Counterweight_Cables = inst(_cable_cw_proto, at=[(0.62 + i * 0.055, 0.56, 0.84) for i in range(6)])
+
+# --- 6. Counterweight Assembly (stacked cast-iron filler weights in steel frame) ---
+_cw_frame = box(0.56, 0.22, 1.24, at=(0.76, 0.56, -0.64))
+  | bevel(vertical, 0.02, segs=1)
+  | cut(box(0.42, 0.30, 1.04, at=(0.76, 0.56, -0.64)))
+Counterweight = _cw_frame
+  | mat("cw_frame", color=(0.24, 0.26, 0.28), metallic=0.0, roughness=1.0)
+
+_cw_plate_proto = box(0.40, 0.18, 0.10)
+  | mat("cw_iron", color=(0.48, 0.52, 0.55), metallic=0.0, roughness=1.0)
+Counterweight_Plates = inst(_cw_plate_proto, at=[(0.76, 0.56, -1.06 + i * 0.14) for i in range(7)])
+
+# --- 7. Machine Room: Traction Motor, Grooved Sheave & Fail-Safe EM Brakes ---
+_bedplate = box(1.76, 0.86, 0.08, at=(0.16, 0.20, 1.59))
+_motor_body = cyl(0.28, 0.62, segs=24, axis=x, at=(0.56, 0.20, 1.94))
+_motor_foot_l = box(0.14, 0.44, 0.18, at=(0.36, 0.20, 1.70))
+_motor_foot_r = box(0.14, 0.44, 0.18, at=(0.76, 0.20, 1.70))
+_jbox = box(0.18, 0.18, 0.14, at=(0.56, 0.20, 2.24))
+_shaft = cyl(0.075, 1.18, segs=18, axis=x, at=(0.14, 0.20, 1.94))
+
+Traction_Motor = _bedplate
+  | add(_motor_body)
+  | add(_motor_foot_l)
+  | add(_motor_foot_r)
+  | add(_jbox)
+  | add(_shaft)
+  | mat("motor_blue", color=(0.18, 0.55, 0.78), metallic=0.0, roughness=1.0)
+
+# Cooling fins on traction motor
+_fin_proto = cyl(0.31, 0.025, segs=20, axis=x)
+  | mat("motor_fin", color=(0.14, 0.44, 0.64), metallic=0.0, roughness=1.0)
+Motor_Fins = inst(_fin_proto, at=[(0.32 + i * 0.068, 0.20, 1.94) for i in range(8)])
+
+# Traction Sheave (grooved main drive wheel)
+_sheave_hub = cyl(0.36, 0.34, segs=28, axis=x, at=(-0.10, 0.20, 1.94))
+_sheave_flange_l = cyl(0.41, 0.04, segs=28, axis=x, at=(-0.27, 0.20, 1.94))
+_sheave_flange_r = cyl(0.41, 0.04, segs=28, axis=x, at=( 0.07, 0.20, 1.94))
+Traction_Sheave = _sheave_hub
+  | add(_sheave_flange_l)
+  | add(_sheave_flange_r)
+  | mat("sheave_steel", color=(0.64, 0.68, 0.70), metallic=0.0, roughness=1.0)
+
+# Fail-Safe Electromagnetic Brake Shoes (L/R flanking brake drum on shaft)
+_brake_drum = cyl(0.22, 0.14, segs=24, axis=x, at=(0.18, 0.20, 1.94))
+  | mat("drum_dark", color=(0.24, 0.26, 0.28), metallic=0.0, roughness=1.0)
+Brake_Drum = _brake_drum
+
+EM_Brake_L = box(0.14, 0.08, 0.34, at=(0.18, -0.05, 1.94))
+  | add(box(0.12, 0.10, 0.10, at=(0.18, -0.14, 1.94)))
+  | mat("brake_red", color=(0.88, 0.28, 0.23), metallic=0.0, roughness=1.0)
+
+EM_Brake_R = box(0.14, 0.08, 0.34, at=(0.18, 0.45, 1.94))
+  | add(box(0.12, 0.10, 0.10, at=(0.18, 0.54, 1.94)))
+  | mat("brake_red", color=(0.88, 0.28, 0.23), metallic=0.0, roughness=1.0)
+
+# --- 8. Overspeed Governor Wheel + Separate Blue Governor Rope ---
+_gov_stand = box(0.24, 0.24, 0.32, at=(-0.86, -0.12, 1.71))
+_gov_wheel = cyl(0.20, 0.08, segs=24, axis=y, at=(-0.86, -0.18, 1.94))
+_gov_hub   = cyl(0.08, 0.12, segs=16, axis=y, at=(-0.86, -0.18, 1.94))
+Governor_Wheel = _gov_stand
+  | add(_gov_wheel)
+  | add(_gov_hub)
+  | mat("governor_gold", color=(0.94, 0.78, 0.28), metallic=0.0, roughness=1.0)
+
+_gov_rope_a = cyl(0.016, 4.02, segs=10, at=(-1.02, -0.20, -0.08))
+_gov_rope_b = cyl(0.016, 4.02, segs=10, at=(-0.70, -0.20, -0.08))
+_pit_tension = cyl(0.16, 0.06, segs=20, axis=y, at=(-0.86, -0.20, -2.06))
+Governor_Rope = _gov_rope_a
+  | add(_gov_rope_b)
+  | add(_pit_tension)
+  | mat("gov_blue", color=(0.18, 0.55, 0.78), metallic=0.0, roughness=1.0)
+
+# --- 9. Hydraulic Pit Buffers (Final Safety Cushion) ---
+_buf_base_l = box(0.32, 0.32, 0.06, at=(-0.44, -0.12, -2.19))
+_buf_cyl_l  = cyl(0.10, 0.42, segs=18, at=(-0.44, -0.12, -1.96))
+_buf_rod_l  = cyl(0.055, 0.28, segs=16, at=(-0.44, -0.12, -1.66))
+_buf_cap_l  = cyl(0.11, 0.06, segs=18, at=(-0.44, -0.12, -1.50))
+
+_buf_base_r = box(0.32, 0.32, 0.06, at=(0.24, -0.12, -2.19))
+_buf_cyl_r  = cyl(0.10, 0.42, segs=18, at=(0.24, -0.12, -1.96))
+_buf_rod_r  = cyl(0.055, 0.28, segs=16, at=(0.24, -0.12, -1.66))
+_buf_cap_r  = cyl(0.11, 0.06, segs=18, at=(0.24, -0.12, -1.50))
+
+Pit_Buffers = _buf_base_l | add(_buf_cyl_l) | add(_buf_rod_l) | add(_buf_cap_l)
+  | add(_buf_base_r) | add(_buf_cyl_r) | add(_buf_rod_r) | add(_buf_cap_r)
+  | mat("buffer_copper", color=(0.84, 0.56, 0.36), metallic=0.0, roughness=1.0)
+
+_buf_bolt_proto = hex_bolt_z(0.022, 0.03)
+  | mat("steel_bolt", color=(0.64, 0.68, 0.70), metallic=0.0, roughness=1.0)
+Pit_Buffer_Bolts = inst(_buf_bolt_proto, at=[
+  (-0.56, -0.24, -2.15), (-0.32, -0.24, -2.15), (-0.56, 0.00, -2.15), (-0.32, 0.00, -2.15),
+  ( 0.12, -0.24, -2.15), ( 0.36, -0.24, -2.15), ( 0.12, 0.00, -2.15), ( 0.36, 0.00, -2.15)
+])
