@@ -36,10 +36,16 @@ Every video lives under `src/videos/<slug>-<type>/` with its static media in `pu
    - Never draw humans or animals in code (except sourced Pixabay/Magnific/news screenshots, or `viral-case` flat single-colour paper-cutout silhouettes via `<SilhouetteCutout />` with mandatory ALL-CAPS name labels).
    - Never reuse the same image more than 3 times total or within a 2-scene radius.
 
-## Blender Integration (`src/kits/blender/`)
+## 3D Model Pipeline (`forma-3d` + optional Blender → `src/kits/blender/`)
 
-- **Primary `explainer-3d` workflow — Blender `.glb` → `<BlenderScene3D />` + `<BlenderModel />`:** Model and texture the hero + named internal parts (e.g. `Front_Cover`, `Fan_Rotor`, `Copper_Coil`) in Blender, export `.glb` into `public/videos/<slug>-explainer-3d/models/`, then animate camera (`cameraPosition` / `cameraLookAt`), per-part cutaways (`parts`), and optional embedded clips (`clipName` / `clipTimeSec`) frame-by-frame in Remotion.
-- **Optional pre-rendered clips (`<BlenderClip />`):** For heavy Cycles/Eevee simulations or fluid/smoke renders, export `.mp4` / `.webm` into `public/videos/<slug>-<type>/blender/` and composite behind 2D HUD overlays.
+- **Primary `explainer-3d` workflow — `forma-3d` (pure-Rust WASM, zero Blender needed) → `.glb` → `<BlenderScene3D />` + `<BlenderModel />`:**
+  - Write declarative `Forma-Pipe` source in `src/videos/<slug>-explainer-3d/<model>.forma` with named parts (`Back_Housing`, `Front_Cover`, `Fan_Rotor`, `Copper_Coil`).
+  - Export all named parts into one Y-up `.glb` + 4-view PNG preview in ~25 ms:
+    ```bash
+    npx forma-3d eval --strict --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<model>-preview.png < src/videos/<slug>-explainer-3d/<model>.forma
+    ```
+  - Animate camera (`cameraPosition` / `cameraLookAt`) and named parts (`parts`) frame-by-frame in Remotion via `<BlenderModel />`.
+- **Optional Blender (GUI / MCP) fallback:** For organic sculpting, UV painting, or heavy Cycles/Eevee renders, export `.glb` into `models/` or `.mp4`/`.webm` into `blender/` and composite with `<BlenderModel />` or `<BlenderClip />`.
 
 ## Investigation research capture (`investigation` / `viral-case` ONLY)
 

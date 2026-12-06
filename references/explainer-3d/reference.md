@@ -22,16 +22,12 @@ This file describes the visual, 3D, and technical material for the `explainer-3d
 
 Every `explainer-3d` video uses the shared Blender kit in `src/kits/blender/`:
 
-1. **Modeling & Texturing in Blender:**
-   - Model the hero object and its internal parts (coils, fans, valves, pistons, housings) in Blender with clean bevels and Principled BSDF materials matching the editorial palette below.
-   - **Name every animatable part clearly in the Outliner** (e.g. `Front_Cover`, `Back_Housing`, `Fan_Rotor`, `Copper_Coil`, `Status_LED`) and set each rotating/sliding part's **Origin** to its pivot point before exporting.
-   - **Export settings (glTF 2.0 `.glb`):**
-     - Format: `glTF Binary (.glb)`
-     - Include: `Selected Objects` (or scene collection), `Apply Modifiers: ON`
-     - Transform: `+Y Up: ON`
-     - Data → Materials: `Export` (bake procedural shaders to textures if needed)
-     - Animation: optional — export NLA/keyframe clips if you want to scrub them via `clipName` + `clipTimeSec`
-   - Save `.glb` files into `public/videos/<slug>-explainer-3d/models/`.
+1. **Modeling & Texturing with `forma-3d` (primary, zero Blender needed) or Blender:**
+   - **Primary (`forma-3d`):** Write a declarative `.forma` script (`box`, `cyl`, `bevel`, `shell`, `cut`, `union`, `pipe`, `loft`, `mat(...)`) with clearly named parts (`Back_Housing`, `Front_Cover`, `Fan_Rotor`, `Copper_Coil`, `Status_LED`), then export all parts together into a single Y-up `.glb` with:
+     ```bash
+     npx forma-3d eval --strict --scene --out public/videos/<slug>-explainer-3d/models/hero.glb --render out/hero-preview.png < src/videos/<slug>-explainer-3d/hero.forma
+     ```
+   - **Optional Blender fallback:** For organic sculpting or custom UV textures, model in Blender, name every animatable part in the Outliner, set each rotating/sliding part's Origin to its pivot, and export `glTF Binary (.glb)` (`+Y Up: ON`, `Apply Modifiers: ON`) into `public/videos/<slug>-explainer-3d/models/`.
 
 2. **Frame-accurate Animation in Remotion (`<BlenderScene3D />` + `<BlenderModel />`):**
    - Place `<BlenderScene3D cameraPosition={...} cameraLookAt={...}>` inside `<PaperStage>` so the warm cream paper backdrop & grain show cleanly behind the 3D model.
