@@ -1,0 +1,98 @@
+[
+  {
+    "line": 1,
+    "file": "line_001.wav",
+    "text": "Nyalain mode pesawat di hape, tapi titik biru peta masih jalan akurat?",
+    "dur": 4.32,
+    "globalStart": 0.0,
+    "globalEnd": 4.32
+  },
+  {
+    "line": 2,
+    "file": "line_002.wav",
+    "text": "Kok bisa ji pi es tahu posisi kita tanpa internet sama sekali?",
+    "dur": 3.04,
+    "globalStart": 4.32,
+    "globalEnd": 7.36
+  },
+  {
+    "line": 3,
+    "file": "line_003.wav",
+    "text": "Kita bongkar.",
+    "dur": 0.96,
+    "globalStart": 7.36,
+    "globalEnd": 8.32
+  },
+  {
+    "line": 4,
+    "file": "line_004.wav",
+    "text": "Hape kamu sebenarnya nggak pernah ngirim sinyal ke luar angkasa.",
+    "dur": 3.36,
+    "globalStart": 8.32,
+    "globalEnd": 11.68
+  },
+  {
+    "line": 5,
+    "file": "line_005.wav",
+    "text": "Antena di atas hape cuma pasif nangkep siaran radio gratis, persis kayak radio ef em.",
+    "dur": 5.6,
+    "globalStart": 11.68,
+    "globalEnd": 17.28
+  },
+  {
+    "line": 6,
+    "file": "line_006.wav",
+    "text": "Di ketinggian dua puluh ribu kilometer, tiga puluh satu satelit ji pi es terus mengorbit bumi.",
+    "dur": 4.8,
+    "globalStart": 17.28,
+    "globalEnd": 22.08
+  },
+  {
+    "line": 7,
+    "file": "line_007.wav",
+    "text": "Tiap satelit punya jam atom yang terus menyiarkan posisi dan waktu kirim sinyal.",
+    "dur": 4.32,
+    "globalStart": 22.08,
+    "globalEnd": 26.4
+  },
+  {
+    "line": 8,
+    "file": "line_008.wav",
+    "text": "Cip penerima di dalam hape lalu ngitung selisih waktu tempuh sinyal secepat cahaya itu.",
+    "dur": 4.96,
+    "globalStart": 26.4,
+    "globalEnd": 31.36
+  },
+  {
+    "line": 9,
+    "file": "line_009.wav",
+    "text": "Meleset satu nanodetik saja, posisi bisa geser tiga puluh sentimeter.",
+    "dur": 4.64,
+    "globalStart": 31.36,
+    "globalEnd": 36.0
+  },
+  {
+    "line": 10,
+    "file": "line_010.wav",
+    "text": "Tiga satelit memang cukup buat cari irisan posisi lewat metode trilaterasi.",
+    "dur": 4.0,
+    "globalStart": 36.0,
+    "globalEnd": 40.0
+  },
+  {
+    "line": 11,
+    "file": "line_011.wav",
+    "text": "Tapi karena jam kuarsa di hape kurang presisi, butuh satelit keempat buat koreksi waktu sampai akurat tiga meter.",
+    "dur": 6.72,
+    "globalStart": 40.0,
+    "globalEnd": 46.72
+  },
+  {
+    "line": 12,
+    "file": "line_012.wav",
+    "text": "Selamat! Kamu sudah tahu gimana ji pi es di hape tahu posisi kita akurat tanpa internet.",
+    "dur": 5.6,
+    "globalStart": 46.72,
+    "globalEnd": 52.32
+  }
+]

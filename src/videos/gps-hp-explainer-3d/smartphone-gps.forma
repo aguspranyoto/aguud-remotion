@@ -1,0 +1,183 @@
+# smartphone-gps.forma — Photo-Measured Modern Smartphone GNSS Cutaway
+# Proportions measured from real-phone-teardown.png & real-phone-front.jpg:
+#   H : W : T = 2.08 : 1.00 : 0.13 (1.50 x 0.72 x 0.096 m-scale units)
+# Front face points toward -Y (faces +Z toward Remotion camera after Y-up export).
+
+W = 0.72
+H = 1.50
+T = 0.096
+
+# --- Reusable Micro-Part Prototypes (underscore-prefixed = excluded from export) ---
+_screw = cyl(0.011, 0.008, segs=12)
+  | cut(box(0.019, 0.003, 0.005) | move(0, 0, 0.003))
+  | rot(90, 0, 0)
+  | mat("steel_screw", color=(0.68, 0.72, 0.76), metallic=0.0, roughness=1.0)
+
+_pin_h_l = box(0.022, 0.008, 0.009)
+  | mat("gold_pin", color=(0.92, 0.76, 0.30), metallic=0.0, roughness=1.0)
+
+_pin_h_r = box(0.022, 0.008, 0.009)
+  | mat("gold_pin", color=(0.92, 0.76, 0.30), metallic=0.0, roughness=1.0)
+
+_pin_v_t = box(0.009, 0.008, 0.022)
+  | mat("gold_pin", color=(0.92, 0.76, 0.30), metallic=0.0, roughness=1.0)
+
+_pin_v_b = box(0.009, 0.008, 0.022)
+  | mat("gold_pin", color=(0.92, 0.76, 0.30), metallic=0.0, roughness=1.0)
+
+_smd_cap = box(0.028, 0.012, 0.016)
+  | mat("smd_ceramic", color=(0.82, 0.56, 0.34), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 1 — MACRO: Multi-Shell Aluminum Chassis (Shell_Back) & Front Display
+# ============================================================================
+_outer_body = box(W, T, H) | bevel(vertical, 0.075, segs=3)
+_inner_cavity = box(W - 0.072, T, H - 0.078)
+  | bevel(vertical, 0.048, segs=2)
+  | move(0, -0.024, 0)
+_usbc_slot = box(0.095, 0.036, 0.08) | move(0, 0, -H / 2)
+
+# Tactile side buttons on +X edge
+_vol_btn = box(0.024, 0.028, 0.14) | move(W / 2 + 0.006, 0.0, 0.30)
+_pwr_btn = box(0.024, 0.028, 0.085) | move(W / 2 + 0.006, 0.0, 0.12)
+
+Shell_Back = _outer_body
+  | cut(_inner_cavity)
+  | cut(_usbc_slot)
+  | add(_vol_btn)
+  | add(_pwr_btn)
+  | mat("alu_chassis", color=(0.82, 0.84, 0.87), metallic=0.0, roughness=1.0)
+
+# Dark plastic antenna-break bands flush on outer frame rails (4 bands)
+_ant_band = box(0.016, T - 0.024, 0.024)
+  | mat("antenna_break", color=(0.20, 0.22, 0.25), metallic=0.0, roughness=1.0)
+
+Antenna_Breaks = inst(_ant_band, at=[
+  (-W / 2 + 0.009, 0.0,  0.56),
+  ( W / 2 - 0.009, 0.0,  0.56),
+  (-W / 2 + 0.009, 0.0, -0.56),
+  ( W / 2 - 0.009, 0.0, -0.56),
+])
+
+# Recessed Gasket / Mid-frame Liner inside Shell_Back
+Chassis_Gasket = box(W - 0.074, 0.012, H - 0.080)
+  | bevel(vertical, 0.046, segs=2)
+  | move(0, 0.026, 0)
+  | mat("dark_liner", color=(0.18, 0.20, 0.23), metallic=0.0, roughness=1.0)
+
+# Removable Front Display Assembly (Shell_Front — slides along -Y in Remotion)
+_front_bezel = box(W - 0.014, 0.016, H - 0.014)
+  | bevel(vertical, 0.068, segs=3)
+  | move(0, -T / 2 - 0.006, 0)
+_screen_recess = box(W - 0.068, 0.016, H - 0.088)
+  | move(0, -T / 2 - 0.011, 0)
+
+Shell_Front = _front_bezel
+  | cut(_screen_recess)
+  | mat("front_bezel", color=(0.16, 0.17, 0.19), metallic=0.0, roughness=1.0)
+
+Display_Glass = box(W - 0.072, 0.008, H - 0.092)
+  | move(0, -T / 2 - 0.008, 0)
+  | mat("screen_glass", color=(0.86, 0.91, 0.96), metallic=0.0, roughness=1.0, alpha=0.88)
+
+# ============================================================================
+# TIER 2 — MESO: Top GNSS/GPS Antenna, Upper Logic Board, Battery, Sub-Board
+# ============================================================================
+# Top LDS / Ceramic Patch GPS Antenna (top 8% of phone)
+_ant_base = box(0.46, 0.028, 0.068) | move(0, -0.002, 0.645)
+_ant_patch = box(0.16, 0.016, 0.048) | move(-0.12, -0.016, 0.645)
+GPS_Antenna = _ant_base
+  | add(_ant_patch)
+  | mat("gold_antenna", color=(0.90, 0.72, 0.28), metallic=0.0, roughness=1.0)
+
+# Main Upper Logic Board (PCB — upper 32% of phone)
+PCB_Board = box(0.60, 0.018, 0.44)
+  | move(0, 0.008, 0.36)
+  | mat("pcb_green", color=(0.14, 0.45, 0.30), metallic=0.0, roughness=1.0)
+
+# Li-ion Battery Pack (middle 46% of phone)
+Battery_Pack = box(0.56, 0.036, 0.64)
+  | bevel(vertical, 0.015, segs=1)
+  | move(0, 0.002, -0.22)
+  | mat("battery_dark", color=(0.24, 0.26, 0.30), metallic=0.0, roughness=1.0)
+
+# Battery Flex Ribbon Cable up to PCB
+Battery_Flex = tube(bezier([
+  (0.02, -0.012, 0.08),
+  (0.02, -0.022, 0.13),
+  (0.02, -0.008, 0.18),
+], segs=14), r=0.012)
+  | mat("copper_flex", color=(0.84, 0.54, 0.28), metallic=0.0, roughness=1.0)
+
+# Lower USB-C Daughterboard & Speaker Box (bottom 14%)
+Sub_Board = box(0.56, 0.024, 0.13)
+  | move(0, 0.006, -0.62)
+  | mat("pcb_sub", color=(0.16, 0.48, 0.32), metallic=0.0, roughness=1.0)
+
+# Curved Coaxial RF Cable from Top GPS Antenna to GNSS Receiver IC
+RF_Coax_Cable = tube(bezier([
+  (-0.14, -0.018, 0.620),
+  (-0.14, -0.028, 0.565),
+  (-0.14, -0.018, 0.515),
+], segs=16), r=0.009)
+  | mat("rf_blue", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 3 — MICRO: GNSS Receiver IC + Pins, TCXO Crystal Can, SoC Shield, SMDs
+# ============================================================================
+# GNSS Receiver IC (hero chip on upper-left of PCB)
+GNSS_Chip = box(0.15, 0.022, 0.15)
+  | move(-0.14, -0.011, 0.44)
+  | mat("gnss_silicon", color=(0.15, 0.16, 0.19), metallic=0.0, roughness=1.0)
+
+# Pin-1 Orientation Dot on GNSS Chip
+GNSS_Pin1 = cyl(0.010, 0.006, segs=12)
+  | rot(90, 0, 0)
+  | move(-0.19, -0.023, 0.49)
+  | mat("alert_red", color=(0.90, 0.28, 0.30), metallic=0.0, roughness=1.0)
+
+# Gull-wing IC Pins around GNSS_Chip (4 sides via inst())
+GNSS_Pins_L = inst(_pin_h_l, at=[(-0.222, -0.006, 0.39 + i * 0.025) for i in range(5)])
+GNSS_Pins_R = inst(_pin_h_r, at=[(-0.058, -0.006, 0.39 + i * 0.025) for i in range(5)])
+GNSS_Pins_T = inst(_pin_v_t, at=[(-0.19 + i * 0.025, -0.006, 0.522) for i in range(5)])
+GNSS_Pins_B = inst(_pin_v_b, at=[(-0.19 + i * 0.025, -0.006, 0.358) for i in range(5)])
+
+# TCXO Temperature-Compensated Crystal Oscillator Can (right next to GNSS IC)
+TCXO_Oscillator = box(0.085, 0.020, 0.068)
+  | move(0.025, -0.010, 0.44)
+  | mat("tcxo_metal", color=(0.76, 0.80, 0.85), metallic=0.0, roughness=1.0)
+
+# Clock Trace linking TCXO -> GNSS_Chip
+Clock_Trace = tube(bezier([
+  (-0.018, -0.014, 0.44),
+  (-0.042, -0.020, 0.44),
+  (-0.065, -0.014, 0.44),
+], segs=12), r=0.006)
+  | mat("clock_red", color=(0.90, 0.28, 0.30), metallic=0.0, roughness=1.0)
+
+# Main Application SoC EMI Shield Can (right side of PCB)
+SoC_Shield = box(0.17, 0.022, 0.21)
+  | move(0.18, -0.011, 0.30)
+  | mat("emi_shield", color=(0.72, 0.75, 0.80), metallic=0.0, roughness=1.0)
+
+# SMD Ceramic Capacitor & Resistor Bank around GNSS front-end
+SMD_Passives = inst(_smd_cap, at=[
+  (-0.22, -0.006, 0.29),
+  (-0.17, -0.006, 0.29),
+  (-0.12, -0.006, 0.29),
+  (-0.07, -0.006, 0.29),
+  (-0.22, -0.006, 0.24),
+  (-0.17, -0.006, 0.24),
+  (-0.12, -0.006, 0.24),
+  ( 0.02, -0.006, 0.35),
+])
+
+# Corner PCB & Sub-Board Fastener Screws via inst()
+PCB_Screws = inst(_screw, at=[
+  (-0.27, -0.005,  0.55),
+  ( 0.27, -0.005,  0.55),
+  (-0.27, -0.005,  0.17),
+  ( 0.27, -0.005,  0.17),
+  (-0.24, -0.008, -0.62),
+  ( 0.24, -0.008, -0.62),
+])

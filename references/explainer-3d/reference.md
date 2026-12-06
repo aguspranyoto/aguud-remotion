@@ -53,11 +53,13 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
 
 ---
 
-## 3. Palette, Typography, Layout & Overlays
+## 3. Palette, Typography, Layout & Hard Composition Rules
 
-100% identical to `references/explainer/reference.md` §§2–4:
+100% identical to `references/explainer/reference.md` §§2–4, plus strict 3D framing rules:
 - Canvas: `#FBFCFA` (zero grain, zero vignette)
 - Fonts: `Inter` (headlines, tags, stamps) + `JetBrains Mono` (tabular telemetry, sparkline, status pills)
-- HUD: `<KitabedahHud>` → `<KitabedahHeader>` + `<TelemetryBar>`
-- Overlays: `<PartTag>`, `<ImpactStamp>`, `<MicroDataCard>`, `<CompactChecklistCard>`
+- HUD: `<KitabedahHud>` → `<KitabedahHeader>` + `<TelemetryBar>` backed by `<KitabedahStage>` top fade (`540 px` tall, solid `#FBFCFA` through `78%` / `~420 px`) so `subReadout` / `subPill` (e.g. `KUOTA 0 KB/S`) always sit on crisp solid white.
+- **Empty-space overlay rule:** Always place `<PartTag>`, `<ImpactStamp>`, `<MicroDataCard>`, and `<CompactChecklistCard>` in **empty negative space** — NEVER cover or overlap the 3D main hero object.
+- **Hero framing & CaptionBar safe zone:** Keep the 3D main object cleanly **above `<CaptionBar />`** (`y ≈ 440–1520` on 9:16; **NEVER move `<CaptionBar />`**). Pull the 3D camera back enough so the object is never over-zoomed or cropped into the HUD / caption bar.
+- **NO fake moving 3D signal rings:** **Never ever** render floating/moving concentric rings or torus circles pretending to be radio/wireless signals in `explainer-3d`. Communicate signal flow strictly through clean physical hardware, semantic `highlightColor`, and HUD telemetry.
 - Core (kept untouched): `<CaptionBar />` + `<Watermark />` via `<VideoShell />`

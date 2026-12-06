@@ -48,19 +48,21 @@ Only **two** font families:
 
 ## 4. Frame Blocking (9:16 — `1080 × 1920`)
 
-1. **Top HUD (`y = 108 → 370`, inside `<KitabedahHud />`):**
+1. **Top HUD (`y = 108 → 410`, inside `<KitabedahHud />`):**
    - `<KitabedahHeader />` (1–2 lines)
    - `<TelemetryBar />` directly underneath: **Left** live tabular counter + unit, **Center** optional real-time sparkline with dotted threshold lines, **Right** semantic `StatusPill` + optional sub-readout/ratio pill.
-   - Backed by `<KitabedahStage />`'s soft vertical `#FBFCFA → transparent` gradient fade (`440 px`) so the HUD stays 100% crisp over zoomed cutaways.
-2. **Full-Bleed Isometric Cutaway Stage (`y = 360 → 1920`):**
-   - Layered cutaway renders (exported from our Image-to-3D / Blender pipeline) or crisp isometric vector/canvas assemblies with smooth camera push-in, pan, and in-place cutaway reveal.
+   - Backed by `<KitabedahStage />`'s soft vertical `#FBFCFA → transparent` gradient fade (`540 px` tall, solid `#FBFCFA` through `78%` / `~420 px`) so the entire HUD — including `subReadout` / `subPill` like `KUOTA 0 KB/S` — always sits on pure solid white.
+2. **Main Object Safe Zone (`y = 440 → 1520`, strictly ABOVE `<CaptionBar />`):**
+   - **NEVER let the main hero object extend under or behind `<CaptionBar />` (`y ≈ 1595–1685`), and NEVER change `<CaptionBar />` position.** Always lift/scale the hero object so its full silhouette (or focal cutaway) sits cleanly in the middle safe zone (`y ≈ 440–1520`) with breathing room above the caption bar.
+   - Layered cutaway renders or crisp isometric vector/canvas assemblies with smooth camera push-in, pan, and in-place cutaway reveal.
    - **Physics-coupled numbers:** Telemetry values are computed from the exact same state variable driving part motion.
-3. **In-Scene Overlays (synced to spoken words):**
-   - `<PartTag />` — compact dark `#2B2B30` (or blue/yellow) pill with `→`/`←` arrow placed right next to the part. **NO long leader-line yellow boxes.**
-   - `<ImpactStamp />` — tilted thick-outline comic stamp (`NGEEENG!`, `GIGIT!`, `JEGLEK!`, `TANPA INTERNET`, `LEWAT BATAS!`, `PSSST!`) paired with micro `shakePx` on `<KitabedahStage />` and SFX.
-   - `<MicroDataCard />` / `<CompactChecklistCard />` — used **only** for abstract data that cannot be drawn on the object itself (e.g., `1 m³ = 1.000 liter` conversion, token decryption readout, or 3-item safety checklist).
+3. **In-Scene Overlays (synced to spoken words — NEVER cover the main object):**
+   - **Find empty negative space for EVERY overlay:** Place `<MicroDataCard />`, `<CompactChecklistCard />`, `<ImpactStamp />`, and `<PartTag />` strictly in **empty whitespace** (e.g., upper whitespace between HUD & hero, or open side whitespace) — **never** stack a card or stamp on top of the main hero object.
+   - `<PartTag />` — compact dark `#2B2B30` (or blue/yellow) pill with `→`/`←` arrow placed in open space beside the part. **NO long leader-line yellow boxes.**
+   - `<ImpactStamp />` — tilted thick-outline comic stamp (`NGEEENG!`, `GIGIT!`, `JEGLEK!`, `TANPA INTERNET`, `LEWAT BATAS!`, `PSSST!`) placed in open space, paired with micro `shakePx` on `<KitabedahStage />` and SFX.
+   - `<MicroDataCard />` / `<CompactChecklistCard />` — used **only** for abstract data that cannot be drawn on the object itself, placed in dedicated empty space (shift the hero aside or up/down if needed so card and object never overlap).
 4. **Preserved Repo Core (always on top via `<VideoShell />`):**
-   - `<CaptionBar />` (`y ≈ 1595–1685`) — kept 100% unchanged.
+   - `<CaptionBar />` (`y ≈ 1595–1685`) — kept 100% unchanged. **NEVER move `<CaptionBar />`.**
    - `<Watermark />` (bottom-left `@aguud` + bottom-right logo) — kept 100% unchanged.
 
 ---

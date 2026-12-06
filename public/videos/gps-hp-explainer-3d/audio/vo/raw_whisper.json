@@ -1,0 +1,788 @@
+[
+  {
+    "line": 1,
+    "dur": 4.32,
+    "globalStart": 0.0,
+    "globalEnd": 4.32,
+    "words": [
+      {
+        "word": "Nyalain",
+        "start": 0.0,
+        "end": 0.5
+      },
+      {
+        "word": "mode",
+        "start": 0.5,
+        "end": 0.7
+      },
+      {
+        "word": "pesawat",
+        "start": 0.7,
+        "end": 1.12
+      },
+      {
+        "word": "di",
+        "start": 1.12,
+        "end": 1.28
+      },
+      {
+        "word": "hape,",
+        "start": 1.28,
+        "end": 1.6
+      },
+      {
+        "word": "tapi",
+        "start": 1.9,
+        "end": 2.26
+      },
+      {
+        "word": "titik",
+        "start": 2.26,
+        "end": 2.64
+      },
+      {
+        "word": "biru",
+        "start": 2.64,
+        "end": 2.9
+      },
+      {
+        "word": "peta",
+        "start": 2.9,
+        "end": 3.2
+      },
+      {
+        "word": "masih",
+        "start": 3.2,
+        "end": 3.36
+      },
+      {
+        "word": "jalan",
+        "start": 3.36,
+        "end": 3.74
+      },
+      {
+        "word": "akurat.",
+        "start": 3.74,
+        "end": 4.08
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "dur": 3.04,
+    "globalStart": 4.32,
+    "globalEnd": 7.36,
+    "words": [
+      {
+        "word": "Kok",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "bisa",
+        "start": 0.16,
+        "end": 0.36
+      },
+      {
+        "word": "GPS",
+        "start": 0.36,
+        "end": 0.64
+      },
+      {
+        "word": "tau",
+        "start": 0.64,
+        "end": 0.92
+      },
+      {
+        "word": "posisi",
+        "start": 0.92,
+        "end": 1.28
+      },
+      {
+        "word": "kita",
+        "start": 1.28,
+        "end": 1.52
+      },
+      {
+        "word": "tanpa",
+        "start": 1.52,
+        "end": 1.82
+      },
+      {
+        "word": "internet",
+        "start": 1.82,
+        "end": 2.18
+      },
+      {
+        "word": "sama",
+        "start": 2.18,
+        "end": 2.36
+      },
+      {
+        "word": "sekali?",
+        "start": 2.36,
+        "end": 2.72
+      }
+    ]
+  },
+  {
+    "line": 3,
+    "dur": 0.96,
+    "globalStart": 7.36,
+    "globalEnd": 8.32,
+    "words": [
+      {
+        "word": "Kita",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "bongkar!",
+        "start": 0.2,
+        "end": 0.72
+      }
+    ]
+  },
+  {
+    "line": 4,
+    "dur": 3.36,
+    "globalStart": 8.32,
+    "globalEnd": 11.68,
+    "words": [
+      {
+        "word": "hape",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "kamu",
+        "start": 0.34,
+        "end": 0.58
+      },
+      {
+        "word": "sebenernya",
+        "start": 0.58,
+        "end": 1.14
+      },
+      {
+        "word": "ga",
+        "start": 1.14,
+        "end": 1.26
+      },
+      {
+        "word": "pernah",
+        "start": 1.26,
+        "end": 1.6
+      },
+      {
+        "word": "ngirim",
+        "start": 1.6,
+        "end": 1.88
+      },
+      {
+        "word": "sinyal",
+        "start": 1.88,
+        "end": 2.32
+      },
+      {
+        "word": "keluar",
+        "start": 2.32,
+        "end": 2.58
+      },
+      {
+        "word": "angkasa",
+        "start": 2.58,
+        "end": 3.14
+      }
+    ]
+  },
+  {
+    "line": 5,
+    "dur": 5.6,
+    "globalStart": 11.68,
+    "globalEnd": 17.28,
+    "words": [
+      {
+        "word": "Antena",
+        "start": 0.0,
+        "end": 0.64
+      },
+      {
+        "word": "di",
+        "start": 0.64,
+        "end": 0.8
+      },
+      {
+        "word": "atas",
+        "start": 0.8,
+        "end": 1.06
+      },
+      {
+        "word": "HP",
+        "start": 1.06,
+        "end": 1.32
+      },
+      {
+        "word": "cuman",
+        "start": 1.32,
+        "end": 1.68
+      },
+      {
+        "word": "pasif",
+        "start": 1.68,
+        "end": 2.08
+      },
+      {
+        "word": "nangkep",
+        "start": 2.08,
+        "end": 2.48
+      },
+      {
+        "word": "siaran",
+        "start": 2.48,
+        "end": 2.82
+      },
+      {
+        "word": "radio",
+        "start": 2.82,
+        "end": 3.18
+      },
+      {
+        "word": "gratis,",
+        "start": 3.18,
+        "end": 3.8
+      },
+      {
+        "word": "persis",
+        "start": 4.0,
+        "end": 4.38
+      },
+      {
+        "word": "kayak",
+        "start": 4.38,
+        "end": 4.54
+      },
+      {
+        "word": "radio",
+        "start": 4.54,
+        "end": 4.86
+      },
+      {
+        "word": "FM.",
+        "start": 4.86,
+        "end": 5.2
+      }
+    ]
+  },
+  {
+    "line": 6,
+    "dur": 4.8,
+    "globalStart": 17.28,
+    "globalEnd": 22.08,
+    "words": [
+      {
+        "word": "di",
+        "start": 0.0,
+        "end": 0.14
+      },
+      {
+        "word": "ketinggian",
+        "start": 0.14,
+        "end": 0.66
+      },
+      {
+        "word": "20",
+        "start": 0.66,
+        "end": 0.9
+      },
+      {
+        "word": "ribu",
+        "start": 0.9,
+        "end": 1.3
+      },
+      {
+        "word": "kilometer,",
+        "start": 1.3,
+        "end": 1.72
+      },
+      {
+        "word": "31",
+        "start": 2.06,
+        "end": 2.54
+      },
+      {
+        "word": "satelit",
+        "start": 2.54,
+        "end": 3.16
+      },
+      {
+        "word": "GPS",
+        "start": 3.16,
+        "end": 3.5
+      },
+      {
+        "word": "terus",
+        "start": 3.5,
+        "end": 3.8
+      },
+      {
+        "word": "mengorbit",
+        "start": 3.8,
+        "end": 4.3
+      },
+      {
+        "word": "bumi.",
+        "start": 4.3,
+        "end": 4.62
+      }
+    ]
+  },
+  {
+    "line": 7,
+    "dur": 4.32,
+    "globalStart": 22.08,
+    "globalEnd": 26.4,
+    "words": [
+      {
+        "word": "tiap",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": "satelit",
+        "start": 0.36,
+        "end": 0.72
+      },
+      {
+        "word": "punya",
+        "start": 0.72,
+        "end": 0.94
+      },
+      {
+        "word": "jam",
+        "start": 0.94,
+        "end": 1.16
+      },
+      {
+        "word": "atom",
+        "start": 1.16,
+        "end": 1.48
+      },
+      {
+        "word": "yang",
+        "start": 1.48,
+        "end": 1.64
+      },
+      {
+        "word": "terus",
+        "start": 1.64,
+        "end": 1.86
+      },
+      {
+        "word": "menyiarkan",
+        "start": 1.86,
+        "end": 2.34
+      },
+      {
+        "word": "posisi",
+        "start": 2.34,
+        "end": 2.84
+      },
+      {
+        "word": "dan",
+        "start": 2.84,
+        "end": 2.98
+      },
+      {
+        "word": "waktu",
+        "start": 2.98,
+        "end": 3.22
+      },
+      {
+        "word": "kirim",
+        "start": 3.22,
+        "end": 3.64
+      },
+      {
+        "word": "sinyal.",
+        "start": 3.64,
+        "end": 4.08
+      }
+    ]
+  },
+  {
+    "line": 8,
+    "dur": 4.96,
+    "globalStart": 26.4,
+    "globalEnd": 31.36,
+    "words": [
+      {
+        "word": "Cip",
+        "start": 0.0,
+        "end": 0.58
+      },
+      {
+        "word": "penerima",
+        "start": 0.58,
+        "end": 0.96
+      },
+      {
+        "word": "di",
+        "start": 0.96,
+        "end": 1.08
+      },
+      {
+        "word": "dalam",
+        "start": 1.08,
+        "end": 1.26
+      },
+      {
+        "word": "hape",
+        "start": 1.26,
+        "end": 1.64
+      },
+      {
+        "word": "lalu",
+        "start": 1.64,
+        "end": 1.88
+      },
+      {
+        "word": "ngitung",
+        "start": 1.88,
+        "end": 2.2
+      },
+      {
+        "word": "selisi",
+        "start": 2.2,
+        "end": 2.64
+      },
+      {
+        "word": "waktu",
+        "start": 2.64,
+        "end": 2.88
+      },
+      {
+        "word": "tempuh",
+        "start": 2.88,
+        "end": 3.4
+      },
+      {
+        "word": "sinyal",
+        "start": 3.4,
+        "end": 3.7
+      },
+      {
+        "word": "secepat",
+        "start": 3.7,
+        "end": 4.12
+      },
+      {
+        "word": "cahaya",
+        "start": 4.12,
+        "end": 4.46
+      },
+      {
+        "word": "itu.",
+        "start": 4.46,
+        "end": 4.7
+      }
+    ]
+  },
+  {
+    "line": 9,
+    "dur": 4.64,
+    "globalStart": 31.36,
+    "globalEnd": 36.0,
+    "words": [
+      {
+        "word": "Meleset",
+        "start": 0.0,
+        "end": 0.64
+      },
+      {
+        "word": "1",
+        "start": 0.64,
+        "end": 0.92
+      },
+      {
+        "word": "nano",
+        "start": 0.92,
+        "end": 1.16
+      },
+      {
+        "word": "detik",
+        "start": 1.16,
+        "end": 1.56
+      },
+      {
+        "word": "saja,",
+        "start": 1.56,
+        "end": 1.86
+      },
+      {
+        "word": "posisi",
+        "start": 2.1,
+        "end": 2.7
+      },
+      {
+        "word": "bisa",
+        "start": 2.7,
+        "end": 2.88
+      },
+      {
+        "word": "geser",
+        "start": 2.88,
+        "end": 3.3
+      },
+      {
+        "word": "30",
+        "start": 3.3,
+        "end": 3.72
+      },
+      {
+        "word": "cm.",
+        "start": 3.72,
+        "end": 4.12
+      }
+    ]
+  },
+  {
+    "line": 10,
+    "dur": 4.0,
+    "globalStart": 36.0,
+    "globalEnd": 40.0,
+    "words": [
+      {
+        "word": "Tiga",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "satelit",
+        "start": 0.2,
+        "end": 0.6
+      },
+      {
+        "word": "memang",
+        "start": 0.6,
+        "end": 0.78
+      },
+      {
+        "word": "cukup",
+        "start": 0.78,
+        "end": 1.24
+      },
+      {
+        "word": "buat",
+        "start": 1.24,
+        "end": 1.36
+      },
+      {
+        "word": "cari",
+        "start": 1.36,
+        "end": 1.74
+      },
+      {
+        "word": "irisan",
+        "start": 1.74,
+        "end": 2.04
+      },
+      {
+        "word": "posisi",
+        "start": 2.04,
+        "end": 2.5
+      },
+      {
+        "word": "lewat",
+        "start": 2.5,
+        "end": 2.74
+      },
+      {
+        "word": "metode",
+        "start": 2.74,
+        "end": 3.08
+      },
+      {
+        "word": "trilaterasi.",
+        "start": 3.08,
+        "end": 3.7
+      }
+    ]
+  },
+  {
+    "line": 11,
+    "dur": 6.72,
+    "globalStart": 40.0,
+    "globalEnd": 46.72,
+    "words": [
+      {
+        "word": "Tapi",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "karena",
+        "start": 0.28,
+        "end": 0.52
+      },
+      {
+        "word": "jam",
+        "start": 0.52,
+        "end": 0.82
+      },
+      {
+        "word": "kuarsa",
+        "start": 0.82,
+        "end": 1.3
+      },
+      {
+        "word": "di",
+        "start": 1.3,
+        "end": 1.54
+      },
+      {
+        "word": "hape",
+        "start": 1.54,
+        "end": 1.76
+      },
+      {
+        "word": "kurang",
+        "start": 1.76,
+        "end": 2.04
+      },
+      {
+        "word": "presisi,",
+        "start": 2.04,
+        "end": 2.56
+      },
+      {
+        "word": "butuh",
+        "start": 2.74,
+        "end": 3.26
+      },
+      {
+        "word": "satelit",
+        "start": 3.26,
+        "end": 3.66
+      },
+      {
+        "word": "keempat",
+        "start": 3.66,
+        "end": 4.08
+      },
+      {
+        "word": "buat",
+        "start": 4.08,
+        "end": 4.24
+      },
+      {
+        "word": "koreksi",
+        "start": 4.24,
+        "end": 4.66
+      },
+      {
+        "word": "waktu",
+        "start": 4.66,
+        "end": 4.96
+      },
+      {
+        "word": "sampai",
+        "start": 4.96,
+        "end": 5.38
+      },
+      {
+        "word": "akurat",
+        "start": 5.38,
+        "end": 5.78
+      },
+      {
+        "word": "3",
+        "start": 5.78,
+        "end": 6.04
+      },
+      {
+        "word": "meter.",
+        "start": 6.04,
+        "end": 6.34
+      }
+    ]
+  },
+  {
+    "line": 12,
+    "dur": 5.6,
+    "globalStart": 46.72,
+    "globalEnd": 52.32,
+    "words": [
+      {
+        "word": "Selamat,",
+        "start": 0.0,
+        "end": 0.6
+      },
+      {
+        "word": "kamu",
+        "start": 1.24,
+        "end": 1.42
+      },
+      {
+        "word": "sudah",
+        "start": 1.42,
+        "end": 1.66
+      },
+      {
+        "word": "tahu",
+        "start": 1.66,
+        "end": 1.92
+      },
+      {
+        "word": "gimana",
+        "start": 1.92,
+        "end": 2.34
+      },
+      {
+        "word": "GPS",
+        "start": 2.34,
+        "end": 2.62
+      },
+      {
+        "word": "di",
+        "start": 2.62,
+        "end": 2.96
+      },
+      {
+        "word": "hape",
+        "start": 2.96,
+        "end": 3.24
+      },
+      {
+        "word": "tahu",
+        "start": 3.24,
+        "end": 3.46
+      },
+      {
+        "word": "posisi",
+        "start": 3.46,
+        "end": 3.92
+      },
+      {
+        "word": "kita",
+        "start": 3.92,
+        "end": 4.16
+      },
+      {
+        "word": "akurat",
+        "start": 4.16,
+        "end": 4.58
+      },
+      {
+        "word": "tanpa",
+        "start": 4.58,
+        "end": 4.96
+      },
+      {
+        "word": "internet.",
+        "start": 4.96,
+        "end": 5.3
+      }
+    ]
+  }
+]

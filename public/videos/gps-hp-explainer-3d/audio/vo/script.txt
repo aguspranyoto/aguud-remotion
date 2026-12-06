@@ -1,0 +1,12 @@
+Nyalain mode pesawat di hape, tapi titik biru peta masih jalan akurat?
+Kok bisa ji pi es tahu posisi kita tanpa internet sama sekali?
+Kita bongkar.
+Hape kamu sebenarnya nggak pernah ngirim sinyal ke luar angkasa.
+Antena di atas hape cuma pasif nangkep siaran radio gratis, persis kayak radio ef em.
+Di ketinggian dua puluh ribu kilometer, tiga puluh satu satelit ji pi es terus mengorbit bumi.
+Tiap satelit punya jam atom yang terus menyiarkan posisi dan waktu kirim sinyal.
+Cip penerima di dalam hape lalu ngitung selisih waktu tempuh sinyal secepat cahaya itu.
+Meleset satu nanodetik saja, posisi bisa geser tiga puluh sentimeter.
+Tiga satelit memang cukup buat cari irisan posisi lewat metode trilaterasi.
+Tapi karena jam kuarsa di hape kurang presisi, butuh satelit keempat buat koreksi waktu sampai akurat tiga meter.
+Selamat! Kamu sudah tahu gimana ji pi es di hape tahu posisi kita akurat tanpa internet.

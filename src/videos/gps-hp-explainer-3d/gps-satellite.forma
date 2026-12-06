@@ -1,0 +1,135 @@
+# gps-satellite.forma — Photo-Measured GPS Block IIIA Satellite Cutaway
+# Proportions measured from real-gps-satellite.jpg:
+#   Central Bus H : W : D = 2.2 : 1.0 : 1.0 (1.32 x 0.60 x 0.60 units)
+#   Twin 2-panel solar wings on Y-shaped structural yokes
+#   Nadir 12-element helical L-band antenna array (inner ring 4 + outer ring 8)
+# Front cutaway face points toward -Y (faces +Z in Remotion).
+
+BW = 0.60
+BD = 0.60
+BH = 1.32
+
+# --- Prototypes (underscore-prefixed = excluded from export) ---
+_helix_outer = cyl(0.022, 0.22, segs=14)
+  | mat("copper_helix", color=(0.88, 0.66, 0.28), metallic=0.0, roughness=1.0)
+
+_helix_inner = cyl(0.022, 0.25, segs=14)
+  | mat("copper_helix", color=(0.88, 0.66, 0.28), metallic=0.0, roughness=1.0)
+
+_bus_bolt = cyl(0.016, 0.014, segs=6)
+  | rot(90, 0, 0)
+  | mat("steel_bolt", color=(0.68, 0.72, 0.76), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 1 — MACRO: Central MLI Spacecraft Bus (Bus_Back + Removable Bus_Front)
+# ============================================================================
+_bus_outer = box(BW, BD, BH) | bevel(vertical, 0.028, segs=2)
+_bus_cavity = box(BW - 0.09, BD - 0.08, BH - 0.16) | move(0, -0.09, 0)
+
+Bus_Back = _bus_outer
+  | cut(_bus_cavity)
+  | mat("gold_mli", color=(0.88, 0.70, 0.30), metallic=0.0, roughness=1.0)
+
+# Top structural cap & thermal radiator plate
+Bus_Top_Cap = box(BW + 0.02, BD + 0.02, 0.06)
+  | bevel(vertical, 0.028, segs=2)
+  | move(0, 0, BH / 2 + 0.025)
+  | mat("dark_cap", color=(0.22, 0.24, 0.27), metallic=0.0, roughness=1.0)
+
+# Removable Front MLI Thermal Panel (slides along -Y in Remotion for cutaway)
+Bus_Front = box(BW - 0.02, 0.028, BH - 0.04)
+  | bevel(vertical, 0.018, segs=1)
+  | move(0, -BD / 2 - 0.012, 0)
+  | mat("gold_mli_front", color=(0.92, 0.75, 0.34), metallic=0.0, roughness=1.0)
+
+# Corner structural fasteners on Bus_Back frame
+Bus_Fasteners = inst(_bus_bolt, at=[
+  (-BW / 2 + 0.03, -BD / 2 + 0.01,  BH / 2 - 0.05),
+  ( BW / 2 - 0.03, -BD / 2 + 0.01,  BH / 2 - 0.05),
+  (-BW / 2 + 0.03, -BD / 2 + 0.01, -BH / 2 + 0.05),
+  ( BW / 2 - 0.03, -BD / 2 + 0.01, -BH / 2 + 0.05),
+])
+
+# ============================================================================
+# TIER 2 & 3 — INTERNAL PAYLOAD: Rubidium/Cesium Atomic Clock & RF Transmitter
+# ============================================================================
+_clk_body = cyl(0.16, 0.56, segs=24) | move(0, 0.02, 0.18)
+_clk_ring1 = torus(0.168, 0.016) | move(0, 0.02, 0.32)
+_clk_ring2 = torus(0.168, 0.016) | move(0, 0.02, 0.04)
+_clk_cap = cyl(0.12, 0.06, segs=20) | move(0, 0.02, 0.48)
+
+Atomic_Clock = _clk_body
+  | add(_clk_ring1)
+  | add(_clk_ring2)
+  | add(_clk_cap)
+  | mat("atomic_red", color=(0.90, 0.28, 0.30), metallic=0.0, roughness=1.0)
+
+# RF Signal Processor & High-Power L-Band Transmitter Box (below Atomic Clock)
+RF_Transmitter = box(0.38, 0.30, 0.28)
+  | bevel(vertical, 0.018, segs=1)
+  | move(0, 0.02, -0.34)
+  | mat("rf_chassis", color=(0.68, 0.72, 0.78), metallic=0.0, roughness=1.0)
+
+# Curved Coaxial Waveguide connecting Atomic Clock -> RF Transmitter -> Nadir Array
+Waveguide_Cable = tube(bezier([
+  (0.14, -0.06,  0.14),
+  (0.21, -0.14, -0.08),
+  (0.14, -0.10, -0.30),
+  (0.08, -0.08, -0.66),
+], segs=20), r=0.018)
+  | mat("waveguide_blue", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# NADIR L-BAND 12-ELEMENT HELICAL ANTENNA ARRAY (Earth-Facing Bottom Panel)
+# ============================================================================
+Nadir_Plate = box(BW - 0.04, BD - 0.04, 0.05)
+  | bevel(vertical, 0.022, segs=1)
+  | move(0, 0, -BH / 2 - 0.02)
+  | mat("nadir_silver", color=(0.78, 0.81, 0.85), metallic=0.0, roughness=1.0)
+
+# Outer ring of 8 helical antennas + Inner ring of 4 helical antennas
+Helices_Outer = inst(_helix_outer, at=[
+  (0.21 * cos(2 * pi * i / 8), 0.21 * sin(2 * pi * i / 8), -BH / 2 - 0.14)
+  for i in range(8)
+])
+
+Helices_Inner = inst(_helix_inner, at=[
+  (0.095 * cos(2 * pi * i / 4 + pi / 4), 0.095 * sin(2 * pi * i / 4 + pi / 4), -BH / 2 - 0.16)
+  for i in range(4)
+])
+
+# Central S-Band Telemetry Feed Boom
+Central_Boom = cyl(0.014, 0.42, segs=12)
+  | move(0, 0, -BH / 2 - 0.23)
+  | mat("boom_copper", color=(0.72, 0.46, 0.24), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TWIN SOLAR WING ARRAYS (Y-Shaped Structural Yokes + 2 Hinged Panels Each)
+# ============================================================================
+# Left Solar Wing (-X)
+_lyoke_a = tube([(-BW / 2, 0.0, 0.0), (-BW / 2 - 0.28, -0.18, 0.0)], r=0.016)
+_lyoke_b = tube([(-BW / 2, 0.0, 0.0), (-BW / 2 - 0.28,  0.18, 0.0)], r=0.016)
+_lpanel1 = box(0.68, 0.56, 0.026) | move(-BW / 2 - 0.62, 0.0, 0.0)
+_lpanel2 = box(0.68, 0.56, 0.026) | move(-BW / 2 - 1.34, 0.0, 0.0)
+_lhinge  = box(0.08, 0.44, 0.018) | move(-BW / 2 - 0.98, 0.0, 0.0)
+
+Solar_Wing_Left = _lyoke_a
+  | add(_lyoke_b)
+  | add(_lpanel1)
+  | add(_lpanel2)
+  | add(_lhinge)
+  | mat("solar_blue", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=1.0)
+
+# Right Solar Wing (+X)
+_ryoke_a = tube([(BW / 2, 0.0, 0.0), (BW / 2 + 0.28, -0.18, 0.0)], r=0.016)
+_ryoke_b = tube([(BW / 2, 0.0, 0.0), (BW / 2 + 0.28,  0.18, 0.0)], r=0.016)
+_rpanel1 = box(0.68, 0.56, 0.026) | move(BW / 2 + 0.62, 0.0, 0.0)
+_rpanel2 = box(0.68, 0.56, 0.026) | move(BW / 2 + 1.34, 0.0, 0.0)
+_rhinge  = box(0.08, 0.44, 0.018) | move(BW / 2 + 0.98, 0.0, 0.0)
+
+Solar_Wing_Right = _ryoke_a
+  | add(_ryoke_b)
+  | add(_rpanel1)
+  | add(_rpanel2)
+  | add(_rhinge)
+  | mat("solar_blue", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=1.0)
