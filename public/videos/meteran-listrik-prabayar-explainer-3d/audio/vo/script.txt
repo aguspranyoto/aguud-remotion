@@ -1,0 +1,19 @@
+Tengah malam meteran listrik bunyi tit tit tit, kamu buru-buru beli token lalu ketik dua puluh angka.
+Anehnya, meteran ini nggak punya wai fai, nggak ada sim kard, dan sama sekali nggak nyambung internet.
+Terus gimana dia tahu angka yang kamu ketik itu asli dan bukan ngarang?
+Kita bongkar.
+Rahasianya bukan di sinyal, tapi di sebuah cip kriptografi kecil di dalam meteranmu.
+Sebelum meteran dipasang di rumah, cip ini sudah ditanam satu kunci rahasia yang unik banget.
+Kunci rahasia itu cuma dimiliki dua pihak, meteranmu sendiri dan server pe el en.
+Sistem ini pakai standar global bernama es te es, supaya semua transaksi tetap aman meski oflain.
+Jadi pas kamu beli listrik, dua puluh digit itu sebenarnya paket data enam puluh enam bit yang sudah dikunci.
+Di dalamnya ada jumlah ka we ha yang kamu beli, catatan waktu pembuatan, dan kode pengaman bernama ce er ce.
+Server pe el en mengacak semua data itu pakai kunci rahasia khusus nomor meteranmu, lalu mengubahnya jadi dua puluh angka.
+Begitu kamu pencet tombol masuk, cip meteran langsung membuka acakan tadi pakai kunci rahasia miliknya sendiri.
+Pengecekan pertama, kalau kamu salah ketik satu angka saja atau pakai token tetangga, hasil bukaannya langsung berantakan.
+Kode ce er ce nggak cocok, dan layar langsung nolak tanpa perlu nanya ke server.
+Pengecekan kedua, cip mengecek catatan waktu token di memorinya yang menyimpan puluhan token terakhir.
+Kalau catatan waktu itu sudah pernah dipakai sebelumnya, token langsung ditolak biar nggak bisa dipakai ulang.
+Kalau dua cek tadi lolos, saldo ka we ha langsung bertambah, saklar rilei tetap nyambung, dan bunyi berisiknya langsung berhenti.
+Makanya nebak dua puluh angka secara acak itu hampir mustahil, apalagi setiap meteran punya kunci yang beda-beda.
+selamat! kamu sudah tahu gimana meteran listrik prabayar tahu token dua puluh digit valid tanpa internet.

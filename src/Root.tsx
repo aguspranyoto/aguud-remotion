@@ -8,10 +8,22 @@ import {
   DEMO_TOTAL_FRAMES,
   DemoExplainer3D,
 } from "./videos/demo-explainer-3d/DemoExplainer3D";
+import {
+  METERAN_TOTAL_FRAMES,
+  MeteranListrikPrabayar,
+} from "./videos/meteran-listrik-prabayar-explainer-3d/MeteranListrikPrabayar";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="meteran-listrik-prabayar-explainer-3d"
+        component={MeteranListrikPrabayar}
+        durationInFrames={METERAN_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="demo-explainer-3d"
         component={DemoExplainer3D}

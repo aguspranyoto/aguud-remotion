@@ -1,0 +1,154 @@
+[
+  {
+    "line": 1,
+    "file": "line_001.wav",
+    "text": "Tengah malam meteran listrik bunyi tit tit tit, kamu buru-buru beli token lalu ketik dua puluh angka.",
+    "dur": 4.96,
+    "globalStart": 0.0,
+    "globalEnd": 4.96
+  },
+  {
+    "line": 2,
+    "file": "line_002.wav",
+    "text": "Anehnya, meteran ini nggak punya wai fai, nggak ada sim kard, dan sama sekali nggak nyambung internet.",
+    "dur": 5.44,
+    "globalStart": 4.96,
+    "globalEnd": 10.4
+  },
+  {
+    "line": 3,
+    "file": "line_003.wav",
+    "text": "Terus gimana dia tahu angka yang kamu ketik itu asli dan bukan ngarang?",
+    "dur": 3.68,
+    "globalStart": 10.4,
+    "globalEnd": 14.08
+  },
+  {
+    "line": 4,
+    "file": "line_004.wav",
+    "text": "Kita bongkar.",
+    "dur": 0.96,
+    "globalStart": 14.08,
+    "globalEnd": 15.04
+  },
+  {
+    "line": 5,
+    "file": "line_005.wav",
+    "text": "Rahasianya bukan di sinyal, tapi di sebuah cip kriptografi kecil di dalam meteranmu.",
+    "dur": 4.96,
+    "globalStart": 15.04,
+    "globalEnd": 20.0
+  },
+  {
+    "line": 6,
+    "file": "line_006.wav",
+    "text": "Sebelum meteran dipasang di rumah, cip ini sudah ditanam satu kunci rahasia yang unik banget.",
+    "dur": 4.64,
+    "globalStart": 20.0,
+    "globalEnd": 24.64
+  },
+  {
+    "line": 7,
+    "file": "line_007.wav",
+    "text": "Kunci rahasia itu cuma dimiliki dua pihak, meteranmu sendiri dan server pe el en.",
+    "dur": 4.64,
+    "globalStart": 24.64,
+    "globalEnd": 29.28
+  },
+  {
+    "line": 8,
+    "file": "line_008.wav",
+    "text": "Sistem ini pakai standar global bernama es te es, supaya semua transaksi tetap aman meski oflain.",
+    "dur": 6.4,
+    "globalStart": 29.28,
+    "globalEnd": 35.68
+  },
+  {
+    "line": 9,
+    "file": "line_009.wav",
+    "text": "Jadi pas kamu beli listrik, dua puluh digit itu sebenarnya paket data enam puluh enam bit yang sudah dikunci.",
+    "dur": 5.28,
+    "globalStart": 35.68,
+    "globalEnd": 40.96
+  },
+  {
+    "line": 10,
+    "file": "line_010.wav",
+    "text": "Di dalamnya ada jumlah ka we ha yang kamu beli, catatan waktu pembuatan, dan kode pengaman bernama ce er ce.",
+    "dur": 7.04,
+    "globalStart": 40.96,
+    "globalEnd": 48.0
+  },
+  {
+    "line": 11,
+    "file": "line_011.wav",
+    "text": "Server pe el en mengacak semua data itu pakai kunci rahasia khusus nomor meteranmu, lalu mengubahnya jadi dua puluh angka.",
+    "dur": 6.4,
+    "globalStart": 48.0,
+    "globalEnd": 54.4
+  },
+  {
+    "line": 12,
+    "file": "line_012.wav",
+    "text": "Begitu kamu pencet tombol masuk, cip meteran langsung membuka acakan tadi pakai kunci rahasia miliknya sendiri.",
+    "dur": 6.08,
+    "globalStart": 54.4,
+    "globalEnd": 60.48
+  },
+  {
+    "line": 13,
+    "file": "line_013.wav",
+    "text": "Pengecekan pertama, kalau kamu salah ketik satu angka saja atau pakai token tetangga, hasil bukaannya langsung berantakan.",
+    "dur": 5.6,
+    "globalStart": 60.48,
+    "globalEnd": 66.08
+  },
+  {
+    "line": 14,
+    "file": "line_014.wav",
+    "text": "Kode ce er ce nggak cocok, dan layar langsung nolak tanpa perlu nanya ke server.",
+    "dur": 4.48,
+    "globalStart": 66.08,
+    "globalEnd": 70.56
+  },
+  {
+    "line": 15,
+    "file": "line_015.wav",
+    "text": "Pengecekan kedua, cip mengecek catatan waktu token di memorinya yang menyimpan puluhan token terakhir.",
+    "dur": 5.76,
+    "globalStart": 70.56,
+    "globalEnd": 76.32
+  },
+  {
+    "line": 16,
+    "file": "line_016.wav",
+    "text": "Kalau catatan waktu itu sudah pernah dipakai sebelumnya, token langsung ditolak biar nggak bisa dipakai ulang.",
+    "dur": 5.28,
+    "globalStart": 76.32,
+    "globalEnd": 81.6
+  },
+  {
+    "line": 17,
+    "file": "line_017.wav",
+    "text": "Kalau dua cek tadi lolos, saldo ka we ha langsung bertambah, saklar rilei tetap nyambung, dan bunyi berisiknya langsung berhenti.",
+    "dur": 8.0,
+    "globalStart": 81.6,
+    "globalEnd": 89.6
+  },
+  {
+    "line": 18,
+    "file": "line_018.wav",
+    "text": "Makanya nebak dua puluh angka secara acak itu hampir mustahil, apalagi setiap meteran punya kunci yang beda-beda.",
+    "dur": 6.08,
+    "globalStart": 89.6,
+    "globalEnd": 95.68
+  },
+  {
+    "line": 19,
+    "file": "line_019.wav",
+    "text": "selamat! kamu sudah tahu gimana meteran listrik prabayar tahu token dua puluh digit valid tanpa internet.",
+    "dur": 6.4,
+    "globalStart": 95.68,
+    "globalEnd": 102.08
+  }
+]

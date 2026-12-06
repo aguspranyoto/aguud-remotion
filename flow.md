@@ -82,6 +82,6 @@ Voice-over is **never generated locally on this device**. It runs in Google Cola
 3. **Stop here** and send `script.txt` (path + contents) to the user for Colab VO generation.
 
 ### Stage 2 — VO import & final production
-1. User drops `audio_concat.wav`, `vo/line_XXX.wav`, and `vo/raw_whisper.json` into `public/videos/<slug>-<type>/audio/`.
+1. User drops the Colab output `.zip` (e.g. `<slug>-<type>.zip`, containing `audio_concat.wav`, `vo/line_XXX.wav`, and `vo/raw_whisper.json`) into `public/videos/<slug>-<type>/audio/` — AI unzips it in place (or accepts already-extracted files).
 2. AI imports `raw_whisper.json` via `parseWhisperLines()` (`src/core/whisper.ts`), computes total frames via `totalFramesFromWhisper()`, syncs scenes (≤ 5 s each), wires `<VideoShell voiceoverSrc="..." words={words} sfxCues={...} />`, and registers the composition in `src/Root.tsx`.
 3. Preview in Remotion Studio (`npm run dev`) and render (`npx remotion render <id> out/<slug>-1080p-<type>.mp4`).
