@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Sequence, staticFile } from "remotion";
 import { Audio } from "@remotion/media";
 import { CaptionBar } from "./CaptionBar";
+import { SfxCue, SfxTrack } from "./SfxTrack";
 import { MAX_SCENE_FRAMES, WordTiming } from "./types";
 import { Watermark } from "./Watermark";
 
@@ -21,6 +22,8 @@ export type VideoShellProps = {
   words?: WordTiming[];
   /** Path inside public/ for audio_concat.wav (optional while in Stage 1 / preview) */
   voiceoverSrc?: string;
+  /** Optional SFX cues timed in seconds relative to VO start */
+  sfxCues?: SfxCue[];
   /** Stronger caption shadow for collage backgrounds (investigation / viral-case) */
   elevatedCaptionShadow?: boolean;
   /** Watermark handle */
@@ -38,6 +41,7 @@ export const VideoShell: React.FC<VideoShellProps> = ({
   scenes,
   words = [],
   voiceoverSrc,
+  sfxCues = [],
   elevatedCaptionShadow = false,
   handle = "@aguud",
 }) => {
@@ -78,6 +82,9 @@ export const VideoShell: React.FC<VideoShellProps> = ({
           <Audio src={staticFile(voiceoverSrc)} />
         </Sequence>
       ) : null}
+
+      {/* SFX cues synced to VO clock */}
+      {sfxCues.length > 0 ? <SfxTrack cues={sfxCues} audioOffsetFrames={1} /> : null}
 
       {/* Captions synced to VO */}
       {words.length > 0 ? (

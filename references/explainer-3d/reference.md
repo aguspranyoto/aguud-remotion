@@ -1,6 +1,6 @@
-# Reference: `explainer-3d` — 3D Three.js educational explainer short (motlab)
+# Reference: `explainer-3d` — 3D Blender + Remotion educational explainer short
 
-This file describes the visual, 3D, and technical material for the `explainer-3d` video type. It keeps the **exact editorial identity** of `references/explainer/reference.md` (warm cream paper palette, Inter Tight typography, top-left headlines, info cards, yellow callouts, gauges, checklists, Indonesian casual voice, and ending), while upgrading the **world, main object, and internal components into real 3D rendered with Three.js** inside `motlab`.
+This file describes the visual, 3D, and technical material for the `explainer-3d` video type. It keeps the **exact editorial identity** of `references/explainer/reference.md` (warm cream paper palette, Inter Tight typography, top-left headlines, info cards, yellow callouts, gauges, checklists, Indonesian casual voice, and ending), while upgrading the **world, main object, and internal components into real 3D rendered with Blender (pre-rendered clips via `<BlenderClip />` or exported `.glb` models via `<BlenderScene3D />` + `<BlenderModel />`)** inside `aguud-remotion`.
 
 ---
 

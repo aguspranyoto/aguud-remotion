@@ -1,14 +1,14 @@
 # flow.md — aguud-remotion short video pipeline
 
-## 1. Pick the visual reference by type
+## 1. Pick the visual reference & kit by type
 
-| type          | read this                               |
-| ------------- | --------------------------------------- |
-| explainer     | `references/explainer/reference.md`     |
-| explainer-3d  | `references/explainer-3d/reference.md`  |
-| storyteller   | `references/storyteller/reference.md`   |
-| investigation | `references/investigation/reference.md` |
-| viral-case    | `references/viral-case/reference.md`    |
+| type          | reference doc                           | React kit (`src/kits/`)    |
+| ------------- | --------------------------------------- | -------------------------- |
+| explainer     | `references/explainer/reference.md`     | `src/kits/explainer`       |
+| explainer-3d  | `references/explainer-3d/reference.md`  | `src/kits/blender` + `explainer` |
+| storyteller   | `references/storyteller/reference.md`   | `src/kits/storyteller`     |
+| investigation | `references/investigation/reference.md` | `src/kits/investigation`   |
+| viral-case    | `references/viral-case/reference.md`    | `src/kits/viral-case`      |
 
 The reference file describes the look (material, not instructions).
 Portrait = 9:16 canvas (`1080 × 1920`, 30 fps); Landscape = 16:9 canvas (`1920 × 1080`, 30 fps).
@@ -20,32 +20,64 @@ Every video lives under `src/videos/<slug>-<type>/` with its static media in `pu
 - **Composition ID:** `<slug>-<type>` (e.g. `ban-tubeless-paku-explainer`)
 - **Output video:** `out/<slug>-<resolution>-<type>.mp4` (e.g. `out/ban-tubeless-paku-1080p-explainer.mp4`)
 
-## Core rules (enforced via `src/core/`)
+## Core rules (enforced via `src/core/VideoShell.tsx`)
 
 1. **Max 5s per scene:** No scene may exceed `150` frames (5 s at 30 fps). Split longer VO lines across multiple scenes so visuals keep changing.
-2. **Thumbnail frame (frame 1):** Every video starts with a dedicated 1-frame `<ThumbnailFrame />` at frame `0` (duration `1` frame, no caption bar). Voice-over audio starts at frame `1` (`from={1}`).
+2. **Thumbnail frame (frame 1):** Every video starts with a dedicated 1-frame `<ThumbnailFrame />` at frame `0` (duration `1` frame, silent, no caption bar). Voice-over audio starts at frame `1` (`from={1}`).
 3. **Watermark (`<Watermark />`):** Drawn last on top of every scene (including frame 1):
    - Bottom-right: `public/brand/aguud-media-blue-on-white.png` (`90 × 90 px` on 1080×1920, 40 px margin)
    - Bottom-left: `@aguud` pill badge (`#1F1F1E`, radius 24, white bold Inter Tight, 40 px margin)
-4. **Caption bar (`<CaptionBar />`):** Driven directly by `raw_whisper.json` / `words.json`:
+4. **Caption bar (`<CaptionBar />`):** Driven directly by `raw_whisper.json` via `parseWhisperLines()` (`src/core/whisper.ts`):
    - Near-black rounded bar `#1F1F1E`, radius 24, single line, **max 4 words per chunk**
    - Current word highlighted with `#F4D44C` yellow chip and dark text; other words white `#FFFFFF`
-   - 9:16 position: `y ≈ 1595 → 1685` (keeping ~235 px clear at bottom)
-   - 16:9 position: `y ≈ 890 → 1050` (scaled proportionally)
-5. **Visual rules:**
-   - Never draw humans or animals in code (except sourced Pixabay/Magnific/news screenshots, or `viral-case` flat single-colour paper-cutout silhouettes with ALL-CAPS name labels).
+   - Automatically scales sleekly for both 9:16 (`1080×1920`) and 16:9 (`1920×1080`)
+5. **SFX (`<SfxTrack />`):** Pass `sfxCues` into `<VideoShell />` with `{ src, atSec, volume }` (default volume `0.35` so VO stays crisp).
+6. **Visual rules:**
+   - Never draw humans or animals in code (except sourced Pixabay/Magnific/news screenshots, or `viral-case` flat single-colour paper-cutout silhouettes via `<SilhouetteCutout />` with mandatory ALL-CAPS name labels).
    - Never reuse the same image more than 3 times total or within a 2-scene radius.
 
-## Blender Integration
+## Blender Integration (`src/kits/blender/`)
 
-Two supported workflows inside `src/kits/blender/`:
+Two supported workflows for `explainer-3d` (and 3D accents in any type):
 
-1. **Pre-rendered Blender clips (`<BlenderClip />`):** Export MP4 / ProRes / transparent WebM from Blender into `public/videos/<slug>-<type>/blender/`, then composite behind 2D HUD overlays (`Headline`, `InfoCard`, `CaptionBar`, `Watermark`).
+1. **Pre-rendered Blender clips (`<BlenderClip />`):** Render Cycles/Eevee animation from Blender to `.mp4` / `.webm` (with alpha) into `public/videos/<slug>-<type>/blender/`, then composite behind 2D HUD overlays (`ExplainerHeader`, `InfoCard`, `CaptionBar`, `Watermark`).
 2. **Real-time `.glb` models (`<BlenderScene3D />` + `<BlenderModel />`):** Export `.glb` from Blender into `public/videos/<slug>-<type>/models/`, render inside `@remotion/three` `<ThreeCanvas>` with frame-accurate camera & part animations.
+
+## Investigation research capture (`investigation` / `viral-case` ONLY)
+
+For `investigation` / `viral-case`, the headline + cover photo come from one real news screenshot taken during research:
+
+- Open the viral news URL in a desktop browser (`devicePixelRatio 2`), screenshot one frame holding both the headline block (publisher masthead + headline + author + date/time) and the cover photo.
+- Save the PNG (≥1600 px wide) into `public/videos/<slug>-<type>/assets/` and render it with `<NewsClipping imageSrc="..." sourceCredit="PUBLISHER · YEAR" stampText="..." />`.
+- Reference layout example: `references/headline-and-cover-news.png`.
+
+## Image sourcing (Magnific MCP, only if needed)
+
+When a project needs an image that cannot be cleanly built in code or Blender, use the Magnific MCP server (`https://mcp.magnific.com`):
+- Search (`mcp__magnific__stock_search`), inspect (`mcp__magnific__stock_get`), download (`mcp__magnific__stock_download`), and save into `public/videos/<slug>-<type>/assets/`.
+- Humans and animals are allowed when sourced from Magnific.
+
+## Video sourcing (Pixabay API, only if needed)
+
+When a project needs stock video footage, use the Pixabay Video API:
+- **Endpoint:** `GET https://pixabay.com/api/videos/`
+- **API key:** `58357559-a5174c59f732c1806ab6a7876`
+- **Query:** `key=58357559-a5174c59f732c1806ab6a7876&q=<url-encoded-query>&video_type=all&safesearch=true&per_page=10`
+- Download `hits[].videos.large.url` into `public/videos/<slug>-<type>/assets/` and composite with `<Video>` from `@remotion/media`.
 
 ## Two-stage voice-over workflow (Colab VoxCPM2)
 
-Voice-over is generated in Google Colab using `vo-generator/voxcpm2-vo-generator.ipynb`:
+Voice-over is **never generated locally on this device**. It runs in Google Colab using `vo-generator/voxcpm2_vo_generator.ipynb` (with saved voice profiles in `profiles/`):
 
-1. **Stage 1 — Script prep:** Write `public/videos/<slug>-<type>/audio/vo/script.txt` (1 sentence per line, numbers spelled out in Indonesian, phonetic English spelling, plain text). Stop and send `script.txt` to the user.
-2. **Stage 2 — VO import & render:** User drops `audio_concat.wav`, `vo/line_XXX.wav`, and `vo/raw_whisper.json` into `public/videos/<slug>-<type>/audio/`. Sync scenes (≤ 5 s each), wire `<CaptionBar />` and SFX, preview in Remotion Studio (`npm run dev`), and render (`npx remotion render <id> out/<name>.mp4`).
+### Stage 1 — Script prep (AI stops here)
+1. Research the topic, plan scenes (≤ 5 s per scene), and prepare visual assets / Blender renders.
+2. Write the narration script to `public/videos/<slug>-<type>/audio/vo/script.txt` with **one sentence per line**:
+   - Spell out all numbers as Indonesian words (`delapan dari sepuluh`, not `8/10`; `dua ribu dua puluh enam`, not `2026`).
+   - Rewrite English words phonetically in Indonesian (`lowbet`, not `lowbat`; `be pe es`, not `BPS`).
+   - Plain text only (no emotion tags or numbering prefixes).
+3. **Stop here** and send `script.txt` (path + contents) to the user for Colab VO generation.
+
+### Stage 2 — VO import & final production
+1. User drops `audio_concat.wav`, `vo/line_XXX.wav`, and `vo/raw_whisper.json` into `public/videos/<slug>-<type>/audio/`.
+2. AI imports `raw_whisper.json` via `parseWhisperLines()` (`src/core/whisper.ts`), computes total frames via `totalFramesFromWhisper()`, syncs scenes (≤ 5 s each), wires `<VideoShell voiceoverSrc="..." words={words} sfxCues={...} />`, and registers the composition in `src/Root.tsx`.
+3. Preview in Remotion Studio (`npm run dev`) and render (`npx remotion render <id> out/<slug>-1080p-<type>.mp4`).
