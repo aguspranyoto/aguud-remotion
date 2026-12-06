@@ -1,0 +1,13 @@
+{
+  "bundle_version": 1,
+  "profile_name": "young-male",
+  "ref_text": "Hai teman-teman, pernah lihat pelangi setelah hujan? Warnanya cantik sekali ya!",
+  "instruct": "",
+  "language": "Indonesian",
+  "personality": "",
+  "seed": null,
+  "kind": "clone",
+  "vd_states": null,
+  "is_locked": false,
+  "omnivoice_version": "0.5.6"
+}

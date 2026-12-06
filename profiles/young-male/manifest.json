@@ -1,0 +1,37 @@
+{
+  "format": "ovsvoice",
+  "schema_version": 1,
+  "omnivoice_version": "0.5.6",
+  "exported_at": 1795970178.944696,
+  "persona": {
+    "name": "young-male",
+    "kind": "clone",
+    "language": "Indonesian",
+    "personality": "",
+    "instruct": "",
+    "ref_text": "Hai teman-teman, pernah lihat pelangi setelah hujan? Warnanya cantik sekali ya!",
+    "seed": null,
+    "is_locked": false,
+    "vd_states": null
+  },
+  "engine": {
+    "id": "",
+    "design_params": null
+  },
+  "license": {
+    "spdx": "LicenseRef-Commercial-Use",
+    "custom_text": null
+  },
+  "tags": [],
+  "preview": {
+    "file": "preview.wav",
+    "watermarked": true,
+    "duration_s": 4.989,
+    "sample_rate": 24000
+  },
+  "members": {
+    "ref_audio": "ref_audio.mp3",
+    "locked_audio": null,
+    "consent_audio": null
+  }
+}

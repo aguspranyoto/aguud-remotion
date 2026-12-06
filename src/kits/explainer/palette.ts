@@ -1,0 +1,16 @@
+export const EXPLAINER_PALETTE = {
+  paper: "#F0E6DD",
+  ink: "#1E1E1E",
+  inkStrong: "#141414",
+  outline: "#2A2A26",
+  accentRed: "#E0483B",
+  highlightYellow: "#F4D44C",
+  coolBlue: "#2F8DC7",
+  iceBlue: "#8AD6F2",
+  wallGrey: "#CCD1D0",
+  cardWhite: "#FDFBF7",
+  eyebrowGrey: "#8C8880",
+  badgeOrange: "#BF650B",
+  copper: "#D68F5B",
+  steel: "#91999A",
+} as const;
