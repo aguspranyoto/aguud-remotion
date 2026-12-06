@@ -1,99 +1,65 @@
-# Reference: `explainer-3d` — Blender `.glb` + Remotion educational explainer short
+# Reference: `explainer-3d` — 100% kitabedah.id Image-to-3D Cutaway Style
 
-This file describes the visual, 3D, and technical material for the `explainer-3d` video type. It keeps the **exact editorial identity** of `references/explainer/reference.md` (warm cream paper palette, Inter Tight typography, top-left headlines, info cards, yellow callouts, gauges, checklists, Indonesian casual voice, and ending), while modeling & texturing the **3D hero object and internal cutaway assemblies in Blender**, exporting to **`.glb`**, and animating camera + per-part motion frame-by-frame inside **`aguud-remotion`** using `<BlenderScene3D />` and `<BlenderModel />`.
-
----
-
-## 1. What this format is
-
-|          |                                                                                                                                      |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Format   | Vertical 9:16, 1080 × 1920 px. **Deliverable can be 16:9, 1920 × 1080**                                                              |
-| Length   | ≈ 55–110 s at 30 fps (every scene ≤ 5 s per `flow.md`)                                                                               |
-| Language | Indonesian, casual Jakarta speech ("nggak", "kayak", "bikin", "pakai")                                                               |
-| Genre    | Educational short-form "how it works" explainer reel with 3D Blender product/diagram cutaways and crisp 2D HUD overlays              |
-| Method   | **Blender `.glb` models** rendered inside `@remotion/three` (`<BlenderScene3D />` + `<BlenderModel />`) + **2D React HUD** on top   |
-| Audio    | Two-stage Colab VoxCPM2 VO + `parseWhisperLines()` `<CaptionBar />` + `<SfxTrack />`                                                 |
-| Ending   | No logo (other than `flow.md` watermark), no CTA, no handle. Ends on `"selamat! kamu sudah tahu {video title}"` with energy after `!` |
+This document defines the `explainer-3d` video type in `aguud-remotion`.
+It uses the **exact `kitabedah.id` visual grammar** (`references/explainer/reference.md` + `src/kits/explainer/`), powered by **Image-to-3D + Blender cutaway `.glb` models** rendered inside `<BlenderScene3D />` + `<BlenderModel />`, while preserving this repo's **`<CaptionBar />`** and **`<Watermark />`**.
 
 ---
 
-## 2. Blender `.glb` → Remotion Architecture
+## 1. Format & Pacing
 
-Every `explainer-3d` video uses the shared Blender kit in `src/kits/blender/`:
-
-1. **Modeling & Texturing with `forma-3d` (primary, zero Blender needed) or Blender:**
-   - **Primary (`forma-3d`):** Write a declarative `.forma` script (`box`, `cyl`, `bevel`, `shell`, `cut`, `union`, `pipe`, `loft`, `mat(...)`) with clearly named parts (`Back_Housing`, `Front_Cover`, `Fan_Rotor`, `Copper_Coil`, `Status_LED`), then export all parts together into a single Y-up `.glb` with:
-     ```bash
-     npx forma-3d eval --strict --scene --out public/videos/<slug>-explainer-3d/models/hero.glb --render out/hero-preview.png < src/videos/<slug>-explainer-3d/hero.forma
-     ```
-   - **Optional Blender fallback:** For organic sculpting or custom UV textures, model in Blender, name every animatable part in the Outliner, set each rotating/sliding part's Origin to its pivot, and export `glTF Binary (.glb)` (`+Y Up: ON`, `Apply Modifiers: ON`) into `public/videos/<slug>-explainer-3d/models/`.
-
-2. **Frame-accurate Animation in Remotion (`<BlenderScene3D />` + `<BlenderModel />`):**
-   - Place `<BlenderScene3D cameraPosition={...} cameraLookAt={...}>` inside `<PaperStage>` so the warm cream paper backdrop & grain show cleanly behind the 3D model.
-   - Load the `.glb` via `<BlenderModel src="videos/<slug>-explainer-3d/models/hero.glb" parts={{ ... }} />`.
-   - Drive **every** camera move (`cameraPosition`, `cameraLookAt`), cutaway slide/fade (`parts.Front_Cover.positionOffset`, `parts.Front_Cover.opacity`), spinning part (`parts.Fan_Rotor.rotationOffset`), and optional embedded glTF clip (`clipTimeSec`) purely from `useCurrentFrame()` / `interpolate()` / `spring()`. Never use `THREE.Clock` or `Date.now()`.
-   - Layer 2D HUD components (`ExplainerHeader`, `InfoCard`, `GaugeCard`, `ChecklistCard`, `CalloutLabel`, `SpeechBubble`) on top inside `<PaperStage>`, wrapped by `<VideoShell />` (Thumbnail frame 0, VO at frame 1, `<CaptionBar />`, `<SfxTrack />`, `<Watermark />`).
-
-3. **No humans or animals:** Follow `flow.md` Visual rules (no coded or 3D-modeled people, hands, faces, pets, or creatures).
+| Property | Spec |
+| --- | --- |
+| **Canvas** | Vertical 9:16 (`1080 × 1920`, 30 fps) or Landscape 16:9 (`1920 × 1080`, 30 fps) |
+| **Target Length** | **35–45 s** (≈ 95–130 words, ~10 tight beats; every scene ≤ 5 s / 150 frames per `flow.md`) |
+| **Language** | Casual Indonesian, 1-breath explanations, zero filler |
+| **2D HUD Kit** | `src/kits/explainer/` (`KitabedahStage`, `KitabedahHeader`, `KitabedahHud`, `TelemetryBar`, `PartTag`, `ImpactStamp`, `MicroDataCard`, `CompactChecklistCard`) |
+| **3D Kit** | `src/kits/blender/` (`BlenderScene3D`, `BlenderModel`, `BlenderClip`) |
+| **Preserved Core** | `<VideoShell />` with `<CaptionBar />` + `<Watermark />` + `<SfxTrack />` (unchanged) |
 
 ---
 
-## 3. Palette (identical to `explainer`)
+## 2. Image-to-3D Model Pipeline (Wajib agar Kualitas Model Realistis)
 
-| Role                     | Hex                                                      | Blender / HUD usage                                                            |
-| ------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Paper / backdrop         | `#F0E6DD` (top `#F6EDE3`)                                | `<PaperStage>` warm cream backdrop behind transparent `<BlenderScene3D>`       |
-| Ink (headline, outline)  | `#1E1E1E` / `#2A2A26`                                    | 2D headlines, card borders, automatic `#2A2A26` edge creases on `.glb` meshes  |
-| Accent red-orange        | `#E0483B`                                                | Emphasised headline words, heat/pressure glow, valves, gaskets, warning badges |
-| Highlight yellow         | `#F4D44C`                                                | Callout pills, checkboxes, active caption chip                                 |
-| Cool blue                | `#2F8DC7`                                                | Water/cold flow, info cards, blue badges                                       |
-| Ice light blue           | `#8AD6F2` / `#A6BFD1`                                    | Cold air streams, frosted fins, vapour accents                                 |
-| Wall grey-blue           | `#E4E2DC` / `#CCD1D0`                                    | Room walls / neutral architectural surfaces                                    |
-| Card white               | `#FDFBF7`                                                | Floating 2D info cards, gauges, checklists, speech bubbles, appliance shells   |
-| Wood                     | `#CBAA7F` / `#B9935F`                                    | Floor planks, desk/counter tabletops                                           |
-| Copper                   | `#D68F5B`                                                | Pipes, coils, windings, heat exchangers                                        |
-| Brushed steel / dark     | `#9FA7A8` / `#4B5253`                                    | Appliance bodies, compressors, housings, fasteners                             |
-| Orange "ILUSTRASI" badge | `#BF650B`                                                | Right-aligned pill badge on eyebrow line                                       |
+Never build complex real-world housings from crude primitive boxes when a real product silhouette is needed. Follow this 4-step **Image → 3D Model → Cutaway `.glb`** pipeline:
 
----
+### Step 1 — Foto Produk Asli / Clean Studio Reference Image
+- Collect real product photo(s) (front, 3/4 isometric, and internal diagram/teardown photo) to lock real proportions and internal parts.
+- If the photo has clutter or brand logos, generate a clean, logo-free studio product reference image (using `image-generator` or Blender MCP `generate_image`) on a plain neutral background from a crisp 3/4 angle.
+- Save the reference image to `public/videos/<slug>-explainer-3d/refs/product-ref.png`.
 
-## 4. Typography & 2D HUD components (identical to `explainer`)
+### Step 2 — Ubah Gambar Jadi 3D Model (`generate_3d(image=...)`)
+- Call Blender MCP **`generate_3d`** passing the absolute path of the reference image:
+  ```text
+  generate_3d(image="/abs/path/to/product-ref.png", name="<HeroObject>", provider="auto")
+  ```
+  *(Supports Tripo, Hunyuan3D, Hyper3D, Meshy via Blender MCP.)*
+- Use Image-to-3D for the **outer body / complex organic or molded housings** (water meter body, rice cooker shell, scooter CVT casing, pressure cooker pot, prepaid meter enclosure) so proportions and silhouettes match the real object.
+- For **precision moving internal mechanisms** (impellers, gears, magnetic couplings, rollers, V-belts, bimetal strips, solenoid coils, valves, PCBs), model them cleanly in Blender (`execute_blender_code`) or `forma-3d` measured directly against the Image-to-3D shell's bounding box so every shaft, gear tooth, and wall fits tightly.
 
-Keep every 2D HUD rule from `references/explainer/reference.md` §§3–5 and `flow.md` unchanged:
+### Step 3 — Clean Cutaway, Part Naming, Semantic Coloring & 4× Joint Inspection
+Inside Blender (`execute_blender_code` + `look`):
+1. **In-place cutaway:** Separate the outer shell into `Shell_Back` (or `Body_Cutaway`) and `Shell_Front` (removable cutaway cap) using clean Boolean slices with solid wall thickness — never paper-thin open faces.
+2. **Name every animatable part** in the Outliner (`Shell_Front`, `Shell_Back`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, `Active_Part`) and set each rotating part's Origin to its exact rotational axis.
+3. **Apply `kitabedah` semantic colors** (neutral matte/semi-matte base materials + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active highlighted part). Remove all brand logos.
+4. **4× Zoom Joint Check:** Inspect every connection/seam in Blender with `look` at close range before exporting — zero floating parts, zero clipping, zero z-fighting.
+5. **Export `.glb`:** Export `glTF Binary (.glb)` (`+Y Up: ON`, `Apply Modifiers: ON`) to `public/videos/<slug>-explainer-3d/models/<model>.glb`.
 
-- **Font:** `Inter Tight` (loaded via `src/core/fonts.ts`).
-- **Headline & Eyebrow:** `<ExplainerHeader />` top-left (58–62 px weight 800, key phrase `#E0483B`, eyebrow uppercase `+16%` tracking, right-aligned pill badge).
-- **Recurring 2D HUD components (`src/kits/explainer/`):** `<InfoCard />`, `<GaugeCard />`, `<BarComparisonCard />`, `<ChecklistCard />`, `<CalloutLabel />`, `<SpeechBubble />`.
-- **Caption bar & Watermark:** Enforced automatically by `<VideoShell />`.
-
----
-
-## 5. 3D Visual Language — Matte Editorial Look & Cutaways
-
-- **Matte editorial lighting (built into `<BlenderScene3D />`):**
-  - `THREE.NoToneMapping` + `THREE.SRGBColorSpace` with soft ambient (`#FFFBF5`), hemisphere (`#FAF6F0` / `#CFC2B2`), and diffuse directional key light (`#FFF8EE`) — zero harsh specular lamp glare.
-  - `<BlenderModel matteEditorial />` (enabled by default) normalizes opaque materials (`roughness = 1`, `metalness = 0`, `envMapIntensity = 0`) and adds subtle `#2A2A26` `EdgesGeometry` crease lines so Blender exports blend seamlessly with the flat editorial HUD. Set `matteEditorial={false}` if a specific `.glb` needs metallic/glossy PBR shading.
-- **Cutaway convention (3D):**
-  - Split the hero shell in Blender into `Back_Housing` + `Front_Cover` (and internal parts like `Copper_Coil`, `Fan_Rotor`).
-  - Animate `parts={{ Front_Cover: { positionOffset: [0, 0, slideZ], opacity: 1 - cutaway } }}` so the front casing smoothly slides/fades away in-place while the camera gently dollies closer to reveal the internals.
+### Step 4 — Frame-Accurate Remotion Rendering (`<BlenderScene3D />` + `<BlenderModel />`)
+- Render `<BlenderScene3D>` inside `<KitabedahStage hud={...}>` so `#FBFCFA` studio white sits behind the transparent 3D canvas and the top soft gradient fade keeps `KitabedahHeader` + `TelemetryBar` razor-sharp.
+- **Studio Lighting (built into `<BlenderScene3D />`):** Pure neutral white studio rig (`#FFFFFF` / `#FBFCFA` / `#D8DCE2`), `NoToneMapping`, `SRGBColorSpace` — zero warm beige tint, zero plastic glare.
+- **Isometric Camera:** Default low-FOV lens (`fov={28}` portrait / `22` landscape) gives the clean parallel isometric feel of `kitabedah.id`.
+- **Technical Ink Outlines (`kitabedahLook={true}`, default):** Normalizes materials to clean semi-matte (`roughness=0.88`, `metalness=0.05`) and adds crisp `#16171B` crease lines (`opacity=0.44`).
+- **Physics-Coupled Animation & Semantic Highlighting:**
+  - Drive every camera move (`cameraPosition`, `cameraLookAt`), cutaway peel (`parts.Shell_Front.opacity` / `positionOffset`), spinning/moving internal part (`rotationOffset`, `positionOffset`), and active part highlight (`parts.Impeller.highlightColor = "#FFD93B"`) strictly from `useCurrentFrame()` / `interpolate()` / `spring()`.
+  - Compute `<TelemetryBar />` numbers and sparkline points from the **exact same state variable** as the 3D motion so visuals and numbers stay 100% locked together.
 
 ---
 
-## 6. Camera, Pacing & Scene Continuity
+## 3. Palette, Typography, Layout & Overlays
 
-- **FOV:** Defaults automatically inside `<BlenderScene3D />` to `50°` for 9:16 portrait and `34°` for 16:9 landscape.
-- **Frame blocking (9:16, 1080 × 1920):**
-  - Top `0 → 260 px`: `<ExplainerHeader />`
-  - Upper-mid `275 → 520 px`: optional `<InfoCard />` / `<GaugeCard />` / `<ChecklistCard />`
-  - Center-lower stage `540 → 1520 px`: Blender `.glb` hero / cutaway
-  - Bottom `1595 → 1685 px`: `<CaptionBar />`; `1685 → 1920 px` clear except `<Watermark />`
-- **Continuous one-way camera moves:** Every scene has a gentle dolly-in, pull-back, or slow 8°–18° orbit driven by `interpolate(frame, [0, duration], ...)` — never static, never reversing mid-shot.
-- **Scene length:** Strictly ≤ 5 s (`150` frames at 30 fps) per scene (`flow.md`).
-
----
-
-## 7. Voice-over & Sound
-
-- Voice-over follows `flow.md` (two-stage Colab VoxCPM2 workflow; AI stops after `script.txt` in Stage 1, resumes in Stage 2).
-- Word timings parsed via `parseWhisperLines()` (`src/core/whisper.ts`); SFX cues placed via `sfxCues` in `<VideoShell />`.
+100% identical to `references/explainer/reference.md` §§2–4:
+- Canvas: `#FBFCFA` (zero grain, zero vignette)
+- Fonts: `Inter` (headlines, tags, stamps) + `JetBrains Mono` (tabular telemetry, sparkline, status pills)
+- HUD: `<KitabedahHud>` → `<KitabedahHeader>` + `<TelemetryBar>`
+- Overlays: `<PartTag>`, `<ImpactStamp>`, `<MicroDataCard>`, `<CompactChecklistCard>`
+- Core (kept untouched): `<CaptionBar />` + `<Watermark />` via `<VideoShell />`

@@ -2,13 +2,13 @@
 
 ## 1. Pick the visual reference & kit by type
 
-| type          | reference doc                           | React kit (`src/kits/`)    |
-| ------------- | --------------------------------------- | -------------------------- |
-| explainer     | `references/explainer/reference.md`     | `src/kits/explainer`       |
-| explainer-3d  | `references/explainer-3d/reference.md`  | `src/kits/blender` + `explainer` |
-| storyteller   | `references/storyteller/reference.md`   | `src/kits/storyteller`     |
-| investigation | `references/investigation/reference.md` | `src/kits/investigation`   |
-| viral-case    | `references/viral-case/reference.md`    | `src/kits/viral-case`      |
+| type          | reference doc                           | React kit (`src/kits/`)             |
+| ------------- | --------------------------------------- | ----------------------------------- |
+| explainer     | `references/explainer/reference.md`     | `src/kits/explainer` (kitabedah)    |
+| explainer-3d  | `references/explainer-3d/reference.md`  | `src/kits/blender` + `explainer`    |
+| storyteller   | `references/storyteller/reference.md`   | `src/kits/storyteller`              |
+| investigation | `references/investigation/reference.md` | `src/kits/investigation`            |
+| viral-case    | `references/viral-case/reference.md`    | `src/kits/viral-case`               |
 
 The reference file describes the look (material, not instructions).
 Portrait = 9:16 canvas (`1080 × 1920`, 30 fps); Landscape = 16:9 canvas (`1920 × 1080`, 30 fps).
@@ -17,8 +17,8 @@ Portrait = 9:16 canvas (`1080 × 1920`, 30 fps); Landscape = 16:9 canvas (`1920 
 
 Every video lives under `src/videos/<slug>-<type>/` with its static media in `public/videos/<slug>-<type>/` (audio, images, Blender `.glb` / `.mp4` renders):
 
-- **Composition ID:** `<slug>-<type>` (e.g. `ban-tubeless-paku-explainer`)
-- **Output video:** `out/<slug>-<resolution>-<type>.mp4` (e.g. `out/ban-tubeless-paku-1080p-explainer.mp4`)
+- **Composition ID:** `<slug>-<type>` (e.g. `meteran-air-explainer-3d`)
+- **Output video:** `out/<slug>-<resolution>-<type>.mp4` (e.g. `out/meteran-air-1080p-explainer-3d.mp4`)
 
 ## Core rules (enforced via `src/core/VideoShell.tsx`)
 
@@ -36,17 +36,30 @@ Every video lives under `src/videos/<slug>-<type>/` with its static media in `pu
    - Never draw humans or animals in code (except sourced Pixabay/Magnific/news screenshots, or `viral-case` flat single-colour paper-cutout silhouettes via `<SilhouetteCutout />` with mandatory ALL-CAPS name labels).
    - Never reuse the same image more than 3 times total or within a 2-scene radius.
 
-## 3D Model Pipeline (`forma-3d` + optional Blender → `src/kits/blender/`)
+## Image-to-3D & Cutaway Pipeline (`explainer` & `explainer-3d` — kitabedah style)
 
-- **Primary `explainer-3d` workflow — `forma-3d` (pure-Rust WASM, zero Blender needed) → `.glb` → `<BlenderScene3D />` + `<BlenderModel />`:**
-  - Follow the `forma` + `forma-cad-pro` skills (3-tier Macro/Meso/Micro CAD detail: beveled multi-shell housings, gaskets, recessed bezels, fasteners via `inst()`, PCB SMD parts, `bezier`+`tube` wires, and `--critique` QA).
-  - Write declarative `Forma-Pipe` source in `src/videos/<slug>-explainer-3d/<model>.forma` with named parts (`Back_Housing`, `Front_Cover`, `Fan_Rotor`, `Copper_Coil`).
-  - Export all named parts into one Y-up `.glb` + high-res 4-view PNG preview in ~25–80 ms:
-    ```bash
-    npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
-    ```
-  - Animate camera (`cameraPosition` / `cameraLookAt`) and named parts (`parts`) frame-by-frame in Remotion via `<BlenderModel />`.
-- **Optional Blender (GUI / MCP) fallback:** For organic sculpting, UV painting, or heavy Cycles/Eevee renders, export `.glb` into `models/` or `.mp4`/`.webm` into `blender/` and composite with `<BlenderModel />` or `<BlenderClip />`.
+To achieve real-world proportions and studio-grade cutaway quality (matching `kitabedah.id`), **always convert real product reference images into 3D models** instead of guessing complex outer shells from crude primitives:
+
+1. **Step 1 — Reference Product Image:**
+   - Capture/source real product photo(s) (front, 3/4 isometric, and internal cutaway/diagram) or generate a clean, logo-free studio product reference image (`image-generator` / Blender MCP `generate_image`) and save to `public/videos/<slug>-<type>/refs/product-ref.png`.
+2. **Step 2 — Image-to-3D Conversion (Blender MCP `generate_3d`):**
+   - Convert the reference image into a 3D mesh using Blender MCP:
+     ```text
+     generate_3d(image="/abs/path/to/public/videos/<slug>-<type>/refs/product-ref.png", name="<HeroObject>", provider="auto")
+     ```
+   - Use the Image-to-3D mesh for the **hero outer shell / complex body** so proportions and silhouettes match the real product.
+   - For **precision moving internal mechanisms** (gears, impellers, magnetic couplings, rollers, coils, bimetal strips, valves, PCBs), model them in Blender (`execute_blender_code`) or `forma-3d` measured against the Image-to-3D shell's bounding box:
+     ```bash
+     npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<internals>.glb --render out/<internals>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<internals>.forma
+     ```
+3. **Step 3 — Cutaway, Semantic Coloring & 4× Joint QA (Blender):**
+   - Slice the shell cleanly into `Shell_Back` + `Shell_Front` with solid wall thickness (Boolean cutaway), name every animatable part in the Outliner, and set each rotating part's Origin to its pivot axis.
+   - Apply `kitabedah` semantic colors (neutral base + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active part). Strip all brand logos.
+   - Inspect every joint at **4× zoom** (`look`) to verify zero floating/clipping parts.
+   - Export `+Y Up` `.glb` into `public/videos/<slug>-explainer-3d/models/<model>.glb` (or render clean transparent isometric cutaway PNG/WebP layers for 2D `explainer`).
+4. **Step 4 — Remotion Composition (`<KitabedahStage />` + `<BlenderScene3D />`):**
+   - Render on pure `#FBFCFA` studio backdrop (`<KitabedahStage />`) with `<KitabedahHud>` (`<KitabedahHeader />` + physics-coupled `<TelemetryBar />`), `<PartTag />`, `<ImpactStamp />`, and `<MicroDataCard />`.
+   - Animate camera (`fov={28}` portrait / `22` landscape) and per-part transforms + `highlightColor` deterministically via `useCurrentFrame()` / `interpolate()` / `spring()` inside `<BlenderScene3D />` + `<BlenderModel />`.
 
 ## Investigation research capture (`investigation` / `viral-case` ONLY)
 
@@ -75,7 +88,7 @@ When a project needs stock video footage, use the Pixabay Video API:
 Voice-over is **never generated locally on this device**. It runs in Google Colab using `vo-generator/voxcpm2_vo_generator.ipynb` (with saved voice profiles in `profiles/`):
 
 ### Stage 1 — Script prep (AI stops here)
-1. Research the topic, plan scenes (≤ 5 s per scene), and prepare visual assets / Blender renders.
+1. Research the topic, plan scenes (≤ 5 s per scene), and prepare visual assets / Image-to-3D cutaway `.glb` models.
 2. Write the narration script to `public/videos/<slug>-<type>/audio/vo/script.txt` with **one sentence per line**:
    - Spell out all numbers as Indonesian words (`delapan dari sepuluh`, not `8/10`; `dua ribu dua puluh enam`, not `2026`).
    - Rewrite English words phonetically in Indonesian (`lowbet`, not `lowbat`; `be pe es`, not `BPS`).

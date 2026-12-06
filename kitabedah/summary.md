@@ -155,7 +155,11 @@ Setiap film `kitabedah` punya struktur 4 zona vertikal yang **konsisten dari det
 ## 5. Gaya Ilustrasi (`explainer`) & 3D (`explainer-3d`)
 
 Dari section `#skill` dan 6 film asli:
-- **Benda asli, diukur dari foto produk nyata, lalu dibelah (cutaway):**
+- **Benda asli, diukur dari foto produk nyata, diubah jadi model 3D, lalu dibelah (cutaway):**
+  - **Pipeline Image-to-3D (wajib agar kualitas bentuk & proporsi realistis):**
+    1. Ambil foto produk asli (depan, 3/4, dan referensi bagian dalam) — atau buat gambar referensi studio bersih tanpa logo merek.
+    2. Konversi gambar referensi menjadi model 3D via **Blender MCP `generate_3d(image=...)`** (Tripo / Hunyuan3D / Hyper3D / Meshy) untuk bodi/housing utama yang kompleks & organik, lalu gabungkan dengan part mekanis presisi (`forma-3d` / Blender boolean: roda gigi, baling-baling, kumparan, bimetal, katup, PCB) yang diukur dari proporsi foto asli.
+    3. Lakukan pemotongan *cutaway* bersih di Blender (boolean slice + ketebalan dinding solid), pisahkan & beri nama tiap part yang bergerak (`Shell_Front`, `Shell_Back`, `Impeller`, `Magnet_Lower`, dll.), terapkan warna semantik `kitabedah`, cek tiap sambungan di zoom **4×**, lalu ekspor `.glb` (`+Y Up`) untuk Remotion (`explainer-3d`) atau render layer cutaway isometrik (`explainer`).
   - Perspektif **isometrik / orthographic 3/4** (paralel rapi, tanpa distorsi lensa wide-angle yang norak).
   - Puluhan part solid yang rapi dan saling tersambung dengan presisi mekanis.
   - **Shading:** Clean technical / cel-shaded lighting (terang, rata, bayangan lembut terarah, **tanpa** kilap plastik berlebihan, **tanpa** tekstur AI yang aneh, **tanpa** logo merek produk asli).

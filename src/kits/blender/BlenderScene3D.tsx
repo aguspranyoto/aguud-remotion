@@ -34,7 +34,10 @@ export type BlenderScene3DProps = {
   cameraPosition?: Vec3;
   /** Animated camera lookAt target (compute via useCurrentFrame / interpolate) */
   cameraLookAt?: Vec3;
-  /** Vertical FOV (default: 50 for 9:16 portrait, 34 for 16:9 landscape) */
+  /**
+   * Low-FOV isometric-like lens (default: 28 for 9:16 portrait, 22 for 16:9 landscape)
+   * matching kitabedah.id's clean parallel-feeling 3/4 cutaway framing.
+   */
   fov?: number;
   style?: React.CSSProperties;
 };
@@ -54,26 +57,28 @@ const CameraRig: React.FC<{ position: Vec3; lookAt: Vec3 }> = ({
 };
 
 /**
- * Frame-accurate Three.js stage for rendering Blender `.glb` assets inside Remotion.
- * Uses the matte editorial light rig from `references/explainer-3d/reference.md` §5
- * (soft ambient + hemisphere + diffuse key light, zero harsh specular glare).
+ * Frame-accurate Three.js stage for rendering Image-to-3D / Blender / forma-3d `.glb`
+ * cutaways in 100% kitabedah.id studio style:
+ * - Pure neutral studio white lighting (zero warm-cream tint, zero harsh specular glare)
+ * - Low-FOV isometric 3/4 framing
+ * - Transparent canvas over #FBFCFA KitabedahStage
  */
 export const BlenderScene3D: React.FC<BlenderScene3DProps> = ({
   children,
-  cameraPosition = [0, 1.2, 4.8],
+  cameraPosition = [4.6, 3.8, 5.2],
   cameraLookAt = [0, 0, 0],
   fov,
   style,
 }) => {
   const { width, height } = useVideoConfig();
   const isLandscape = width > height;
-  const resolvedFov = fov ?? (isLandscape ? 34 : 50);
+  const resolvedFov = fov ?? (isLandscape ? 22 : 28);
 
   return (
     <ThreeCanvas
       width={width}
       height={height}
-      camera={{ position: cameraPosition, fov: resolvedFov, near: 0.05, far: 100 }}
+      camera={{ position: cameraPosition, fov: resolvedFov, near: 0.05, far: 150 }}
       gl={{
         alpha: true,
         antialias: true,
@@ -87,13 +92,18 @@ export const BlenderScene3D: React.FC<BlenderScene3DProps> = ({
       }}
     >
       <CameraRig position={cameraPosition} lookAt={cameraLookAt} />
-      {/* Matte editorial light rig (zero specular lamp hotspots) */}
-      <ambientLight color="#FFFBF5" intensity={1.15} />
-      <hemisphereLight args={["#FAF6F0", "#CFC2B2", 0.72]} />
+      {/* Clean neutral kitabedah studio light rig */}
+      <ambientLight color="#FFFFFF" intensity={1.22} />
+      <hemisphereLight args={["#FBFCFA", "#D8DCE2", 0.78]} />
       <directionalLight
-        color="#FFF8EE"
-        position={[4.5, 7.5, 5.5]}
-        intensity={0.78}
+        color="#FFFFFF"
+        position={[5.0, 8.0, 6.0]}
+        intensity={0.85}
+      />
+      <directionalLight
+        color="#F0F4FA"
+        position={[-5.0, 3.5, -4.5]}
+        intensity={0.32}
       />
       {children}
     </ThreeCanvas>
@@ -107,22 +117,30 @@ export type PartTransform = {
   rotationOffset?: Vec3;
   /** Multiplier applied to the part's original scale */
   scale?: number | Vec3;
-  /** Opacity override (0..1) for smooth cutaway fade-outs */
+  /** Opacity override (0..1) for smooth in-place cutaway fade-outs */
   opacity?: number;
   /** Show or hide the part */
   visible?: boolean;
+  /**
+   * Optional semantic kitabedah highlight tint (e.g. "#FFD93B" active part,
+   * "#E5484D" heat/electric, "#F2461C" overheat, "#3E63DD" magnet/water).
+   */
+  highlightColor?: string;
 };
 
 export type BlenderModelProps = {
-  /** Path relative to public/, e.g. "videos/ac-explainer-3d/models/ac-unit.glb" */
+  /** Path relative to public/, e.g. "videos/meteran-air-explainer-3d/models/meter.glb" */
   src: string;
   position?: Vec3;
   rotation?: Vec3;
   scale?: number | Vec3;
   /** Center the model's bounding box at [0, 0, 0] automatically (default true) */
   autoCenter?: boolean;
-  /** Enforce matte editorial roughness=1, metalness=0 + subtle #2A2A26 edge creases */
-  matteEditorial?: boolean;
+  /**
+   * Apply kitabedah technical cutaway shading: clean matte/semi-matte materials +
+   * crisp #16171B ink crease outlines (default true).
+   */
+  kitabedahLook?: boolean;
   /** Frame-accurate per-part overrides keyed by Blender object/mesh name */
   parts?: Record<string, PartTransform>;
   /** Optional embedded glTF animation clip name to scrub deterministically */
@@ -132,12 +150,12 @@ export type BlenderModelProps = {
 };
 
 /**
- * Loads a `.glb` exported from Blender with Remotion `delayRender()` synchronization:
- * - Guaranteed loaded before Remotion captures any frame (no blank Suspense frames)
- * - Isolated cloned scene & materials (safe across multiple Remotion scenes)
- * - Optional matte editorial look + subtle ink crease lines
- * - Deterministic per-part transforms (`parts`) for cutaways, spinning fans, sliding covers
- * - Deterministic glTF AnimationMixer scrubbing (`clipName` + `clipTimeSec`)
+ * Loads a `.glb` exported from Blender / Image-to-3D / forma-3d with Remotion
+ * `delayRender()` synchronization:
+ * - Guaranteed loaded before Remotion captures any frame
+ * - Isolated cloned scene & materials (safe across multiple scenes)
+ * - Clean kitabedah technical shading + crisp #16171B ink crease lines
+ * - Deterministic per-part transforms & semantic color highlights synced to VO & TelemetryBar
  */
 export const BlenderModel: React.FC<BlenderModelProps> = ({
   src,
@@ -145,7 +163,7 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
   rotation = [0, 0, 0],
   scale = 1,
   autoCenter = true,
-  matteEditorial = true,
+  kitabedahLook = true,
   parts,
   clipName,
   clipTimeSec = 0,
@@ -179,6 +197,7 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
       string,
       { pos: THREE.Vector3; rot: THREE.Euler; scl: THREE.Vector3 }
     >();
+    const baseColors = new Map<THREE.Material, THREE.Color>();
 
     cloned.traverse((obj) => {
       bases.set(obj.name, {
@@ -195,31 +214,42 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
           mesh.material = mesh.material.clone();
         }
 
-        if (matteEditorial && mesh.material) {
-          const mats = Array.isArray(mesh.material)
+        const mats = mesh.material
+          ? Array.isArray(mesh.material)
             ? mesh.material
-            : [mesh.material];
-          for (const mat of mats) {
+            : [mesh.material]
+          : [];
+
+        for (const mat of mats) {
+          if ("color" in mat && (mat as THREE.MeshStandardMaterial).color) {
+            baseColors.set(
+              mat,
+              (mat as THREE.MeshStandardMaterial).color.clone()
+            );
+          }
+          if (kitabedahLook) {
             if ("roughness" in mat) {
-              (mat as THREE.MeshStandardMaterial).roughness = 1;
+              (mat as THREE.MeshStandardMaterial).roughness = 0.88;
             }
             if ("metalness" in mat) {
-              (mat as THREE.MeshStandardMaterial).metalness = 0;
+              (mat as THREE.MeshStandardMaterial).metalness = 0.05;
             }
             if ("envMapIntensity" in mat) {
               (mat as THREE.MeshStandardMaterial).envMapIntensity = 0;
             }
           }
+        }
 
-          // Subtle editorial ink crease lines matching references/explainer-3d/reference.md §5
-          const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 32);
+        if (kitabedahLook) {
+          // Crisp kitabedah technical ink crease lines
+          const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 28);
           const edgesMat = new THREE.LineBasicMaterial({
-            color: "#2A2A26",
+            color: "#16171B",
             transparent: true,
-            opacity: 0.26,
+            opacity: 0.44,
           });
           const lines = new THREE.LineSegments(edgesGeo, edgesMat);
-          lines.name = "__aguud_edges__";
+          lines.name = "__kitabedah_edges__";
           mesh.add(lines);
         }
       }
@@ -247,14 +277,14 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
     return {
       root: cloned,
       baseTransforms: bases,
+      baseColors,
       mixer: animMixer,
       clipAction: action,
     };
-  }, [gltf, autoCenter, matteEditorial, clipName]);
+  }, [gltf, autoCenter, kitabedahLook, clipName]);
 
   useEffect(() => {
     if (!prepared) return;
-    // Force R3F + WebGL to paint the newly mounted GLTF meshes before releasing delayRender
     invalidate();
     const raf = requestAnimationFrame(() => {
       gl.render(scene, camera);
@@ -270,14 +300,12 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
     return null;
   }
 
-  const { root, baseTransforms, mixer, clipAction } = prepared;
+  const { root, baseTransforms, baseColors, mixer, clipAction } = prepared;
 
-  // Scrub embedded Blender animation deterministically (never uses THREE.Clock)
   if (mixer && clipAction && clipName !== undefined) {
     mixer.setTime(clipTimeSec);
   }
 
-  // Apply deterministic per-part overrides on every frame
   if (parts) {
     for (const [partName, cfg] of Object.entries(parts)) {
       const target = root.getObjectByName(partName);
@@ -314,7 +342,7 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
         target.scale.copy(base.scl);
       }
 
-      if (cfg.opacity !== undefined) {
+      if (cfg.opacity !== undefined || cfg.highlightColor !== undefined) {
         target.traverse((child) => {
           if ((child as THREE.Mesh).isMesh) {
             const mesh = child as THREE.Mesh;
@@ -323,9 +351,23 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
               : [mesh.material];
             for (const mat of mats) {
               if (!mat) continue;
-              mat.transparent = cfg.opacity! < 0.999;
-              mat.opacity = cfg.opacity!;
-              mat.depthWrite = cfg.opacity! > 0.5;
+              if (cfg.opacity !== undefined) {
+                mat.transparent = cfg.opacity < 0.999;
+                mat.opacity = cfg.opacity;
+                mat.depthWrite = cfg.opacity > 0.5;
+              }
+              if (
+                "color" in mat &&
+                (mat as THREE.MeshStandardMaterial).color
+              ) {
+                const stdMat = mat as THREE.MeshStandardMaterial;
+                if (cfg.highlightColor) {
+                  stdMat.color.set(cfg.highlightColor);
+                } else {
+                  const orig = baseColors.get(mat);
+                  if (orig) stdMat.color.copy(orig);
+                }
+              }
             }
           }
         });
