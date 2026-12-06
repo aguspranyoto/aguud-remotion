@@ -2,106 +2,113 @@ import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThumbnailFrame } from "../../core/ThumbnailFrame";
 import { WordTiming } from "../../core/types";
-import { VideoShell, VideoSceneSpec } from "../../core/VideoShell";
-import { BlenderScene3D } from "../../kits/blender/BlenderScene3D";
-import { ExplainerHeader } from "../../kits/explainer/ExplainerHeader";
-import { InfoCard } from "../../kits/explainer/InfoCard";
-import { EXPLAINER_PALETTE } from "../../kits/explainer/palette";
-import { PaperStage } from "../../kits/explainer/PaperStage";
+import { VideoSceneSpec, VideoShell } from "../../core/VideoShell";
+import { BlenderModel, BlenderScene3D } from "../../kits/blender";
+import {
+  CalloutLabel,
+  ExplainerHeader,
+  EXPLAINER_PALETTE,
+  InfoCard,
+  PaperStage,
+} from "../../kits/explainer";
 
-/**
- * Sample procedural 3D hero block (swap with <BlenderModel src="videos/.../hero.glb" />
- * once you export a .glb from Blender).
- */
-const DemoHeroBox3D: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const pop = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 120 },
-  });
-  const rotY = interpolate(frame, [0, 120], [-0.55, 0.75]);
-  const floatY = Math.sin((frame / fps) * Math.PI * 1.4) * 0.12;
-
-  return (
-    <group
-      position={[0, floatY, 0]}
-      rotation={[0.22, rotY, 0]}
-      scale={interpolate(pop, [0, 1], [0.6, 1])}
-    >
-      {/* Main casing */}
-      <mesh>
-        <boxGeometry args={[2.2, 1.0, 0.9]} />
-        <meshStandardMaterial color="#FDFBF7" roughness={0.45} metalness={0.08} />
-      </mesh>
-      {/* Accent intake vent */}
-      <mesh position={[0, -0.25, 0.46]}>
-        <boxGeometry args={[1.85, 0.18, 0.04]} />
-        <meshStandardMaterial color={EXPLAINER_PALETTE.coolBlue} roughness={0.35} />
-      </mesh>
-      {/* Status LED */}
-      <mesh position={[0.78, 0.25, 0.46]}>
-        <sphereGeometry args={[0.07, 20, 20]} />
-        <meshStandardMaterial
-          color={EXPLAINER_PALETTE.accentRed}
-          emissive={EXPLAINER_PALETTE.accentRed}
-          emissiveIntensity={0.4}
-        />
-      </mesh>
-    </group>
-  );
-};
+const MODEL_SRC = "videos/demo-explainer-3d/models/demo-ac-unit.glb";
 
 const DEMO_WORDS: WordTiming[] = [
-  { word: "Pipeline", start: 0.1, end: 0.55 },
-  { word: "baru", start: 0.56, end: 0.9 },
-  { word: "pakai", start: 0.91, end: 1.3 },
-  { word: "Remotion", start: 1.31, end: 1.9 },
-  { word: "siap", start: 2.0, end: 2.4 },
-  { word: "gabung", start: 2.41, end: 2.85 },
-  { word: "aset", start: 2.86, end: 3.3 },
-  { word: "Blender", start: 3.31, end: 3.9 },
-  { word: "3D", start: 4.1, end: 4.6 },
-  { word: "langsung", start: 4.61, end: 5.15 },
-  { word: "di", start: 5.16, end: 5.45 },
-  { word: "timeline", start: 5.46, end: 6.1 },
-  { word: "selamat!", start: 6.2, end: 6.75 },
-  { word: "template", start: 6.76, end: 7.25 },
-  { word: "sudah", start: 7.26, end: 7.55 },
-  { word: "jalan", start: 7.56, end: 7.95 },
+  { word: "Model", start: 0.1, end: 0.55 },
+  { word: "Blender", start: 0.56, end: 1.05 },
+  { word: "format", start: 1.06, end: 1.5 },
+  { word: ".glb", start: 1.51, end: 2.0 },
+  { word: "bisa", start: 2.1, end: 2.45 },
+  { word: "cutaway", start: 2.46, end: 2.95 },
+  { word: "dan", start: 2.96, end: 3.25 },
+  { word: "animasi", start: 3.26, end: 3.9 },
+  { word: "Semua", start: 4.1, end: 4.55 },
+  { word: "rule", start: 4.56, end: 4.95 },
+  { word: "flow.md", start: 4.96, end: 5.55 },
+  { word: "otomatis", start: 5.56, end: 6.2 },
+  { word: "jalan", start: 6.21, end: 6.7 },
+  { word: "di", start: 6.71, end: 6.95 },
+  { word: "timeline", start: 6.96, end: 7.8 },
 ];
 
 const Scene1: React.FC = () => {
-  const { width, height } = useVideoConfig();
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
   const isLandscape = width > height;
+
+  // Smooth one-way camera orbit + subtle dolly-in
+  const orbitX = interpolate(frame, [0, 120], [-1.3, 1.1]);
+  const dollyZ = interpolate(
+    frame,
+    [0, 120],
+    [isLandscape ? 4.4 : 6.2, isLandscape ? 3.5 : 5.3]
+  );
+
+  // Smooth in-place cutaway on Blender's named `Front_Cover` mesh
+  const cutaway = spring({
+    frame: Math.max(0, frame - 36),
+    fps,
+    config: { damping: 20, stiffness: 110 },
+  });
+  const coverSlideZ = interpolate(cutaway, [0, 1], [0, 0.75]);
+  const coverOpacity = interpolate(cutaway, [0, 1], [1, 0.2]);
+
+  // Continuous deterministic rotation on Blender's named `Fan_Rotor` mesh
+  const fanAngle = (frame / fps) * Math.PI * 3.5;
 
   return (
     <PaperStage>
       <ExplainerHeader
-        headlineLead="Siap gabung"
-        headlineAccent="Blender 3D"
-        eyebrow="PIPELINE BARU · REMOTION"
-        badgeText="ILUSTRASI 3D"
+        headlineLead="Model .glb"
+        headlineAccent="dari Blender"
+        eyebrow="EXPLAINER 3D · CUTAWAY OTOMATIS"
+        badgeText="BLENDER .GLB"
         badgeTone="orange"
       />
 
-      <BlenderScene3D cameraPosition={[0, 0.5, isLandscape ? 4.8 : 8.2]}>
-        <DemoHeroBox3D />
+      <BlenderScene3D
+        cameraPosition={[orbitX, 0.9, dollyZ]}
+        cameraLookAt={[0, -0.05, 0]}
+      >
+        <BlenderModel
+          src={MODEL_SRC}
+          matteEditorial
+          parts={{
+            Front_Cover: {
+              positionOffset: [0, 0, coverSlideZ],
+              opacity: coverOpacity,
+            },
+            Fan_Rotor: {
+              rotationOffset: [fanAngle, 0, 0],
+            },
+          }}
+        />
       </BlenderScene3D>
 
+      <CalloutLabel
+        number={1}
+        text="COPPER COIL"
+        tone="yellow"
+        delayFrames={48}
+        style={{
+          position: "absolute",
+          right: isLandscape ? 110 : 68,
+          top: isLandscape ? 310 : 540,
+        }}
+      />
+
       <InfoCard
-        label="FORMAT SUPPORT"
-        value=".GLB + MP4"
-        subLine="Real-time Three.js atau pre-render Blender"
+        label="WORKFLOW BLENDER"
+        value=".GLB → Remotion"
+        subLine="Animasi kamera & part per-frame via useCurrentFrame()"
         accentColor={EXPLAINER_PALETTE.coolBlue}
         delayFrames={10}
         style={{
           position: "absolute",
           left: isLandscape ? 88 : 64,
-          bottom: isLandscape ? 220 : 380,
-          width: isLandscape ? 460 : 540,
+          bottom: isLandscape ? 190 : 380,
+          width: isLandscape ? 490 : 560,
         }}
       />
     </PaperStage>
@@ -153,7 +160,7 @@ const Scene2: React.FC = () => {
 };
 
 export const DEMO_SCENES: VideoSceneSpec[] = [
-  { id: "01-blender-stage", durationInFrames: 120, render: () => <Scene1 /> },
+  { id: "01-blender-glb-cutaway", durationInFrames: 120, render: () => <Scene1 /> },
   { id: "02-core-rules", durationInFrames: 120, render: () => <Scene2 /> },
 ];
 
@@ -165,10 +172,9 @@ export const DemoExplainer3D: React.FC = () => {
     <VideoShell
       thumbnail={
         <ThumbnailFrame
-          titleLead="Template"
-          titleAccent="Remotion"
-          titleTail="siap pakai"
-          cueBadge="BLENDER READY"
+          titleLead="Blender .glb"
+          titleAccent="di Remotion"
+          cueBadge="EXPLAINER 3D"
           hero={
             <div
               style={{
@@ -190,7 +196,7 @@ export const DemoExplainer3D: React.FC = () => {
                   width: 280,
                   height: 36,
                   borderRadius: 12,
-                  backgroundColor: EXPLAINER_PALETTE.coolBlue,
+                  backgroundColor: EXPLAINER_PALETTE.copper,
                 }}
               />
               <div
@@ -198,7 +204,7 @@ export const DemoExplainer3D: React.FC = () => {
                   width: 190,
                   height: 20,
                   borderRadius: 10,
-                  backgroundColor: EXPLAINER_PALETTE.highlightYellow,
+                  backgroundColor: EXPLAINER_PALETTE.coolBlue,
                 }}
               />
             </div>

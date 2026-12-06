@@ -38,10 +38,8 @@ Every video lives under `src/videos/<slug>-<type>/` with its static media in `pu
 
 ## Blender Integration (`src/kits/blender/`)
 
-Two supported workflows for `explainer-3d` (and 3D accents in any type):
-
-1. **Pre-rendered Blender clips (`<BlenderClip />`):** Render Cycles/Eevee animation from Blender to `.mp4` / `.webm` (with alpha) into `public/videos/<slug>-<type>/blender/`, then composite behind 2D HUD overlays (`ExplainerHeader`, `InfoCard`, `CaptionBar`, `Watermark`).
-2. **Real-time `.glb` models (`<BlenderScene3D />` + `<BlenderModel />`):** Export `.glb` from Blender into `public/videos/<slug>-<type>/models/`, render inside `@remotion/three` `<ThreeCanvas>` with frame-accurate camera & part animations.
+- **Primary `explainer-3d` workflow — Blender `.glb` → `<BlenderScene3D />` + `<BlenderModel />`:** Model and texture the hero + named internal parts (e.g. `Front_Cover`, `Fan_Rotor`, `Copper_Coil`) in Blender, export `.glb` into `public/videos/<slug>-explainer-3d/models/`, then animate camera (`cameraPosition` / `cameraLookAt`), per-part cutaways (`parts`), and optional embedded clips (`clipName` / `clipTimeSec`) frame-by-frame in Remotion.
+- **Optional pre-rendered clips (`<BlenderClip />`):** For heavy Cycles/Eevee simulations or fluid/smoke renders, export `.mp4` / `.webm` into `public/videos/<slug>-<type>/blender/` and composite behind 2D HUD overlays.
 
 ## Investigation research capture (`investigation` / `viral-case` ONLY)
 
