@@ -32,8 +32,10 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
   - **3-Tier CAD Detail (Macro / Meso / Micro):** beveled multi-shell housings with solid wall thickness, gaskets, recessed bezels, fasteners via `inst()`, precision gears/impellers/coils/valves, PCB SMD parts, and `bezier`+`tube` wires.
   - **In-place cutaway:** Split the outer housing into `Shell_Back` (cutaway body) and `Shell_Front` (removable cutaway cap) so `Shell_Front` can slide/fade away cleanly in Remotion.
   - **Named animatable parts:** Name every moving component cleanly (`Shell_Front`, `Shell_Back`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, `Active_Part`) with origins aligned to rotational/sliding axes.
-  - **Semantic `kitabedah` materials (WAJIB cerah mengikuti `kitabedah/images/film/token.webp`):** High-key bright studio palette so 3D renders never look muddy or dark grey:
-    - Bright studio white / light aluminium casing: `(0.95, 0.96, 0.98)` (`#F2F5FA`) — **never** murky grey `(0.82, 0.84, 0.87)`
+  - **Semantic `kitabedah` materials (WAJIB kontras dengan background `#FBFCFA`, mengikuti `kitabedah/images/film/mcb-jeglek.webp` & `token.webp`):**
+    - **Main outer casing / housing (WAJIB pakai abu-abu terang MCB dari `mcb-jeglek.webp`, JANGAN putih mendekati background `#FBFCFA`):**
+      - Casing utama (`Shell_Front` / outer body): `(0.84, 0.85, 0.84)` (`#D6D8D6`) — terlihat solid & kontras tajam terhadap background `#FBFCFA`, **jangan** pakai putih `(0.95, 0.96, 0.98)` / `#F2F5FA` yang menyatu dengan background!
+      - Dinding dalam / rangka belakang (`Shell_Back` / chassis): `(0.78, 0.79, 0.78)` (`#C8C9C6`) — memberi pemisahan kedalaman 3D yang jelas seperti bodi MCB di `mcb-jeglek.webp`.
     - Vibrant emerald PCB green (matching `token.webp`): `(0.22, 0.64, 0.41)` (`#38A369`) — **never** dark forest green `(0.14, 0.45, 0.30)`
     - Warm copper / gold accents: `(0.95, 0.77, 0.32)` / `(0.92, 0.56, 0.32)`
     - Semantic highlights: `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water/signal, `#30A46C` safe/warm, `#FFD93B` active part. Zero brand logos.
@@ -48,7 +50,7 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
 
 ### Step 4 — Frame-Accurate Remotion Rendering (`<BlenderScene3D />` + `<BlenderModel />`)
 - Render `<BlenderScene3D>` inside `<KitabedahStage hud={...}>` so `#FBFCFA` studio white sits behind the transparent 3D canvas and the top soft gradient fade keeps `KitabedahHeader` + `TelemetryBar` razor-sharp.
-- **High-Key Studio Lighting (built into `<BlenderScene3D />`, matching `kitabedah/images/film/token.webp`):** Bright neutral studio rig (`ambientLight 1.75`, `hemisphereLight 1.05`, key `directionalLight 1.35`, front-left fill `directionalLight 0.55`), `NoToneMapping`, `SRGBColorSpace` — guarantees whites stay crisp studio white (`#F2F5FA`) and PCB greens stay bright emerald (`#38A369`) with zero murky grey cast.
+- **High-Key Studio Lighting (built into `<BlenderScene3D />`, matching `kitabedah/images/film/mcb-jeglek.webp` & `token.webp`):** Bright neutral studio rig (`ambientLight 1.75`, `hemisphereLight 1.05`, key `directionalLight 1.35`, front-left fill `directionalLight 0.55`), `NoToneMapping`, `SRGBColorSpace` — keeps MCB light-grey casings (`#D6D8D6` / `#C8C9C6`) cleanly separated from the `#FBFCFA` studio canvas and PCB greens bright emerald (`#38A369`).
 - **Isometric Camera:** Default low-FOV lens (`fov={28}` portrait / `22` landscape) gives the clean parallel isometric feel of `kitabedah.id`.
 - **Technical Ink Outlines (`kitabedahLook={true}`, default):** Normalizes materials to clean semi-matte (`roughness=0.88`, `metalness=0.05`) and adds crisp `#16171B` crease lines (`opacity=0.44`).
 - **Physics-Coupled Animation & Semantic Highlighting:**

@@ -1,0 +1,98 @@
+[
+  {
+    "line": 1,
+    "file": "line_001.wav",
+    "text": "Bodi hape cuma setipis delapan koma lima milimeter, tapi kameranya bisa ngezum jauh sampai lima kali lipat tanpa pecah?",
+    "dur": 6.24,
+    "globalStart": 0.0,
+    "globalEnd": 6.24
+  },
+  {
+    "line": 2,
+    "file": "line_002.wav",
+    "text": "Padahal kamera profesional butuh lensa panjang menjorok keluar buat ngezum sejauh itu.",
+    "dur": 4.48,
+    "globalStart": 6.24,
+    "globalEnd": 10.72
+  },
+  {
+    "line": 3,
+    "file": "line_003.wav",
+    "text": "Kita bongkar.",
+    "dur": 0.96,
+    "globalStart": 10.72,
+    "globalEnd": 11.68
+  },
+  {
+    "line": 4,
+    "file": "line_004.wav",
+    "text": "Rahasianya ada di balik lubang kamera berbentuk kotak di belakang hape kamu.",
+    "dur": 4.0,
+    "globalStart": 11.68,
+    "globalEnd": 15.68
+  },
+  {
+    "line": 5,
+    "file": "line_005.wav",
+    "text": "Teknik ini namanya kamera periskop, persis kayak teropong kapal selam.",
+    "dur": 3.52,
+    "globalStart": 15.68,
+    "globalEnd": 19.2
+  },
+  {
+    "line": 6,
+    "file": "line_006.wav",
+    "text": "Begitu cahaya masuk lewat lubang kotak tadi, sinarnya langsung menabrak cermin prisma miring empat puluh lima derajat.",
+    "dur": 6.24,
+    "globalStart": 19.2,
+    "globalEnd": 25.44
+  },
+  {
+    "line": 7,
+    "file": "line_007.wav",
+    "text": "Prisma ini membelokkan cahaya sembilan puluh derajat agar melaju menyamping mengikuti panjang bodi hape yang tipis.",
+    "dur": 5.76,
+    "globalStart": 25.44,
+    "globalEnd": 31.2
+  },
+  {
+    "line": 8,
+    "file": "line_008.wav",
+    "text": "Di dalam lorong menyamping itulah, susunan lensa bisa berjajar lega layaknya lensa panjang seratus dua puluh milimeter.",
+    "dur": 6.56,
+    "globalStart": 31.2,
+    "globalEnd": 37.76
+  },
+  {
+    "line": 9,
+    "file": "line_009.wav",
+    "text": "Saat kamu atur fokus, kumparan tembaga dan magnet menggeser kelompok lensa di atas rel baja super presisi.",
+    "dur": 6.24,
+    "globalStart": 37.76,
+    "globalEnd": 44.0
+  },
+  {
+    "line": 10,
+    "file": "line_010.wav",
+    "text": "Prismanya juga ikut bergerak mikro buat meredam guncangan tangan supaya hasil foto tetap tajam.",
+    "dur": 4.8,
+    "globalStart": 44.0,
+    "globalEnd": 48.8
+  },
+  {
+    "line": 11,
+    "file": "line_011.wav",
+    "text": "Terakhir, cahaya mendarat di sensor gambar yang dipasang tegak di ujung lorong, lalu diubah jadi foto jernih.",
+    "dur": 5.92,
+    "globalStart": 48.8,
+    "globalEnd": 54.72
+  },
+  {
+    "line": 12,
+    "file": "line_012.wav",
+    "text": "Selamat! Kamu sudah tahu gimana kamera hape yang tipis banget bisa ngezum jauh.",
+    "dur": 4.8,
+    "globalStart": 54.72,
+    "globalEnd": 59.52
+  }
+]

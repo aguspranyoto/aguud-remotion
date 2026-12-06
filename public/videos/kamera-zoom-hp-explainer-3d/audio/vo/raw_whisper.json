@@ -1,0 +1,903 @@
+[
+  {
+    "line": 1,
+    "dur": 6.24,
+    "globalStart": 0.0,
+    "globalEnd": 6.24,
+    "words": [
+      {
+        "word": "Bodi",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "hape",
+        "start": 0.26,
+        "end": 0.6
+      },
+      {
+        "word": "cuma",
+        "start": 0.6,
+        "end": 0.8
+      },
+      {
+        "word": "setipis",
+        "start": 0.8,
+        "end": 1.24
+      },
+      {
+        "word": "8",
+        "start": 1.24,
+        "end": 1.58
+      },
+      {
+        "word": ",5mm,",
+        "start": 1.58,
+        "end": 2.4
+      },
+      {
+        "word": "tapi",
+        "start": 2.84,
+        "end": 3.18
+      },
+      {
+        "word": "kameranya",
+        "start": 3.18,
+        "end": 3.64
+      },
+      {
+        "word": "bisa",
+        "start": 3.64,
+        "end": 3.78
+      },
+      {
+        "word": "nge",
+        "start": 3.78,
+        "end": 3.98
+      },
+      {
+        "word": "zoom",
+        "start": 3.98,
+        "end": 4.12
+      },
+      {
+        "word": "jauh",
+        "start": 4.12,
+        "end": 4.44
+      },
+      {
+        "word": "sampai",
+        "start": 4.44,
+        "end": 4.6
+      },
+      {
+        "word": "5x",
+        "start": 4.6,
+        "end": 5.14
+      },
+      {
+        "word": "lipat",
+        "start": 5.14,
+        "end": 5.46
+      },
+      {
+        "word": "tanpa",
+        "start": 5.46,
+        "end": 5.72
+      },
+      {
+        "word": "pecah.",
+        "start": 5.72,
+        "end": 6.16
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "dur": 4.48,
+    "globalStart": 6.24,
+    "globalEnd": 10.72,
+    "words": [
+      {
+        "word": "Padahal",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "kamera",
+        "start": 0.34,
+        "end": 0.6
+      },
+      {
+        "word": "profesional",
+        "start": 0.6,
+        "end": 1.2
+      },
+      {
+        "word": "butuh",
+        "start": 1.2,
+        "end": 1.5
+      },
+      {
+        "word": "lensa",
+        "start": 1.5,
+        "end": 1.8
+      },
+      {
+        "word": "panjang",
+        "start": 1.8,
+        "end": 2.12
+      },
+      {
+        "word": "menjorok",
+        "start": 2.12,
+        "end": 2.66
+      },
+      {
+        "word": "keluar",
+        "start": 2.66,
+        "end": 2.9
+      },
+      {
+        "word": "buat",
+        "start": 2.9,
+        "end": 3.22
+      },
+      {
+        "word": "nge",
+        "start": 3.22,
+        "end": 3.46
+      },
+      {
+        "word": "zoom",
+        "start": 3.46,
+        "end": 3.58
+      },
+      {
+        "word": "sejauh",
+        "start": 3.58,
+        "end": 3.98
+      },
+      {
+        "word": "itu.",
+        "start": 3.98,
+        "end": 4.18
+      }
+    ]
+  },
+  {
+    "line": 3,
+    "dur": 0.96,
+    "globalStart": 10.72,
+    "globalEnd": 11.68,
+    "words": [
+      {
+        "word": "Kita",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "bongkar",
+        "start": 0.22,
+        "end": 0.7
+      }
+    ]
+  },
+  {
+    "line": 4,
+    "dur": 4.0,
+    "globalStart": 11.68,
+    "globalEnd": 15.68,
+    "words": [
+      {
+        "word": "rahasianya",
+        "start": 0.0,
+        "end": 0.6
+      },
+      {
+        "word": "ada",
+        "start": 0.6,
+        "end": 0.76
+      },
+      {
+        "word": "di",
+        "start": 0.76,
+        "end": 0.92
+      },
+      {
+        "word": "balik",
+        "start": 0.92,
+        "end": 1.16
+      },
+      {
+        "word": "lubang",
+        "start": 1.16,
+        "end": 1.52
+      },
+      {
+        "word": "kamera",
+        "start": 1.52,
+        "end": 1.92
+      },
+      {
+        "word": "berbentuk",
+        "start": 1.92,
+        "end": 2.48
+      },
+      {
+        "word": "kotak",
+        "start": 2.48,
+        "end": 2.82
+      },
+      {
+        "word": "di",
+        "start": 2.82,
+        "end": 2.94
+      },
+      {
+        "word": "belakang",
+        "start": 2.94,
+        "end": 3.28
+      },
+      {
+        "word": "hape",
+        "start": 3.28,
+        "end": 3.52
+      },
+      {
+        "word": "kamu.",
+        "start": 3.52,
+        "end": 3.78
+      }
+    ]
+  },
+  {
+    "line": 5,
+    "dur": 3.52,
+    "globalStart": 15.68,
+    "globalEnd": 19.2,
+    "words": [
+      {
+        "word": "Teknik",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "ini",
+        "start": 0.24,
+        "end": 0.44
+      },
+      {
+        "word": "namanya",
+        "start": 0.44,
+        "end": 0.78
+      },
+      {
+        "word": "kamera",
+        "start": 0.78,
+        "end": 1.08
+      },
+      {
+        "word": "priscop,",
+        "start": 1.08,
+        "end": 1.66
+      },
+      {
+        "word": "persis",
+        "start": 1.74,
+        "end": 2.12
+      },
+      {
+        "word": "kayak",
+        "start": 2.12,
+        "end": 2.28
+      },
+      {
+        "word": "teropong",
+        "start": 2.28,
+        "end": 2.7
+      },
+      {
+        "word": "kapal",
+        "start": 2.7,
+        "end": 2.98
+      },
+      {
+        "word": "selam.",
+        "start": 2.98,
+        "end": 3.3
+      }
+    ]
+  },
+  {
+    "line": 6,
+    "dur": 6.24,
+    "globalStart": 19.2,
+    "globalEnd": 25.44,
+    "words": [
+      {
+        "word": "Begitu",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "cahaya",
+        "start": 0.44,
+        "end": 0.78
+      },
+      {
+        "word": "masuk",
+        "start": 0.78,
+        "end": 1.02
+      },
+      {
+        "word": "lewat",
+        "start": 1.02,
+        "end": 1.36
+      },
+      {
+        "word": "lubang",
+        "start": 1.36,
+        "end": 1.7
+      },
+      {
+        "word": "kotak",
+        "start": 1.7,
+        "end": 2.02
+      },
+      {
+        "word": "tadi,",
+        "start": 2.02,
+        "end": 2.28
+      },
+      {
+        "word": "sinarnya",
+        "start": 2.46,
+        "end": 3.02
+      },
+      {
+        "word": "langsung",
+        "start": 3.02,
+        "end": 3.46
+      },
+      {
+        "word": "menabrak",
+        "start": 3.46,
+        "end": 3.9
+      },
+      {
+        "word": "cermin",
+        "start": 3.9,
+        "end": 4.26
+      },
+      {
+        "word": "prisma",
+        "start": 4.26,
+        "end": 4.58
+      },
+      {
+        "word": "miring",
+        "start": 4.58,
+        "end": 4.94
+      },
+      {
+        "word": "45",
+        "start": 4.94,
+        "end": 5.36
+      },
+      {
+        "word": "derajat.",
+        "start": 5.36,
+        "end": 6.08
+      }
+    ]
+  },
+  {
+    "line": 7,
+    "dur": 5.76,
+    "globalStart": 25.44,
+    "globalEnd": 31.2,
+    "words": [
+      {
+        "word": "Prisma",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "ini",
+        "start": 0.26,
+        "end": 0.46
+      },
+      {
+        "word": "membelokkan",
+        "start": 0.46,
+        "end": 0.98
+      },
+      {
+        "word": "cahaya",
+        "start": 0.98,
+        "end": 1.32
+      },
+      {
+        "word": "90",
+        "start": 1.32,
+        "end": 1.86
+      },
+      {
+        "word": "derajat",
+        "start": 1.86,
+        "end": 2.38
+      },
+      {
+        "word": "agar",
+        "start": 2.38,
+        "end": 2.64
+      },
+      {
+        "word": "melaju",
+        "start": 2.64,
+        "end": 3.0
+      },
+      {
+        "word": "menyamping",
+        "start": 3.0,
+        "end": 3.5
+      },
+      {
+        "word": "mengikuti",
+        "start": 3.5,
+        "end": 3.96
+      },
+      {
+        "word": "panjang",
+        "start": 3.96,
+        "end": 4.38
+      },
+      {
+        "word": "bodi",
+        "start": 4.38,
+        "end": 4.74
+      },
+      {
+        "word": "hape",
+        "start": 4.74,
+        "end": 4.98
+      },
+      {
+        "word": "yang",
+        "start": 4.98,
+        "end": 5.1
+      },
+      {
+        "word": "tipis.",
+        "start": 5.1,
+        "end": 5.62
+      }
+    ]
+  },
+  {
+    "line": 8,
+    "dur": 6.56,
+    "globalStart": 31.2,
+    "globalEnd": 37.76,
+    "words": [
+      {
+        "word": "di",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "dalam",
+        "start": 0.22,
+        "end": 0.46
+      },
+      {
+        "word": "lorong",
+        "start": 0.46,
+        "end": 0.82
+      },
+      {
+        "word": "menyamping",
+        "start": 0.82,
+        "end": 1.22
+      },
+      {
+        "word": "itulah.",
+        "start": 1.22,
+        "end": 1.86
+      },
+      {
+        "word": "Susunan",
+        "start": 1.9,
+        "end": 2.34
+      },
+      {
+        "word": "lensa",
+        "start": 2.34,
+        "end": 2.7
+      },
+      {
+        "word": "bisa",
+        "start": 2.7,
+        "end": 2.88
+      },
+      {
+        "word": "berjajar",
+        "start": 2.88,
+        "end": 3.46
+      },
+      {
+        "word": "lega",
+        "start": 3.46,
+        "end": 3.8
+      },
+      {
+        "word": "layaknya",
+        "start": 3.8,
+        "end": 4.18
+      },
+      {
+        "word": "lensa",
+        "start": 4.18,
+        "end": 4.56
+      },
+      {
+        "word": "panjang",
+        "start": 4.56,
+        "end": 4.88
+      },
+      {
+        "word": "120",
+        "start": 4.88,
+        "end": 5.42
+      },
+      {
+        "word": "mm.",
+        "start": 5.42,
+        "end": 6.08
+      }
+    ]
+  },
+  {
+    "line": 9,
+    "dur": 6.24,
+    "globalStart": 37.76,
+    "globalEnd": 44.0,
+    "words": [
+      {
+        "word": "Saat",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "kamu",
+        "start": 0.44,
+        "end": 0.68
+      },
+      {
+        "word": "atur",
+        "start": 0.68,
+        "end": 1.02
+      },
+      {
+        "word": "fokus,",
+        "start": 1.02,
+        "end": 1.5
+      },
+      {
+        "word": "kumparan",
+        "start": 1.68,
+        "end": 2.08
+      },
+      {
+        "word": "tembaga",
+        "start": 2.08,
+        "end": 2.5
+      },
+      {
+        "word": "dan",
+        "start": 2.5,
+        "end": 2.68
+      },
+      {
+        "word": "magnet",
+        "start": 2.68,
+        "end": 2.98
+      },
+      {
+        "word": "menggeser",
+        "start": 2.98,
+        "end": 3.6
+      },
+      {
+        "word": "kelompok",
+        "start": 3.6,
+        "end": 4.0
+      },
+      {
+        "word": "lensa",
+        "start": 4.0,
+        "end": 4.36
+      },
+      {
+        "word": "di",
+        "start": 4.36,
+        "end": 4.48
+      },
+      {
+        "word": "atas",
+        "start": 4.48,
+        "end": 4.76
+      },
+      {
+        "word": "real",
+        "start": 4.76,
+        "end": 4.92
+      },
+      {
+        "word": "budget",
+        "start": 4.92,
+        "end": 5.14
+      },
+      {
+        "word": "super",
+        "start": 5.14,
+        "end": 5.46
+      },
+      {
+        "word": "precisi.",
+        "start": 5.46,
+        "end": 6.06
+      }
+    ]
+  },
+  {
+    "line": 10,
+    "dur": 4.8,
+    "globalStart": 44.0,
+    "globalEnd": 48.8,
+    "words": [
+      {
+        "word": "Prismanya",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": "juga",
+        "start": 0.4,
+        "end": 0.56
+      },
+      {
+        "word": "ikut",
+        "start": 0.56,
+        "end": 0.84
+      },
+      {
+        "word": "bergerak",
+        "start": 0.84,
+        "end": 1.24
+      },
+      {
+        "word": "mikro",
+        "start": 1.24,
+        "end": 1.6
+      },
+      {
+        "word": "buat",
+        "start": 1.6,
+        "end": 1.8
+      },
+      {
+        "word": "merdam",
+        "start": 1.8,
+        "end": 2.18
+      },
+      {
+        "word": "guncangan",
+        "start": 2.18,
+        "end": 2.64
+      },
+      {
+        "word": "tangan",
+        "start": 2.64,
+        "end": 2.98
+      },
+      {
+        "word": "supaya",
+        "start": 2.98,
+        "end": 3.26
+      },
+      {
+        "word": "hasil",
+        "start": 3.26,
+        "end": 3.56
+      },
+      {
+        "word": "foto",
+        "start": 3.56,
+        "end": 3.78
+      },
+      {
+        "word": "tetap",
+        "start": 3.78,
+        "end": 4.08
+      },
+      {
+        "word": "tajam.",
+        "start": 4.08,
+        "end": 4.56
+      }
+    ]
+  },
+  {
+    "line": 11,
+    "dur": 5.92,
+    "globalStart": 48.8,
+    "globalEnd": 54.72,
+    "words": [
+      {
+        "word": "Terakhir,",
+        "start": 0.0,
+        "end": 0.58
+      },
+      {
+        "word": "cahaya",
+        "start": 0.8,
+        "end": 1.2
+      },
+      {
+        "word": "mendarat",
+        "start": 1.2,
+        "end": 1.66
+      },
+      {
+        "word": "di",
+        "start": 1.66,
+        "end": 1.76
+      },
+      {
+        "word": "sensor",
+        "start": 1.76,
+        "end": 2.04
+      },
+      {
+        "word": "gambar",
+        "start": 2.04,
+        "end": 2.52
+      },
+      {
+        "word": "yang",
+        "start": 2.52,
+        "end": 2.62
+      },
+      {
+        "word": "dipasang",
+        "start": 2.62,
+        "end": 3.02
+      },
+      {
+        "word": "tegak",
+        "start": 3.02,
+        "end": 3.34
+      },
+      {
+        "word": "di",
+        "start": 3.34,
+        "end": 3.44
+      },
+      {
+        "word": "ujung",
+        "start": 3.44,
+        "end": 3.66
+      },
+      {
+        "word": "lorong,",
+        "start": 3.66,
+        "end": 4.08
+      },
+      {
+        "word": "lalu",
+        "start": 4.28,
+        "end": 4.52
+      },
+      {
+        "word": "diubah",
+        "start": 4.52,
+        "end": 4.88
+      },
+      {
+        "word": "jadi",
+        "start": 4.88,
+        "end": 5.04
+      },
+      {
+        "word": "foto",
+        "start": 5.04,
+        "end": 5.28
+      },
+      {
+        "word": "jernih.",
+        "start": 5.28,
+        "end": 5.74
+      }
+    ]
+  },
+  {
+    "line": 12,
+    "dur": 4.8,
+    "globalStart": 54.72,
+    "globalEnd": 59.52,
+    "words": [
+      {
+        "word": "Selamat!",
+        "start": 0.0,
+        "end": 0.56
+      },
+      {
+        "word": "Kamu",
+        "start": 1.18,
+        "end": 1.46
+      },
+      {
+        "word": "sudah",
+        "start": 1.46,
+        "end": 1.6
+      },
+      {
+        "word": "tahu",
+        "start": 1.6,
+        "end": 1.9
+      },
+      {
+        "word": "gimana",
+        "start": 1.9,
+        "end": 2.3
+      },
+      {
+        "word": "kamera",
+        "start": 2.3,
+        "end": 2.56
+      },
+      {
+        "word": "hape",
+        "start": 2.56,
+        "end": 2.96
+      },
+      {
+        "word": "yang",
+        "start": 2.96,
+        "end": 3.06
+      },
+      {
+        "word": "tipis",
+        "start": 3.06,
+        "end": 3.42
+      },
+      {
+        "word": "banget",
+        "start": 3.42,
+        "end": 3.68
+      },
+      {
+        "word": "bisa",
+        "start": 3.68,
+        "end": 3.94
+      },
+      {
+        "word": "nge",
+        "start": 3.94,
+        "end": 4.12
+      },
+      {
+        "word": "zoom",
+        "start": 4.12,
+        "end": 4.24
+      },
+      {
+        "word": "jauh?",
+        "start": 4.24,
+        "end": 4.7
+      }
+    ]
+  }
+]

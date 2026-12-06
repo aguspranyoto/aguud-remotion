@@ -19,11 +19,12 @@ It replicates the **`kitabedah.id`** visual grammar 100% (verified against the 6
 
 ## 2. Exact Palette (`src/kits/explainer/palette.ts`)
 
-Colors are **strictly semantic, never decorative**. Base objects stay neutral (studio white, brushed aluminium, muted steel/brass) so the active mechanism pops immediately.
+Colors are **strictly semantic, never decorative**. Base objects use neutral MCB light-grey casing tones from `kitabedah/images/film/mcb-jeglek.webp` (`#D6D8D6` main outer casing, `#C8C9C6` inner/shaded walls — **never** near-white `#F2F5FA` that blends into the `#FBFCFA` canvas) so the hero silhouette and active mechanism pop immediately.
 
 | Role | Hex | Meaning / Usage |
 | --- | --- | --- |
 | **Studio Canvas** | `#FBFCFA` | Pure bright off-white studio backdrop. **NO cream/beige tint, NO paper grain, NO vignette.** |
+| **Main Object Casing** | `#D6D8D6` / `#C8C9C6` | Neutral MCB light-grey outer casing (`#D6D8D6`) & shaded/inner walls (`#C8C9C6`) matching `kitabedah/images/film/mcb-jeglek.webp`. **NEVER use near-white `#F2F5FA` that blends into `#FBFCFA`.** |
 | **Floating Card** | `#FFFFFF` | Clean micro-cards (`MicroDataCard`) with subtle `#E8E8E3` border & soft shadow |
 | **Dark Card / Tag** | `#1F2024` / `#2B2B30` | `CompactChecklistCard` & dark `PartTag` pills |
 | **Primary Ink** | `#16171B` | Headline, normal telemetry counter, crisp technical outlines |
@@ -80,6 +81,6 @@ To match `kitabedah.id`'s solid, proportioned, non-AI-slop look, **never draw co
      - `Base_Cutaway` / `Shell_Back` (interior housing & cross-section with solid wall thickness)
      - `Shell_Front` (removable front casing for smooth in-place cutaway reveal)
      - Individual animatable internal parts (`Impeller`, `Magnet`, `Gear`, `Bimetal`, `Roller`, `Valve`, etc.) driven by `useCurrentFrame()` and coupled 1:1 to `<TelemetryBar />` numbers.
-   - Apply `kitabedah` semantic colors only (neutral base + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active part).
+   - Apply `kitabedah` semantic colors only (MCB light-grey base `#D6D8D6` / `#C8C9C6` contrasting cleanly against `#FBFCFA` + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active part).
 3. **Step 3 — 4× Zoom Joint QA:**
    - Inspect every joint, shaft, wall edge, and overlap at **4× zoom** before rendering — zero floating parts, zero broken seams, zero logo marks.

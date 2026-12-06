@@ -1,0 +1,276 @@
+# periscope-camera.forma — Photo-Measured Thin Smartphone with Internal Periscope Telephoto Cutaway
+# Proportions measured from real-teardown-modules.jpg, real-camera-island.jpg & real-periscope-diagram.png:
+#   Smartphone H : W : T = 2.08 : 1.00 : 0.135  (1.62 x 0.78 x 0.108 model units, ~8.5 mm slim!)
+# Rear camera face points toward -Y (faces +Z toward Remotion camera after Y-up export).
+# Folded Periscope Optical Path:
+#   Light enters from -Y into the square periscope window at (-0.17, -0.06, +0.44),
+#   hits 45-deg Prism_90, bends 90 deg DOWN along -Z (phone length) through:
+#   Lens_Fixed (z=+0.26) -> VCM Lens_Moving (z=+0.08) on dual Guide_Rods -> CMOS_Sensor (z=-0.16).
+
+W = 0.78
+H = 1.62
+T = 0.108
+
+# --- Reusable Micro-Part Prototypes (excluded from export) ---
+_screw = cyl(0.011, 0.008, segs=12)
+  | cut(box(0.019, 0.003, 0.005) | move(0, 0, 0.003))
+  | rot(90, 0, 0)
+  | mat("steel_screw", color=(0.70, 0.74, 0.78), metallic=0.0, roughness=1.0)
+
+_pin_l = box(0.018, 0.008, 0.008)
+  | mat("gold_pin_l", color=(0.95, 0.77, 0.32), metallic=0.0, roughness=1.0)
+
+_pin_r = box(0.018, 0.008, 0.008)
+  | mat("gold_pin_r", color=(0.95, 0.77, 0.32), metallic=0.0, roughness=1.0)
+
+_smd = box(0.022, 0.010, 0.014)
+  | mat("smd_ceramic", color=(0.86, 0.58, 0.34), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 1 — MACRO: Sleek Thin Aluminum Smartphone Chassis (Shell_Back) &
+#                 Removable Rear Glass + Triple Camera Island (Shell_Front)
+# ============================================================================
+_outer_body = box(W, T, H) | bevel(vertical, 0.072, segs=3)
+_inner_cav = box(W - 0.068, T, H - 0.072)
+  | bevel(vertical, 0.045, segs=2)
+  | move(0, -0.026, 0)
+_usbc_slot = box(0.095, 0.034, 0.07) | move(0, 0, -H / 2)
+
+# Tactile side buttons on +X edge
+_vol_btn = box(0.022, 0.026, 0.145) | move(W / 2 + 0.006, 0.0, 0.34)
+_pwr_btn = box(0.022, 0.026, 0.088) | move(W / 2 + 0.006, 0.0, 0.15)
+
+Shell_Back = _outer_body
+  | cut(_inner_cav)
+  | cut(_usbc_slot)
+  | add(_vol_btn)
+  | add(_pwr_btn)
+  | mat("alu_chassis", color=(0.94, 0.95, 0.98), metallic=0.0, roughness=1.0)
+
+# Antenna break bands on outer side rails
+_ant_band = box(0.014, T - 0.024, 0.022)
+  | mat("ant_break", color=(0.22, 0.24, 0.28), metallic=0.0, roughness=1.0)
+Antenna_Breaks = inst(_ant_band, at=[
+  (-W / 2 + 0.018, 0.0,  0.60),
+  ( W / 2 - 0.018, 0.0,  0.60),
+  (-W / 2 + 0.018, 0.0, -0.60),
+  ( W / 2 - 0.018, 0.0, -0.60),
+])
+
+# Dark inner display mid-frame backing behind PCB/Battery
+Mid_Frame = box(W - 0.072, 0.012, H - 0.076)
+  | bevel(vertical, 0.042, segs=2)
+  | move(0, 0.032, 0)
+  | mat("mid_frame", color=(0.20, 0.22, 0.26), metallic=0.0, roughness=1.0)
+
+# Removable Rear Back Glass Cover (Shell_Front — faces -Y / toward Remotion camera)
+_back_glass = box(W - 0.018, 0.016, H - 0.018)
+  | bevel(vertical, 0.066, segs=3)
+  | move(0, -T / 2 - 0.004, 0)
+# Cutout for the 3 rear camera lenses in the upper-left corner
+_cam_cut_1 = cyl(0.082, 0.05, segs=24, axis=y) | move(-0.17, -T / 2 - 0.004, 0.63)
+_cam_cut_2 = cyl(0.082, 0.05, segs=24, axis=y) | move( 0.04, -T / 2 - 0.004, 0.63)
+_cam_cut_3 = box(0.155, 0.05, 0.140)           | move(-0.17, -T / 2 - 0.004, 0.43)
+
+Shell_Front = _back_glass
+  | cut(_cam_cut_1)
+  | cut(_cam_cut_2)
+  | cut(_cam_cut_3)
+  | mat("rear_glass", color=(0.95, 0.96, 0.98), metallic=0.0, roughness=1.0)
+
+# Camera Island Raised Plate (stays with Shell_Front or highlights cleanly)
+_island_plate = box(0.42, 0.018, 0.42)
+  | bevel(vertical, 0.045, segs=2)
+  | move(-0.07, -T / 2 - 0.014, 0.54)
+Camera_Island = _island_plate
+  | cut(_cam_cut_1)
+  | cut(_cam_cut_2)
+  | cut(_cam_cut_3)
+  | mat("camera_island", color=(0.24, 0.26, 0.31), metallic=0.0, roughness=1.0)
+
+# Two Standard Circular Camera Lenses (Ultra-Wide & Main Wide) for instant phone silhouette
+_ring_uw = pipe(0.088, 0.066, 0.028, segs=28) | rot(90, 0, 0) | move(-0.17, -T / 2 - 0.022, 0.63)
+_ring_w  = pipe(0.088, 0.066, 0.028, segs=28) | rot(90, 0, 0) | move( 0.04, -T / 2 - 0.022, 0.63)
+Std_Camera_Rings = _ring_uw
+  | add(_ring_w)
+  | mat("cam_steel_ring", color=(0.74, 0.78, 0.84), metallic=0.0, roughness=1.0)
+
+_glass_uw = cyl(0.064, 0.012, segs=24, axis=y) | move(-0.17, -T / 2 - 0.022, 0.63)
+_glass_w  = cyl(0.064, 0.012, segs=24, axis=y) | move( 0.04, -T / 2 - 0.022, 0.63)
+Std_Camera_Glass = _glass_uw
+  | add(_glass_w)
+  | mat("std_lens_glass", color=(0.28, 0.44, 0.68), metallic=0.0, roughness=1.0)
+
+# LED Flash Dot next to Periscope Lens
+Camera_Flash = cyl(0.032, 0.018, segs=20, axis=y)
+  | move(0.04, -T / 2 - 0.020, 0.43)
+  | mat("led_flash", color=(0.98, 0.94, 0.78), metallic=0.0, roughness=1.0)
+
+# Iconic Square/Rectangular Periscope Camera Bezel Ring (matches real-teardown-modules.jpg!)
+_peri_outer = cyl(0.094, 0.030, segs=28, axis=y) | move(-0.17, -T / 2 - 0.022, 0.43)
+_peri_sq_cut = box(0.115, 0.08, 0.095)           | move(-0.17, -T / 2 - 0.022, 0.43)
+Camera_Ring = _peri_outer
+  | cut(_peri_sq_cut)
+  | mat("periscope_bezel", color=(0.74, 0.78, 0.84), metallic=0.0, roughness=1.0)
+
+Aperture_Glass = box(0.112, 0.010, 0.092)
+  | move(-0.17, -T / 2 - 0.024, 0.43)
+  | mat("aperture_glass", color=(0.66, 0.84, 0.99), metallic=0.0, roughness=1.0, alpha=0.68)
+
+# ============================================================================
+# TIER 2 — MESO: Emerald L-Shaped Logic Board (PCB), Li-ion Battery Pack,
+#                Sub-Board, and Folded Periscope Telephoto Optical Tunnel
+# ============================================================================
+# Emerald Main Logic Board (right side + top around periscope bay)
+_pcb_right = box(0.32, 0.016, 0.86) | move(0.17, 0.014, 0.28)
+_pcb_top   = box(0.64, 0.016, 0.16) | move(0.0,  0.014, 0.64)
+PCB_Board = _pcb_right
+  | add(_pcb_top)
+  | mat("pcb_emerald", color=(0.22, 0.64, 0.41), metallic=0.0, roughness=1.0)
+
+# Large Li-ion Battery Pack (lower half of phone — unmistakable smartphone interior!)
+Battery_Pack = box(0.62, 0.038, 0.50)
+  | bevel(vertical, 0.015, segs=1)
+  | move(0.0, 0.002, -0.45)
+  | mat("battery_dark", color=(0.23, 0.25, 0.30), metallic=0.0, roughness=1.0)
+
+# Bottom USB-C Sub-Board
+Sub_Board = box(0.58, 0.018, 0.10)
+  | move(0.0, 0.012, -0.73)
+  | mat("pcb_sub", color=(0.22, 0.64, 0.41), metallic=0.0, roughness=1.0)
+
+# --- FOLDED PERISCOPE OPTICAL MODULE (embedded vertically on upper-left of phone!) ---
+# Dark anti-reflection periscope housing tray (x = -0.17, z = -0.16 .. +0.52)
+Tunnel_Tray = box(0.28, 0.016, 0.72)
+  | move(-0.17, 0.018, 0.16)
+  | mat("tunnel_dark", color=(0.18, 0.20, 0.24), metallic=0.0, roughness=1.0)
+
+# OIS Micro-Gimbal Cradle snugly backing the 45-deg Prism
+# Cross-section in YZ (extruded along X): light enters from -Y, bounces 90 deg toward -Z!
+# Prism triangle in (y, z): (-0.042, 0.49), (-0.042, 0.365), (+0.018, 0.365)
+# Wait: light enters from -Y (going +Y), hits 45-deg hypotenuse sloping from (-0.042, +0.49) to (+0.018, +0.365)?
+# Let's check normal: vector along hypotenuse = (+0.060, -0.125) -> normal points (-Y, -Z)!
+# Incoming ray going +Y (0, +1, 0) hitting mirror with normal (-0.707, 0, -0.707) reflects straight to -Z (0, 0, -1)!! YES!
+_prism_len = 0.145
+Prism_90 = extrude2d([(-0.042, 0.485), (-0.042, 0.385), (0.018, 0.385)], -0.072, 0.072)
+  | rot(0, 90, 0)
+  | rot(0, 0, 90)
+  | move(-0.17, 0.0, 0.0)
+  | mat("optical_prism", color=(0.64, 0.84, 0.99), metallic=0.0, roughness=1.0, alpha=0.88)
+
+# Let's verify Prism_90 orientation & OIS_Cradle cleanly using simple explicit coordinates:
+# Actually extrude2d(pts, z0, z1) extrudes in Z! Rotating rot(0, 90, 0) maps (x,y,z) -> (z, y, -x).
+# Even cleaner & 100% bug-free: build prism in XY plane then rot(0, 90, 0) or use rot(0, -90, 0)!
+# Let's delete the tentative Prism_90 above and define Prism_90 + OIS_Cradle with exact verified axes:
+del("Prism_90")
+
+# In XY before rot(0, 90, 0): (x_old, y_old, z_old) -> (z_old, y_old, -x_old)
+# We want:
+#   y in [-0.040, +0.016] (thickness 0.056 inside T=0.108 phone!)
+#   z_new = -x_old in [0.380, 0.480] => x_old in [-0.480, -0.380]
+#   x_new = z_old in [-0.072, +0.072] (width 0.144)
+# For ray going +Y to bounce to -Z (z_new decreasing = x_old increasing):
+#   Entry face at y = -0.040 (x_old from -0.480 to -0.380)
+#   Exit face at z_new = +0.380 (x_old = -0.380, y from -0.040 to +0.016)
+#   45-deg hypotenuse from (x_old=-0.480, y=-0.040) to (x_old=-0.380, y=+0.016) -> solid triangle!
+Prism_90 = extrude2d([(-0.480, -0.040), (-0.380, -0.040), (-0.380, 0.016)], -0.072, 0.072)
+  | rot(0, 90, 0)
+  | move(-0.17, 0.0, 0.0)
+  | mat("optical_prism", color=(0.64, 0.84, 0.99), metallic=0.0, roughness=1.0, alpha=0.88)
+
+# Flush OIS Gimbal Cradle tucked right behind the hypotenuse of Prism_90
+OIS_Cradle = extrude2d([(-0.495, -0.040), (-0.495, 0.022), (-0.375, 0.022), (-0.375, 0.016), (-0.480, -0.040)], -0.082, 0.082)
+  | rot(0, 90, 0)
+  | move(-0.17, 0.0, 0.0)
+  | mat("ois_gimbal", color=(0.28, 0.31, 0.37), metallic=0.0, roughness=1.0)
+
+# Fixed Front Collimating Lens (at z = +0.28, axis along Z!)
+Lens_Fixed_Barrel = box(0.18, 0.056, 0.044)
+  | cut(cyl(0.052, 0.08, segs=24, axis=z))
+  | move(-0.17, -0.012, 0.28)
+  | mat("barrel_dark", color=(0.22, 0.25, 0.30), metallic=0.0, roughness=1.0)
+
+Lens_Fixed_Glass = cyl(0.050, 0.024, segs=24, axis=z)
+  | move(-0.17, -0.012, 0.28)
+  | mat("lens_glass", color=(0.56, 0.78, 0.98), metallic=0.0, roughness=1.0, alpha=0.88)
+
+# Dual Brushed-Steel Guide Rods running vertically along Z (z = -0.10 .. +0.30)
+_rail_l = cyl(0.008, 0.42, segs=14, axis=z) | move(-0.268, -0.010, 0.09)
+_rail_r = cyl(0.008, 0.42, segs=14, axis=z) | move(-0.072, -0.010, 0.09)
+Guide_Rods = _rail_l
+  | add(_rail_r)
+  | mat("steel_rail", color=(0.78, 0.82, 0.87), metallic=0.0, roughness=1.0)
+
+# Sliding VCM Zoom/Focus Lens Carriage (animates along Z in Forma = Y in Remotion!)
+Lens_Moving_Carriage = box(0.18, 0.058, 0.14)
+  | cut(cyl(0.052, 0.18, segs=24, axis=z))
+  | move(-0.17, -0.012, 0.09)
+  | mat("carriage_dark", color=(0.25, 0.28, 0.34), metallic=0.0, roughness=1.0)
+
+_lm_a = cyl(0.048, 0.022, segs=24, axis=z) | move(-0.17, -0.012, 0.125)
+_lm_b = cyl(0.045, 0.022, segs=24, axis=z) | move(-0.17, -0.012, 0.055)
+Lens_Moving_Glass = _lm_a
+  | add(_lm_b)
+  | mat("lens_glass_mov", color=(0.52, 0.76, 0.98), metallic=0.0, roughness=1.0, alpha=0.88)
+
+# Copper Voice Coil Motor (VCM) Windings on left & right flanks of moving carriage
+_coil_l = box(0.022, 0.054, 0.105) | move(-0.264, -0.012, 0.09)
+_coil_r = box(0.022, 0.054, 0.105) | move(-0.076, -0.012, 0.09)
+VCM_Coils = _coil_l
+  | add(_coil_r)
+  | mat("copper_coil", color=(0.92, 0.56, 0.32), metallic=0.0, roughness=1.0)
+
+# Cobalt-Blue Neodymium Magnet Stators flanking the VCM rails
+_mag_l = box(0.024, 0.050, 0.28) | move(-0.296, -0.010, 0.09)
+_mag_r = box(0.024, 0.050, 0.28) | move(-0.044, -0.010, 0.09)
+VCM_Magnets = _mag_l
+  | add(_mag_r)
+  | mat("neodymium_blue", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=1.0)
+
+# Horizontal-facing CMOS Image Sensor mounted perpendicular to phone back at bottom of tunnel (z = -0.15)
+CMOS_Sensor_Base = box(0.20, 0.064, 0.032)
+  | move(-0.17, -0.010, -0.155)
+  | mat("cmos_ceramic", color=(0.18, 0.20, 0.24), metallic=0.0, roughness=1.0)
+
+CMOS_Sensor_Die = box(0.13, 0.048, 0.014)
+  | move(-0.17, -0.010, -0.135)
+  | mat("cmos_die", color=(0.19, 0.64, 0.42), metallic=0.0, roughness=1.0)
+
+CMOS_Gold_Frame = box(0.155, 0.054, 0.010)
+  | cut(box(0.125, 0.044, 0.03))
+  | move(-0.17, -0.010, -0.137)
+  | mat("gold_frame", color=(0.95, 0.77, 0.32), metallic=0.0, roughness=1.0)
+
+# Curved Copper Flex Ribbon Cable connecting CMOS Sensor to ISP Chip on right-side PCB
+Sensor_Flex = tube(bezier([
+  (-0.07, -0.005, -0.15),
+  ( 0.02, -0.012, -0.15),
+  ( 0.08,  0.000, -0.08),
+  ( 0.14,  0.004,  0.02),
+], segs=16), r=0.011)
+  | mat("copper_flex", color=(0.90, 0.62, 0.28), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 3 — MICRO: ISP Processor IC, Gull-Wing Pins, SMD Caps & Corner Screws
+# ============================================================================
+ISP_Chip = box(0.13, 0.020, 0.14)
+  | move(0.18, 0.000, 0.08)
+  | mat("ic_silicon", color=(0.16, 0.17, 0.19), metallic=0.0, roughness=1.0)
+
+ISP_Pins_L = inst(_pin_l, at=[(0.112, 0.000, 0.03 + i * 0.025) for i in range(5)])
+ISP_Pins_R = inst(_pin_r, at=[(0.248, 0.000, 0.03 + i * 0.025) for i in range(5)])
+
+SMD_Caps = inst(_smd, at=[
+  (0.16, 0.002,  0.22),
+  (0.22, 0.002,  0.22),
+  (0.16, 0.002, -0.04),
+  (0.22, 0.002, -0.04),
+  (0.26, 0.002,  0.34),
+])
+
+Chassis_Screws = inst(_screw, at=[
+  (-0.30, 0.004,  0.71),
+  ( 0.30, 0.004,  0.71),
+  (-0.30, 0.004, -0.71),
+  ( 0.30, 0.004, -0.71),
+])

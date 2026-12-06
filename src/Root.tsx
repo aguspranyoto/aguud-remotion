@@ -16,10 +16,34 @@ import {
   GPS_HP_EXPLAINER_3D_TOTAL_FRAMES,
   GpsHpExplainer3D,
 } from "./videos/gps-hp-explainer-3d/GpsHpExplainer3D";
+import {
+  KAMERA_ZOOM_EXPLAINER_TOTAL_FRAMES,
+  KameraZoomHpExplainer,
+} from "./videos/kamera-zoom-hp-explainer/KameraZoomHpExplainer";
+import {
+  KAMERA_ZOOM_EXPLAINER_3D_TOTAL_FRAMES,
+  KameraZoomHpExplainer3D,
+} from "./videos/kamera-zoom-hp-explainer-3d/KameraZoomHpExplainer3D";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="kamera-zoom-hp-explainer"
+        component={KameraZoomHpExplainer}
+        durationInFrames={KAMERA_ZOOM_EXPLAINER_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="kamera-zoom-hp-explainer-3d"
+        component={KameraZoomHpExplainer3D}
+        durationInFrames={KAMERA_ZOOM_EXPLAINER_3D_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="gps-hp-explainer"
         component={GpsHpExplainer}
