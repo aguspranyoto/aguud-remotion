@@ -46,7 +46,7 @@ Shell_Back = _outer_body
   | cut(_usbc_slot)
   | add(_vol_btn)
   | add(_pwr_btn)
-  | mat("alu_chassis", color=(0.82, 0.84, 0.87), metallic=0.0, roughness=1.0)
+  | mat("alu_chassis", color=(0.95, 0.96, 0.98), metallic=0.0, roughness=1.0)
 
 # Dark plastic antenna-break bands flush on outer frame rails (4 bands)
 _ant_band = box(0.016, T - 0.024, 0.024)
@@ -93,7 +93,7 @@ GPS_Antenna = _ant_base
 # Main Upper Logic Board (PCB — upper 32% of phone)
 PCB_Board = box(0.60, 0.018, 0.44)
   | move(0, 0.008, 0.36)
-  | mat("pcb_green", color=(0.14, 0.45, 0.30), metallic=0.0, roughness=1.0)
+  | mat("pcb_green", color=(0.22, 0.64, 0.41), metallic=0.0, roughness=1.0)
 
 # Li-ion Battery Pack (middle 46% of phone)
 Battery_Pack = box(0.56, 0.036, 0.64)
@@ -112,7 +112,7 @@ Battery_Flex = tube(bezier([
 # Lower USB-C Daughterboard & Speaker Box (bottom 14%)
 Sub_Board = box(0.56, 0.024, 0.13)
   | move(0, 0.006, -0.62)
-  | mat("pcb_sub", color=(0.16, 0.48, 0.32), metallic=0.0, roughness=1.0)
+  | mat("pcb_sub", color=(0.22, 0.64, 0.41), metallic=0.0, roughness=1.0)
 
 # Curved Coaxial RF Cable from Top GPS Antenna to GNSS Receiver IC
 RF_Coax_Cable = tube(bezier([
@@ -145,7 +145,7 @@ GNSS_Pins_B = inst(_pin_v_b, at=[(-0.19 + i * 0.025, -0.006, 0.358) for i in ran
 # TCXO Temperature-Compensated Crystal Oscillator Can (right next to GNSS IC)
 TCXO_Oscillator = box(0.085, 0.020, 0.068)
   | move(0.025, -0.010, 0.44)
-  | mat("tcxo_metal", color=(0.76, 0.80, 0.85), metallic=0.0, roughness=1.0)
+  | mat("tcxo_metal", color=(0.88, 0.91, 0.95), metallic=0.0, roughness=1.0)
 
 # Clock Trace linking TCXO -> GNSS_Chip
 Clock_Trace = tube(bezier([
@@ -158,7 +158,7 @@ Clock_Trace = tube(bezier([
 # Main Application SoC EMI Shield Can (right side of PCB)
 SoC_Shield = box(0.17, 0.022, 0.21)
   | move(0.18, -0.011, 0.30)
-  | mat("emi_shield", color=(0.72, 0.75, 0.80), metallic=0.0, roughness=1.0)
+  | mat("emi_shield", color=(0.84, 0.87, 0.91), metallic=0.0, roughness=1.0)
 
 # SMD Ceramic Capacitor & Resistor Bank around GNSS front-end
 SMD_Passives = inst(_smd_cap, at=[

@@ -51,10 +51,11 @@ Only **two** font families:
 1. **Top HUD (`y = 108 → 410`, inside `<KitabedahHud />`):**
    - `<KitabedahHeader />` (1–2 lines)
    - `<TelemetryBar />` directly underneath: **Left** live tabular counter + unit, **Center** optional real-time sparkline with dotted threshold lines, **Right** semantic `StatusPill` + optional sub-readout/ratio pill.
-   - Backed by `<KitabedahStage />`'s soft vertical `#FBFCFA → transparent` gradient fade (`540 px` tall, solid `#FBFCFA` through `78%` / `~420 px`) so the entire HUD — including `subReadout` / `subPill` like `KUOTA 0 KB/S` — always sits on pure solid white.
+   - Backed by `<KitabedahStage />`'s long, smooth vertical `#FBFCFA → transparent` gradient fade (`620 px` tall on 9:16 / `340 px` on 16:9; solid `#FBFCFA` from `0% → 64%` / `~397 px`, then easing smoothly through `rgba(251,252,250,0.35)` at `82%` to `0` at `100%`) so the fade begins just a few pixels below `subReadout` / `subPill` (e.g. `TANPA KUOTA`, `KUOTA 0 KB/S`) and blends gradually over `~220 px` with zero abrupt cutoff.
 2. **Main Object Safe Zone (`y = 440 → 1520`, strictly ABOVE `<CaptionBar />`):**
    - **NEVER let the main hero object extend under or behind `<CaptionBar />` (`y ≈ 1595–1685`), and NEVER change `<CaptionBar />` position.** Always lift/scale the hero object so its full silhouette (or focal cutaway) sits cleanly in the middle safe zone (`y ≈ 440–1520`) with breathing room above the caption bar.
    - Layered cutaway renders or crisp isometric vector/canvas assemblies with smooth camera push-in, pan, and in-place cutaway reveal.
+   - **No-blink cutaway peel:** Saat scene membuka/mencopot casing (`Shell_Front`, `Bus_Front`), langsung tampilkan casing dalam kondisi **transparan sejak frame 0** (mis. `opacity` monotonik `0.22 → 0.0`, **tanpa** mulai dari `1.0` solid dan **tanpa** spring overshoot) agar casing tidak pernah berkedip antara warna solid dan transparan.
    - **Physics-coupled numbers:** Telemetry values are computed from the exact same state variable driving part motion.
 3. **In-Scene Overlays (synced to spoken words — NEVER cover the main object):**
    - **Find empty negative space for EVERY overlay:** Place `<MicroDataCard />`, `<CompactChecklistCard />`, `<ImpactStamp />`, and `<PartTag />` strictly in **empty whitespace** (e.g., upper whitespace between HUD & hero, or open side whitespace) — **never** stack a card or stamp on top of the main hero object.

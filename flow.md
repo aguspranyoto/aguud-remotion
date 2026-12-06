@@ -15,10 +15,12 @@ Portrait = 9:16 canvas (`1080 × 1920`, 30 fps); Landscape = 16:9 canvas (`1920 
 
 ## Project & output naming
 
-Every video lives under `src/videos/<slug>-<type>/` with its static media in `public/videos/<slug>-<type>/` (audio, images, Blender `.glb` / `.mp4` renders):
+Every video lives under `src/videos/<slug>-<type>/` with its static media in `public/videos/<slug>-<type>/` (audio, images, Blender `.glb` / `.mp4` renders) and all rendered outputs clustered under `out/<slug>-<type>/`:
 
 - **Composition ID:** `<slug>-<type>` (e.g. `meteran-air-explainer-3d`)
-- **Output video:** `out/<slug>-<resolution>-<type>.mp4` (e.g. `out/meteran-air-1080p-explainer-3d.mp4`)
+- **Output folder:** `out/<slug>-<type>/` (mirrors `src/videos/<slug>-<type>/` & `public/videos/<slug>-<type>/`)
+- **Output video:** `out/<slug>-<type>/<slug>-<resolution>-<type>.mp4` (e.g. `out/meteran-air-explainer-3d/meteran-air-1080p-explainer-3d.mp4`)
+- **QA & CAD previews:** `out/<slug>-<type>/qa/` (e.g. `out/meteran-air-explainer-3d/qa/<model>-preview.png`)
 
 ## Core rules (enforced via `src/core/VideoShell.tsx`)
 
@@ -54,7 +56,7 @@ To achieve real-world proportions and studio-grade cutaway quality (matching `ki
    - Separate and name every animatable part (`Shell_Back`, `Shell_Front`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, etc.) and apply `kitabedah` semantic material colors.
    - Export all named parts into one Y-up `.glb` + high-res 4-view PNG preview and verify with `--strict --critique`:
      ```bash
-     npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
+     npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<slug>-explainer-3d/qa/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
      ```
    - Inspect the 4-view preview and every joint at **4× zoom** (zero floating/clipping parts). *(Optional Blender fallback only for organic sculpting or custom UV painting that `forma-3d` cannot express.)*
 4. **Step 3 — Remotion Composition (`<KitabedahStage />` + `<BlenderScene3D />`):**
@@ -103,4 +105,4 @@ Voice-over is **never generated locally on this device**. It runs in Google Cola
 ### Stage 2 — VO import & final production
 1. User drops the Colab output `.zip` (e.g. `<slug>-<type>.zip`, containing `audio_concat.wav`, `vo/line_XXX.wav`, and `vo/raw_whisper.json`) into `public/videos/<slug>-<type>/audio/` — AI unzips it in place (or accepts already-extracted files).
 2. AI imports `raw_whisper.json` via `parseWhisperLines()` (`src/core/whisper.ts`), computes total frames via `totalFramesFromWhisper()`, syncs scenes (≤ 5 s each), wires `<VideoShell voiceoverSrc="..." words={words} sfxCues={...} />`, and registers the composition in `src/Root.tsx`.
-3. Preview in Remotion Studio (`npm run dev`) and render (`npx remotion render <id> out/<slug>-1080p-<type>.mp4`).
+3. Preview in Remotion Studio (`npm run dev`) and render (`npx remotion render <id> out/<slug>-<type>/<slug>-1080p-<type>.mp4`).

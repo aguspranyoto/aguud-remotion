@@ -32,23 +32,28 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
   - **3-Tier CAD Detail (Macro / Meso / Micro):** beveled multi-shell housings with solid wall thickness, gaskets, recessed bezels, fasteners via `inst()`, precision gears/impellers/coils/valves, PCB SMD parts, and `bezier`+`tube` wires.
   - **In-place cutaway:** Split the outer housing into `Shell_Back` (cutaway body) and `Shell_Front` (removable cutaway cap) so `Shell_Front` can slide/fade away cleanly in Remotion.
   - **Named animatable parts:** Name every moving component cleanly (`Shell_Front`, `Shell_Back`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, `Active_Part`) with origins aligned to rotational/sliding axes.
-  - **Semantic `kitabedah` materials:** Neutral matte/semi-matte base colors (studio white, brushed aluminium, muted steel/brass) + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active part. Zero brand logos.
+  - **Semantic `kitabedah` materials (WAJIB cerah mengikuti `kitabedah/images/film/token.webp`):** High-key bright studio palette so 3D renders never look muddy or dark grey:
+    - Bright studio white / light aluminium casing: `(0.95, 0.96, 0.98)` (`#F2F5FA`) — **never** murky grey `(0.82, 0.84, 0.87)`
+    - Vibrant emerald PCB green (matching `token.webp`): `(0.22, 0.64, 0.41)` (`#38A369`) — **never** dark forest green `(0.14, 0.45, 0.30)`
+    - Warm copper / gold accents: `(0.95, 0.77, 0.32)` / `(0.92, 0.56, 0.32)`
+    - Semantic highlights: `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water/signal, `#30A46C` safe/warm, `#FFD93B` active part. Zero brand logos.
 
 ### Step 3 — Export `.glb`, `--critique` & 4× Zoom Joint QA
-- Compile & export all named parts into a single Y-up `.glb` + high-res 4-view preview:
+- Compile & export all named parts into a single Y-up `.glb` + high-res 4-view preview inside `out/<slug>-explainer-3d/qa/`:
   ```bash
-  npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
+  npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<slug>-explainer-3d/qa/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
   ```
-- Inspect `out/<model>-preview.png` and verify every joint/seam at **4× zoom** — zero floating parts, zero clipping, zero z-fighting, and proportions must match the real product photos in `refs/`.
+- Inspect `out/<slug>-explainer-3d/qa/<model>-preview.png` and verify every joint/seam at **4× zoom** — zero floating parts, zero clipping, zero z-fighting, and proportions must match the real product photos in `refs/`.
 - *(Optional Blender fallback only for organic sculpting or custom UV painting that `forma-3d` cannot express; still export `+Y Up` `.glb` into `models/`.)*
 
 ### Step 4 — Frame-Accurate Remotion Rendering (`<BlenderScene3D />` + `<BlenderModel />`)
 - Render `<BlenderScene3D>` inside `<KitabedahStage hud={...}>` so `#FBFCFA` studio white sits behind the transparent 3D canvas and the top soft gradient fade keeps `KitabedahHeader` + `TelemetryBar` razor-sharp.
-- **Studio Lighting (built into `<BlenderScene3D />`):** Pure neutral white studio rig (`#FFFFFF` / `#FBFCFA` / `#D8DCE2`), `NoToneMapping`, `SRGBColorSpace` — zero warm beige tint, zero plastic glare.
+- **High-Key Studio Lighting (built into `<BlenderScene3D />`, matching `kitabedah/images/film/token.webp`):** Bright neutral studio rig (`ambientLight 1.75`, `hemisphereLight 1.05`, key `directionalLight 1.35`, front-left fill `directionalLight 0.55`), `NoToneMapping`, `SRGBColorSpace` — guarantees whites stay crisp studio white (`#F2F5FA`) and PCB greens stay bright emerald (`#38A369`) with zero murky grey cast.
 - **Isometric Camera:** Default low-FOV lens (`fov={28}` portrait / `22` landscape) gives the clean parallel isometric feel of `kitabedah.id`.
 - **Technical Ink Outlines (`kitabedahLook={true}`, default):** Normalizes materials to clean semi-matte (`roughness=0.88`, `metalness=0.05`) and adds crisp `#16171B` crease lines (`opacity=0.44`).
 - **Physics-Coupled Animation & Semantic Highlighting:**
   - Drive every camera move (`cameraPosition`, `cameraLookAt`), cutaway peel (`parts.Shell_Front.opacity` / `positionOffset`), spinning/moving internal part (`rotationOffset`, `positionOffset`), and active part highlight (`parts.Impeller.highlightColor = "#FFD93B"`) strictly from `useCurrentFrame()` / `interpolate()` / `spring()`.
+  - **No-blink cutaway peel:** Saat scene membuka/mencopot casing (`Shell_Front`, `Display_Glass`, `Bus_Front`), langsung tampilkan casing dalam kondisi **transparan sejak frame 0** (mis. `opacity` monotonik `0.22 → 0.0`, **tanpa** mulai dari `1.0` solid dan **tanpa** spring overshoot) agar casing tidak pernah berkedip dari transparan ke warna awal/solid.
   - Compute `<TelemetryBar />` numbers and sparkline points from the **exact same state variable** as the 3D motion so visuals and numbers stay 100% locked together.
 
 ---
@@ -58,7 +63,7 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
 100% identical to `references/explainer/reference.md` §§2–4, plus strict 3D framing rules:
 - Canvas: `#FBFCFA` (zero grain, zero vignette)
 - Fonts: `Inter` (headlines, tags, stamps) + `JetBrains Mono` (tabular telemetry, sparkline, status pills)
-- HUD: `<KitabedahHud>` → `<KitabedahHeader>` + `<TelemetryBar>` backed by `<KitabedahStage>` top fade (`540 px` tall, solid `#FBFCFA` through `78%` / `~420 px`) so `subReadout` / `subPill` (e.g. `KUOTA 0 KB/S`) always sit on crisp solid white.
+- HUD: `<KitabedahHud>` → `<KitabedahHeader>` + `<TelemetryBar>` backed by `<KitabedahStage>` long smooth top fade (`620 px` tall on 9:16 / `340 px` on 16:9; solid `#FBFCFA` from `0% → 64%` / `~397 px`, easing via `0.35` alpha at `82%` to `0` at `100%`) so the fade starts just a few pixels below `subReadout` / `subPill` (e.g. `TANPA KUOTA`, `KUOTA 0 KB/S`) and blends gently over `~220 px`.
 - **Empty-space overlay rule:** Always place `<PartTag>`, `<ImpactStamp>`, `<MicroDataCard>`, and `<CompactChecklistCard>` in **empty negative space** — NEVER cover or overlap the 3D main hero object.
 - **Hero framing & CaptionBar safe zone:** Keep the 3D main object cleanly **above `<CaptionBar />`** (`y ≈ 440–1520` on 9:16; **NEVER move `<CaptionBar />`**). Pull the 3D camera back enough so the object is never over-zoomed or cropped into the HUD / caption bar.
 - **NO fake moving 3D signal rings:** **Never ever** render floating/moving concentric rings or torus circles pretending to be radio/wireless signals in `explainer-3d`. Communicate signal flow strictly through clean physical hardware, semantic `highlightColor`, and HUD telemetry.

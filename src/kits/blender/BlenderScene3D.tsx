@@ -92,18 +92,18 @@ export const BlenderScene3D: React.FC<BlenderScene3DProps> = ({
       }}
     >
       <CameraRig position={cameraPosition} lookAt={cameraLookAt} />
-      {/* Clean neutral kitabedah studio light rig */}
-      <ambientLight color="#FFFFFF" intensity={1.22} />
-      <hemisphereLight args={["#FBFCFA", "#D8DCE2", 0.78]} />
+      {/* High-key bright kitabedah studio light rig (calibrated to token.webp) */}
+      <ambientLight color="#FFFFFF" intensity={1.75} />
+      <hemisphereLight args={["#FFFFFF", "#E6EBF2", 1.05]} />
       <directionalLight
         color="#FFFFFF"
-        position={[5.0, 8.0, 6.0]}
-        intensity={0.85}
+        position={[4.5, 7.5, 7.0]}
+        intensity={1.35}
       />
       <directionalLight
-        color="#F0F4FA"
-        position={[-5.0, 3.5, -4.5]}
-        intensity={0.32}
+        color="#F6F9FF"
+        position={[-4.5, 3.5, 5.0]}
+        intensity={0.55}
       />
       {children}
     </ThreeCanvas>
@@ -246,7 +246,7 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
           const edgesMat = new THREE.LineBasicMaterial({
             color: "#16171B",
             transparent: true,
-            opacity: 0.44,
+            opacity: 0.36,
           });
           const lines = new THREE.LineSegments(edgesGeo, edgesMat);
           lines.name = "__kitabedah_edges__";
@@ -344,6 +344,14 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
 
       if (cfg.opacity !== undefined || cfg.highlightColor !== undefined) {
         target.traverse((child) => {
+          if (child.name === "__kitabedah_edges__" && cfg.opacity !== undefined) {
+            const lineMat = (child as THREE.LineSegments).material as THREE.LineBasicMaterial;
+            if (lineMat) {
+              lineMat.transparent = true;
+              lineMat.opacity = 0.36 * cfg.opacity;
+            }
+            return;
+          }
           if ((child as THREE.Mesh).isMesh) {
             const mesh = child as THREE.Mesh;
             const mats = Array.isArray(mesh.material)
@@ -352,9 +360,13 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
             for (const mat of mats) {
               if (!mat) continue;
               if (cfg.opacity !== undefined) {
-                mat.transparent = cfg.opacity < 0.999;
+                const wantTransparent = cfg.opacity < 0.999;
+                if (mat.transparent !== wantTransparent) {
+                  mat.transparent = wantTransparent;
+                  mat.needsUpdate = true;
+                }
                 mat.opacity = cfg.opacity;
-                mat.depthWrite = cfg.opacity > 0.5;
+                mat.depthWrite = !wantTransparent;
               }
               if (
                 "color" in mat &&

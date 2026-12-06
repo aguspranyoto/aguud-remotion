@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame } from "remotion";
 import rawWhisper from "../../../public/videos/gps-hp-explainer/audio/vo/raw_whisper.json";
 import { VideoSceneSpec, VideoShell } from "../../core/VideoShell";
 import { SfxCue } from "../../core/SfxTrack";
@@ -172,12 +172,11 @@ const Scene2Question: React.FC = () => {
   );
 };
 
-// --- Scene 3 (29f, 7.36-8.32s): "Kita bongkar!" — Peel Shell_Front in-place ---
+// --- Scene 3 (29f, 7.36-8.32s): "Kita bongkar!" — Peel Shell_Front (already transparent from frame 0, no blink) ---
 const Scene3Bongkar: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const peel = spring({ frame, fps, config: { damping: 14, stiffness: 160, mass: 0.9 } });
-  const scale = interpolate(peel, [0, 1], [1.0, 1.06]);
+  const peel = interpolate(frame, [0, 24], [0.78, 1.0], { extrapolateRight: "clamp" });
+  const scale = interpolate(frame, [0, 29], [1.0, 1.06]);
   return (
     <KitabedahStage
       hud={
@@ -349,11 +348,10 @@ const Scene6Orbit: React.FC = () => {
   );
 };
 
-// --- Scene 7 (130f, 22.08-26.40s): Cutaway Satelit -> Jam Atom Rubidium/Cesium ---
+// --- Scene 7 (130f, 22.08-26.40s): Cutaway Satelit -> Jam Atom (already transparent from frame 0, no blink) ---
 const Scene7AtomicClock: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const peel = spring({ frame, fps, config: { damping: 15, stiffness: 150, mass: 0.9 } });
+  const peel = interpolate(frame, [0, 32], [0.80, 1.0], { extrapolateRight: "clamp" });
   const scale = interpolate(frame, [0, 130], [1.06, 1.2]);
   const nsTick = (frame * 33.3).toFixed(1).replace(".", ",");
   return (

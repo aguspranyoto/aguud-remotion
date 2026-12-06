@@ -6,7 +6,7 @@ export type KitabedahStageProps = {
   children?: React.ReactNode;
   /** Optional HUD layer rendered above the top studio fade */
   hud?: React.ReactNode;
-  /** Height of the top soft fade from #FBFCFA to transparent (default 540 on 9:16, 310 on 16:9) */
+  /** Height of the top soft fade from #FBFCFA to transparent (default 620 on 9:16, 340 on 16:9) */
   topFadeHeight?: number;
   /** Disable top fade (e.g. for pure white card-only scenes) */
   noTopFade?: boolean;
@@ -29,7 +29,7 @@ export const KitabedahStage: React.FC<KitabedahStageProps> = ({
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const isLandscape = width > height;
-  const resolvedFadeHeight = topFadeHeight ?? (isLandscape ? 310 : 540);
+  const resolvedFadeHeight = topFadeHeight ?? (isLandscape ? 340 : 620);
 
   // Deterministic pseudo-random shake for impact beats (NGEEENG!, JEGLEK!, GIGIT!)
   const dx = shakePx > 0 ? Math.sin(frame * 2.9) * shakePx : 0;
@@ -65,7 +65,7 @@ export const KitabedahStage: React.FC<KitabedahStageProps> = ({
             height: resolvedFadeHeight,
             pointerEvents: "none",
             zIndex: 25,
-            background: `linear-gradient(180deg, ${KITABEDAH_PALETTE.canvas} 0%, ${KITABEDAH_PALETTE.canvas} 78%, rgba(251, 252, 250, 0) 100%)`,
+            background: `linear-gradient(180deg, ${KITABEDAH_PALETTE.canvas} 0%, ${KITABEDAH_PALETTE.canvas} 64%, rgba(251, 252, 250, 0.35) 82%, rgba(251, 252, 250, 0) 100%)`,
           }}
         />
       ) : null}

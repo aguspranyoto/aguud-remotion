@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import rawWhisper from "../../../public/videos/gps-hp-explainer-3d/audio/vo/raw_whisper.json";
 import { VideoSceneSpec, VideoShell } from "../../core/VideoShell";
@@ -421,11 +421,11 @@ const Scene2Question3D: React.FC = () => {
   );
 };
 
-// --- Scene 3 (29f): "Kita bongkar!" — Peel Front Display ---
+// --- Scene 3 (29f): "Kita bongkar!" — Peel Front Display (already transparent from frame 0, zero blink) ---
 const Scene3Bongkar3D: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const peel = spring({ frame, fps, config: { damping: 14, stiffness: 170, mass: 0.85 } });
+  const peel = interpolate(frame, [0, 24], [0.15, 1.0], { extrapolateRight: "clamp" });
+  const coverOpacity = interpolate(frame, [0, 24], [0.22, 0.04], { extrapolateRight: "clamp" });
   return (
     <KitabedahStage
       hud={
@@ -446,14 +446,14 @@ const Scene3Bongkar3D: React.FC = () => {
             src={PHONE_GLB}
             kitabedahLook
             parts={{
-              Shell_Front: { positionOffset: [0, 0, peel * 0.65], opacity: Math.max(0.06, 1 - peel * 0.94) },
-              Display_Glass: { positionOffset: [0, 0, peel * 0.65], opacity: Math.max(0.04, 0.88 - peel * 0.84) },
+              Shell_Front: { positionOffset: [0, 0, peel * 0.65], opacity: coverOpacity },
+              Display_Glass: { positionOffset: [0, 0, peel * 0.65], opacity: coverOpacity * 0.75 },
             }}
           />
           <PhoneMapScreen3D
             routeProgress={0.85}
             peelZ={peel * 0.65}
-            opacity={Math.max(0.04, 1 - peel * 0.96)}
+            opacity={coverOpacity}
           />
         </group>
       </BlenderScene3D>
@@ -632,11 +632,11 @@ const Scene6Orbit3D: React.FC = () => {
   );
 };
 
-// --- Scene 7 (130f): Cutaway Satelit -> Jam Atom ---
+// --- Scene 7 (130f): Cutaway Satelit -> Jam Atom (already transparent from frame 0, zero blink) ---
 const Scene7AtomicClock3D: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const peel = spring({ frame, fps, config: { damping: 15, stiffness: 150, mass: 0.9 } });
+  const peel = interpolate(frame, [0, 30], [0.18, 1.0], { extrapolateRight: "clamp" });
+  const coverOpacity = interpolate(frame, [0, 30], [0.22, 0.04], { extrapolateRight: "clamp" });
   const camZ = interpolate(frame, [0, 130], [5.1, 4.4]);
   const nsTick = (frame * 33.3).toFixed(1).replace(".", ",");
   return (
@@ -665,7 +665,7 @@ const Scene7AtomicClock3D: React.FC = () => {
           rotation={[0.08, -0.22, 0]}
           kitabedahLook
           parts={{
-            Bus_Front: { positionOffset: [0, 0, peel * 0.72], opacity: Math.max(0.05, 1 - peel * 0.95) },
+            Bus_Front: { positionOffset: [0, 0, peel * 0.72], opacity: coverOpacity },
             Atomic_Clock: { highlightColor: KITABEDAH_PALETTE.yellow },
             Waveguide_Cable: { highlightColor: KITABEDAH_PALETTE.blue },
           }}
