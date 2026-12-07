@@ -66,11 +66,21 @@ To achieve real-world proportions and studio-grade cutaway quality (matching `ki
 
 ## Investigation research capture (`investigation` / `viral-case` ONLY)
 
-For `investigation` / `viral-case`, the headline + cover photo come from one real news screenshot taken during research:
+For `investigation` / `viral-case`, the headline + cover photo come from one real news screenshot taken during research. Follow this exact 4-step procedure (finishes in ~3 s and never hangs):
 
-- Open the viral news URL in a desktop browser (`devicePixelRatio 2`), screenshot one frame holding both the headline block (publisher masthead + headline + author + date/time) and the cover photo.
-- Save the PNG (≥1600 px wide) into `public/videos/<slug>-<type>/assets/` and render it with `<NewsClipping imageSrc="..." sourceCredit="PUBLISHER · YEAR" stampText="..." />`.
-- Reference layout example: `types/headline-and-cover-news.png`.
+1. **Find the direct news URL:** Search for a clean Indonesian news article (e.g. `antaranews.com`, `kompas.com`, `detik.com`) that has both a clear headline block and a real cover photo. If `search_web` returns a redirect link, resolve it first:
+   ```bash
+   curl -sIL -o /dev/null -w '%{url_effective}\n' "<redirect-url>"
+   ```
+2. **Capture using `scripts/capture-news.mjs` (WAJIB):**
+   ```bash
+   node scripts/capture-news.mjs "<direct-news-url>" "public/videos/<slug>-<type>/assets/news-clipping.png" 1100 1200
+   ```
+   - Uses Remotion's bundled `chrome-headless-shell` via CDP (`deviceScaleFactor: 2`), blocks ad/tracker hosts, un-sticks fixed navbars, hides sidebars/popups, auto-crops tightly around `<h1>` + cover photo, and enforces a **hard 20 s kill timeout**.
+   - **NEVER** run raw `chrome-headless-shell --screenshot` or raw headless Chrome CLI commands — news portals keep ad/analytics sockets open and hang indefinitely.
+3. **Visually inspect the PNG:** Open `public/videos/<slug>-<type>/assets/news-clipping.png` with `read_file` to verify the headline, date, and cover photo are all crisp and unobstructed (no login wall, no sidebar/popup covering text). If the article is paywalled or blocks headless loads, pick a different news portal URL and re-run step 2.
+4. **Wire into Remotion:** Render with `<NewsClipping imageSrc="videos/<slug>-<type>/assets/news-clipping.png" sourceCredit="PUBLISHER · YEAR" stampText="..." />` (max 3 total uses, never within a 2-scene radius).
+   - Reference layout example: `types/headline-and-cover-news.png`.
 
 ## Image sourcing (Magnific MCP, only if needed)
 
