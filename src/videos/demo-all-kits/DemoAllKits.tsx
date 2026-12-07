@@ -3,16 +3,20 @@ import { ThumbnailFrame } from "../../core/ThumbnailFrame";
 import { WordTiming } from "../../core/types";
 import { VideoSceneSpec, VideoShell } from "../../core/VideoShell";
 import {
-  CollageStage,
-  CutoutStat,
-  INVESTIGATION_BEATS,
+  DossierStage,
+  FoldedRedArrow,
   NewsClipping,
-  TornBanner,
+  RedStringNetwork,
+  ShippingTag,
+  StackedTabChart,
+  TypewriterStrip,
 } from "../../kits/investigation";
 import {
+  FilmStrip,
   NoirStage,
+  RedStringNetwork as ViralStringNetwork,
   SilhouetteCutout,
-  TornBanner as ViralTornBanner,
+  TypewriterStrip as ViralTypewriterStrip,
 } from "../../kits/viral-case";
 import {
   EditorialStage,
@@ -36,62 +40,107 @@ const DEMO_WORDS: WordTiming[] = [
 ];
 
 const InvestigationScene: React.FC = () => (
-  <CollageStage backgroundColor={INVESTIGATION_BEATS.hook.ground}>
-    <TornBanner lead="FAKTA ATAU" accent="HOAKS?" />
+  <DossierStage surface="manila" showFolderCrease showNewsprintPeek>
+    <div style={{ position: "absolute", top: 122, left: 68 }}>
+      <TypewriterStrip text="MARET 2024 · ARSIP" withTape withRedYarn delayFrames={3} />
+    </div>
     <div
       style={{
         position: "absolute",
-        top: 390,
-        left: 72,
-        right: 72,
+        top: 260,
+        left: 64,
+        right: 64,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 36,
+        gap: 42,
       }}
     >
       <NewsClipping
         fallbackHeadline="Benarkah klaim viral ini didukung data resmi nasional?"
         sourceCredit="BPS.GO.ID · 2024"
-        stampText="CEK FAKTA"
+        stampText="ARSIP"
+        pinStyle="brass"
         style={{ width: "100%" }}
       />
-      <CutoutStat value="68%" label="ANGKA TERCATAT" delayFrames={14} />
+      <StackedTabChart
+        rows={[
+          { label: "2022: 184.300" },
+          { label: "2023: 385.300" },
+          { label: "2024: 536.100" },
+        ]}
+        peakTag="ANGKA NAIK"
+        delayFrames={15}
+      />
+      <ShippingTag text="ROLL 3 · DATA BPS 2024" delayFrames={30} />
     </div>
-  </CollageStage>
+    <RedStringNetwork
+      mode="chain"
+      points={[
+        { x: 100, y: 295, variant: "brass" },
+        { x: 960, y: 295, variant: "brass" },
+        { x: 930, y: 780, variant: "red" },
+      ]}
+      delayFrames={24}
+    />
+  </DossierStage>
 );
 
 const ViralCaseScene: React.FC = () => (
-  <NoirStage beat="conflict" sunburst>
-    <ViralTornBanner lead="KASUS" accent="VIRAL" />
+  <NoirStage beat="hook">
+    <div style={{ position: "absolute", top: 124, left: 68 }}>
+      <ViralTypewriterStrip text="KASUS VIRAL · BERKAS 01" withTape withRedYarn delayFrames={3} />
+    </div>
     <div
       style={{
         position: "absolute",
-        top: 470,
+        top: 320,
         left: 64,
         right: 64,
         display: "flex",
-        justifyContent: "center",
-        alignItems: "flex-end",
-        gap: 64,
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 44,
       }}
     >
-      <SilhouetteCutout
-        nameLabel="RIZAL"
-        kind="person"
-        fillColor="#1C1B19"
-        width={250}
-        rotationDeg={-3}
-      />
-      <SilhouetteCutout
-        nameLabel="KUCING"
-        kind="cat"
-        fillColor="#C83226"
-        width={220}
-        rotationDeg={3}
-        delayFrames={12}
-      />
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "flex-end",
+          gap: 64,
+        }}
+      >
+        <SilhouetteCutout
+          nameLabel="RIZAL"
+          kind="person"
+          fillColor="#1C1B19"
+          rimStyle="crimson"
+          width={250}
+          rotationDeg={-3}
+        />
+        <SilhouetteCutout
+          nameLabel="SAKSI A"
+          kind="person"
+          fillColor="#2A2825"
+          rimStyle="white"
+          width={235}
+          rotationDeg={3}
+          delayFrames={12}
+        />
+      </div>
+      <FoldedRedArrow width={300} height={116} rotationDeg={-4} delayFrames={21} />
+      <FilmStrip frames={3} rotationDeg={-5} delayFrames={24} />
     </div>
+    <ViralStringNetwork
+      mode="chain"
+      points={[
+        { x: 260, y: 420, variant: "brass" },
+        { x: 800, y: 440, variant: "brass" },
+        { x: 540, y: 920, variant: "red" },
+      ]}
+      delayFrames={18}
+    />
   </NoirStage>
 );
 

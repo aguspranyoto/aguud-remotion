@@ -1,41 +1,50 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { CollageStage } from "../investigation/CollageStage";
+import { DossierStage } from "../investigation/DossierStage";
 import { VIRAL_CASE_BEATS, ViralCaseBeatKey } from "./palette";
 
 export type NoirStageProps = {
   beat: ViralCaseBeatKey;
+  /** Deprecated legacy prop (ignored in ref.mp4 archival dark-desk style) */
   sunburst?: boolean;
+  /** Show subtle open folder center crease on the dark desk */
+  showFolderCrease?: boolean;
+  cameraDrift?: boolean;
   children: React.ReactNode;
 };
 
 /**
- * Dark flat paper ground stage locked to viral-case true-crime progression.
- * Never uses light/cream grounds — cream is reserved for banners & cut-out rims.
+ * Dark-desk archival evidence-board stage for `viral-case` (rebuilt from ref.mp4).
+ * Uses low-key overhead tungsten lighting over matte dark desk surfaces so cream
+ * manila folders, typewriter strips, B&W cutouts, brass pins, and crimson string pop.
  */
 export const NoirStage: React.FC<NoirStageProps> = ({
   beat,
-  sunburst = false,
+  showFolderCrease = false,
+  cameraDrift = true,
   children,
 }) => {
   const palette = VIRAL_CASE_BEATS[beat];
 
   return (
-    <CollageStage
+    <DossierStage
+      surface="darkDesk"
       backgroundColor={palette.ground}
-      sunburst={sunburst}
-      sunburstColor={palette.accent}
-      halftone
+      showFolderCrease={showFolderCrease}
+      showNewsprintPeek={false}
+      cameraDrift={cameraDrift}
     >
-      {/* Subtle noir vignette */}
+      {/* Subtle dark-desk cutting-mat grid lines (very faint) */}
       <AbsoluteFill
         style={{
           pointerEvents: "none",
-          background:
-            "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.42) 100%)",
+          opacity: 0.06,
+          backgroundImage:
+            "linear-gradient(to right, rgba(217,210,190,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(217,210,190,0.4) 1px, transparent 1px)",
+          backgroundSize: "100px 100px",
         }}
       />
       {children}
-    </CollageStage>
+    </DossierStage>
   );
 };

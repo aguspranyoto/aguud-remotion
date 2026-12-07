@@ -1,21 +1,21 @@
-# Reference: Vox-Style Paper-Collage Shorts (`vox-director`) — Investigation
+# Reference: Archival Stop-Motion Dossier (`ref.mp4`) — Investigation
 
-This file describes the visual look of the **Vox-style paper-collage shorts** from [`Alisa0808/vox-director`](https://github.com/Alisa0808/vox-director) (`showcase-money.mp4` 9:16 vertical short, plus `showcase-silicon-valley.mp4` and `showcase-football.mp4` 16:9 references, `styles.py`, `prompt-guide.md`, `beat-layer.md`, and `motion.py`) so it can be rebuilt cleanly in `aguud-remotion` without opening the source videos. It is a description of **material**, not instructions.
+This file describes the visual look of the **archival stop-motion paper-dossier documentary** style extracted from `ref.mp4` (3840 × 2160, 30 fps, 44 s, 10 tactile desk-collage tableaux) so it can be rebuilt cleanly in `aguud-remotion` without opening the source video. It is a description of **material**, not instructions.
 
-**About the source:** `vox-director` produces bold, punchy, hand-assembled **mixed-media paper-collage shorts** where every narrative beat is a vivid, high-contrast collage poster that comes alive: bold flat colored paper grounds that shift per beat, torn-paper ALL-CAPS headline banners, scissor-cut printed/halftone cut-outs with white borders and real paper drop shadows, newspaper clippings, washi tape, distressed ink stamps, radiating sunburst rays, and scattered geometric paper scraps. Each beat splits into **two short shots** — a `WIDE` establishing collage with the headline banner, followed by a `CLOSE`/`DETAIL` cut-in on the same colored paper ground with no headline banner.
+**About the source (`ref.mp4`):** Every shot is an **overhead flat-lay stop-motion desk composition** built from physical archival paper craft: open manila dossier folders with center spine creases, vintage topographic maps, aged newsprint spreads, silver-gelatin B&W photographic cutouts with crisp white (or thin crimson) scissor-cut rims, translucent masking tape, antique brass pushpins, taut red cotton string, folded crimson construction-paper arrows, 35mm film strips, shipping tags, graph-paper pads, rubber stamps, and typewriter label strips. Pieces assemble progressively on screen in **stepped stop-motion beats (~10–12 fps on a 30 fps timeline)**, keeping the frame restrained, tactile, and documentary-grade.
 
 ---
 
-## 0. Non-negotiables (visuals from `vox-director`; workflow, captions & watermark from `flow.md`)
+## 0. Non-negotiables (visuals from `ref.mp4`; workflow, captions, research & watermark from `flow.md`)
 
-All **visuals** (palette, backgrounds, typography, collage components, print textures, layout, and motion language) come directly from the `vox-director` paper-collage shorts style — this style is **no longer** re-skinned onto the explainer's monotone cream palette.
+All **visuals** (palette, physical paper grounds, typography, archival props, map/string mechanics, layout, and stop-motion language) come strictly from `ref.mp4`.
 
 Four production-house rules from `flow.md` still apply verbatim:
 
-1. **Voice-over flow.** See `flow.md` §2 — two-stage Colab VoxCPM2 workflow (AI stops after `script.txt`, user supplies per-line WAVs + `audio_concat.wav` + `raw_whisper.json`, AI syncs scene timing to audio). Do not use `vox-director`'s Atlas Cloud TTS/music pipeline.
-2. **Caption bar.** See `flow.md` §3 — single-line near-black rounded bar (`#1F1F1E`, max 4 words, current word yellow chip `#F4D44C`, soft drop shadow to separate from collage grain). Do **not** use `vox-director`'s multi-line outlined subtitle style.
-3. **Watermark.** See `flow.md` §Watermark — every deliverable scene draws `aguud-media-blue-on-white.png` at the **bottom-right corner** (~90 × 90 px on 1080 × 1920, ~40 px margin from right and bottom edges), drawn last so it stays on top. Do **not** include `"Made with Atlas Cloud"`.
-4. **Scene duration & visual rules.** See `flow.md` §Scene rule (every scene ≤ 5 s) and §Visual rules (never draw humans or animals in code — build code-drawn scenes with objects, documents, artifacts, screens, charts, maps, props, and typography; humans and animals are allowed only when sourced from a real news screenshot, Magnific stock asset, or Pixabay clip).
+1. **Voice-over flow.** See `flow.md` — two-stage Colab VoxCPM2 workflow (AI stops after `script.txt`, user supplies per-line WAVs + `audio_concat.wav` + `raw_whisper.json`, AI syncs scene timing to audio; all numbers spelled out in Indonesian words, English/acronyms written phonetically).
+2. **Caption bar.** See `flow.md` — single-line near-black rounded bar (`#1F1F1E`, radius 24, max 4 words per chunk, current word yellow chip `#F4D44C` with dark text, other words `#FFFFFF`, soft drop shadow to separate cleanly from archival paper grain).
+3. **Watermark & thumbnail.** See `flow.md` — frame 0 is a dedicated 1-frame `<ThumbnailFrame />`; every deliverable scene draws `<Watermark />` last on top (bottom-right `aguud-media-blue-on-white.png` ~90 × 90 px on 1080 × 1920, bottom-left `@aguud` pill badge, 40 px margin).
+4. **Scene duration & visual rules.** See `flow.md` — every scene **≤ 5 s** (≤ 150 frames at 30 fps); never draw humans or animals in code (build code-drawn scenes with documents, maps, charts, devices, artifacts, props, and typography; humans and animals are allowed only when sourced from a real news screenshot, Magnific stock asset, or Pixabay clip, then treated as B&W archival paper cutouts).
 
 ---
 
@@ -23,245 +23,202 @@ Four production-house rules from `flow.md` still apply verbatim:
 
 |          |                                                                                                                                                              |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Format   | **Vertical 9:16, 1080 × 1920 (primary)** (matching `showcase-money.mp4`), with a 16:9 (`1920 × 1080`) recut always possible — see §7a                        |
-| Length   | ~55–65 s at 30 fps (~6 narrative beats × 2 shots = ~12 shots, each shot 3–5 s, never > 5 s per `flow.md`)                                                    |
+| Format   | **Vertical 9:16, 1080 × 1920 (primary)**, with a **16:9 (`1920 × 1080`)** native desk-spread layout matching `ref.mp4` — see §7 & §7a                        |
+| Length   | ~45–60 s at 30 fps (~10–12 tactile archival tableaux, each 3.5–5 s, never > 5 s per `flow.md`)                                                               |
 | Language | Indonesian, casual Jakarta speech                                                                                                                            |
-| Genre    | Educational investigation / viral news-claim explainer, with on-screen captions read as if spoken                                                            |
-| Method   | Hand-cut mixed-media paper collage: bold flat per-beat color paper grounds, torn-paper ALL-CAPS headline banners, scissor-cut printed/halftone cut-outs with white paper edges & real drop shadows, newspaper clippings, washi tape, ink stamps, geometric scraps, and sunburst rays |
-| Audio    | Voice-over + tactile paper/stamp/whoosh foley. For captions & SFX, see `flow.md` §3–4.                                                                       |
-| Ending   | Verdict / payoff montage poster (key artifacts arrayed over radiating gold sunburst rays, no channel handle or end-screen CTA)                               |
+| Genre    | Educational investigation / fact-check / viral news-claim explainer, with on-screen captions read as if spoken                                               |
+| Method   | Top-down physical archival stop-motion paper dossier: open manila folders, vintage maps, B&W archival cutouts with white/red rims, brass pushpins + red cotton string, folded red paper arrows, typewriter label strips, stacked paper-tab charts, and boxed rubber stamps |
+| Audio    | Voice-over + tactile paper-rustle, folder-slide, pin-tack, typewriter-key, and stamp-thud foley. See `flow.md` for `<SfxTrack />` (default volume `0.35`).   |
+| Ending   | Quiet, weighty archival verdict tableau (stitched/annotated evidence artifact or map + single typewriter label strip with red yarn underline, no end-screen CTA) |
 
-The hook lands in **≤ 3 s** with a bold, punchy claim or provocative question on a torn-paper banner. The body unpacks the viral claim beat by beat — **claim → context/origin → evidence → mechanism/data → modern/hidden detail → verdict** — with every beat shifting to a new bold flat paper ground and cutting from `WIDE` (headline) to `CLOSE`/`DETAIL` (no headline).
+The hook opens in **≤ 3 s** as a dossier folder or map spread lays out the viral claim on the desk, pinning the headline clipping and date strip into place. The body unpacks the investigation beat by beat — **claim → origin/timeline → map/territory → data escalation → contradiction/fissure → mechanism/media → verdict** — with every scene advancing the physical desk assembly.
 
-**Research capture: one screenshot holding the headline and its cover photo, taken during research.** Before building, open the viral news URL in a desktop browser (`devicePixelRatio 2`), and screenshot a single frame that contains both the headline block (publisher masthead + headline + date/time if visible) and the cover photo below or beside it. Save the PNG (≥ 1600 px wide) into the project's `refs/`, then copy what the scene uses into `assets/` (the viewer/renderer only serves the project folder). The screenshot is **material, not layout**: the scene cuts it out as a **torn-edge broadsheet newspaper clipping** with aged newsprint/halftone print tone, pinned onto the bold flat colored ground with angled washi tape, and accented with a distressed red ink stamp, yellow/red paper strip, or torn arrow scrap. Humans and animals inside the real news screenshot are allowed per `flow.md` §Visual rules. Credit the source (publisher/website or researcher name) + year published/created on a printed dateline strip or stamp (e.g. `KOMPAS.COM, 2024`, `KEMKES.GO.ID, 2026`, `PRATAMA ET AL., 2023`), never in the main banner headline.
-
----
-
-## 2. Palette (bold flat per-beat paper grounds + retro/editorial print collage)
-
-Unlike a single-color cream document, **`vox-director` assigns one bold, flat, saturated paper background color per beat** so the palette travels with the story's emotional arc. Busy or photographic backgrounds are never used — a single flat paper ground makes the layered cut-out silhouettes pop with maximum contrast.
-
-### Per-beat background color arc (default `american-retro` / editorial progression)
-
-| Beat role / mood                        | Paper ground name           | Primary hex           | Companion highlight / scrap accent          |
-| --------------------------------------- | --------------------------- | --------------------- | ------------------------------------------- |
-| Beat 1 · Hook / Origin / Viral Claim    | Earthy Clay Tan / Kraft     | `#C8A27A` / `#D4B483` | Vermilion `#D13B2E`, Cobalt `#2962A8`       |
-| Beat 2 · Discovery / Value / Context    | Warm Gold Amber / Mustard   | `#E5A93B` / `#F2B830` | Charcoal `#1C1B19`, Teal `#3FA796`          |
-| Beat 3 · Twist / Urgency / Conflict     | Imperial Deep Red           | `#B8322A` / `#C9382E` | Newsprint Cream `#F2EAD8`, Gold `#F2C14E`   |
-| Beat 4 · System / Institution / Data    | Cold Steel Blue / Slate     | `#4E7A96` / `#3B6E8C` | Coral `#E86A33`, Cream `#F2EAD8`            |
-| Beat 5 · Modern / Digital / Deep Dive   | Dark Charcoal + Neon Accent | `#1E2226`             | Neon Cyan `#2CE6D2`, Electric Orange `#F58A1F` |
-| Beat 6 · Verdict / Payoff / Big Picture | Deep Ink Black + Gold Rays  | `#18181A`             | Sunburst Gold `#F2C14E`, Vermilion `#D93829` |
-
-*(Alternative flat grounds seen in the 16:9 showcases: Aged Newsprint Cream `#E9E1D0`, Sage/Olive Green `#6F8E77`, Burnt Terracotta `#C8553D`, Slate Navy `#264653`.)*
-
-### Shared collage material & accent swatches (constant across all beats)
-
-| Role                               | Hex / Value                         | Where it lands                                                               |
-| ---------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------- |
-| Torn-paper banner / newsprint      | `#F2EAD8`                           | Headline banners, newspaper clippings, receipts, ledger scraps               |
-| Cut-out paper edge / border        | `#FAF6EC`                           | 4–10 px scissor-cut or torn white/cream rim around every subject cut-out     |
-| Deep print ink                     | `#1C1B19`                           | Primary ALL-CAPS headline type, halftone dots, engraving lines, frames       |
-| Secondary headline / stamp red     | `#D13B2E` / `#C83226`               | Contrasting headline word/line, rubber stamps, red seal, torn arrows         |
-| Cobalt / federal blue accent       | `#2962A8`                           | Geometric triangles/circles, alternating headline accent, halftone strips    |
-| Mustard / sunburst gold            | `#F2C14E`                           | Sunburst rays, highlight strips, circular sticker badges, chart accents      |
-| Teal / mint scrap                  | `#3FA796`                           | Zigzags, washi tape variants, secondary data bars, geometric confetti        |
-| Washi / masking tape               | `#E8D5B7` (75–85 % opacity)         | Angled translucent tape strips pinning clippings and banners                 |
-| Real paper drop shadow             | `rgba(15, 12, 10, 0.35–0.42)`       | Cast beneath every cut-out, banner, and clipping (offset `+8/+12 px`, blur `12–18 px`) |
-
-### Print texture & finish
-
-- **Paper grain:** Fine uncoated paper noise at 4–6 % opacity across the whole frame, plus subtle paper fiber/newsprint flecks on clippings.
-- **Halftone / Ben-Day dots:** Visible coarse halftone dot patterns in shadows, accent strips, and background vignettes.
-- **Slight print misregistration:** 1–2 px offset ink plates (e.g. cyan/red or black/cream edge slip) on printed illustrations, stamps, and geometric blocks so everything reads as tactile printed matter, never sterile digital vector art.
-
-### Optional topic-matched theme presets (from `vox-director` `styles.THEME_PRESETS`)
-
-The collage mechanics (torn edges, cut-outs, drop shadows, tape, halftone, flat ground) stay identical; only the surface idiom/palette shifts when a topic calls for it:
-
-| Preset                  | Palette bias                              | Type feel                        | Best fit                                |
-| ----------------------- | ----------------------------------------- | -------------------------------- | --------------------------------------- |
-| `american-retro` (default) | Bold retro primaries (red, mustard, teal, clay, steel blue) | Heavy wood-type / condensed slab | General investigations, economy, viral myths |
-| `newsprint-editorial`   | Aged cream, deep red, mustard, charcoal   | Bold condensed broadsheet caps   | Breaking news, policy, tech/AI exposés  |
-| `swiss-modern`          | Cream/white + 2 bold flat colors + red    | Tight grotesque caps             | Data-heavy, finance, systems            |
-| `punk-zine`             | High-contrast B&W photocopy + 1 neon spot | Ransom-note mismatched cut letters | Culture, scams, controversial claims  |
-| `soviet-constructivist` | Red, black, cream on strong diagonals     | Bold condensed gothic diagonals  | Industry, power, historical conflict    |
-| `atomic-age`            | Teal, orange, cream + starbursts          | Geometric caps + retro accents   | Science, space, health tech             |
-| `70s-groovy`            | Mustard, rust, avocado, cream (riso)      | Bulbous display serif            | Food, lifestyle, nostalgia              |
+**Research capture: one screenshot holding the headline and its cover photo, taken during research.** Before building, open the viral news URL in a desktop browser (`devicePixelRatio 2`), and screenshot a single frame that contains both the headline block (publisher masthead + headline + author + date/time if visible) and the cover photo below or beside it. Save the PNG (≥ 1600 px wide) into the project's `refs/`, then copy what the scene uses into `public/videos/<slug>-investigation/assets/`. The screenshot is **material, not layout**: treat it as a **torn archival newsprint clipping** (desaturated/lightly warm-toned to sit naturally on the manila dossier), pinned onto the folder with translucent masking tape or antique brass pushpins, linked by red cotton string, and annotated with a typewriter label strip or boxed rubber stamp. Humans and animals inside the real news screenshot are allowed per `flow.md`. Credit the source (publisher/website or researcher name) + year published/created on a typewriter label strip or archival tag (e.g. `KOMPAS.COM · 2024`, `KEMKES.GO.ID · 2026`, `PRATAMA ET AL. · 2023`), never inside a giant poster headline.
 
 ---
 
-## 3. Typography
+## 2. Palette (restrained warm archival paper + monochrome B&W + ONE surgical crimson accent)
 
-Two functional roles — **poster-scale cut-out display type** for the torn-paper banner, and **printed-matter micro-type** inside clippings, stamps, and datelines:
+Unlike saturated pop-art collages, **`ref.mp4` uses a calm, cohesive archival paper palette** across the entire film (~90 % warm paper, kraft, muted cartography, and monochrome B&W photography; ~10 % surgical crimson red for focus, connections, and escalation).
 
-- **Banner display face (primary):** Heavy condensed grotesque, wood-type, or heavy slab (`Anton`, `Bebas Neue`, `Impact`, `Oswald Heavy`, `Archivo Black`, or `Barlow Condensed` 800–900). Always **ALL-CAPS**, very tight tracking (`−1 %` to `−2 %`), tight line-height (`0.92–1.02`), bold solid ink with optional slight paper texture overlay.
-- **Printed-matter / clipping face (secondary):** Tight grotesque (`Inter Tight` / `Archivo Narrow`) for datelines, labels, and chart values, plus distressed typewriter/serif (`Courier Prime` / `Playfair Display`) strictly inside torn newspaper clippings, receipts, and ledger scraps.
+### Sampled surface & paper grounds (rotate subtly per scene)
 
-| Element                                   | Size (1080-wide 9:16)            | Weight  | Tracking | Colour / treatment                                                      |
-| ----------------------------------------- | -------------------------------- | ------- | -------- | ----------------------------------------------------------------------- |
-| Torn-paper banner headline (Shot A only)  | **96–130 px**, 1–2 lines, 2–4 words | 800–900 | −1 to −2 % | **Two-tone ALL-CAPS**: ink `#1C1B19` + one word/line in accent red `#C83226`, cobalt `#2962A8`, or teal; or white knockout on dark torn strip |
-| Giant cut-out numeral / year (`1863`, `68%`) | **120–180 px**                | 900     | −3 %     | Bold ink or red with cream cut-out border + paper drop shadow           |
-| Rubber stamp / circular sticker badge     | **22–30 px**, ALL-CAPS           | 800     | +8 %     | Distressed ink on contrasting stamp/sticker (`NEW!`, `FAKTA`, `HOAKS`, `DATA 2024`) |
-| Printed dateline / source + year strip    | **18–22 px**, ALL-CAPS           | 700     | +10 %    | Dark ink on small torn cream/kraft strip (`SUMBER: BPS.GO.ID · 2024`)   |
-| Clipping / receipt / chart label          | **20–26 px**, ALL-CAPS           | 700     | +6 %     | Charcoal ink or stamp red on aged newsprint                             |
-| Background newspaper filler columns       | **13–16 px**                     | 400–600 | 0        | Muted dark ink (`rgba(28,27,25,0.45–0.65)`) for texture only            |
+| Surface role                             | Material name               | Primary hex           | Visual detail                                                         |
+| ---------------------------------------- | --------------------------- | --------------------- | --------------------------------------------------------------------- |
+| Open dossier interior (primary ground)   | Manila Folder Cream         | `#D9D2BE`             | Soft center spine crease, subtle folder tab at edge, newsprint beneath |
+| Folder cover / backing tab               | Warm Kraft Manila           | `#BCA887` / `#B29266` | Fiber speckles, faint age stains, worn creased corners                |
+| Archival ledger / newsprint base         | Cold Archival Newsprint     | `#BBB3A7` / `#CCC6BA` | Faint fold creases, subtle print bleed-through from reverse side      |
+| Vintage map spread                       | Cartographic Tan & Slate    | `#B29E81` / `#A49F8F` | Muted tan landmass, dusty slate-grey water, fine contour & grid lines |
+| Desk / ceramic tray / memo base          | Warm Archival Off-White     | `#D5D1C5` / `#CFCBC0` | Clean physical tabletop or enamel tray holding maps & folders         |
+| Archival photo plate (selective beats)   | Muted Sepia / Olive B&W     | `#989885` / `#6E6C63` | Desaturated archival photograph forming a full-bleed stage under cutouts |
 
-Rules seen across every `vox-director` film:
+### Constant archival ink, hardware & surgical accent swatches
 
-- **Headline appears ONLY on Shot A (`WIDE`).** Shot B (`CLOSE`/`DETAIL`) has **no** big headline banner (only a small seal, stamp, or dateline scrap) so the close-up artifact owns the frame.
-- **2–4 punchy ALL-CAPS words max** per banner (`BEFORE MONEY`, `PAPER PROMISES`, `BANKS & PLASTIC`, `THE RULES`, `GONE GLOBAL`, `WHAT IS MONEY?`). Never a full sentence.
-- **No corner furniture.** There is no tiny top-left kicker, top-right running head, bottom-left colophon, or bottom-right folio. The torn-paper banner + stamp + clippings establish the publication feel.
-- **Keep the top 100 px clear** (9:16) so platform UI never overlaps the headline banner.
+| Role                                     | Hex / Value                         | Where it lands                                                                  |
+| ---------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------- |
+| Archival charcoal ink                    | `#1C1B19`                           | Typewriter text, stencil dates, B&W photo blacks, stitched thread, map lines    |
+| Typewriter label / memo strip paper      | `#D0CBC2` / `#E2DDD2`               | Cut paper strips carrying dates, locations, and short documentary callouts      |
+| Scissor-cut paper border                 | `#F0ECE1`                           | Crisp 3–6 px off-white paper rim around every B&W archival cutout               |
+| **Surgical Signal Red (primary accent)** | `#B62E22` / `#C0412D` / `#AD2014`   | Red cotton string, torn map chasm, folded paper arrows, red pin dots, yarn underline, key cutout outline |
+| Translucent masking tape                 | `#C5AD6C` (65–80 % opacity)         | Torn-end yellowed paper tape pinning clippings, maps, and date strips           |
+| Antique brass pushpin / thumbtack        | `#9A7B3E` → `#5D4623`               | Metallic radial highlight + dark pin shadow anchoring red string and photos     |
+| Archival rubber stamp ink                | `#5B527A` (65–75 %) or `#2A2825`    | Faint rectangular boxed stamps (`ARSIP`, `DATA RESMI`, `TERVERIFIKASI`)         |
+| Overhead physical drop shadow            | `rgba(22, 18, 14, 0.30–0.38)`       | Soft directional top-left overhead shadow (`+6/+10 px`, blur `10–16 px`)        |
+
+### Physical lighting & texture finish
+
+- **Overhead studio softbox light:** Even, slightly directional top-left illumination across the desk so paper curls, folder creases, brass pushpins, and cut edges cast believable soft shadows onto the layer directly underneath.
+- **Tactile paper imperfections:** Fine archival grain (4–6 % opacity), faint coffee/age foxing spots on manila folders, visible fold creases, and subtle halftone dot texture on B&W cutouts.
+- **No neon, no glowing UI, no glossy 3D, no saturated pop-art backgrounds.**
+
+---
+
+## 3. Typography (typewriter strips, military stencil dates & boxed stamps)
+
+`ref.mp4` never uses loud oversized two-tone pop banners. Information is delivered like a **classified documentary file**:
+
+- **Typewriter label face (primary — 80 % of on-screen text):** Monospaced mechanical typewriter (`Courier Prime`, `Special Elite`, or `IBM Plex Mono`), ALL-CAPS, `#1C1B19` ink on a narrow cut or torn `#D0CBC2` paper strip pinned with masking tape or a brass tack.
+- **Stencil / condensed milestone face (hero dates & dossier covers only):** Heavy condensed grotesque or military stencil (`Oswald` 700, `Anton`, `Bebas Neue`, or stencil display) with subtle ink-stamp wear — used ONLY on a physical aged paper sheet (`JAN 2024`) or stamped inside a black rectangular border on a manila folder cover (`LAPORAN RESMI`).
+- **Boxed archival stamp face:** Thin condensed sans or mono inside a single/double rectangular border (`ARSIP`, `CEK FAKTA`, `DATA 2024`), tilted `±4–12°`.
+
+| Element                                   | Size (1080-wide 9:16)            | Weight  | Tracking | Treatment                                                                    |
+| ----------------------------------------- | -------------------------------- | ------- | -------- | ---------------------------------------------------------------------------- |
+| Typewriter label strip (dates/callouts)   | **26–36 px**, 1 line, 2–5 words  | 500–700 | +4 to +8 % | Dark ink `#1C1B19` on cut `#D0CBC2` paper strip + masking tape or red yarn underline |
+| Stencil / stamped milestone (`JAN 2024`)  | **72–110 px**, 1–2 lines         | 700–800 | −1 %     | Worn charcoal ink stamped onto a full aged paper card or manila folder cover |
+| Stacked paper-tab chart value (`2024: 68%`) | **24–30 px**, 1 line           | 600     | +2 %     | Typewriter numerals printed along each ascending torn-paper bar strip        |
+| Shipping tag / film-roll metadata strip   | **18–22 px**, ALL-CAPS           | 500     | +6 %     | Typewriter ink on torn tag with red eyelet string + brass pin (`SUMBER: BPS · 2024`) |
+| Boxed archival rubber stamp               | **20–26 px**, ALL-CAPS           | 700     | +10 %    | Single-line rectangular border, slightly faded charcoal or purple-slate ink  |
+| Background newsprint filler columns       | **12–14 px**                     | 400     | 0        | Muted dark ink (`rgba(28,27,25,0.40–0.55)`) peeking from under the folder    |
+
+Rules observed in `ref.mp4`:
+- **Modest, documentary typography scale.** Text never shouts over the archival photography; it reads like physical labels attached to evidence.
+- **No floating naked text on the canvas.** Every word lives on a physical carrier — a taped paper strip, a shipping tag, a manila folder cover, a calendar page, a stacked chart tab, or a rubber stamp.
+- **Keep the top 100 px clear** (9:16) so platform UI never covers the top folder edge or date strip.
 
 ---
 
 ## 4. Caption bar
 
-For captions, see `flow.md` §3. The near-black rounded caption bar (`#1F1F1E`, max 4 words, current word yellow chip `#F4D44C`) sits over the bold collage ground with a soft drop shadow (blur ~24, y ~12, ~10–14 % opacity) so it stays crisp above paper grain and clippings.
+See `flow.md` — the single-line near-black rounded caption bar (`#1F1F1E`, max 4 words, current word yellow chip `#F4D44C`) sits cleanly at the lower safe zone (`y 1595 → 1685` on 9:16; `y 890 → 1050` on 16:9) with a soft drop shadow so it separates from the archival paper desk.
 
 ---
 
-## 5. Recurring layout & collage components
+## 5. Recurring physical components & visual grammar (from `ref.mp4`)
 
-1. **Bold flat paper ground** — full-bleed saturated matte paper color (one per beat) with subtle 4–6 % paper grain, light edge vignette, and faint halftone dot texture. Never a photographic background or smooth modern gradient.
-2. **Torn-paper headline banner** — irregular hand-torn cream/newsprint strip (`#F2EAD8`) with jagged deckled top and bottom edges, tilted `±1–3°`, real paper drop shadow, pinned at 1–2 corners by angled translucent washi tape. Carries the 2–4 word ALL-CAPS two-tone headline.
-3. **Hand-cut layered subject cut-outs** — every hero object, artifact, coin, document, device, map, or prop is rendered as a **separate cut-out piece** with a visible **4–10 px white/cream scissor-cut or torn border**, printed engraving/woodblock/halftone surface texture, and a soft cast paper drop shadow (`+8/+12 px` offset, `12–18 px` blur). Distinct layers overlap physically in Z-depth so they can parallax.
-4. **Newspaper clipping scraps & broadsheet fragments** — torn pieces of aged newsprint columns, vintage headlines, receipts, ledgers, and dateline headers tucked behind or beside hero objects at `±3–12°` rotation.
-5. **Washi tape / masking tape corners** — semi-transparent beige, striped, or colored paper tape strips with serrated torn ends, placed diagonally (`±30–50°`) across corners of clippings, news screenshots, and banners.
-6. **Scattered geometric paper scraps & print accents** — small cut-out paper **triangles, circles, zigzags/squiggles, chevrons (`>>>`), dashed torn arrows, and halftone dot patches** in contrasting flat colors (cobalt blue, vermilion red, mustard yellow, teal, coral) distributed around the margins to create rhythm and foreground/background parallax.
-7. **Radiating sunburst / halftone rays** — bold alternating flat rays or halftone radial bursts expanding behind the hero cut-out on discovery, climax, or verdict beats (rotating slowly at ~12–18 °/s).
-8. **Distressed ink rubber stamp & circular serrated seal** — angled (`±10–16°`) rubber-stamp mark (`FAKTA`, `HOAKS`, `TERBUKTI`, `PAID`, `BANNED`, `DATA 2024`) or serrated paper sticker (`NEW!`, `PENTING!`) with slight ink-bleed distress, slapped onto the headline banner corner or evidence clipping.
-9. **Torn-paper news evidence clipping** — the viral news screenshot (captured during research per §1) cropped and framed as a **torn broadsheet clipping** with newsprint/halftone tone, pinned with masking tape, plus a red ink underline, stamp, or torn arrow pointing to the claim.
-10. **Printed infographic & data cut-outs** — statistics, comparisons, timelines, and maps built strictly as **cut-out paper pieces**: oversized wood-type/stencil numerals (`1863`, `1930`, `68%`), torn-paper bar strips, screenprint/halftone maps with pinned paper markers and dashed routes, vintage receipt/price-tag callouts (`RP 500 RB`), or ledger tables. Every data cut-out carries a **printed source + year dateline strip** (`SUMBER: BPS.GO.ID · 2024`).
-11. **Digital / tech neon-collage variant** — for online/social/modern beats: dark charcoal paper ground (`#1E2226`), cut-out smartphone/screen/chip with bright neon cyan (`#2CE6D2`) and electric orange (`#F58A1F`) halftone glow, binary/code newsprint strips, and jagged paper lightning/spark accents.
-12. **Verdict montage / scrapbook finale** — on the closing payoff beat, 3–5 key cut-out artifacts from earlier beats assemble together in a row or radial cluster over bold gold sunburst rays on a deep ink ground (or tilted collage cards settling into a scrapbook grid).
+1. **Open Manila Dossier Spread** — full-bleed cream folder interior (`#D9D2BE`) with a soft vertical center fold crease, right-hand die-cut folder tab, and aged newsprint columns peeking out along the left/top margins.
+2. **B&W Archival Paper Cutouts** — desaturated high-contrast B&W photographs or engraved objects (cameras, CRT TVs, buildings, vehicles, official seals, documents) with a crisp **3–6 px off-white scissor-cut rim** (or thin `#B62E22` crimson contour outline on the focal subject) and overhead cast shadow.
+3. **Vintage Cartographic Map & Red String Network** — muted tan-and-slate maps with antique brass pushpins (`#9A7B3E`) connected by taut **crimson cotton string (`#B62E22`)** — either point-to-point routes or a radial hub-and-spoke network connecting one center pin to 6–10 locations.
+4. **Torn Map Fissure (The Red Chasm)** — a vintage map or document physically torn vertically down the middle, pulling apart to expose a vivid **crimson paper layer (`#C0412D`)** underneath — the signature visual for conflict, contradiction, or claim-vs-fact splits.
+5. **Stacked Torn-Paper Step Chart** — physical data visualization built from ascending horizontal strips of manila folder, newsprint, and map paper stacked upward like index tabs, each carrying a typewriter stat (`2020: 12 RB` → `2024: 536 RB`), topped with a red pushpin dot and string-tied callout strip (`ANGKA NAIK`).
+6. **Folded Crimson Paper Arrows** — bold flat/creased crimson construction-paper arrows (`#A53A29` / `#C0412D`, straight or notched tail) sweeping across maps, documents, or B&W cityscapes with soft paper drop shadows.
+7. **Torn-Paper News Evidence Clipping** — the real viral news screenshot (captured during research per §1) treated as an aged newsprint clipping pinned with translucent masking tape (`#C5AD6C`) or brass tacks, paired with a boxed rubber stamp (`ARSIP` / `CEK FAKTA`) and red string callout.
+8. **Archival Media Artifacts** — 35mm black-and-white film strip, torn shipping tag with red eyelet string (`ROLL 3 · DATA 2024`), vintage CRT TV cutout with graph paper taped inside its screen, stacked tear-off wall calendar pages flipping to show time passing, and squared graph-paper memo pads with red trend arrows.
+9. **Closed Manila Dossier Cover** — worn, stained kraft folder (`#BCA887`) sliding into frame with a bold black-bordered stencil title stamped across its front (`LAPORAN RESMI`).
+10. **Stitched / Charred Verdict Map or Artifact** — closing payoff piece: a torn parchment map or evidence cutout with **black zigzag hand-stitching** across a tear, charred/halftone edges, taped index cards, and a single typewriter label strip underlined by a piece of **red yarn**.
 
 ---
 
 ## 6. Illustration / image language
 
-- **Printed paper cut-outs ONLY — NOT 3D, NOT CGI, NOT glossy photoreal, NOT clean SaaS vector UI.** Every visual element must read as physical printed matter (engraving, woodblock, vintage lithograph, screenprint, risograph, newsprint photo, or bold flat-ink print) cut out with scissors or torn by hand and glued onto colored paper.
-- **Physical layer separation is everything.** Never blend subjects seamlessly into the background. Give every piece a crisp scissor-cut or rough torn edge, a subtle cream/white paper rim, and a real paper drop shadow so foreground, midground, and background separate cleanly and parallax naturally.
-- **Flat, even scanned-document lighting.** Avoid 3D specular shading, glossy gradients, lens flares, or realistic camera bokeh. Depth comes solely from **paper stacking, drop shadows, scale contrast, and layer parallax**.
-- **Color comes from the flat paper ground + limited bold print inks** (2–4 punchy colors per beat), not full-spectrum photographic gradients. Archival/news photos used as cut-outs are tinted with warm newsprint, sepia, or duotone halftone so they lock into the collage world.
-- **Respect `flow.md` Visual rules:** never draw humans or animals in code. Tell code-drawn scenes with objects, artifacts, documents, screens, coins, machines, maps, charts, stamps, and typography. Real news screenshots, Magnific stock assets, or Pixabay clips may contain humans/animals when sourced and treated as torn-paper photographic/newsprint cut-outs.
+- **Physical archival photography & printed paper ONLY — NOT vector flat-art, NOT 3D/CGI, NOT bright comic collage.** Every visual piece must read as real scanned paper, vintage print, cartography, or silver-gelatin B&W photography arranged by hand on a desk.
+- **Physical Z-stacking & overhead shadows.** Depth comes strictly from real paper stacking (base newsprint → open manila folder → map/photo plate → taped clippings → elevated cutouts → brass pins & taut red string on top).
+- **Monochrome discipline.** Convert sourced archival/news photos into crisp warm B&W or low-saturation sepia-grey so that **surgical crimson (`#B62E22`)** remains the undisputed visual anchor in every frame.
+- **Respect `flow.md` Visual rules:** never draw humans or animals in code. Tell code-drawn scenes with documents, maps, charts, cameras, TVs, phones, folders, film strips, calendars, stamps, and typography. Real news screenshots, Magnific stock assets, or Pixabay clips may contain humans/animals when sourced and treated as B&W archival paper cutouts with crisp scissor-cut rims.
 
 ---
 
 ## 7. Stage layout (9:16 primary, 1080 × 1920)
 
-### Shot A — `WIDE` establishing collage (with torn-paper headline banner)
-
 | Zone                           | Content                                                                                              |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `y 0 → 100`                    | Top safe margin (flat colored paper ground + stray edge of background tape/halftone only)            |
-| `x 50 → 1030`, `y 110 → 390`   | **Torn-paper headline banner** (tilted ±1–3°, 2–4 ALL-CAPS words in two-tone ink) + corner stamp/sticker |
-| `x 40 → 1040`, `y 410 → 1480`  | **Hero layered collage stage**: 1 focal hero cut-out (45–65 % canvas width) + 2–4 supporting prop/clipping cut-outs layered with drop shadows, sunburst/halftone backing, and scattered geometric scraps in the margins |
-| `x 60 → 1020`, `y 1480 → 1560` | **Printed source + year dateline strip** (when citing news/data)                                     |
-| `y 1595 → 1685`                | **Caption bar** — see `flow.md` §3 (soft drop shadow to float cleanly over collage grain)            |
-| `y 1685 → 1920`                | Bottom safe margin for platform UI; **watermark** at bottom-right (`aguud-media-blue-on-white.png`, ~90 × 90 px, ~40 px margin, drawn last) |
-
-### Shot B — `CLOSE` / `DETAIL` cut-in (NO big headline banner)
-
-| Zone                           | Content                                                                                              |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `y 0 → 120`                    | Top safe margin (flat paper ground + corner newspaper scrap or small seal stamp)                     |
-| `x 40 → 1040`, `y 130 → 1520`  | **Tight hero detail cut-out** (filling 65–85 % of stage width) — zoomed artifact, zoomed news clipping detail, close-up stamp/chart/device — framed by torn clippings, washi tape, and geometric scraps on the **exact same beat background color** |
-| `y 1595 → 1685`                | **Caption bar** — see `flow.md` §3                                                                   |
-| `y 1685 → 1920`                | Bottom safe margin + **watermark** bottom-right                                                      |
+| `y 0 → 100`                    | Top safe margin (archival desk edge, newsprint peek, or folder top edge — no critical text)          |
+| `x 50 → 1030`, `y 110 → 260`   | **Top archival header zone**: taped typewriter date/location strip (`8 MARET 2024`) + optional boxed rubber stamp (`ARSIP`) — compact, never a giant 130 px banner |
+| `x 40 → 1040`, `y 270 → 1470`  | **Main archival desk stage**: open folder spread, vintage map + brass pins & red string, B&W photo cutouts, stacked paper-tab chart, torn red fissure, or folded crimson arrow |
+| `x 60 → 1020`, `y 1475 → 1560` | **Archival source + year tag** (torn typewriter strip or shipping tag, e.g. `SUMBER: BPS.GO.ID · 2024`) |
+| `y 1595 → 1685`                | **Caption bar** — see `flow.md` (single-line `#1F1F1E` bar, max 4 words, `#F4D44C` active word chip) |
+| `y 1685 → 1920`                | Bottom safe margin for platform UI; **watermark** bottom-right (`aguud-media-blue-on-white.png`, ~90 × 90 px) + `@aguud` pill bottom-left, drawn last |
 
 ---
 
-## 7a. 16:9 recut (1920 × 1080)
+## 7a. 16:9 native desk spread (1920 × 1080 — matching `ref.mp4`)
 
-Matching `showcase-silicon-valley.mp4` and `showcase-football.mp4`, the 16:9 version uses the exact same collage language with horizontal poster blocking:
+`ref.mp4` is natively 16:9, where the open manila folder or desk spread works like a two-page documentary folio:
 
-- **Shot A (`WIDE`):** Torn-paper headline banner sits **top-left or top-center** (`y 50 → 230`, keeping top `40 px` clear), with the hero cut-out cluster across the center/right (`y 220 → 860`) and supporting newspaper clippings, stamps, and geometric scraps balancing the opposite side.
-- **Shot B (`CLOSE`/`DETAIL`):** No big headline banner; the zoomed cut-out artifact fills the center stage (`y 70 → 870`) flanked by torn clippings, rulers/receipts, tape, and halftone accents.
-- **Caption bar:** `y 890 → 1050` per `flow.md` §3; watermark scales proportionally at bottom-right.
-
----
-
-## 8. Shot-by-shot (6 beats × 2 shots = 12 shots, ≤ 5 s each)
-
-Times assume 30 fps at ~56–60 s (every shot **≤ 5 s** per `flow.md`). Each beat has a **Shot A (`WIDE` + torn-paper headline banner)** and a **Shot B (`CLOSE`/`DETAIL`, no headline banner)** on the **same bold flat background color**, with narration flowing smoothly across the hard cut. Adjacent shots **never repeat the same camera move**; `static` is reserved for the payoff/verdict.
-
-The Indonesian copy below is a worked example of an investigation short (a viral health/tech claim) — the same 6-beat × 2-shot structure applies to any viral news topic.
-
-| Shot / time      | Size     | Bg paper color             | Camera move | Banner headline (Shot A only) | Collage picture & element motion                                                                                                                                      | Spoken line (VO)                           |
-| ---------------- | -------- | -------------------------- | ----------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `1a` · 0 → 4.5 s | `WIDE`   | Earthy Clay Tan `#C8A27A`  | `push_in`   | **KLAIM** VIRAL               | Torn-paper headline banner slaps in top with red `VIRAL!` stamp. Cut-out viral news screenshot clipping pinned with washi tape, torn red arrow scrap, scattered blue/red triangles & halftone strips drifting in parallax | lagi rame banget kabar soal klaim ini |
-| `1b` · 4.5 → 9 s | `CLOSE`  | Earthy Clay Tan `#C8A27A`  | `parallax`  | *(none)*                      | Tight cut-in on the torn news headline clipping; red ink underline strokes across the claim phrase, `CEK FAKTA` stamp slaps onto the corner, geometric scraps bob    | katanya cuma butuh satu cara instan |
-| `2a` · 9 → 14 s  | `WIDE`   | Warm Gold Amber `#E5A93B`  | `pan`       | **AWAL** CERITANYA            | Sunburst halftone rays rotate slowly behind a vintage document/origin artifact cut-out + screenprint map scrap with pinned location marker and torn dateline `2021`   | ternyata cerita ini mulai dari tahun dua ribu dua satu |
-| `2b` · 14 → 18.5 s | `CLOSE` | Warm Gold Amber `#E5A93B`  | `tilt`      | *(none)*                      | Tight cut-in on the map pin + vintage receipt/report clipping with bold stencil year `2021` popping in and dashed red paper route drawing across                      | waktu satu unggahan mulai nyebar luas |
-| `3a` · 18.5 → 23.5 s | `WIDE` | Imperial Deep Red `#B8322A`| `push_in`   | **TAPI** FAKTANYA             | Bold cream torn banner + `HOAKS?` red-on-cream stamp. Giant cut-out `X` / warning seal, stacked official report clippings flying in from opposite edges with drop shadows | tapi pas dicek ke data resminya |
-| `3b` · 23.5 → 28 s | `CLOSE`  | Imperial Deep Red `#B8322A`| `element`   | *(none)*                      | Close-up of the official report paragraph; one torn paper bar strip slides in to reveal the contradiction, halftone dots pulse, tape corners flutter                 | isinya malah beda jauh sama judulnya |
-| `4a` · 28 → 33 s | `WIDE`   | Cold Steel Blue `#4E7A96`  | `pull_out`  | **ANGKA** ASLINYA             | Printed infographic cut-out: oversized wood-type numeral `68%` + three torn-paper bar strips growing from zero, ledger-book scraps, printed dateline `SUMBER: BPS.GO.ID · 2024` | menurut data be pe es dua ribu dua puluh empat |
-| `4b` · 33 → 37.5 s | `CLOSE`  | Cold Steel Blue `#4E7A96`  | `pan`       | *(none)*                      | Tight cut-in on a vintage receipt / ledger breakdown comparing claim vs. real figure; `TERBUKTI` / stat stamp slaps on, paper arrow scrap flies across frame once    | angkanya nggak sampai sepertiga dari klaimnya |
-| `5a` · 37.5 → 42.5 s | `WIDE` | Dark Charcoal `#1E2226`    | `parallax`  | **KENAPA** NYEBAR?            | Dark neon-collage beat: cut-out smartphone screen showing viral reposts with neon cyan `#2CE6D2` & orange `#F58A1F` halftone glow, binary/feed newsprint strips, zigzag sparks | terus kenapa masih banyak yang percaya? |
-| `5b` · 42.5 → 47 s | `CLOSE`  | Dark Charcoal `#1E2226`    | `push_in`   | *(none)*                      | Close-up of the phone notification/share counter cut-out ticking up with glowing neon halftone burst and cut-out share icons scattering outward                       | karena yang beredar cuma potongan judulnya |
-| `6a` · 47 → 52 s | `WIDE`   | Deep Ink `#18181A` + Gold  | `pull_out`  | **JADI** YANG BENER?          | Payoff montage: bold rotating gold sunburst rays (`#F2C14E`); key cut-out artifacts from beats 1–5 (news clipping, map, report, stat, phone) fly in and line up cleanly | jadi dari semua bukti yang ada |
-| `6b` · 52 → 56.5 s | `CLOSE` | Deep Ink `#18181A` + Gold  | `static`    | *(none)*                      | Locked-off static payoff: verdict stamp (`CEK SUMBERNYA!`) slaps firmly over the assembled evidence montage; subtle paper breathing & gold halftone shimmer settle    | selalu cek sumber aslinya sebelum percaya |
+- **Left half (`x 80 → 920`):** Newsprint/map anchor, B&W archival scene plate, stacked paper-tab chart, or manila dossier cover.
+- **Right half (`x 960 → 1840`):** Focal cutout prop, radial pin-and-string map, large stamped milestone card (`JAN 2024`), or calendar stack, with the typewriter strip pinned top-left or top-right (`y 60 → 170`).
+- **Caption bar:** `y 890 → 1050` per `flow.md`; watermark scales proportionally at bottom-right and bottom-left.
 
 ---
 
-## 9. Motion, camera & pacing notes
+## 8. Shot-by-shot (10–12 archival tableaux, 3.5–5 s each)
 
-Motion in `vox-director` has **two independent axes** — **camera move** and **element motion** — plus strict flat-2D dimensionality:
+Times assume 30 fps at ~45–54 s (every scene **≤ 5 s** per `flow.md`, matching `ref.mp4`'s ~4.3–4.4 s cadence). Instead of repeating WIDE/CLOSE pairs on loud colored grounds, **each shot is a distinct physical desk tableau** that assembles progressively in stop-motion beats as the narration unfolds.
 
-### Axis 1 — Camera move (flat-safe vocabulary; ONE move per shot)
+The Indonesian copy below is a worked example of an investigation short — the same archival dossier progression applies to any fact-check or investigative topic.
 
-- **Allowed tokens:** `static` · `push_in` (slow uniform scale-up) · `pull_out` (slow uniform scale-down) · `pan` (horizontal translate) · `tilt` (vertical translate) · `parallax` (fg/mid/bg layers drift at distinct speeds) · `element` (camera locked while one hero cut-out slides/hinges in).
-- **Anti-monotony rule:** **Never use the same camera move on two adjacent shots.** Alternate families (scale ↔ translate ↔ parallax ↔ static) and reserve `static` for the final payoff/verdict so the sudden stillness lands with weight.
-- **Dimensional lock:** Uniform translate + uniform scale only. Never tilt text into 3D perspective, never warp/bend flat paper, and never use sudden mid-shot zoom snaps or jump-cuts.
+| Shot / time        | Base surface                     | Primary visual tableau & stop-motion assembly                                                                                                     | Spoken line (VO)                           |
+| ------------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `01` · 0 → 4.4 s   | Open Manila Folder `#D9D2BE`     | B&W news/context photo lays flat; focal cutout prop + camera pop in (stepped); typewriter date strip (`MARET 2024`) tapes top-left; mini map pinned top-right with red string & star | lagi rame banget kabar soal klaim ini |
+| `02` · 4.4 → 8.8 s | Kraft Folder + Newsprint `#BCA887` | Torn viral news screenshot clipping pins onto the spread; 35mm film strip slides in bottom; shipping tag (`SUMBER: KOMPAS · 2024`) ties with red eyelet string; `ARSIP` stamp lands | katanya cuma butuh satu cara instan |
+| `03` · 8.8 → 13.2 s | Vintage Map + Red Chasm `#C0412D` | Full-bleed vintage map tears vertically down the middle exposing crimson paper underneath; brass pushpin tacks the location; red string stretches to `ESKALASI` typewriter strip | ternyata cerita ini mulai dari tahun dua ribu dua satu |
+| `04` · 13.2 → 17.6 s | Open Ledger Spread `#D9D2BE`    | Stacked torn-paper step chart builds upward row by row (`2021` → `2024`) with typewriter figures; red pin + string tag (`ANGKA NAIK`) snaps to the peak | waktu unggahan itu makin cepat nyebar luas |
+| `05` · 17.6 → 22.0 s | Archival Photo Plate `#989885`  | Muted B&W location plate; pinned Polaroid/photo with brass tack top-left, folded city map bottom-left, two typewriter label strips tape across center | tapi pas dicek ke data resminya |
+| `06` · 22.0 → 26.4 s | Creased Map Spread `#D7CBB7`    | Vintage map unfolds; brass pins pop onto 8–10 points as crimson cotton strings radiate from one central hub; stamped card (`DATA 2024`) tapes onto right half | isinya malah beda jauh sama judulnya |
+| `07` · 26.4 → 30.8 s | Newsprint + Graph Pad `#D5D1C5` | Vintage CRT TV cutout pops in over squared graph paper; wall-calendar pages flip in stop-motion; red string links pins; red down-arrow marks the gap | menurut data be pe es dua ribu dua puluh empat |
+| `08` · 30.8 → 35.2 s | Enamel Desk Tray `#CFCBC0`      | Folded map taped onto tray; closed kraft dossier (`LAPORAN RESMI`) slides in left; bold crimson paper arrow points right toward key evidence cutout | angkanya nggak sampai sepertiga dari klaimnya |
+| `09` · 35.2 → 39.6 s | Open Folder + B&W City `#D9D2BE` | Torn B&W cityscape/evidence photo lays across folder; wide folded crimson arrow sweeps in from top-left; red string triangulates 3 brass pins; `DATA TERVERIFIKASI` purple-slate stamp lands | karena yang beredar cuma potongan judulnya |
+| `10` · 39.6 → 44.0 s | Cold Archival Newsprint `#BBB3A7` | Torn parchment map/artifact with black zigzag hand-stitching across the split; 3 taped index cards bottom-left; typewriter strip (`CEK SUMBERNYA`) underlined by red yarn | selalu cek sumber aslinya sebelum percaya |
 
-### Axis 2 — Element motion (the energy engine)
+---
 
-Rich, layered cut-out motion is what makes the collage feel alive — animate **several elements per shot** as rigid paper pieces:
+## 9. Motion, stop-motion cadence & pacing notes
 
-- **Entrances (from `motion.py`):**
-  - `fly_in`: cut-out enters from off-edge with slight spin (`±6–10°`) and `back` overshoot settle (`0.4–0.7 s`).
-  - `slap`: starts at `1.45–1.5×` scale and slams down to `1.0×` with `back` overshoot (`0.22–0.3 s`) — signature move for rubber stamps, stickers, and torn headline banners.
-  - `drop`: falls from top with `bounce` settle (`0.6–0.8 s`) — great for coins, heavy props, or stacked documents.
-  - `pop_settle`: pops in place at `1.3×` scale with slight rotation, easing smoothly down to `1.0×` (`0.4–0.5 s`).
-- **Continuous "living paper" idle:**
-  - Gentle rigid `sway` (`±0.8–2°` via `sin(t * 1.3)`) and subtle `pulse` (`±1–2 %` scale via `sin(t * 2.1)`).
-  - Multi-layer drop-shadow parallax (foreground scraps shift 1.4–1.8× faster than midground hero, background halftone/rays shift 0.4×).
-  - Rotating sunburst rays (~12–18 °/s), pulsing halftone dot opacity, fluttering tape corners, and crisp 12–15 fps stepped stop-motion wiggle on small geometric scraps.
-- **Occasional hero traveling element:** On 1–2 key beats only (never every shot), send a single cut-out paper object (a torn arrow, paper plane, coin, or notification scrap) flying across the frame for extra punch.
+Motion in `ref.mp4` is **physical stop-motion paper craft**, NOT smooth digital UI motion:
 
-### Cuts, transitions & foley
+### 1. Stepped Stop-Motion Cadence (The Signature Feel)
+- **Animate on 2s or 3s (~10–12 fps effective cadence on a 30 fps timeline):** Quantize element position, rotation, and scale updates to every 2–3 frames (`Math.floor(frame / 3) * 3`) so paper cutouts, unfolding maps, flipping calendar pages, and sliding folders feel genuinely photographed under a stop-motion rostrum camera.
+- **Micro paper jitter (optional subtle life):** Once settled, a tiny `±0.4°` rotation or `±1 px` stepped jitter at 6–8 fps keeps the desk feeling hand-shot without distracting from readability.
 
-- **Cuts:** Hard cuts every **3–5 s** (never > 5 s per `flow.md`). Between major act/color shifts, an optional fast directional **whip-slide** (`0.25–0.3 s` `slideright`/`slideleft`/`slideup`, as in `mg_scrapbook.py`) adds kinetic snap.
-- **Foley:** Crisp paper tears/slides on cut-out `fly_in`, punchy rubber-stamp/thud on `slap`, typewriter/cash-register ticks on numbers, light whoosh on whip-slides.
+### 2. Progressive 4-Beat Desk Assembly (per ~4.3 s shot)
+Every shot builds in clear physical stages instead of dumping everything on frame 0:
+- **Beat A (0.0 → 0.7 s):** Base surface settles (open folder, creased map, or archival desk) + background newsprint/photo plate lays down.
+- **Beat B (0.7 → 1.6 s):** Primary B&W cutouts pop in, unfold along creases, or slide from edge; map tears apart if it's a fissure shot.
+- **Beat C (1.6 → 2.6 s):** Red connective layer activates — brass pushpins tack down, red cotton strings stretch taut pin-to-pin, folded crimson arrows sweep across, or stacked chart strips build upward step by step.
+- **Beat D (2.6 → 3.5 s):** Typewriter label strips tape down, shipping tags settle, and boxed rubber stamps land firmly — leaving ~0.8–1.0 s of clean visual hold to read before the next cut.
+
+### 3. Camera & Transitions
+- **Camera:** Locked overhead rostrum camera with at most a **very subtle slow drift/push-in (2–4 % scale over 4 s)** — never dizzying pans, never 3D perspective text tilts, never zoom snaps.
+- **Transitions:** Clean hard cuts between distinct desk surfaces, or physical paper-craft transitions (manila folder sliding in from left, map unfolding from center crease, calendar page flipping).
+- **Foley (`<SfxTrack />`):** Crisp paper slide/rustle on folder entrances, soft paper tear on map fissures, sharp tack/click on brass pushpins, dry typewriter clacks on label strips, muted rubber-stamp thud on verdict seals.
 
 ---
 
 ## 10. Copy deck (worked example, verbatim Indonesian) & source citation rule
 
-Banner headlines (ALL-CAPS, 2–4 words, Shot A only): `KLAIM VIRAL` · `AWAL CERITANYA` · `TAPI FAKTANYA` · `ANGKA ASLINYA` · `KENAPA NYEBAR?` · `JADI YANG BENER?`
+Typewriter label strips (ALL-CAPS, 2–5 words): `MARET 2024` · `ESKALASI` · `ANGKA NAIK` · `DATA RESMI` · `BEDA JAUH` · `CEK SUMBERNYA`
 
-Stamps & sticker badges: `VIRAL!` · `CEK FAKTA` · `HOAKS?` · `TERBUKTI` · `DATA 2024` · `CEK SUMBERNYA!`
+Stamped dossier covers & milestone cards: `DATA 2024` · `LAPORAN RESMI` · `30 APRIL 2024`
 
-Spoken lines (for caption bars, see `flow.md` §3): `lagi rame banget kabar soal klaim ini` · `katanya cuma butuh satu cara instan` · `ternyata cerita ini mulai dari tahun dua ribu dua satu` · `waktu satu unggahan mulai nyebar luas` · `tapi pas dicek ke data resminya` · `isinya malah beda jauh sama judulnya` · `menurut data be pe es dua ribu dua puluh empat` · `angkanya nggak sampai sepertiga dari klaimnya` · `terus kenapa masih banyak yang percaya?` · `karena yang beredar cuma potongan judulnya` · `jadi dari semua bukti yang ada` · `selalu cek sumber aslinya sebelum percaya`
+Boxed archival rubber stamps: `ARSIP` · `CEK FAKTA` · `DATA TERVERIFIKASI`
+
+Spoken lines (for caption bars, see `flow.md`): `lagi rame banget kabar soal klaim ini` · `katanya cuma butuh satu cara instan` · `ternyata cerita ini mulai dari tahun dua ribu dua satu` · `waktu unggahan itu makin cepat nyebar luas` · `tapi pas dicek ke data resminya` · `isinya malah beda jauh sama judulnya` · `menurut data be pe es dua ribu dua puluh empat` · `angkanya nggak sampai sepertiga dari klaimnya` · `karena yang beredar cuma potongan judulnya` · `selalu cek sumber aslinya sebelum percaya`
 
 Data and claim sources must always include **both the source identity (website/domain, publisher/institution, or researcher name) and the year the data was created or published**:
-- **On screen:** rendered as a tactile **printed dateline strip or clipping sub-line** (`SUMBER: KOMPAS.COM · 2024`, `SUMBER: WHO.INT · DATA 2023`, `SUMBER: SANTOSO & PUTRI · 2025`), never inside the giant torn-paper banner headline. When data collection year and publication year differ, note both or prioritize the published/latest dataset year (`BPS.GO.ID · DATA 2024, PUBLIKASI 2025`).
-- **In the voice-over:** speak the source and year naturally alongside the claim or statistic (e.g. `menurut data Kemenkes dua ribu dua puluh enam`, `catatan be pe es dua ribu dua puluh empat`, `riset Santoso tahun dua ribu dua puluh lima` — with years spelled out as words and acronyms written phonetically for TTS per `flow.md` §2).
+- **On screen:** rendered as a physical **typewriter label strip, shipping tag, or archival clipping credit** (`SUMBER: KOMPAS.COM · 2024`, `SUMBER: WHO.INT · DATA 2023`, `SUMBER: SANTOSO & PUTRI · 2025`). When data collection year and publication year differ, note both or prioritize the published/latest dataset year (`BPS.GO.ID · DATA 2024, PUBLIKASI 2025`).
+- **In the voice-over:** speak the source and year naturally alongside the claim or statistic (e.g. `menurut data Kemenkes dua ribu dua puluh enam`, `catatan be pe es dua ribu dua puluh empat`, `riset Santoso tahun dua ribu dua puluh lima` — with years spelled out as words and acronyms written phonetically for TTS per `flow.md`).
 
 ---
 
 ## 11. Things that are _not_ in the reference
 
-- **No monotone cream-only background rule** — the old `vox.mp4` cream-and-monochrome magazine look is replaced; each beat uses its own bold flat paper color ground.
-- **No magazine corner furniture** — no tiny top-left kicker square, top-right running head, bottom-left colophon, or bottom-right folio, and no Playfair Display sentence-case headlines with yellow highlighter blocks.
-- **No 3D renders, CGI, glossy photoreal lighting, or sleek SaaS vector UI** — every asset is a flat, tactile, scissor-cut or torn printed paper piece with real drop shadows and halftone/newsprint grain.
-- **No code-drawn humans or animals** — follows `flow.md` §Visual rules (humans/animals appear only inside real news screenshots, Magnific stock assets, or Pixabay clips).
-- **No `vox-director` burned multi-line subtitles or `"Made with Atlas Cloud"` watermark** — the deliverable follows `flow.md` §3 (single-line caption bar) and §Watermark (`aguud-media-blue-on-white.png` bottom-right, drawn last).
-- **No single shot > 5 s**, no repeated camera moves on adjacent shots, and no uncredited stats or claims (every number/finding must carry source + year both on screen and in VO).
+- **No loud saturated flat-color backgrounds** — no per-beat pop-art mustard, imperial red, steel blue, or neon cyan/orange grounds. Grounds are always physical archival paper, kraft folders, vintage maps, newsprint, or muted archival photo plates.
+- **No giant two-tone torn-paper poster banners, sunburst rays, or geometric confetti scraps** (no floating triangles, squiggles, zigzags, or chevrons).
+- **No 3D renders, CGI, glossy photoreal lighting, or sleek SaaS vector UI** — every asset reads as physical paper, archival photography, brass hardware, and cotton thread shot under an overhead rostrum camera.
+- **No code-drawn humans or animals** — follows `flow.md` Visual rules (humans/animals appear only inside real news screenshots, Magnific stock assets, or Pixabay clips, treated as B&W archival paper cutouts).
+- **No single scene > 5 s**, no floating text without a physical paper carrier, and no uncredited stats or claims (every number/finding must carry source + year both on screen and in VO).
 
 ---
 
 ## 12. Voice-over
 
-See `flow.md` §2 — voice-over follows the two-stage Colab VoxCPM2 workflow. Alongside the visuals, the voice-over script must explicitly state the **data source (website/institution or researcher name) and the year created/published** whenever citing numbers, findings, or viral news claims (years spelled out as words and acronyms written phonetically per `flow.md` §2).
+See `flow.md` — voice-over follows the two-stage Colab VoxCPM2 workflow. Alongside the visuals, the voice-over script must explicitly state the **data source (website/institution or researcher name) and the year created/published** whenever citing numbers, findings, or viral news claims (years spelled out as words and acronyms written phonetically per `flow.md`).

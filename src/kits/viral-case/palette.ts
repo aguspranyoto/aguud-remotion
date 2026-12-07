@@ -1,10 +1,40 @@
+import { ARCHIVAL_SURFACES, ARCHIVAL_SWATCHES } from "../investigation/palette";
+
+/**
+ * Dark-desk archival evidence-board surfaces for `viral-case`
+ * (same ref.mp4 paper/crimson/brass dossier craft staged on low-key dark desk surfaces).
+ */
 export const VIRAL_CASE_BEATS = {
-  hook: { ground: "#241A12", accent: "#E04A3A", companion: "#5B8DD6" },
-  context: { ground: "#3A2A0E", accent: "#F2EAD8", companion: "#4ABFAE" },
-  conflict: { ground: "#431210", accent: "#F2EAD8", companion: "#F2C14E" },
-  data: { ground: "#1A2736", accent: "#F07A45", companion: "#F2EAD8" },
-  digital: { ground: "#121417", accent: "#2CE6D2", companion: "#F58A1F" },
-  verdict: { ground: "#0E0E10", accent: "#F2C14E", companion: "#D93829" },
+  hook: {
+    ground: "#1E1C1A", // Aged Charcoal Desk Mat
+    accent: ARCHIVAL_SWATCHES.signalRed,
+    companion: ARCHIVAL_SURFACES.manila,
+  },
+  context: {
+    ground: "#261E18", // Deep Espresso Ledger Desk
+    accent: ARCHIVAL_SWATCHES.signalRed,
+    companion: ARCHIVAL_SURFACES.kraft,
+  },
+  conflict: {
+    ground: "#2E1614", // Dark Oxblood Evidence Board
+    accent: ARCHIVAL_SWATCHES.crimsonChasm,
+    companion: ARCHIVAL_SURFACES.agedParchment,
+  },
+  data: {
+    ground: "#1D2226", // Smoked Slate Archival Mat
+    accent: ARCHIVAL_SWATCHES.crimsonDot,
+    companion: ARCHIVAL_SURFACES.manila,
+  },
+  digital: {
+    ground: "#222520", // Dark Olive Evidence Mat
+    accent: ARCHIVAL_SWATCHES.crimsonArrow,
+    companion: ARCHIVAL_SURFACES.agedParchment,
+  },
+  verdict: {
+    ground: "#151516", // Deep Ink Archival Desk
+    accent: ARCHIVAL_SWATCHES.signalRed,
+    companion: ARCHIVAL_SURFACES.newsprint,
+  },
 } as const;
 
 export type ViralCaseBeatKey = keyof typeof VIRAL_CASE_BEATS;

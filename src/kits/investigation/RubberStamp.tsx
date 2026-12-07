@@ -1,10 +1,12 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { INTER_TIGHT } from "../../core/fonts";
-import { COLLAGE_SWATCHES } from "./palette";
+import { interpolate, useCurrentFrame } from "remotion";
+import { COURIER_PRIME, OSWALD } from "../../core/fonts";
+import { ARCHIVAL_SURFACES, ARCHIVAL_SWATCHES } from "./palette";
+import { steppedProgress } from "./stopMotion";
 
 export type RubberStampProps = {
   text: string;
+  /** Ink color: defaults to archival charcoal/purple-slate or surgical crimson */
   color?: string;
   rotationDeg?: number;
   delayFrames?: number;
@@ -12,26 +14,21 @@ export type RubberStampProps = {
 };
 
 /**
- * Distressed ALL-CAPS rubber stamp badge (e.g. "FAKTA", "HOAKS", "DATA 2024").
+ * Thin rectangular boxed archival rubber stamp (matching ref.mp4's "ARCHIVE" & "ARCHIVAL RECORD" stamps).
+ * Lands cleanly in stepped stop-motion with slight worn-ink translucency.
  */
 export const RubberStamp: React.FC<RubberStampProps> = ({
   text,
-  color = COLLAGE_SWATCHES.stampRed,
-  rotationDeg = -10,
-  delayFrames = 12,
+  color = ARCHIVAL_SWATCHES.stampPurple,
+  rotationDeg = -7,
+  delayFrames = 15,
   style,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const p = steppedProgress(frame, delayFrames, 6, 3);
+  if (p <= 0) return null;
 
-  const hit = spring({
-    frame: Math.max(0, frame - delayFrames),
-    fps,
-    config: { damping: 12, stiffness: 260 },
-  });
-
-  const scale = interpolate(hit, [0, 1], [1.9, 1]);
-  const opacity = frame < delayFrames ? 0 : interpolate(hit, [0, 0.4], [0, 0.92]);
+  const scale = interpolate(p, [0, 1], [1.22, 1]);
 
   return (
     <div
@@ -39,25 +36,24 @@ export const RubberStamp: React.FC<RubberStampProps> = ({
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: "10px 22px",
-        border: `5px solid ${color}`,
-        borderRadius: 8,
-        backgroundColor: "rgba(242, 234, 216, 0.88)",
+        padding: "8px 18px",
+        border: `3px solid ${color}`,
+        borderRadius: 2,
+        backgroundColor: "transparent",
         transform: `rotate(${rotationDeg}deg) scale(${scale})`,
-        opacity,
-        boxShadow: "0 6px 14px rgba(15, 12, 10, 0.28)",
+        opacity: 0.86,
         ...style,
       }}
     >
       <span
         style={{
-          fontFamily: INTER_TIGHT,
-          fontWeight: 900,
-          fontSize: 28,
-          letterSpacing: "0.1em",
+          fontFamily: COURIER_PRIME,
+          fontWeight: 700,
+          fontSize: 24,
+          letterSpacing: "0.12em",
           textTransform: "uppercase",
           color,
-          lineHeight: 1,
+          lineHeight: 1.05,
         }}
       >
         {text}
@@ -75,47 +71,56 @@ export type CutoutStatProps = {
 };
 
 /**
- * Giant cut-out numeral/year (e.g. "1863", "68%") with cream scissor-cut border & shadow.
+ * Taped aged-parchment archival stat card with ink-stamped numeral & typewriter caption
+ * (rebuilt from ref.mp4's physical dossier material language).
  */
 export const CutoutStat: React.FC<CutoutStatProps> = ({
   value,
   label,
-  color = COLLAGE_SWATCHES.stampRed,
-  delayFrames = 6,
+  color = ARCHIVAL_SWATCHES.signalRed,
+  delayFrames = 9,
   style,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const pop = spring({
-    frame: Math.max(0, frame - delayFrames),
-    fps,
-    config: { damping: 14, stiffness: 200 },
-  });
+  const p = steppedProgress(frame, delayFrames, 9, 3);
+  if (p <= 0) return null;
 
   return (
     <div
       style={{
+        position: "relative",
         display: "inline-flex",
         flexDirection: "column",
         alignItems: "center",
         gap: 8,
-        backgroundColor: COLLAGE_SWATCHES.cutoutEdge,
-        padding: "16px 32px",
-        borderRadius: 10,
-        boxShadow: COLLAGE_SWATCHES.paperShadow,
-        transform: `scale(${interpolate(pop, [0, 1], [0.75, 1])}) rotate(-2deg)`,
-        opacity: interpolate(pop, [0, 1], [0, 1]),
+        backgroundColor: ARCHIVAL_SURFACES.agedParchment,
+        padding: "20px 36px",
+        border: `4px solid ${ARCHIVAL_SWATCHES.cutoutRim}`,
+        boxShadow: ARCHIVAL_SWATCHES.paperShadow,
+        transform: `translateY(${interpolate(p, [0, 1], [24, 0])}px) rotate(-1.4deg)`,
         ...style,
       }}
     >
+      {/* Masking tape strip at top */}
       <div
         style={{
-          fontFamily: INTER_TIGHT,
-          fontWeight: 900,
-          fontSize: 128,
-          lineHeight: 0.92,
-          letterSpacing: "-0.03em",
+          position: "absolute",
+          top: -14,
+          left: "50%",
+          width: 92,
+          height: 22,
+          transform: "translateX(-50%) rotate(1.5deg)",
+          backgroundColor: ARCHIVAL_SWATCHES.maskingTape,
+        }}
+      />
+
+      <div
+        style={{
+          fontFamily: OSWALD,
+          fontWeight: 700,
+          fontSize: 108,
+          lineHeight: 0.94,
+          letterSpacing: "-0.02em",
           color,
         }}
       >
@@ -124,12 +129,12 @@ export const CutoutStat: React.FC<CutoutStatProps> = ({
       {label ? (
         <div
           style={{
-            fontFamily: INTER_TIGHT,
-            fontWeight: 800,
+            fontFamily: COURIER_PRIME,
+            fontWeight: 700,
             fontSize: 22,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
-            color: COLLAGE_SWATCHES.ink,
+            color: ARCHIVAL_SWATCHES.ink,
           }}
         >
           {label}

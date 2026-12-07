@@ -1,84 +1,79 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { ANTON } from "../../core/fonts";
-import { COLLAGE_SWATCHES } from "./palette";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { COURIER_PRIME } from "../../core/fonts";
+import { ARCHIVAL_SWATCHES } from "./palette";
+import { steppedProgress } from "./stopMotion";
 
 export type TornBannerProps = {
-  /** Primary ALL-CAPS text (1-2 words) */
+  /** Primary ALL-CAPS documentary header text (1-3 words) */
   lead: string;
-  /** Contrasting accent ALL-CAPS text (1-2 words) */
+  /** Optional contrasting crimson ALL-CAPS word */
   accent?: string;
   accentColor?: string;
-  /** Slight tilt in degrees (default -1.8) */
   rotationDeg?: number;
-  /** Show angled translucent washi tape strips pinning the banner */
   withTape?: boolean;
+  delayFrames?: number;
   style?: React.CSSProperties;
 };
 
 /**
- * Torn-paper ALL-CAPS headline banner (Shot A / WIDE only per reference.md §3).
- * Keep copy to 2-4 punchy words max.
+ * Compact archival typewriter header strip pinned at top safe zone (rebuilt from ref.mp4).
+ * Replaces the old loud pop-art poster banner with a documentary taped paper label strip.
  */
 export const TornBanner: React.FC<TornBannerProps> = ({
   lead,
   accent,
-  accentColor = COLLAGE_SWATCHES.stampRed,
-  rotationDeg = -1.8,
+  accentColor = ARCHIVAL_SWATCHES.signalRed,
+  rotationDeg = -1.2,
   withTape = true,
+  delayFrames = 3,
   style,
 }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const { width, height } = useVideoConfig();
   const isLandscape = width > height;
 
-  const slam = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 220 },
-  });
+  const p = steppedProgress(frame, delayFrames, 9, 3);
+  const translateY = interpolate(p, [0, 1], [-22, 0]);
+  const opacity = p > 0 ? 1 : 0;
 
-  const scale = interpolate(slam, [0, 1], [1.14, 1]);
-  const translateY = interpolate(slam, [0, 1], [-40, 0]);
-  const opacity = interpolate(slam, [0, 1], [0, 1]);
-
-  const fontSize = isLandscape ? 92 : 104;
+  const fontSize = isLandscape ? 38 : 42;
 
   return (
     <div
       style={{
         position: "absolute",
-        top: isLandscape ? 54 : 116,
+        top: isLandscape ? 54 : 118,
         left: isLandscape ? 72 : 56,
         right: isLandscape ? 72 : 56,
         display: "flex",
         justifyContent: "center",
         zIndex: 40,
         opacity,
-        transform: `translateY(${translateY}px) scale(${scale}) rotate(${rotationDeg}deg)`,
+        transform: `translateY(${translateY}px) rotate(${rotationDeg}deg)`,
         ...style,
       }}
     >
       <div
         style={{
           position: "relative",
-          backgroundColor: COLLAGE_SWATCHES.newsprint,
-          padding: isLandscape ? "18px 40px" : "22px 38px",
-          boxShadow: COLLAGE_SWATCHES.paperShadow,
-          border: `3px solid ${COLLAGE_SWATCHES.cutoutEdge}`,
-          // Deckled/torn polygon edge
+          backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight,
+          padding: isLandscape ? "14px 34px" : "16px 32px",
+          boxShadow: ARCHIVAL_SWATCHES.paperShadow,
+          border: "1px solid rgba(28, 27, 25, 0.1)",
           clipPath:
-            "polygon(0% 4%, 3% 0%, 14% 2%, 28% 0%, 44% 3%, 62% 0%, 79% 2%, 93% 0%, 100% 3%, 99% 96%, 94% 100%, 81% 97%, 66% 100%, 48% 97%, 30% 100%, 12% 98%, 1% 100%)",
+            "polygon(0% 4%, 3% 0%, 97% 2%, 100% 6%, 99% 96%, 96% 100%, 2% 98%, 0% 94%)",
         }}
       >
         <div
           style={{
-            fontFamily: ANTON,
+            fontFamily: COURIER_PRIME,
+            fontWeight: 700,
             fontSize,
-            lineHeight: 0.96,
-            letterSpacing: "-0.01em",
+            lineHeight: 1.05,
+            letterSpacing: "0.06em",
             textTransform: "uppercase",
-            color: COLLAGE_SWATCHES.ink,
+            color: ARCHIVAL_SWATCHES.ink,
             textAlign: "center",
           }}
         >
@@ -92,34 +87,20 @@ export const TornBanner: React.FC<TornBannerProps> = ({
         </div>
       </div>
 
-      {/* Angled translucent washi tape strips */}
+      {/* Translucent yellowed masking tape */}
       {withTape ? (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              top: -16,
-              left: "12%",
-              width: 110,
-              height: 30,
-              backgroundColor: COLLAGE_SWATCHES.washiTape,
-              transform: "rotate(-11deg)",
-              boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              top: -14,
-              right: "12%",
-              width: 110,
-              height: 30,
-              backgroundColor: COLLAGE_SWATCHES.washiTape,
-              transform: "rotate(9deg)",
-              boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
-            }}
-          />
-        </>
+        <div
+          style={{
+            position: "absolute",
+            top: -16,
+            left: "50%",
+            width: 112,
+            height: 26,
+            backgroundColor: ARCHIVAL_SWATCHES.maskingTape,
+            transform: "translateX(-50%) rotate(-2deg)",
+            boxShadow: "0 2px 6px rgba(22,18,14,0.18)",
+          }}
+        />
       ) : null}
     </div>
   );
