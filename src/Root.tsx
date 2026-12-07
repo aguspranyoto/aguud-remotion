@@ -1,6 +1,10 @@
 import { Composition } from "remotion";
 import { FPS } from "./core/types";
 import {
+  DIMAS_KANJENG_VIRAL_CASE_TOTAL_FRAMES,
+  DimasKanjengViralCase,
+} from "./videos/dimas-kanjeng-viral-case/DimasKanjengViralCase";
+import {
   ALL_KITS_TOTAL_FRAMES,
   DemoAllKits,
 } from "./videos/demo-all-kits/DemoAllKits";
@@ -52,6 +56,14 @@ import {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="dimas-kanjeng-viral-case"
+        component={DimasKanjengViralCase}
+        durationInFrames={DIMAS_KANJENG_VIRAL_CASE_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="sabun-minyak-explainer"
         component={SabunMinyakExplainer}
