@@ -1,0 +1,69 @@
+# galon-open.forma — water dispenser + inverted 19 L galon (open-top reservoir view)
+# Ref: kitabedah/images/fig/galon-open.webp (wooden base intentionally omitted)
+# Z-up, metres. Front faces -Y. Underscore parts are local helpers (not exported).
+
+# ---------- Lower cabinet ----------
+Base = box(0.33, 0.33, 0.016, z0=0) | bevel(vertical, 0.015, segs=2)
+  | mat("base_grey", color=(0.62, 0.63, 0.64), roughness=0.7)
+
+_niche = cyl(0.08, 0.2, axis=y, segs=64) | scale(1, 1, 2.0) | move(-0.055, -0.17, 0.215)
+Shell_Body = box(0.34, 0.34, 0.41, z0=0.012) | bevel(vertical, 0.02, segs=3)
+  | cut(_niche)
+  | mat("casing", color=(0.84, 0.85, 0.84), roughness=0.6)
+
+Niche_Back = cyl(0.079, 0.004, axis=y, segs=64) | scale(1, 1, 2.0) | move(-0.055, -0.0915, 0.215)
+  | mat("niche_inner", color=(0.72, 0.74, 0.75), roughness=0.7)
+
+# raised side panels on +X face
+_panel = box(0.006, 0.125, 0.30) | bevel(sharp, 0.002)
+  | mat("casing_panel", color=(0.90, 0.91, 0.90), roughness=0.6)
+Side_Panels = inst(_panel, at=[(0.171, -0.075, 0.215), (0.171, 0.075, 0.215)], name="Side_Panel")
+
+# ---------- Taps ----------
+def tap_body(x) = box(0.024, 0.05, 0.024, at=(x, -0.112, 0.33)) | add(cyl(0.008, 0.04, z0=0.29, at=(x, -0.128, 0)))
+Tap_Hot_Body = tap_body(-0.088) | mat("tap_white", color=(0.93, 0.94, 0.94), roughness=0.4)
+Tap_Cold_Body = tap_body(-0.024) | mat("tap_white", color=(0.93, 0.94, 0.94), roughness=0.4)
+Tap_Hot = box(0.034, 0.026, 0.012, at=(-0.088, -0.124, 0.346)) | bevel(sharp, 0.003)
+  | mat("hot_red", color=(0.90, 0.28, 0.30), roughness=0.45)
+Tap_Cold = box(0.034, 0.026, 0.012, at=(-0.024, -0.124, 0.346)) | bevel(sharp, 0.003)
+  | mat("cold_blue", color=(0.24, 0.39, 0.87), roughness=0.45)
+
+# indicator LEDs
+LED_Hot = cyl(0.0065, 0.01, axis=y, at=(0.075, -0.171, 0.335))
+  | mat("led_red", color=(0.90, 0.30, 0.32), emissive=(0.9, 0.2, 0.2))
+LED_Cold = cyl(0.0065, 0.01, axis=y, at=(0.075, -0.171, 0.305))
+  | mat("led_green", color=(0.19, 0.64, 0.42), emissive=(0.1, 0.6, 0.3))
+
+# ---------- Drip tray + glass ----------
+Drip_Tray = box(0.115, 0.075, 0.014, z0=0.06, at=(-0.055, -0.145, 0)) | bevel(vertical, 0.006, segs=2)
+  | cut(box(0.012, 0.06, 0.02, z0=0.068), at=[(-0.055 + 0.022 * (i - 2), -0.145, 0) for i in range(5)])
+  | mat("tray_violet", color=(0.60, 0.58, 0.92), roughness=0.5)
+
+Glass = cone(0.026, 0.031, 0.085) | align_z0(0.074) | move(-0.055, -0.13, 0)
+  | shell(0.0025, open_top=true)
+  | mat("glass", color=(0.92, 0.96, 1.0), alpha=0.35, transmission=0.8, roughness=0.05, double_sided=true)
+Glass_Water = cone(0.0235, 0.028, 0.06) | align_z0(0.077) | move(-0.055, -0.13, 0)
+  | mat("water", color=(0.62, 0.80, 0.96), alpha=0.6, transmission=0.6, roughness=0.05)
+
+# ---------- Upper housing (open reservoir well) ----------
+_well = cyl(0.09, 0.2, segs=64, z0=0.44)
+_front_open = box(0.28, 0.2, 0.2, z0=0.44, at=(-0.04, -0.1, 0))
+Shell_Top = box(0.345, 0.345, 0.16, z0=0.42) | bevel(vertical, 0.02, segs=3)
+  | cut(_well) | cut(_front_open)
+  | mat("casing", color=(0.84, 0.85, 0.84), roughness=0.6)
+
+Reservoir = pipe(0.085, 0.081, 0.1) | align_z0(0.44)
+  | mat("reservoir", color=(0.85, 0.92, 1.0), alpha=0.35, transmission=0.8, roughness=0.05, double_sided=true)
+Reservoir_Water = cyl(0.0805, 0.06, segs=64, z0=0.441)
+  | mat("water", color=(0.62, 0.80, 0.96), alpha=0.6, transmission=0.6, roughness=0.05)
+Probe = pipe(0.04, 0.036, 0.05) | align_z0(0.49)
+  | mat("reservoir", color=(0.85, 0.92, 1.0), alpha=0.35, transmission=0.8, roughness=0.05, double_sided=true)
+
+# ---------- Galon (inverted 19 L bottle) ----------
+Collar = pipe(0.095, 0.03, 0.016) | align_z0(0.538)
+  | mat("collar_blue", color=(0.27, 0.47, 0.88), roughness=0.4)
+
+Galon = revolve([(0, 0.53), (0.03, 0.53), (0.03, 0.585), (0.06, 0.6), (0.105, 0.622), (0.13, 0.65), (0.134, 0.675), (0.134, 0.735), (0.126, 0.745), (0.134, 0.755), (0.134, 0.82), (0.126, 0.83), (0.134, 0.84), (0.134, 0.905), (0.126, 0.915), (0.134, 0.925), (0.134, 0.99), (0.125, 1.008), (0.09, 1.02), (0, 1.023)], segs=64)
+  | mat("galon_plastic", color=(0.70, 0.84, 0.97), alpha=0.35, transmission=0.85, roughness=0.08, double_sided=true)
+Galon_Water = revolve([(0, 0.534), (0.026, 0.534), (0.026, 0.587), (0.057, 0.603), (0.101, 0.625), (0.126, 0.652), (0.13, 0.676), (0.13, 0.735), (0.122, 0.745), (0.13, 0.755), (0.13, 0.82), (0.122, 0.83), (0.13, 0.84), (0.13, 0.905), (0.122, 0.915), (0.13, 0.925), (0.13, 0.985), (0.121, 1.0), (0.085, 1.012), (0, 1.014)], segs=64)
+  | mat("water", color=(0.62, 0.80, 0.96), alpha=0.6, transmission=0.6, roughness=0.05)
