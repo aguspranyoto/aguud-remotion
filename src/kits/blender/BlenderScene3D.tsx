@@ -92,18 +92,18 @@ export const BlenderScene3D: React.FC<BlenderScene3DProps> = ({
       }}
     >
       <CameraRig position={cameraPosition} lookAt={cameraLookAt} />
-      {/* Balanced 3-tone kitabedah studio light rig: crisp directional depth + bright neutral tones */}
-      <ambientLight color="#FFFFFF" intensity={0.95} />
-      <hemisphereLight args={["#FFFFFF", "#CED6E2", 0.72]} />
+      {/* Balanced high-key studio light rig: crisp directional depth + bright Anatomy Light-Theme tones */}
+      <ambientLight color="#FFFFFF" intensity={1.35} />
+      <hemisphereLight args={["#FFFFFF", "#E4E8EE", 0.95]} />
       <directionalLight
         color="#FFFFFF"
-        position={[5.0, 8.0, 6.5]}
-        intensity={1.55}
+        position={[4.5, 8.5, 6.0]}
+        intensity={1.75}
       />
       <directionalLight
-        color="#F2F7FF"
-        position={[-5.0, 2.5, 4.0]}
-        intensity={0.38}
+        color="#F5F8FF"
+        position={[-5.5, 2.5, 4.5]}
+        intensity={0.60}
       />
       {children}
     </ThreeCanvas>
@@ -242,10 +242,10 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
           }
           if (kitabedahLook) {
             if ("roughness" in mat) {
-              (mat as THREE.MeshStandardMaterial).roughness = 0.88;
+              (mat as THREE.MeshStandardMaterial).roughness = 0.9;
             }
             if ("metalness" in mat) {
-              (mat as THREE.MeshStandardMaterial).metalness = 0.05;
+              (mat as THREE.MeshStandardMaterial).metalness = 0.0;
             }
             if ("envMapIntensity" in mat) {
               (mat as THREE.MeshStandardMaterial).envMapIntensity = 0;

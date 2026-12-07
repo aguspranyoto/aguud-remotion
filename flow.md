@@ -2,10 +2,10 @@
 
 ## 1. Pick the visual reference & kit by type
 
-| type          | reference doc                           | React kit (`src/kits/`)             |
-| ------------- | --------------------------------------- | ----------------------------------- |
-| explainer     | `types/explainer/reference.md`     | `src/kits/explainer` (kitabedah)    |
-| explainer-3d  | `types/explainer-3d/reference.md`  | `src/kits/blender` + `explainer`    |
+| type          | reference doc                           | React kit (`src/kits/`)                        |
+| ------------- | --------------------------------------- | ---------------------------------------------- |
+| explainer     | `types/explainer/reference.md`     | `src/kits/explainer` + `src/kits/anatomy`      |
+| explainer-3d  | `types/explainer-3d/reference.md`  | `src/kits/blender` + `explainer` (`forma-3d`)  |
 | storyteller   | `types/storyteller/reference.md`   | `src/kits/storyteller`              |
 | investigation | `types/investigation/reference.md` | `src/kits/investigation`            |
 | viral-case    | `types/viral-case/reference.md`    | `src/kits/viral-case`               |
@@ -47,13 +47,13 @@ To achieve real-world proportions and studio-grade cutaway quality (matching `ki
    - Save the collected photos to `public/videos/<slug>-<type>/refs/` (e.g. `real-front.jpg`, `real-34.jpg`, `real-teardown.jpg`).
    - Measure real-world proportions (height:width:depth ratio, wall thickness, port/fastener placement, internal part layout) directly from the photos before drawing or modeling. Strip all brand logos.
 2. **Step 2A — `explainer` (Image → 2D Isometric Cutaway Design):**
-   - Convert the measured product photos into a crisp **2D isometric cutaway design** (multi-layer SVG / React isometric assembly or layered transparent PNG/WebP):
+   - Convert the measured product photos into a crisp **2D isometric cutaway design** using `src/kits/anatomy/` (**Anatomy** + **Anatomy Reveal** 4-tone isometric SVG) and `@lucasmarkes/hairline` where appropriate:
      - Separate `Shell_Back` / `Base_Cutaway`, removable `Shell_Front` (for smooth in-place cutaway reveal), and every moving internal part (`Impeller`, `Magnet`, `Gear`, `Bimetal`, `Roller`, etc.).
-     - Apply `kitabedah` semantic colors (neutral base + `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/warm, `#FFD93B` active part) + crisp `#16171B` thin outlines + clean directional shading.
+     - Apply `kitabedah` + Anatomy material colors (`#E4E7EC` / `#D6D9DF` steel, `#E59862` copper, `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/gasket, `#FFD93B` active part) + crisp `#16171B` thin outlines + clean 4-tone directional shading.
      - Inspect every joint/seam at **4× zoom** before wiring into Remotion.
 3. **Step 2B — `explainer-3d` (Image → `forma-3d` 3D Cutaway Model):**
-   - Convert the measured product photos into declarative `Forma-Pipe` source in `src/videos/<slug>-explainer-3d/<model>.forma` following the `forma` + `forma-cad-pro` skills (3-tier Macro/Meso/Micro CAD detail: beveled multi-shell housings with solid wall thickness, gaskets, recessed bezels, fasteners via `inst()`, PCB SMD parts, `bezier`+`tube` wires).
-   - Separate and name every animatable part (`Shell_Back`, `Shell_Front`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, etc.) and apply `kitabedah` semantic material colors.
+   - Convert the measured product photos into declarative `Forma-Pipe` source in `src/videos/<slug>-explainer-3d/<model>.forma` following **`forma` + `forma-cad-pro`** combined with **Anatomy** part-by-part decomposition (3-tier Macro/Meso/Micro CAD detail: beveled multi-shell housings with solid wall thickness, gaskets, recessed bezels, fasteners via `inst()`, threads/knurls, PCB SMD parts, `bezier`+`tube` wires).
+   - Separate and name every animatable part (`Shell_Back`, `Shell_Front`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, etc.) and color main objects using the **Anatomy Light-Theme Material Palette** (`src/kits/anatomy/iso.css` / `test-tumbler-object-3d`: `(0.89, 0.91, 0.93)` outer steel, `(0.84, 0.85, 0.87)` inner steel, `(0.90, 0.60, 0.38)` copper, `(0.24, 0.39, 0.87)` water, `(0.88, 0.95, 0.99)` ice/glass, `(0.22, 0.23, 0.27)` / `(0.17, 0.18, 0.21)` matte rubber/trim, `(0.19, 0.64, 0.42)` gasket/PCB).
    - Export all named parts into one Y-up `.glb` + high-res 4-view PNG preview and verify with `--strict --critique`:
      ```bash
      npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<slug>-explainer-3d/qa/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
@@ -61,8 +61,9 @@ To achieve real-world proportions and studio-grade cutaway quality (matching `ki
    - Inspect the 4-view preview and every joint at **4× zoom** (zero floating/clipping parts). *(Optional Blender fallback only for organic sculpting or custom UV painting that `forma-3d` cannot express.)*
 4. **Step 3 — Remotion Composition (`<KitabedahStage />` + `<BlenderScene3D />`):**
    - Render on pure `#FBFCFA` studio backdrop (`<KitabedahStage />`) with `<KitabedahHud>` (`<KitabedahHeader />` + physics-coupled `<TelemetryBar />`), `<PartTag />`, `<ImpactStamp />`, and `<MicroDataCard />`.
+   - Apply **Anatomy Reveal** motion choreography (continuous eased camera beats with `Easing.bezier` / `Easing.spring`, whip-zoom macro, staggered 3D exploded teardown, implode hero) and **Remotion Interactivity** (`<Interactive.Div name="...">`, inline `interpolate()`).
    - Keep `<CaptionBar />` and `<Watermark />` via `<VideoShell />`.
-   - For `explainer-3d`, animate camera (`fov={28}` portrait / `22` landscape) and per-part transforms + `highlightColor` deterministically via `useCurrentFrame()` / `interpolate()` / `spring()` inside `<BlenderScene3D />` + `<BlenderModel />`.
+   - For `explainer-3d`, animate camera (`fov={28}` portrait / `22` landscape) and per-part transforms + `highlightColor` deterministically via `useCurrentFrame()` / `interpolate()` / `Easing.spring()` inside `<BlenderScene3D />` + `<BlenderModel />`.
 
 ## Investigation research capture (`investigation` / `viral-case` ONLY)
 

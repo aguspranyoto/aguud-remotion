@@ -41,9 +41,9 @@ import {
   TokenListrikExplainer3D,
 } from "./videos/token-listrik-explainer-3d/TokenListrikExplainer3D";
 import {
-  TEST_TUMBLER_OBJECT_3D_TOTAL_FRAMES,
   TestTumblerObject3D,
 } from "./videos/test-tumbler-object-3d/TestTumblerObject3D";
+import { TestTumblerAnatomy3D } from "./videos/test-tumbler-anatomy-3d/TestTumblerAnatomy3D";
 import {
   TEST_KIPAS_INDOOR_3D_TOTAL_FRAMES,
   TestKipasIndoor3D,
@@ -139,8 +139,16 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="test-tumbler-object-3d"
         component={TestTumblerObject3D}
-        durationInFrames={TEST_TUMBLER_OBJECT_3D_TOTAL_FRAMES}
-        fps={FPS}
+        durationInFrames={301}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="test-tumbler-anatomy-3d"
+        component={TestTumblerAnatomy3D}
+        durationInFrames={301}
+        fps={30}
         width={1080}
         height={1920}
       />

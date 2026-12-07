@@ -39,17 +39,20 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
 - Save downloaded reference photos to `public/videos/<slug>-explainer-3d/refs/` (`real-front.jpg`, `real-34.jpg`, `real-teardown.jpg`).
 - Measure exact ratios (height:width:depth, wall thickness, bezel depth, port diameters, shaft/gear placement) directly from the photos before writing a single line of `.forma`.
 
-### Step 2 — Ubah Foto Referensi Jadi Model 3D (`forma-3d` + `forma-cad-pro`)
-- Write declarative `Forma-Pipe` source in `src/videos/<slug>-explainer-3d/<model>.forma` following the **`forma`** + **`forma-cad-pro`** skills:
-  - **3-Tier CAD Detail (Macro / Meso / Micro):** beveled multi-shell housings with solid wall thickness, gaskets, recessed bezels, fasteners via `inst()`, precision gears/impellers/coils/valves, PCB SMD parts, and `bezier`+`tube` wires.
+### Step 2 — Ubah Foto Referensi Jadi Model 3D (`forma-3d` + `forma-cad-pro` + `anatomy` + `anatomy-reveal`)
+- Write declarative `Forma-Pipe` source in `src/videos/<slug>-explainer-3d/<model>.forma` following **`forma`** + **`forma-cad-pro`** + **`anatomy`** craft rules:
+  - **3-Tier CAD Detail (Macro / Meso / Micro):** beveled multi-shell housings with solid wall thickness, gaskets, recessed bezels, fasteners via `inst()`, precision gears/impellers/coils/valves, threads/knurls, PCB SMD parts, and `bezier`+`tube` wires.
   - **In-place cutaway:** Split the outer housing into `Shell_Back` (cutaway body) and `Shell_Front` (removable cutaway cap) so `Shell_Front` can slide/fade away cleanly in Remotion.
-  - **Named animatable parts:** Name every moving component cleanly (`Shell_Front`, `Shell_Back`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, `Active_Part`) with origins aligned to rotational/sliding axes.
-  - **Semantic `kitabedah` materials (WAJIB kontras dengan background `#FBFCFA`, mengikuti `kitabedah/images/film/mcb-jeglek.webp` & `token.webp`):**
-    - **Main outer casing / housing (WAJIB pakai abu-abu terang MCB dari `mcb-jeglek.webp`, JANGAN putih mendekati background `#FBFCFA`):**
-      - Casing utama (`Shell_Front` / outer body): `(0.84, 0.85, 0.84)` (`#D6D8D6`) — terlihat solid & kontras tajam terhadap background `#FBFCFA`, **jangan** pakai putih `(0.95, 0.96, 0.98)` / `#F2F5FA` yang menyatu dengan background!
-      - Dinding dalam / rangka belakang (`Shell_Back` / chassis): `(0.78, 0.79, 0.78)` (`#C8C9C6`) — memberi pemisahan kedalaman 3D yang jelas seperti bodi MCB di `mcb-jeglek.webp`.
-    - Vibrant emerald PCB green (matching `token.webp`): `(0.22, 0.64, 0.41)` (`#38A369`) — **never** dark forest green `(0.14, 0.45, 0.30)`
-    - Warm copper / gold accents: `(0.95, 0.77, 0.32)` / `(0.92, 0.56, 0.32)`
+  - **Named animatable parts:** Name every moving component cleanly (`Shell_Front`, `Shell_Back`, `Impeller`, `Magnet_Lower`, `Magnet_Upper`, `Gear_Train`, `Active_Part`) with origins aligned to rotational/sliding/explode axes so **Anatomy Reveal** staggered teardowns work cleanly.
+  - **Anatomy Light-Theme Material Palette (MANDATORY untuk object utama di `.forma` — mengikuti `src/kits/anatomy/iso.css` & `src/videos/test-tumbler-object-3d/TumblerAnatomy.tsx`):**
+    - Outer brushed steel / main housing (`Shell_Front`, `Shell_Back`): `(0.89, 0.91, 0.93)` (`#E4E7EC`) — solid & crisp against `#FBFCFA`.
+    - Inner steel / recessed chassis (`Inner_Wall`, `Base_Cap_Steel`, `Neck_Thread_Collar`): `(0.84, 0.85, 0.87)` (`#D6D9DF`) — clean depth separation inside cutaways.
+    - Burnished copper / thermal shield / coils: `(0.90, 0.60, 0.38)` (`#E59862`).
+    - Water / coolant / magnet: `(0.24, 0.39, 0.87)` (`#3E63DD`).
+    - Frosted glass / ice: `(0.88, 0.95, 0.99)` (`#E0F1FD`).
+    - Matte charcoal rubber / lid / grip / dark trim: `(0.22, 0.23, 0.27)` (`#373B44`) / `(0.17, 0.18, 0.21)` (`#2B2E35`).
+    - Silicone gasket / PCB / safe active: `(0.19, 0.64, 0.42)` (`#30A46C`).
+    - Recessed cavity / vacuum tint: `(0.93, 0.94, 0.96)` (`#ECEFF5`).
     - Semantic highlights: `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water/signal, `#30A46C` safe/warm, `#FFD93B` active part. Zero brand logos.
 
 ### Step 3 — Export `.glb`, `--critique` & 4× Zoom Joint QA
@@ -67,6 +70,9 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
 - **3-Tone Directional Studio Lighting (built into `<BlenderScene3D />`):** Balanced studio rig (`ambientLight 0.95`, `hemisphereLight 0.72`, key `directionalLight 1.55`, cool fill `directionalLight 0.38`), `NoToneMapping`, `SRGBColorSpace` — gives crisp 3-tone depth separation while keeping MCB light-grey casings (`#D6D8D6` / `#C8C9C6`) cleanly separated from `#FBFCFA` and PCB greens vibrant (`#38A369`).
 - **Isometric Camera:** Default low-FOV lens (`fov={28}` portrait / `22` landscape) gives the clean parallel isometric feel of `kitabedah.id`.
 - **Technical Ink Outlines (`kitabedahLook={true}`, default):** Normalizes materials to clean semi-matte (`roughness=0.88`, `metalness=0.05`) and adds crisp `#16171B` crease lines (`24°`, `opacity=0.68`).
+- **Anatomy Reveal Choreography & Remotion Interactivity:**
+  - Choreograph continuous eased 3D camera beats (`Easing.bezier` / `Easing.spring`) — establish orbit → monotonic cutaway peel → whip-zoom macro → staggered vertical/radial exploded teardown across all named CAD parts → implode hero settle.
+  - Wrap HUD/callouts in `<Interactive.Div name="...">` with inline `interpolate()` calls (`opacity`, `scale` with `output: "perceptual-scale"`, `translate`) and keep `<Composition>` metadata inline in `src/Root.tsx`.
 - **Physics-Coupled Animation, Blended Highlighting & 3D Flow:**
   - Drive camera (`cameraPosition`, `cameraLookAt`), cutaway peel (`parts.Shell_Front.opacity` / `positionOffset`), moving parts (`rotationOffset`, `positionOffset`), and blended semantic highlights (`parts.Impeller.highlightColor = "#FFD93B"`, 52% lerp + subtle emissive so 3D shading stays intact) strictly from `useCurrentFrame()`.
   - Use `<FlowPath3D points={[...]} color="#E5484D" />` for animated marching-dashes electrical current, fluid flow, or optical rays.
