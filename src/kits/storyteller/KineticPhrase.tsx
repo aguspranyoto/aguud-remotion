@@ -21,7 +21,7 @@ export type KineticPhraseProps = {
 
 /**
  * Kinetic typography block where words pop in rhythmically with mask reveal & spring overshoot
- * (references/storyteller/reference.md §5).
+ * (types/storyteller/reference.md §5).
  */
 export const KineticPhrase: React.FC<KineticPhraseProps> = ({
   words,

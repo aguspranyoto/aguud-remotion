@@ -1,6 +1,6 @@
 # Category: `object` — Isolated Product Cutaway (2D)
 
-Extends `references/explainer/reference.md`. All core palette, typography, HUD, `<CaptionBar />`, `<Watermark />`, and photo-to-2D pipeline rules apply unchanged.
+Extends `types/explainer/reference.md`. All core palette, typography, HUD, `<CaptionBar />`, `<Watermark />`, and photo-to-2D pipeline rules apply unchanged.
 
 ---
 

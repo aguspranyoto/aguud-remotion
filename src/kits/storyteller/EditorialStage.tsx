@@ -12,7 +12,7 @@ export type EditorialStageProps = {
 };
 
 /**
- * Clean modern editorial stage for storyteller shorts (references/storyteller/reference.md §4).
+ * Clean modern editorial stage for storyteller shorts (types/storyteller/reference.md §4).
  */
 export const EditorialStage: React.FC<EditorialStageProps> = ({
   backgroundColor = STORYTELLER_PALETTE.white,

@@ -4,11 +4,11 @@
 
 | type          | reference doc                           | React kit (`src/kits/`)             |
 | ------------- | --------------------------------------- | ----------------------------------- |
-| explainer     | `references/explainer/reference.md`     | `src/kits/explainer` (kitabedah)    |
-| explainer-3d  | `references/explainer-3d/reference.md`  | `src/kits/blender` + `explainer`    |
-| storyteller   | `references/storyteller/reference.md`   | `src/kits/storyteller`              |
-| investigation | `references/investigation/reference.md` | `src/kits/investigation`            |
-| viral-case    | `references/viral-case/reference.md`    | `src/kits/viral-case`               |
+| explainer     | `types/explainer/reference.md`     | `src/kits/explainer` (kitabedah)    |
+| explainer-3d  | `types/explainer-3d/reference.md`  | `src/kits/blender` + `explainer`    |
+| storyteller   | `types/storyteller/reference.md`   | `src/kits/storyteller`              |
+| investigation | `types/investigation/reference.md` | `src/kits/investigation`            |
+| viral-case    | `types/viral-case/reference.md`    | `src/kits/viral-case`               |
 
 The reference file describes the look (material, not instructions).
 Portrait = 9:16 canvas (`1080 × 1920`, 30 fps); Landscape = 16:9 canvas (`1920 × 1080`, 30 fps).
@@ -70,7 +70,7 @@ For `investigation` / `viral-case`, the headline + cover photo come from one rea
 
 - Open the viral news URL in a desktop browser (`devicePixelRatio 2`), screenshot one frame holding both the headline block (publisher masthead + headline + author + date/time) and the cover photo.
 - Save the PNG (≥1600 px wide) into `public/videos/<slug>-<type>/assets/` and render it with `<NewsClipping imageSrc="..." sourceCredit="PUBLISHER · YEAR" stampText="..." />`.
-- Reference layout example: `references/headline-and-cover-news.png`.
+- Reference layout example: `types/headline-and-cover-news.png`.
 
 ## Image sourcing (Magnific MCP, only if needed)
 

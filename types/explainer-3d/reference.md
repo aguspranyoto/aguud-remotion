@@ -1,7 +1,7 @@
 # Reference: `explainer-3d` — 100% kitabedah.id Photo-Measured `forma-3d` Cutaway Style
 
 This document defines the `explainer-3d` video type in `aguud-remotion`.
-It uses the **exact `kitabedah.id` visual grammar** (`references/explainer/reference.md` + `src/kits/explainer/`), powered by **Photo-Measured `forma-3d` `.glb` cutaway models** rendered inside `<BlenderScene3D />` + `<BlenderModel />`, while preserving this repo's **`<CaptionBar />`** and **`<Watermark />`**.
+It uses the **exact `kitabedah.id` visual grammar** (`types/explainer/reference.md` + `src/kits/explainer/`), powered by **Photo-Measured `forma-3d` `.glb` cutaway models** rendered inside `<BlenderScene3D />` + `<BlenderModel />`, while preserving this repo's **`<CaptionBar />`** and **`<Watermark />`**.
 
 ---
 
@@ -79,7 +79,7 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
 
 ## 4. Palette, Typography, Layout & Hard Composition Rules
 
-100% identical to `references/explainer/reference.md` §§3–5, plus strict 3D framing rules:
+100% identical to `types/explainer/reference.md` §§3–5, plus strict 3D framing rules:
 - Canvas: `#FBFCFA` (zero grain, zero vignette)
 - Fonts: `Inter` (headlines, tags, stamps) + `JetBrains Mono` (tabular telemetry, sparkline, status pills)
 - HUD: `<KitabedahHud>` → `<KitabedahHeader>` (supports explicit `\n` breaks) + `<TelemetryBar>` backed by `<KitabedahStage>` crisp top fade (`430 px` tall on 9:16 / `280 px` on 16:9; solid `#FBFCFA` from `0% → 68%`, easing via `0.42` alpha at `86%` to `0` at `100%`) so the HUD stays legible without washing out cards/stamps at `y ≈ 410–530`. Use `dimOpacity` on `<KitabedahStage>` for darkroom blackout beats.

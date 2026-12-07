@@ -202,6 +202,6 @@ Dari section `#skill` dan 6 film asli:
    - `MicroDataCard.tsx` (white clean data card & dark compact checklist)
 2. **`src/core/fonts.ts`** — pastikan memuat **`Inter`** dan **`JetBrains Mono`** (sesuai `kitabedah`).
 3. **`src/kits/blender/BlenderScene3D.tsx`** — buang lighting krem/beige hangat (`#FFFBF5` / `#CFC2B2`) dan ganti dengan lighting studio netral bersih `#FBFCFA` + opsi kamera **orthographic / low-FOV isometric** + crisp `#16171B` edge outlines agar `explainer-3d` 100% menyatu dengan gaya cutaway `kitabedah`.
-4. **`references/explainer/reference.md`** dan **`references/explainer-3d/reference.md`** — hapus total isi lama (AC cream paper editorial) dan tulis ulang 100% menggunakan spesifikasi `kitabedah` ini (tetap merujuk ke `flow.md` untuk Caption & Watermark).
+4. **`types/explainer/reference.md`** dan **`types/explainer-3d/reference.md`** — hapus total isi lama (AC cream paper editorial) dan tulis ulang 100% menggunakan spesifikasi `kitabedah` ini (tetap merujuk ke `flow.md` untuk Caption & Watermark).
 5. **`flow.md`** — perbarui bagian referensi/tabel `explainer` & `explainer-3d` jika ada deskripsi visual lama yang bertentangan.
 6. **Video-video lama `explainer` / `explainer-3d` di `src/videos/`** — konfirmasi dulu apakah mau dihapus / di-refactor juga ke style `kitabedah`, atau biarkan/ganti dengan demo baru bergaya `kitabedah`.

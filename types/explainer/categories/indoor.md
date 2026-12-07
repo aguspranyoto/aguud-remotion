@@ -1,6 +1,6 @@
 # Category: `indoor` — Full-Bleed Interior Perspective (2D)
 
-Extends `references/explainer/reference.md`. All core palette, typography, HUD, `<CaptionBar />`, and `<Watermark />` rules apply unchanged.
+Extends `types/explainer/reference.md`. All core palette, typography, HUD, `<CaptionBar />`, and `<Watermark />` rules apply unchanged.
 
 ---
 

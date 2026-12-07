@@ -1,6 +1,6 @@
 # Category: `outdoor` — Full-Bleed Real-Life Outdoor Site (2D)
 
-Extends `references/explainer/reference.md`. All core palette, typography, HUD, `<CaptionBar />`, and `<Watermark />` rules apply unchanged.
+Extends `types/explainer/reference.md`. All core palette, typography, HUD, `<CaptionBar />`, and `<Watermark />` rules apply unchanged.
 
 ---
 
