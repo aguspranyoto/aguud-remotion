@@ -8,8 +8,8 @@ units("m")
 # ============================================================================
 # 1. ARCHITECTURAL SHELL
 # ============================================================================
-House_Foundation = box(6.24, 5.64, 0.18)
-  | move(0, 0, -0.09)
+House_Foundation = box(6.24, 5.64, 0.14)
+  | move(0, 0, -0.11)
   | mat("foundation_concrete", color=(0.76, 0.77, 0.75), metallic=0.0, roughness=0.92)
 
 House_Floor = box(5.84, 5.24, 0.04)
@@ -97,7 +97,7 @@ House_DoorHandle = box(0.12, 0.14, 0.04)
 def build_rug() = box(2.60, 2.10, 0.016) | bevel(vertical, 0.04, segs=2)
 
 Furn_Rug = build_rug()
-  | move(0.0, 0.35, 0.008)
+  | move(0.0, 0.35, 0.010)
   | mat("furn_rug_teal", color=(0.30, 0.54, 0.64), metallic=0.0, roughness=0.95)
 
 # ============================================================================

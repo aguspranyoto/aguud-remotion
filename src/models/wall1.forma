@@ -1,0 +1,64 @@
+units("m")
+# wall1.forma — Shared 1:1 Running-Bond Multi-Tone Brick Wall (Z-up, base at z = 0.0)
+# 3.60 m wide x 1.62 m tall x 0.22 m deep (6 staggered courses, cream mortar joints)
+
+# Cream-beige mortar core (recessed 1 cm behind front & back brick faces)
+Wall_Mortar = box(3.60, 0.20, 1.62)
+  | move(0, 0, 0.81)
+  | mat("wall_mortar_cream", color=(0.91, 0.87, 0.76), metallic=0.0, roughness=0.95)
+
+def b_full(cx, cz) = box(0.685, 0.22, 0.235) | move(cx, 0, cz)
+def b_half(cx, cz) = box(0.325, 0.22, 0.235) | move(cx, 0, cz)
+
+# Row centers (bottom to top):
+#   Row 0 (odd):  z = 0.135 -> half(-1.62), full(-1.08, -0.36, 0.36, 1.08), half(1.62)
+#   Row 1 (even): z = 0.405 -> full(-1.44, -0.72, 0.00, 0.72, 1.44)
+#   Row 2 (odd):  z = 0.675 -> half(-1.62), full(-1.08, -0.36, 0.36, 1.08), half(1.62)
+#   Row 3 (even): z = 0.945 -> full(-1.44, -0.72, 0.00, 0.72, 1.44)
+#   Row 4 (odd):  z = 1.215 -> half(-1.62), full(-1.08, -0.36, 0.36, 1.08), half(1.62)
+#   Row 5 (even): z = 1.485 -> full(-1.44, -0.72, 0.00, 0.72, 1.44)
+
+# 1. Soft salmon-terracotta highlight bricks
+Bricks_Light = b_full(-0.72, 1.485)
+  | add(b_full(0.36, 0.675))
+  | add(b_half(-1.62, 0.675))
+  | add(b_full(-0.36, 0.675))
+  | add(b_full(1.44, 0.405))
+  | add(b_full(0.36, 0.135))
+  | mat("brick_light_salmon", color=(0.90, 0.56, 0.43), metallic=0.0, roughness=0.88)
+
+# 2. Warm bright orange-terracotta bricks
+Bricks_Bright = b_full(0.00, 1.485)
+  | add(b_half(-1.62, 1.215))
+  | add(b_full(-0.36, 1.215))
+  | add(b_full(-0.72, 0.945))
+  | add(b_full(-0.72, 0.405))
+  | add(b_full(1.08, 0.135))
+  | add(b_half(-1.62, 0.135))
+  | mat("brick_bright_orange", color=(0.84, 0.40, 0.22), metallic=0.0, roughness=0.88)
+
+# 3. Classic medium terracotta bricks
+Bricks_Mid = b_full(-1.44, 1.485)
+  | add(b_full(1.44, 1.485))
+  | add(b_full(0.36, 1.215))
+  | add(b_full(-1.44, 0.945))
+  | add(b_full(1.44, 0.945))
+  | add(b_full(-1.44, 0.405))
+  | add(b_full(0.00, 0.405))
+  | add(b_full(-0.36, 0.135))
+  | mat("brick_mid_terracotta", color=(0.76, 0.37, 0.20), metallic=0.0, roughness=0.88)
+
+# 4. Deep burnt sienna bricks
+Bricks_Dark = b_full(0.72, 1.485)
+  | add(b_full(-1.08, 1.215))
+  | add(b_full(1.08, 1.215))
+  | add(b_half(1.62, 1.215))
+  | add(b_full(0.00, 0.945))
+  | add(b_full(0.72, 0.945))
+  | add(b_full(-1.08, 0.675))
+  | add(b_full(1.08, 0.675))
+  | add(b_half(1.62, 0.675))
+  | add(b_full(0.72, 0.405))
+  | add(b_full(-1.08, 0.135))
+  | add(b_half(1.62, 0.135))
+  | mat("brick_dark_sienna", color=(0.66, 0.31, 0.16), metallic=0.0, roughness=0.88)

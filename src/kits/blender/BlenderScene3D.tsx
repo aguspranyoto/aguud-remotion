@@ -122,6 +122,19 @@ export type PartTransform = {
   /** Show or hide the part */
   visible?: boolean;
   /**
+   * Optional local-space pivot point around which `rotationOffset` rotates
+   * (essential for forma-3d parts whose vertices are baked in world coords).
+   */
+  pivot?: Vec3;
+  /**
+   * Optional parent pivot rotation applied after the part's own pivot rotation
+   * (e.g., spinning fan blades mounted on an oscillating fan head).
+   */
+  parentTransform?: {
+    pivot: Vec3;
+    rotationOffset: Vec3;
+  };
+  /**
    * Optional semantic kitabedah highlight tint (e.g. "#FFD93B" active part,
    * "#E5484D" heat/electric, "#F2461C" overheat, "#3E63DD" magnet/water).
    */
@@ -315,18 +328,46 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
       target.visible = cfg.visible ?? true;
 
       const po = cfg.positionOffset ?? [0, 0, 0];
-      target.position.set(
-        base.pos.x + po[0],
-        base.pos.y + po[1],
-        base.pos.z + po[2]
-      );
-
       const ro = cfg.rotationOffset ?? [0, 0, 0];
-      target.rotation.set(
-        base.rot.x + ro[0],
-        base.rot.y + ro[1],
-        base.rot.z + ro[2]
-      );
+
+      if (cfg.pivot || cfg.parentTransform) {
+        const qLocal = new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(base.rot.x + ro[0], base.rot.y + ro[1], base.rot.z + ro[2])
+        );
+        const pLocal = new THREE.Vector3(...(cfg.pivot ?? [0, 0, 0]));
+        const tLocal = pLocal.clone().sub(pLocal.clone().applyQuaternion(qLocal));
+
+        let qTotal = qLocal;
+        let tTotal = tLocal;
+        if (cfg.parentTransform) {
+          const qParent = new THREE.Quaternion().setFromEuler(
+            new THREE.Euler(...cfg.parentTransform.rotationOffset)
+          );
+          const pParent = new THREE.Vector3(...cfg.parentTransform.pivot);
+          qTotal = qParent.clone().multiply(qLocal);
+          tTotal = pParent
+            .clone()
+            .add(tLocal.clone().sub(pParent).applyQuaternion(qParent));
+        }
+
+        target.quaternion.copy(qTotal);
+        target.position.set(
+          base.pos.x + tTotal.x + po[0],
+          base.pos.y + tTotal.y + po[1],
+          base.pos.z + tTotal.z + po[2]
+        );
+      } else {
+        target.position.set(
+          base.pos.x + po[0],
+          base.pos.y + po[1],
+          base.pos.z + po[2]
+        );
+        target.rotation.set(
+          base.rot.x + ro[0],
+          base.rot.y + ro[1],
+          base.rot.z + ro[2]
+        );
+      }
 
       if (cfg.scale !== undefined) {
         const s: Vec3 =
