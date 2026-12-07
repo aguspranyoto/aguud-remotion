@@ -18,7 +18,19 @@ It uses the **exact `kitabedah.id` visual grammar** (`references/explainer/refer
 
 ---
 
-## 2. Photo-to-3D Model Pipeline (`forma-3d`, Wajib agar Kualitas Model Realistis)
+## 2. Stage Categories (`object` / `room` / `outdoor`)
+
+Always pick one category before designing the storyboard or `.forma` model, and follow both this core `reference.md` and the chosen `categories/<category>.md`:
+
+| Category | Scale | Stage Base | Examples | Spec |
+| --- | --- | --- | --- | --- |
+| **`object`** | cm – 1 m | Isolated floating product cutaway on `#FBFCFA` | Rice cooker, tumbler, power bank, meteran token | [categories/object.md](categories/object.md) |
+| **`room`** | 2 – 5 m | Open isometric L-cutaway room, indoor–outdoor divider, or cabin/shaft | Kipas angin, AC indoor–outdoor, lift, airbag/seatbelt | [categories/room.md](categories/room.md) |
+| **`outdoor`** | 10 – 100 m | Floating isometric earth-block diorama (houses, road, poles, trees + underground cutaway) | Bikin kolam renang, sumur bor/drainase, e-Toll, jalan raya | [categories/outdoor.md](categories/outdoor.md) |
+
+---
+
+## 3. Photo-to-3D Model Pipeline (`forma-3d`, Wajib agar Kualitas Model Realistis)
 
 Never build complex real-world housings from rough guesswork. Follow this 4-step **Search Real Product Image → Measure → `forma-3d` Cutaway `.glb`** pipeline:
 
@@ -64,9 +76,9 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
 
 ---
 
-## 3. Palette, Typography, Layout & Hard Composition Rules
+## 4. Palette, Typography, Layout & Hard Composition Rules
 
-100% identical to `references/explainer/reference.md` §§2–4, plus strict 3D framing rules:
+100% identical to `references/explainer/reference.md` §§3–5, plus strict 3D framing rules:
 - Canvas: `#FBFCFA` (zero grain, zero vignette)
 - Fonts: `Inter` (headlines, tags, stamps) + `JetBrains Mono` (tabular telemetry, sparkline, status pills)
 - HUD: `<KitabedahHud>` → `<KitabedahHeader>` (supports explicit `\n` breaks) + `<TelemetryBar>` backed by `<KitabedahStage>` crisp top fade (`430 px` tall on 9:16 / `280 px` on 16:9; solid `#FBFCFA` from `0% → 68%`, easing via `0.42` alpha at `86%` to `0` at `100%`) so the HUD stays legible without washing out cards/stamps at `y ≈ 410–530`. Use `dimOpacity` on `<KitabedahStage>` for darkroom blackout beats.

@@ -17,7 +17,19 @@ It replicates the **`kitabedah.id`** visual grammar 100% (verified against the 6
 
 ---
 
-## 2. Exact Palette (`src/kits/explainer/palette.ts`)
+## 2. Stage Categories (`object` / `room` / `outdoor`)
+
+Always pick one category before designing the storyboard or assets, and follow both this core `reference.md` and the chosen `categories/<category>.md`:
+
+| Category | Scale | Stage Base | Examples | Spec |
+| --- | --- | --- | --- | --- |
+| **`object`** | cm – 1 m | Isolated floating product cutaway on `#FBFCFA` | Rice cooker, tumbler, power bank, meteran token | [categories/object.md](categories/object.md) |
+| **`room`** | 2 – 5 m | Open isometric L-cutaway room, indoor–outdoor divider, or cabin/shaft | Kipas angin, AC indoor–outdoor, lift, airbag/seatbelt | [categories/room.md](categories/room.md) |
+| **`outdoor`** | 10 – 100 m | Floating isometric earth-block diorama (houses, road, poles, trees + underground cutaway) | Bikin kolam renang, sumur bor/drainase, e-Toll, jalan raya | [categories/outdoor.md](categories/outdoor.md) |
+
+---
+
+## 3. Exact Palette (`src/kits/explainer/palette.ts`)
 
 Colors are **strictly semantic, never decorative**. Base objects use neutral MCB light-grey casing tones from `kitabedah/images/film/mcb-jeglek.webp` (`#D6D8D6` main outer casing, `#C8C9C6` inner/shaded walls — **never** near-white `#F2F5FA` that blends into the `#FBFCFA` canvas) so the hero silhouette and active mechanism pop immediately.
 
@@ -38,7 +50,7 @@ Colors are **strictly semantic, never decorative**. Base objects use neutral MCB
 
 ---
 
-## 3. Typography (`src/core/fonts.ts`)
+## 4. Typography (`src/core/fonts.ts`)
 
 Only **two** font families:
 1. **`Inter`** (`INTER`, weights 500–900) — Headlines, `PartTag`, `ImpactStamp`, card body.
@@ -47,7 +59,7 @@ Only **two** font families:
 
 ---
 
-## 4. Frame Blocking (9:16 — `1080 × 1920`)
+## 5. Frame Blocking (9:16 — `1080 × 1920`)
 
 1. **Top HUD (`y = 108 → 410`, inside `<KitabedahHud />`):**
    - `<KitabedahHeader />` (1–2 lines)
@@ -69,7 +81,7 @@ Only **two** font families:
 
 ---
 
-## 5. Photo-to-2D Isometric Cutaway Pipeline (WAJIB)
+## 6. Photo-to-2D Isometric Cutaway Pipeline (WAJIB)
 
 To match `kitabedah.id`'s solid, proportioned, non-AI-slop look, **never draw complex objects from imagination** — always start from real product photos and convert them into a measured 2D isometric cutaway design:
 
