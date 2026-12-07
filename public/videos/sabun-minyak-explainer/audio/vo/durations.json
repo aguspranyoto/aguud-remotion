@@ -1,0 +1,98 @@
+[
+  {
+    "line": 1,
+    "file": "line_001.wav",
+    "text": "Piring berminyak dibilas air berkali-kali tetap licin, tapi kena sedikit sabun langsung keset bersih?",
+    "dur": 5.76,
+    "globalStart": 0.0,
+    "globalEnd": 5.76
+  },
+  {
+    "line": 2,
+    "file": "line_002.wav",
+    "text": "Kenapa air doang nggak mempan ngangkat minyak?",
+    "dur": 2.72,
+    "globalStart": 5.76,
+    "globalEnd": 8.48
+  },
+  {
+    "line": 3,
+    "file": "line_003.wav",
+    "text": "Kita bongkar.",
+    "dur": 1.28,
+    "globalStart": 8.48,
+    "globalEnd": 9.76
+  },
+  {
+    "line": 4,
+    "file": "line_004.wav",
+    "text": "Masalahnya, molekul air dan minyak itu beda sifat secara kimia.",
+    "dur": 4.48,
+    "globalStart": 9.76,
+    "globalEnd": 14.24
+  },
+  {
+    "line": 5,
+    "file": "line_005.wav",
+    "text": "Air bersifat polar yang saling tarik-menarik kuat, sementara minyak bersifat nonpolar sehingga keduanya langsung saling menolak.",
+    "dur": 6.56,
+    "globalStart": 14.24,
+    "globalEnd": 20.8
+  },
+  {
+    "line": 6,
+    "file": "line_006.wav",
+    "text": "Akibatnya, air cuma meluncur lewat di atas lapisan minyak tanpa bisa menariknya sedikit pun.",
+    "dur": 5.28,
+    "globalStart": 20.8,
+    "globalEnd": 26.08
+  },
+  {
+    "line": 7,
+    "file": "line_007.wav",
+    "text": "Nah, di sinilah molekul sabun yang disebut surfaktan turun tangan sebagai jembatan bermuka dua.",
+    "dur": 5.44,
+    "globalStart": 26.08,
+    "globalEnd": 31.52
+  },
+  {
+    "line": 8,
+    "file": "line_008.wav",
+    "text": "Satu molekul sabun punya kepala hidrofilik yang suka air, dan ekor hidrofobik yang justru suka minyak.",
+    "dur": 5.6,
+    "globalStart": 31.52,
+    "globalEnd": 37.12
+  },
+  {
+    "line": 9,
+    "file": "line_009.wav",
+    "text": "Begitu sabun menyentuh piring, tegangan permukaan air langsung turun lebih dari separuh sehingga air mudah menyusup.",
+    "dur": 6.24,
+    "globalStart": 37.12,
+    "globalEnd": 43.36
+  },
+  {
+    "line": 10,
+    "file": "line_010.wav",
+    "text": "Puluhan ekor sabun langsung menancap ke minyak dan membungkusnya jadi bola mikroskopis bernama misel berdiameter sekitar lima nanometer.",
+    "dur": 7.04,
+    "globalStart": 43.36,
+    "globalEnd": 50.4
+  },
+  {
+    "line": 11,
+    "file": "line_011.wav",
+    "text": "Karena semua kepala yang menghadap keluar itu suka air, aliran air bilasan langsung menarik seluruh bola minyak hanyut dari piring.",
+    "dur": 6.56,
+    "globalStart": 50.4,
+    "globalEnd": 56.96
+  },
+  {
+    "line": 12,
+    "file": "line_012.wav",
+    "text": "Selamat! Kamu sudah tahu kenapa sabun bisa ngilangin minyak padahal air doang nggak bisa.",
+    "dur": 5.28,
+    "globalStart": 56.96,
+    "globalEnd": 62.24
+  }
+]

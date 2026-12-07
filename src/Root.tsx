@@ -25,6 +25,14 @@ import {
   KameraZoomHpExplainer3D,
 } from "./videos/kamera-zoom-hp-explainer-3d/KameraZoomHpExplainer3D";
 import {
+  SABUN_MINYAK_EXPLAINER_TOTAL_FRAMES,
+  SabunMinyakExplainer,
+} from "./videos/sabun-minyak-explainer/SabunMinyakExplainer";
+import {
+  SABUN_MINYAK_EXPLAINER_3D_TOTAL_FRAMES,
+  SabunMinyakExplainer3D,
+} from "./videos/sabun-minyak-explainer-3d/SabunMinyakExplainer3D";
+import {
   TOKEN_LISTRIK_EXPLAINER_3D_TOTAL_FRAMES,
   TokenListrikExplainer3D,
 } from "./videos/token-listrik-explainer-3d/TokenListrikExplainer3D";
@@ -32,6 +40,22 @@ import {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="sabun-minyak-explainer"
+        component={SabunMinyakExplainer}
+        durationInFrames={SABUN_MINYAK_EXPLAINER_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="sabun-minyak-explainer-3d"
+        component={SabunMinyakExplainer3D}
+        durationInFrames={SABUN_MINYAK_EXPLAINER_3D_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="token-listrik-explainer-3d"
         component={TokenListrikExplainer3D}

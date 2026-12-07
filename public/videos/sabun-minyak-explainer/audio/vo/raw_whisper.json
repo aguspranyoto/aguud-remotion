@@ -1,0 +1,923 @@
+[
+  {
+    "line": 1,
+    "dur": 5.76,
+    "globalStart": 0.0,
+    "globalEnd": 5.76,
+    "words": [
+      {
+        "word": "Piring",
+        "start": 0.0,
+        "end": 0.58
+      },
+      {
+        "word": "berminyak",
+        "start": 0.58,
+        "end": 1.1
+      },
+      {
+        "word": "di",
+        "start": 1.1,
+        "end": 1.22
+      },
+      {
+        "word": "bilas",
+        "start": 1.22,
+        "end": 1.5
+      },
+      {
+        "word": "air",
+        "start": 1.5,
+        "end": 1.72
+      },
+      {
+        "word": "berkali",
+        "start": 1.72,
+        "end": 2.16
+      },
+      {
+        "word": "-kali",
+        "start": 2.16,
+        "end": 2.48
+      },
+      {
+        "word": "tetap",
+        "start": 2.48,
+        "end": 2.76
+      },
+      {
+        "word": "licin,",
+        "start": 2.76,
+        "end": 3.16
+      },
+      {
+        "word": "tapi",
+        "start": 3.34,
+        "end": 3.66
+      },
+      {
+        "word": "kena",
+        "start": 3.66,
+        "end": 3.9
+      },
+      {
+        "word": "sedikit",
+        "start": 3.9,
+        "end": 4.2
+      },
+      {
+        "word": "sabun",
+        "start": 4.2,
+        "end": 4.56
+      },
+      {
+        "word": "langsung",
+        "start": 4.56,
+        "end": 4.9
+      },
+      {
+        "word": "kesek",
+        "start": 4.9,
+        "end": 5.2
+      },
+      {
+        "word": "bersih.",
+        "start": 5.2,
+        "end": 5.52
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "dur": 2.72,
+    "globalStart": 5.76,
+    "globalEnd": 8.48,
+    "words": [
+      {
+        "word": "Kenapa",
+        "start": 0.0,
+        "end": 0.76
+      },
+      {
+        "word": "air",
+        "start": 0.76,
+        "end": 1.0
+      },
+      {
+        "word": "doang",
+        "start": 1.0,
+        "end": 1.4
+      },
+      {
+        "word": "gak",
+        "start": 1.4,
+        "end": 1.54
+      },
+      {
+        "word": "mempan",
+        "start": 1.54,
+        "end": 1.92
+      },
+      {
+        "word": "ngangkat",
+        "start": 1.92,
+        "end": 2.2
+      },
+      {
+        "word": "minyak?",
+        "start": 2.2,
+        "end": 2.58
+      }
+    ]
+  },
+  {
+    "line": 3,
+    "dur": 1.28,
+    "globalStart": 8.48,
+    "globalEnd": 9.76,
+    "words": [
+      {
+        "word": "Kita",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "bongkar",
+        "start": 0.34,
+        "end": 1.04
+      }
+    ]
+  },
+  {
+    "line": 4,
+    "dur": 4.48,
+    "globalStart": 9.76,
+    "globalEnd": 14.24,
+    "words": [
+      {
+        "word": "Masalahnya,",
+        "start": 0.0,
+        "end": 0.7
+      },
+      {
+        "word": "molekul",
+        "start": 1.06,
+        "end": 1.68
+      },
+      {
+        "word": "air",
+        "start": 1.68,
+        "end": 1.88
+      },
+      {
+        "word": "dan",
+        "start": 1.88,
+        "end": 2.14
+      },
+      {
+        "word": "minyak",
+        "start": 2.14,
+        "end": 2.52
+      },
+      {
+        "word": "itu",
+        "start": 2.52,
+        "end": 2.72
+      },
+      {
+        "word": "beda",
+        "start": 2.72,
+        "end": 3.1
+      },
+      {
+        "word": "sifat",
+        "start": 3.1,
+        "end": 3.44
+      },
+      {
+        "word": "secara",
+        "start": 3.44,
+        "end": 3.76
+      },
+      {
+        "word": "kimia.",
+        "start": 3.76,
+        "end": 4.24
+      }
+    ]
+  },
+  {
+    "line": 5,
+    "dur": 6.56,
+    "globalStart": 14.24,
+    "globalEnd": 20.8,
+    "words": [
+      {
+        "word": "Akhir",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "bersifat",
+        "start": 0.18,
+        "end": 0.64
+      },
+      {
+        "word": "polar",
+        "start": 0.64,
+        "end": 0.9
+      },
+      {
+        "word": "yang",
+        "start": 0.9,
+        "end": 1.16
+      },
+      {
+        "word": "saling",
+        "start": 1.16,
+        "end": 1.46
+      },
+      {
+        "word": "tarik",
+        "start": 1.46,
+        "end": 1.76
+      },
+      {
+        "word": "menarik",
+        "start": 1.76,
+        "end": 2.14
+      },
+      {
+        "word": "kuat,",
+        "start": 2.14,
+        "end": 2.48
+      },
+      {
+        "word": "sementara",
+        "start": 2.7,
+        "end": 3.06
+      },
+      {
+        "word": "minyak",
+        "start": 3.06,
+        "end": 3.38
+      },
+      {
+        "word": "bersifat",
+        "start": 3.38,
+        "end": 3.86
+      },
+      {
+        "word": "nonpolar",
+        "start": 3.86,
+        "end": 4.42
+      },
+      {
+        "word": "sehingga",
+        "start": 4.42,
+        "end": 4.78
+      },
+      {
+        "word": "keduanya",
+        "start": 4.78,
+        "end": 5.14
+      },
+      {
+        "word": "langsung",
+        "start": 5.14,
+        "end": 5.52
+      },
+      {
+        "word": "saling",
+        "start": 5.52,
+        "end": 6.0
+      },
+      {
+        "word": "menolak.",
+        "start": 6.0,
+        "end": 6.46
+      }
+    ]
+  },
+  {
+    "line": 6,
+    "dur": 5.28,
+    "globalStart": 20.8,
+    "globalEnd": 26.08,
+    "words": [
+      {
+        "word": "Akibatnya,",
+        "start": 0.0,
+        "end": 0.66
+      },
+      {
+        "word": "air",
+        "start": 0.92,
+        "end": 1.1
+      },
+      {
+        "word": "cuma",
+        "start": 1.1,
+        "end": 1.34
+      },
+      {
+        "word": "meluncur",
+        "start": 1.34,
+        "end": 1.84
+      },
+      {
+        "word": "lewat",
+        "start": 1.84,
+        "end": 2.2
+      },
+      {
+        "word": "di",
+        "start": 2.2,
+        "end": 2.34
+      },
+      {
+        "word": "atas",
+        "start": 2.34,
+        "end": 2.54
+      },
+      {
+        "word": "lapisan",
+        "start": 2.54,
+        "end": 2.86
+      },
+      {
+        "word": "minyak",
+        "start": 2.86,
+        "end": 3.24
+      },
+      {
+        "word": "tanpa",
+        "start": 3.24,
+        "end": 3.56
+      },
+      {
+        "word": "bisa",
+        "start": 3.56,
+        "end": 3.78
+      },
+      {
+        "word": "menariknya",
+        "start": 3.78,
+        "end": 4.34
+      },
+      {
+        "word": "sedikit",
+        "start": 4.34,
+        "end": 4.72
+      },
+      {
+        "word": "pun.",
+        "start": 4.72,
+        "end": 4.92
+      }
+    ]
+  },
+  {
+    "line": 7,
+    "dur": 5.44,
+    "globalStart": 26.08,
+    "globalEnd": 31.52,
+    "words": [
+      {
+        "word": "Nah,",
+        "start": 0.0,
+        "end": 0.48
+      },
+      {
+        "word": "di",
+        "start": 0.7,
+        "end": 0.84
+      },
+      {
+        "word": "sini",
+        "start": 0.84,
+        "end": 1.04
+      },
+      {
+        "word": "lah",
+        "start": 1.04,
+        "end": 1.26
+      },
+      {
+        "word": "molekul",
+        "start": 1.26,
+        "end": 1.82
+      },
+      {
+        "word": "sabun",
+        "start": 1.82,
+        "end": 2.18
+      },
+      {
+        "word": "yang",
+        "start": 2.18,
+        "end": 2.3
+      },
+      {
+        "word": "disebut",
+        "start": 2.3,
+        "end": 2.64
+      },
+      {
+        "word": "surfaktan",
+        "start": 2.64,
+        "end": 3.22
+      },
+      {
+        "word": "turun",
+        "start": 3.22,
+        "end": 3.5
+      },
+      {
+        "word": "tangan",
+        "start": 3.5,
+        "end": 3.8
+      },
+      {
+        "word": "sebagai",
+        "start": 3.8,
+        "end": 4.0
+      },
+      {
+        "word": "jembatan",
+        "start": 4.0,
+        "end": 4.6
+      },
+      {
+        "word": "bermuka",
+        "start": 4.6,
+        "end": 4.98
+      },
+      {
+        "word": "dua.",
+        "start": 4.98,
+        "end": 5.22
+      }
+    ]
+  },
+  {
+    "line": 8,
+    "dur": 5.6,
+    "globalStart": 31.52,
+    "globalEnd": 37.12,
+    "words": [
+      {
+        "word": "Satu",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "molekul",
+        "start": 0.34,
+        "end": 0.68
+      },
+      {
+        "word": "sabun",
+        "start": 0.68,
+        "end": 1.0
+      },
+      {
+        "word": "punya",
+        "start": 1.0,
+        "end": 1.24
+      },
+      {
+        "word": "kepala",
+        "start": 1.24,
+        "end": 1.56
+      },
+      {
+        "word": "hidrofilik",
+        "start": 1.56,
+        "end": 2.16
+      },
+      {
+        "word": "yang",
+        "start": 2.16,
+        "end": 2.26
+      },
+      {
+        "word": "suka",
+        "start": 2.26,
+        "end": 2.46
+      },
+      {
+        "word": "air,",
+        "start": 2.46,
+        "end": 2.88
+      },
+      {
+        "word": "dan",
+        "start": 3.0,
+        "end": 3.34
+      },
+      {
+        "word": "ekor",
+        "start": 3.34,
+        "end": 3.68
+      },
+      {
+        "word": "hidrofobik",
+        "start": 3.68,
+        "end": 4.34
+      },
+      {
+        "word": "yang",
+        "start": 4.34,
+        "end": 4.48
+      },
+      {
+        "word": "justru",
+        "start": 4.48,
+        "end": 4.82
+      },
+      {
+        "word": "suka",
+        "start": 4.82,
+        "end": 5.04
+      },
+      {
+        "word": "minyak.",
+        "start": 5.04,
+        "end": 5.44
+      }
+    ]
+  },
+  {
+    "line": 9,
+    "dur": 6.24,
+    "globalStart": 37.12,
+    "globalEnd": 43.36,
+    "words": [
+      {
+        "word": "Begitu",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": "sabun",
+        "start": 0.4,
+        "end": 0.76
+      },
+      {
+        "word": "menyentuh",
+        "start": 0.76,
+        "end": 1.18
+      },
+      {
+        "word": "piring,",
+        "start": 1.18,
+        "end": 1.54
+      },
+      {
+        "word": "tegangan",
+        "start": 1.84,
+        "end": 2.3
+      },
+      {
+        "word": "permukaan",
+        "start": 2.3,
+        "end": 2.88
+      },
+      {
+        "word": "air",
+        "start": 2.88,
+        "end": 3.06
+      },
+      {
+        "word": "langsung",
+        "start": 3.06,
+        "end": 3.48
+      },
+      {
+        "word": "turun",
+        "start": 3.48,
+        "end": 3.82
+      },
+      {
+        "word": "lebih",
+        "start": 3.82,
+        "end": 4.02
+      },
+      {
+        "word": "dari",
+        "start": 4.02,
+        "end": 4.26
+      },
+      {
+        "word": "separu",
+        "start": 4.26,
+        "end": 4.74
+      },
+      {
+        "word": "sehingga",
+        "start": 4.74,
+        "end": 5.12
+      },
+      {
+        "word": "air",
+        "start": 5.12,
+        "end": 5.32
+      },
+      {
+        "word": "mudah",
+        "start": 5.32,
+        "end": 5.68
+      },
+      {
+        "word": "menyusup.",
+        "start": 5.68,
+        "end": 6.12
+      }
+    ]
+  },
+  {
+    "line": 10,
+    "dur": 7.04,
+    "globalStart": 43.36,
+    "globalEnd": 50.4,
+    "words": [
+      {
+        "word": "Puluhan",
+        "start": 0.0,
+        "end": 0.46
+      },
+      {
+        "word": "ekor",
+        "start": 0.46,
+        "end": 0.74
+      },
+      {
+        "word": "sabun",
+        "start": 0.74,
+        "end": 1.12
+      },
+      {
+        "word": "langsung",
+        "start": 1.12,
+        "end": 1.42
+      },
+      {
+        "word": "menancap",
+        "start": 1.42,
+        "end": 1.82
+      },
+      {
+        "word": "ke",
+        "start": 1.82,
+        "end": 1.98
+      },
+      {
+        "word": "minyak",
+        "start": 1.98,
+        "end": 2.28
+      },
+      {
+        "word": "dan",
+        "start": 2.28,
+        "end": 2.4
+      },
+      {
+        "word": "membungkusnya",
+        "start": 2.4,
+        "end": 3.06
+      },
+      {
+        "word": "jadi",
+        "start": 3.06,
+        "end": 3.28
+      },
+      {
+        "word": "bola",
+        "start": 3.28,
+        "end": 3.58
+      },
+      {
+        "word": "mikroskopis",
+        "start": 3.58,
+        "end": 4.32
+      },
+      {
+        "word": "bernama",
+        "start": 4.32,
+        "end": 4.72
+      },
+      {
+        "word": "misel",
+        "start": 4.72,
+        "end": 5.1
+      },
+      {
+        "word": "berdiameter",
+        "start": 5.1,
+        "end": 5.72
+      },
+      {
+        "word": "sekitar",
+        "start": 5.72,
+        "end": 6.08
+      },
+      {
+        "word": "5",
+        "start": 6.08,
+        "end": 6.3
+      },
+      {
+        "word": "nanometer.",
+        "start": 6.3,
+        "end": 6.84
+      }
+    ]
+  },
+  {
+    "line": 11,
+    "dur": 6.56,
+    "globalStart": 50.4,
+    "globalEnd": 56.96,
+    "words": [
+      {
+        "word": "karena",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "semua",
+        "start": 0.2,
+        "end": 0.48
+      },
+      {
+        "word": "kepala",
+        "start": 0.48,
+        "end": 0.9
+      },
+      {
+        "word": "yang",
+        "start": 0.9,
+        "end": 1.02
+      },
+      {
+        "word": "menghadap",
+        "start": 1.02,
+        "end": 1.36
+      },
+      {
+        "word": "keluar",
+        "start": 1.36,
+        "end": 1.58
+      },
+      {
+        "word": "itu",
+        "start": 1.58,
+        "end": 1.78
+      },
+      {
+        "word": "suka",
+        "start": 1.78,
+        "end": 1.98
+      },
+      {
+        "word": "air.",
+        "start": 1.98,
+        "end": 2.38
+      },
+      {
+        "word": "Aliran",
+        "start": 2.8,
+        "end": 3.26
+      },
+      {
+        "word": "air",
+        "start": 3.26,
+        "end": 3.52
+      },
+      {
+        "word": "bilasan",
+        "start": 3.52,
+        "end": 4.0
+      },
+      {
+        "word": "langsung",
+        "start": 4.0,
+        "end": 4.38
+      },
+      {
+        "word": "menarik",
+        "start": 4.38,
+        "end": 4.78
+      },
+      {
+        "word": "seluruh",
+        "start": 4.78,
+        "end": 5.12
+      },
+      {
+        "word": "bola",
+        "start": 5.12,
+        "end": 5.28
+      },
+      {
+        "word": "minyak",
+        "start": 5.28,
+        "end": 5.62
+      },
+      {
+        "word": "hanyut",
+        "start": 5.62,
+        "end": 5.9
+      },
+      {
+        "word": "dari",
+        "start": 5.9,
+        "end": 6.08
+      },
+      {
+        "word": "piring.",
+        "start": 6.08,
+        "end": 6.38
+      }
+    ]
+  },
+  {
+    "line": 12,
+    "dur": 5.28,
+    "globalStart": 56.96,
+    "globalEnd": 62.24,
+    "words": [
+      {
+        "word": "Selamat!",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "Kamu",
+        "start": 0.86,
+        "end": 1.12
+      },
+      {
+        "word": "sudah",
+        "start": 1.12,
+        "end": 1.3
+      },
+      {
+        "word": "tahu",
+        "start": 1.3,
+        "end": 1.64
+      },
+      {
+        "word": "kenapa",
+        "start": 1.64,
+        "end": 2.02
+      },
+      {
+        "word": "sabun",
+        "start": 2.02,
+        "end": 2.42
+      },
+      {
+        "word": "bisa",
+        "start": 2.42,
+        "end": 2.56
+      },
+      {
+        "word": "ngilangin",
+        "start": 2.56,
+        "end": 3.02
+      },
+      {
+        "word": "minyak,",
+        "start": 3.02,
+        "end": 3.4
+      },
+      {
+        "word": "padahal",
+        "start": 3.52,
+        "end": 3.96
+      },
+      {
+        "word": "air",
+        "start": 3.96,
+        "end": 4.18
+      },
+      {
+        "word": "doang",
+        "start": 4.18,
+        "end": 4.58
+      },
+      {
+        "word": "nggak",
+        "start": 4.58,
+        "end": 4.72
+      },
+      {
+        "word": "bisa.",
+        "start": 4.72,
+        "end": 5.0
+      }
+    ]
+  }
+]

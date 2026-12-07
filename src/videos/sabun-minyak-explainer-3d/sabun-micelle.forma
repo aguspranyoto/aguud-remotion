@@ -1,0 +1,172 @@
+# sabun-micelle.forma — Photo-Measured Ceramic Plate + Oil Droplet + Amphiphilic Micelle Cutaway
+# Proportions measured from refs/real-micelle-scheme.png, real-lipid-micelle.png & real-emulsion-diagram.png:
+#   - Surfactant Head diameter : Tail length = 1.0 : 2.1
+#   - Micelle Oil Core radius : Outer Shell radius = 0.19 : 0.42 (ratio 0.45)
+#   - Front cutaway faces -Y (maps to +Z toward Remotion camera after Y-up export)
+#   - Semantic kitabedah palette:
+#       Plate_Base / Plate_Rim : MCB light grey (0.84, 0.85, 0.84) & (0.78, 0.79, 0.78)
+#       Oil_Core / Grease_Film : Golden amber (0.90, 0.60, 0.10)
+#       Surfactant_Heads       : Hydrophilic Blue (0.24, 0.39, 0.87)
+#       Surfactant_Tails       : Hydrophobic Yellow-Gold (0.98, 0.83, 0.23)
+#       Water_Molecules        : Polar H2O Blue (0.24, 0.39, 0.87) + White-Blue H (0.88, 0.93, 1.0)
+
+# Micelle center height above plate top (z = 0.08), giving clean clearance above Grease_Film
+MCZ = 0.56
+
+# ============================================================================
+# TIER 1 — MACRO: Beveled Ceramic Plate Cutaway Slab (Shell_Back)
+# ============================================================================
+_plate_slab = box(1.36, 1.12, 0.14)
+  | bevel(vertical, 0.08, segs=3)
+  | move(0, 0, 0.0)
+
+_plate_well = box(1.16, 0.94, 0.04)
+  | bevel(vertical, 0.05, segs=2)
+  | move(0.04, -0.04, 0.062)
+
+# Solid inner ceramic body with beveled glaze well
+Shell_Back = _plate_slab
+  | cut(_plate_well)
+  | mat("ceramic_body", color=(0.78, 0.79, 0.78), metallic=0.0, roughness=1.0)
+
+# Raised back & left ceramic rim lip for unmistakable plate cutaway silhouette
+_rim_back = box(1.36, 0.11, 0.06) | bevel(vertical, 0.04, segs=2) | move(0, 0.505, 0.09)
+_rim_left = box(0.11, 1.12, 0.06) | bevel(vertical, 0.04, segs=2) | move(-0.625, 0, 0.09)
+
+Plate_Rim = _rim_back
+  | add(_rim_left)
+  | mat("ceramic_rim", color=(0.84, 0.85, 0.84), metallic=0.0, roughness=1.0)
+
+# Micro ceramic glaze inset plate floor
+Plate_Glaze = box(1.12, 0.90, 0.016)
+  | bevel(vertical, 0.04, segs=2)
+  | move(0.04, -0.04, 0.048)
+  | mat("ceramic_glaze", color=(0.86, 0.87, 0.86), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 2 — MESO: Residual Grease Film on Plate + Trapped Oil Core Droplet
+# ============================================================================
+Grease_Film = cyl(0.24, 0.018, segs=28)
+  | move(0, 0, 0.062)
+  | mat("grease_film", color=(0.90, 0.60, 0.10), metallic=0.0, roughness=1.0)
+
+Oil_Core = sphere(0.19, segs=28)
+  | move(0, 0, MCZ)
+  | mat("oil_core", color=(0.90, 0.60, 0.10), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 2 — MESO: Amphiphilic Surfactant Micelle (270-deg Cutaway Ring + Dome)
+# Each tail spans r = 0.15 (embedded in Oil_Core) to r = 0.39 (embedded in Head)
+# Zero floating, zero clipping!
+# ============================================================================
+_head_s = sphere(0.064, segs=18)
+  | mat("hydrophilic_head", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=1.0)
+
+# Tail rod with two subtle beaded hydrocarbon segments along +Z (length 0.24, centered at z=0.27)
+_tail_seg = cyl(0.020, 0.24, segs=12)
+  | add(sphere(0.025, segs=10) | move(0, 0, -0.055))
+  | add(sphere(0.025, segs=10) | move(0, 0,  0.045))
+  | move(0, 0, 0.27)
+  | mat("hydrophobic_tail", color=(0.98, 0.83, 0.23), metallic=0.0, roughness=1.0)
+
+# --- Equatorial ring (z = MCZ, angles around Z, opening facing -Y so cutaway is crystal clear) ---
+# Back/Side angles in XY plane: 0 (right), 36, 72, 108, 144, 180 (left), -150, -30
+_h_e0 = _head_s | move( 0.40,  0.00, MCZ)
+_h_e1 = _head_s | move( 0.32,  0.24, MCZ)
+_h_e2 = _head_s | move( 0.12,  0.38, MCZ)
+_h_e3 = _head_s | move(-0.12,  0.38, MCZ)
+_h_e4 = _head_s | move(-0.32,  0.24, MCZ)
+_h_e5 = _head_s | move(-0.40,  0.00, MCZ)
+
+# Upper crown (45 deg elevation above equator, R_xy = 0.283, dZ = +0.283)
+_h_u0 = _head_s | move( 0.28,  0.00, MCZ + 0.28)
+_h_u1 = _head_s | move( 0.20,  0.20, MCZ + 0.28)
+_h_u2 = _head_s | move( 0.00,  0.28, MCZ + 0.28)
+_h_u3 = _head_s | move(-0.20,  0.20, MCZ + 0.28)
+_h_u4 = _head_s | move(-0.28,  0.00, MCZ + 0.28)
+
+# Top pole
+_h_top = _head_s | move(0.00, 0.00, MCZ + 0.40)
+
+# Lower crown (45 deg below equator, R_xy = 0.283, dZ = -0.283)
+_h_d0 = _head_s | move( 0.28,  0.00, MCZ - 0.28)
+_h_d1 = _head_s | move( 0.20,  0.20, MCZ - 0.28)
+_h_d2 = _head_s | move( 0.00,  0.28, MCZ - 0.28)
+_h_d3 = _head_s | move(-0.20,  0.20, MCZ - 0.28)
+_h_d4 = _head_s | move(-0.28,  0.00, MCZ - 0.28)
+
+# Bottom pole
+_h_bot = _head_s | move(0.00, 0.00, MCZ - 0.40)
+
+Surfactant_Heads = _h_e0
+  | add(_h_e1) | add(_h_e2) | add(_h_e3) | add(_h_e4) | add(_h_e5)
+  | add(_h_u0) | add(_h_u1) | add(_h_u2) | add(_h_u3) | add(_h_u4) | add(_h_top)
+  | add(_h_d0) | add(_h_d1) | add(_h_d2) | add(_h_d3) | add(_h_d4) | add(_h_bot)
+  | mat("hydrophilic_head", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=1.0)
+
+# Matching radial hydrophobic tails (pointing from Oil_Core center out to each head)
+_t_e0 = _tail_seg | rot(0,  90,   0) | move(0, 0, MCZ)
+_t_e1 = _tail_seg | rot(0,  90,  36) | move(0, 0, MCZ)
+_t_e2 = _tail_seg | rot(0,  90,  72) | move(0, 0, MCZ)
+_t_e3 = _tail_seg | rot(0,  90, 108) | move(0, 0, MCZ)
+_t_e4 = _tail_seg | rot(0,  90, 144) | move(0, 0, MCZ)
+_t_e5 = _tail_seg | rot(0,  90, 180) | move(0, 0, MCZ)
+
+_t_u0 = _tail_seg | rot(0,  45,   0) | move(0, 0, MCZ)
+_t_u1 = _tail_seg | rot(0,  45,  45) | move(0, 0, MCZ)
+_t_u2 = _tail_seg | rot(0,  45,  90) | move(0, 0, MCZ)
+_t_u3 = _tail_seg | rot(0,  45, 135) | move(0, 0, MCZ)
+_t_u4 = _tail_seg | rot(0,  45, 180) | move(0, 0, MCZ)
+_t_top = _tail_seg | move(0, 0, MCZ)
+
+_t_d0 = _tail_seg | rot(0, 135,   0) | move(0, 0, MCZ)
+_t_d1 = _tail_seg | rot(0, 135,  45) | move(0, 0, MCZ)
+_t_d2 = _tail_seg | rot(0, 135,  90) | move(0, 0, MCZ)
+_t_d3 = _tail_seg | rot(0, 135, 135) | move(0, 0, MCZ)
+_t_d4 = _tail_seg | rot(0, 135, 180) | move(0, 0, MCZ)
+_t_bot = _tail_seg | rot(180, 0, 0) | move(0, 0, MCZ)
+
+Surfactant_Tails = _t_e0
+  | add(_t_e1) | add(_t_e2) | add(_t_e3) | add(_t_e4) | add(_t_e5)
+  | add(_t_u0) | add(_t_u1) | add(_t_u2) | add(_t_u3) | add(_t_u4) | add(_t_top)
+  | add(_t_d0) | add(_t_d1) | add(_t_d2) | add(_t_d3) | add(_t_d4) | add(_t_bot)
+  | mat("hydrophobic_tail", color=(0.98, 0.83, 0.23), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 2 — SHELL_FRONT: Removable Front Micelle Cap (Peels Away for Cutaway!)
+# Contains the front-facing (-Y) surfactant heads & tails so peeling Shell_Front
+# reveals the glowing Oil_Core and radial Hydrophobic Tails inside!
+# ============================================================================
+_sf_h1 = _head_s | move( 0.24, -0.32, MCZ)
+_sf_h2 = _head_s | move( 0.00, -0.40, MCZ)
+_sf_h3 = _head_s | move(-0.24, -0.32, MCZ)
+_sf_h4 = _head_s | move( 0.00, -0.28, MCZ + 0.28)
+_sf_h5 = _head_s | move( 0.00, -0.28, MCZ - 0.28)
+
+_sf_t1 = _tail_seg | rot(0,  90, -53) | move(0, 0, MCZ)
+_sf_t2 = _tail_seg | rot(0,  90, -90) | move(0, 0, MCZ)
+_sf_t3 = _tail_seg | rot(0,  90, -127) | move(0, 0, MCZ)
+_sf_t4 = _tail_seg | rot(0,  45, -90) | move(0, 0, MCZ)
+_sf_t5 = _tail_seg | rot(0, 135, -90) | move(0, 0, MCZ)
+
+Shell_Front = _sf_h1
+  | add(_sf_h2) | add(_sf_h3) | add(_sf_h4) | add(_sf_h5)
+  | mat("micelle_front_heads", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=1.0)
+
+Shell_Front_Tails = _sf_t1
+  | add(_sf_t2) | add(_sf_t3) | add(_sf_t4) | add(_sf_t5)
+  | mat("micelle_front_tails", color=(0.98, 0.83, 0.23), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 3 — MICRO: Polar H2O Water Molecules (104.5-deg bent geometry)
+# ============================================================================
+_h2o_unit = sphere(0.048, segs=16)
+  | add(sphere(0.030, segs=12) | move(-0.040, 0, 0.034))
+  | add(sphere(0.030, segs=12) | move( 0.040, 0, 0.034))
+
+Water_Molecules = (_h2o_unit | rot(0, 15, 25)  | move(-0.56, -0.10, MCZ + 0.16))
+  | add(_h2o_unit | rot(0, -20, -30) | move( 0.56, -0.08, MCZ + 0.18))
+  | add(_h2o_unit | rot(10, 25, 45)  | move(-0.46,  0.22, MCZ + 0.38))
+  | add(_h2o_unit | rot(-15, -18, 10)| move( 0.48,  0.20, MCZ + 0.36))
+  | add(_h2o_unit | rot(20, 0, -40)  | move( 0.00,  0.48, MCZ + 0.44))
+  | mat("polar_water", color=(0.35, 0.56, 0.96), metallic=0.0, roughness=1.0)
