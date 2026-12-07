@@ -109,47 +109,25 @@ function rotatePointsY(points: Vec3[], pivot: Vec3, angle: number): Vec3[] {
   });
 }
 
-function lerpVec3(a: Vec3, b: Vec3, t: number): Vec3 {
-  const c = Math.max(0, Math.min(1, t));
-  return [
-    a[0] + (b[0] - a[0]) * c,
-    a[1] + (b[1] - a[1]) * c,
-    a[2] + (b[2] - a[2]) * c,
-  ];
-}
-
 function computeIndoorState(globalFrame: number) {
-  // Real-life eye-level camera INSIDE house1.glb (Wall_Front is at z=+2.60)
+  // Frame 0 thumbnail: front-facing interior overview; frames 1..300: smooth 360° panorama pan
   let camPos: Vec3 = [0.05, 1.48, 2.38];
   let camLook: Vec3 = [0.08, 1.25, -1.05];
-  let showJets = true;
-  let showReturn = true;
+  const showJets = true;
+  const showReturn = true;
   let fanHighlight: string | undefined;
 
-  if (globalFrame === 0) {
-    camPos = [0.05, 1.48, 2.38];
-    camLook = [0.08, 1.25, -1.05];
-  } else if (globalFrame <= 100) {
-    // Scene 1: Real-life eye-level inside house1, gentle step forward
-    const f = globalFrame - 1;
-    camPos = lerpVec3([0.08, 1.50, 2.42], [0.02, 1.46, 2.24], f / 100);
-    camLook = [0.08, 1.25, -1.05];
-    showReturn = f >= 35;
-  } else if (globalFrame <= 200) {
-    // Scene 2: Walk closer to the pedestal fan head & forward jet
-    const f = globalFrame - 101;
-    const t = Math.min(1, f / 45);
-    camPos = lerpVec3([0.02, 1.46, 2.24], [0.08, 1.34, 0.85], t);
-    camLook = lerpVec3([0.08, 1.25, -1.05], [-0.52, 1.15, -1.15], t);
-    fanHighlight = KITABEDAH_PALETTE.yellow;
-    showReturn = false;
-  } else {
-    // Scene 3: Step back & tilt up toward ceiling convection return
-    const f = globalFrame - 201;
-    const t = Math.min(1, f / 45);
-    camPos = lerpVec3([0.08, 1.34, 0.85], [0.05, 1.48, 2.38], t);
-    camLook = lerpVec3([-0.52, 1.15, -1.15], [0.08, 1.42, -1.05], t);
-    showReturn = true;
+  if (globalFrame >= 1) {
+    camPos = [0.0, 1.52, 0.35];
+    const theta = ((globalFrame - 1) / 300) * Math.PI * 2;
+    camLook = [
+      camPos[0] + Math.sin(theta) * 2.5,
+      1.30,
+      camPos[2] - Math.cos(theta) * 2.5,
+    ];
+    if (globalFrame > 100 && globalFrame <= 200) {
+      fanHighlight = KITABEDAH_PALETTE.yellow;
+    }
   }
 
   const spin = globalFrame === 0 ? 0 : (globalFrame / 30) * 3.5;
@@ -344,10 +322,7 @@ const Scene2: React.FC = () => (
         />
       </KitabedahHud>
     }
-  >
-    <PartTag label="TARIK BELAKANG" x={230} y={760} arrow="right" variant="dark" delayFrames={20} />
-    <PartTag label="DORONG DEPAN" x={760} y={860} arrow="left" variant="blue" delayFrames={32} />
-  </KitabedahStage>
+  />
 );
 
 const Scene3: React.FC = () => (
@@ -368,9 +343,7 @@ const Scene3: React.FC = () => (
         />
       </KitabedahHud>
     }
-  >
-    <PartTag label="ALIRAN BALIK" x={520} y={560} arrow="none" variant="red" delayFrames={15} />
-  </KitabedahStage>
+  />
 );
 
 export const TestKipasIndoor3D: React.FC = () => {
