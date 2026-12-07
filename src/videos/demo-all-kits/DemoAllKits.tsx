@@ -129,7 +129,7 @@ const ViralCaseScene: React.FC = () => (
           delayFrames={12}
         />
       </div>
-      <FoldedRedArrow width={300} height={116} rotationDeg={-4} delayFrames={21} />
+      <FoldedRedArrow width={150} height={74} rotationDeg={90} delayFrames={21} />
       <FilmStrip frames={3} rotationDeg={-5} delayFrames={24} />
     </div>
     <ViralStringNetwork

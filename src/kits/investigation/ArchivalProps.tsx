@@ -1,6 +1,7 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { COURIER_PRIME, OSWALD } from "../../core/fonts";
+import { ARCHIVAL_DESK_ASSETS } from "./DossierStage";
 import { ARCHIVAL_SURFACES, ARCHIVAL_SWATCHES } from "./palette";
 import { steppedProgress } from "./stopMotion";
 
@@ -129,7 +130,7 @@ export const DossierFolderCover: React.FC<DossierFolderCoverProps> = ({
         borderRadius: "6px 14px 14px 6px",
         padding: "48px 30px",
         boxShadow: ARCHIVAL_SWATCHES.deepPaperShadow,
-        border: "1px solid rgba(28,27,25,0.22)",
+        border: "1px solid rgba(28,27,25,0.28)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -137,6 +138,20 @@ export const DossierFolderCover: React.FC<DossierFolderCoverProps> = ({
         ...style,
       }}
     >
+      {/* Real brown manila kraft paper texture inside folder cover */}
+      <Img
+        src={staticFile(ARCHIVAL_DESK_ASSETS.manilaBrown)}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          borderRadius: "6px 14px 14px 6px",
+          opacity: 0.92,
+          pointerEvents: "none",
+        }}
+      />
       {/* Die-cut folder tab on right edge */}
       <div
         style={{
@@ -148,13 +163,21 @@ export const DossierFolderCover: React.FC<DossierFolderCoverProps> = ({
           backgroundColor: ARCHIVAL_SURFACES.kraftDeep,
           borderTopRightRadius: 10,
           borderBottomRightRadius: 10,
-          boxShadow: "4px 4px 10px rgba(18,12,8,0.24)",
+          boxShadow: "4px 4px 10px rgba(18,12,8,0.28)",
+          overflow: "hidden",
         }}
-      />
+      >
+        <Img
+          src={staticFile(ARCHIVAL_DESK_ASSETS.manilaBrown)}
+          style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.9)" }}
+        />
+      </div>
 
       {/* Black-bordered stamped cover title */}
       <div
         style={{
+          position: "relative",
+          zIndex: 2,
           border: `5px solid ${ARCHIVAL_SWATCHES.ink}`,
           padding: "22px 24px",
           width: "100%",
@@ -341,6 +364,148 @@ export const ShippingTag: React.FC<ShippingTagProps> = ({
           boxShadow: "2px 3px 5px rgba(14, 10, 6, 0.45)",
         }}
       />
+    </div>
+  );
+};
+
+export type WallCalendarFlipProps = {
+  /** Years to flip through in stepped stop-motion (e.g. ["2017", "2020", "2025"]) */
+  years: string[];
+  /** Subtitle below the grid (e.g. "MASA HUKUMAN") */
+  footer?: string;
+  rotationDeg?: number;
+  delayFrames?: number;
+  style?: React.CSSProperties;
+};
+
+/**
+ * Stacked tear-off vintage wall calendar whose pages flip upward in stepped stop-motion
+ * to show years passing (matching ref-t29.png).
+ */
+export const WallCalendarFlip: React.FC<WallCalendarFlipProps> = ({
+  years,
+  footer,
+  rotationDeg = -4,
+  delayFrames = 9,
+  style,
+}) => {
+  const frame = useCurrentFrame();
+  const p = steppedProgress(frame, delayFrames, 9, 3);
+  if (p <= 0) return null;
+
+  const stepIndex = Math.min(
+    years.length - 1,
+    Math.floor(Math.max(0, frame - delayFrames - 12) / 18)
+  );
+  const currentYear = years[stepIndex] ?? years[0];
+
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: 310,
+        backgroundColor: ARCHIVAL_SURFACES.agedParchment,
+        padding: "22px 24px 20px",
+        boxShadow:
+          "4px 6px 0 #C7B99D, 8px 12px 0 #B8A88A, 12px 18px 24px rgba(12, 8, 4, 0.46)",
+        border: "1px solid rgba(28,27,25,0.22)",
+        transform: `translateY(${interpolate(p, [0, 1], [28, 0])}px) rotate(${rotationDeg}deg)`,
+        ...style,
+      }}
+    >
+      {/* Top brass tack */}
+      <div
+        style={{
+          position: "absolute",
+          top: 10,
+          left: "50%",
+          width: 18,
+          height: 18,
+          transform: "translateX(-50%)",
+          borderRadius: "50%",
+          background: `radial-gradient(circle at 34% 30%, #EFE0AC 0%, ${ARCHIVAL_SWATCHES.brassMid} 65%, ${ARCHIVAL_SWATCHES.brassShadow} 100%)`,
+          boxShadow: "2px 4px 6px rgba(0,0,0,0.45)",
+        }}
+      />
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+          marginTop: 14,
+          borderBottom: `2px solid ${ARCHIVAL_SWATCHES.ink}`,
+          paddingBottom: 6,
+        }}
+      >
+        <span
+          style={{
+            fontFamily: COURIER_PRIME,
+            fontWeight: 700,
+            fontSize: 16,
+            color: ARCHIVAL_SWATCHES.signalRed,
+          }}
+        >
+          ARSIP
+        </span>
+        <span
+          style={{
+            fontFamily: OSWALD,
+            fontWeight: 700,
+            fontSize: 44,
+            lineHeight: 1,
+            color: ARCHIVAL_SWATCHES.ink,
+          }}
+        >
+          {currentYear}
+        </span>
+      </div>
+
+      {/* Classic calendar number grid with red Sundays */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(7, 1fr)",
+          gap: 6,
+          marginTop: 12,
+          fontFamily: COURIER_PRIME,
+          fontWeight: 700,
+          fontSize: 17,
+          textAlign: "center",
+        }}
+      >
+        {Array.from({ length: 28 }).map((_, i) => (
+          <div
+            key={i}
+            style={{
+              color:
+                i % 7 === 0 || i === 21
+                  ? ARCHIVAL_SWATCHES.signalRed
+                  : ARCHIVAL_SWATCHES.ink,
+            }}
+          >
+            {i + 1}
+          </div>
+        ))}
+      </div>
+
+      {footer ? (
+        <div
+          style={{
+            marginTop: 12,
+            paddingTop: 8,
+            borderTop: "1px solid rgba(28,27,25,0.22)",
+            fontFamily: COURIER_PRIME,
+            fontWeight: 700,
+            fontSize: 15,
+            letterSpacing: "0.06em",
+            textAlign: "center",
+            color: ARCHIVAL_SWATCHES.ink,
+          }}
+        >
+          {footer}
+        </div>
+      ) : null}
     </div>
   );
 };

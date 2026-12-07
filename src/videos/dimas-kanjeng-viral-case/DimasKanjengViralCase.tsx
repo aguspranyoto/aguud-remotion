@@ -1,5 +1,5 @@
 import React from "react";
-import { Freeze, interpolate, useCurrentFrame } from "remotion";
+import { Freeze, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import rawWhisper from "../../../public/videos/dimas-kanjeng-viral-case/audio/vo/raw_whisper.json";
 import { COURIER_PRIME, OSWALD } from "../../core/fonts";
 import { SfxCue } from "../../core/SfxTrack";
@@ -10,8 +10,10 @@ import {
   totalFramesFromWhisper,
 } from "../../core/whisper";
 import {
+  ARCHIVAL_DESK_ASSETS,
   ARCHIVAL_SURFACES,
   ARCHIVAL_SWATCHES,
+  ArchivalCutout,
   BrassPushpin,
   CutoutStat,
   DossierFolderCover,
@@ -27,7 +29,7 @@ import {
   StackedTabChart,
   TornMapFissure,
   TypewriterStrip,
-  microPaperJitter,
+  WallCalendarFlip,
   steppedProgress,
 } from "../../kits/viral-case";
 
@@ -38,6 +40,17 @@ export const DIMAS_KANJENG_VIRAL_CASE_TOTAL_FRAMES =
 
 const NEWS_CLIPPING_SRC =
   "videos/dimas-kanjeng-viral-case/assets/news-clipping.png";
+
+const PHOTOS = {
+  cash: "videos/dimas-kanjeng-viral-case/assets/photos/cash-stack.jpg",
+  crowd: "videos/dimas-kanjeng-viral-case/assets/photos/crowd-gathering.jpg",
+  sugarcane: "videos/dimas-kanjeng-viral-case/assets/photos/sugarcane-field.jpg",
+  policeRaid: "videos/dimas-kanjeng-viral-case/assets/photos/police-raid.jpg",
+  reservoir: "videos/dimas-kanjeng-viral-case/assets/photos/reservoir-lake.jpg",
+  gavel: "videos/dimas-kanjeng-viral-case/assets/photos/court-gavel.jpg",
+  prison: "videos/dimas-kanjeng-viral-case/assets/photos/prison-bars.jpg",
+  vintageTv: "videos/dimas-kanjeng-viral-case/assets/photos/vintage-tv.jpg",
+} as const;
 
 const SFX_CUES: SfxCue[] = [
   {
@@ -88,160 +101,33 @@ const SFX_CUES: SfxCue[] = [
 ];
 
 /**
- * Centered safe-zone container (keeps top 100px & bottom caption/watermark clear).
+ * Real photographic vintage map cutout with brass pushpins & taut crimson cotton string
+ * (matches ref-t25.png & ref-t03.png map cutouts).
  */
-const DeskStage: React.FC<{
-  top?: number;
-  gap?: number;
-  children: React.ReactNode;
-}> = ({ top = 230, gap = 40, children }) => (
-  <div
-    style={{
-      position: "absolute",
-      top,
-      bottom: 350,
-      left: 64,
-      right: 64,
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      gap,
-    }}
-  >
-    {children}
-  </div>
-);
-
-/**
- * Taped archival index card with monospaced typewriter header & concise evidence note.
- */
-const ArchivalNoteCard: React.FC<{
-  kicker: string;
-  body: string;
-  subline?: string;
-  rotationDeg?: number;
-  delayFrames?: number;
-  graphPaper?: boolean;
-  style?: React.CSSProperties;
-}> = ({
-  kicker,
-  body,
-  subline,
-  rotationDeg = -1.2,
-  delayFrames = 9,
-  graphPaper = false,
-  style,
-}) => {
-  const frame = useCurrentFrame();
-  const p = steppedProgress(frame, delayFrames, 9, 3);
-  const jitter = microPaperJitter(frame, kicker.length + 11, 6);
-  if (p <= 0) return null;
-
-  return (
-    <div
-      style={{
-        position: "relative",
-        width: "100%",
-        backgroundColor: graphPaper
-          ? ARCHIVAL_SWATCHES.labelPaperLight
-          : ARCHIVAL_SURFACES.agedParchment,
-        backgroundImage: graphPaper
-          ? "linear-gradient(to right, rgba(28,27,25,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(28,27,25,0.1) 1px, transparent 1px)"
-          : undefined,
-        backgroundSize: graphPaper ? "28px 28px" : undefined,
-        padding: "28px 34px",
-        border: `5px solid ${ARCHIVAL_SWATCHES.cutoutRim}`,
-        boxShadow: ARCHIVAL_SWATCHES.deepPaperShadow,
-        transform: `translate(${jitter.dx * 0.3}px, ${interpolate(p, [0, 1], [30, 0]) + jitter.dy * 0.3}px) rotate(${rotationDeg + jitter.rot * 0.3}deg)`,
-        ...style,
-      }}
-    >
-      {/* Top masking tape */}
-      <div
-        style={{
-          position: "absolute",
-          top: -15,
-          left: "50%",
-          width: 110,
-          height: 24,
-          transform: "translateX(-50%) rotate(-1.5deg)",
-          backgroundColor: ARCHIVAL_SWATCHES.maskingTape,
-        }}
-      />
-      <div
-        style={{
-          fontFamily: COURIER_PRIME,
-          fontWeight: 700,
-          fontSize: 22,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
-          color: ARCHIVAL_SWATCHES.signalRed,
-          marginBottom: 10,
-        }}
-      >
-        {kicker}
-      </div>
-      <div
-        style={{
-          fontFamily: OSWALD,
-          fontWeight: 700,
-          fontSize: 48,
-          lineHeight: 1.08,
-          textTransform: "uppercase",
-          color: ARCHIVAL_SWATCHES.ink,
-        }}
-      >
-        {body}
-      </div>
-      {subline ? (
-        <div
-          style={{
-            marginTop: 14,
-            fontFamily: COURIER_PRIME,
-            fontWeight: 700,
-            fontSize: 20,
-            letterSpacing: "0.06em",
-            textTransform: "uppercase",
-            color: "rgba(28, 27, 25, 0.72)",
-            borderTop: "1.5px solid rgba(28, 27, 25, 0.22)",
-            paddingTop: 10,
-          }}
-        >
-          {subline}
-        </div>
-      ) : null}
-    </div>
-  );
-};
-
-/**
- * Vintage cartographic map card with stylized Java/archipelago coastlines,
- * gridlines, brass pushpins, and taut red cotton string (matching ref.mp4 map spreads).
- */
-const VintageMapCard: React.FC<{
+const RealVintageMapCutout: React.FC<{
   title: string;
   mode: "hub" | "route";
   delayFrames?: number;
-}> = ({ title, mode, delayFrames = 6 }) => {
+  style?: React.CSSProperties;
+}> = ({ title, mode, delayFrames = 6, style }) => {
   const frame = useCurrentFrame();
   const p = steppedProgress(frame, delayFrames, 9, 3);
   if (p <= 0) return null;
 
   const hubPoints = [
-    { x: 460, y: 310, variant: "red" as const }, // Probolinggo hub
+    { x: 460, y: 310, variant: "red" as const },
     { x: 140, y: 150, variant: "brass" as const },
-    { x: 240, y: 420, variant: "brass" as const },
+    { x: 240, y: 450, variant: "brass" as const },
     { x: 350, y: 120, variant: "brass" as const },
-    { x: 640, y: 140, variant: "brass" as const },
-    { x: 760, y: 260, variant: "brass" as const },
-    { x: 690, y: 430, variant: "brass" as const },
+    { x: 670, y: 140, variant: "brass" as const },
+    { x: 780, y: 270, variant: "brass" as const },
+    { x: 700, y: 460, variant: "brass" as const },
   ];
 
   const routePoints = [
-    { x: 690, y: 290, variant: "brass" as const }, // Probolinggo
-    { x: 470, y: 250, variant: "brass" as const }, // Jawa Timur -> Tengah
-    { x: 230, y: 340, variant: "red" as const }, // Wonogiri (Waduk Gajah Mungkur)
+    { x: 720, y: 290, variant: "brass" as const }, // Probolinggo
+    { x: 470, y: 250, variant: "brass" as const },
+    { x: 210, y: 360, variant: "red" as const }, // Wonogiri
   ];
 
   return (
@@ -249,111 +135,28 @@ const VintageMapCard: React.FC<{
       style={{
         position: "relative",
         width: 920,
-        height: 540,
-        backgroundColor: ARCHIVAL_SURFACES.mapSlate,
-        border: `6px solid ${ARCHIVAL_SWATCHES.cutoutRim}`,
+        height: 580,
+        backgroundColor: ARCHIVAL_SURFACES.mapTan,
+        border: `7px solid ${ARCHIVAL_SWATCHES.cutoutRim}`,
         boxShadow: ARCHIVAL_SWATCHES.deepPaperShadow,
-        transform: `translateY(${interpolate(p, [0, 1], [32, 0])}px) rotate(-0.8deg)`,
+        transform: `translateY(${interpolate(p, [0, 1], [34, 0])}px) rotate(-1.2deg)`,
         overflow: "hidden",
+        ...style,
       }}
     >
-      {/* Cartographic gridlines & landmass parchment polygons */}
-      <svg
-        width="920"
-        height="540"
-        viewBox="0 0 920 540"
-        style={{ position: "absolute", inset: 0 }}
-      >
-        <defs>
-          <pattern id="map-grid-dk" width="92" height="90" patternUnits="userSpaceOnUse">
-            <path
-              d="M 92 0 L 0 0 0 90"
-              fill="none"
-              stroke="rgba(28,27,25,0.16)"
-              strokeWidth="1"
-            />
-          </pattern>
-        </defs>
-        <rect width="920" height="540" fill="url(#map-grid-dk)" />
+      <Img
+        src={staticFile(ARCHIVAL_DESK_ASSETS.vintageMap)}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          filter: "saturate(0.30) sepia(0.32) brightness(0.95) contrast(1.08)",
+        }}
+      />
 
-        {/* Stylized Java / East-Central Java topographic landmass */}
-        <path
-          d="M 40 240 L 140 205 L 260 220 L 380 180 L 530 195 L 670 175 L 840 230 L 890 320 L 790 385 L 640 375 L 510 410 L 330 420 L 170 390 L 65 340 Z"
-          fill={ARCHIVAL_SURFACES.mapTan}
-          stroke="rgba(28,27,25,0.45)"
-          strokeWidth="2.5"
-        />
-        {/* Secondary island contour */}
-        <path
-          d="M 590 120 L 710 105 L 770 140 L 690 162 L 605 152 Z"
-          fill={ARCHIVAL_SURFACES.agedParchment}
-          stroke="rgba(28,27,25,0.35)"
-          strokeWidth="2"
-        />
-        {/* Subtle elevation contour line */}
-        <path
-          d="M 160 280 Q 340 245, 490 285 T 760 295"
-          fill="none"
-          stroke="rgba(28,27,25,0.22)"
-          strokeWidth="1.5"
-          strokeDasharray="6 6"
-        />
-      </svg>
-
-      {/* Location labels on the map */}
-      {mode === "hub" ? (
-        <div
-          style={{
-            position: "absolute",
-            left: 486,
-            top: 294,
-            backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight,
-            padding: "4px 12px",
-            fontFamily: COURIER_PRIME,
-            fontWeight: 700,
-            fontSize: 18,
-            color: ARCHIVAL_SWATCHES.ink,
-            boxShadow: "2px 4px 8px rgba(0,0,0,0.28)",
-          }}
-        >
-          PROBOLINGGO
-        </div>
-      ) : (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              left: 620,
-              top: 320,
-              backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight,
-              padding: "4px 12px",
-              fontFamily: COURIER_PRIME,
-              fontWeight: 700,
-              fontSize: 18,
-              color: ARCHIVAL_SWATCHES.ink,
-            }}
-          >
-            PROBOLINGGO
-          </div>
-          <div
-            style={{
-              position: "absolute",
-              left: 110,
-              top: 374,
-              backgroundColor: ARCHIVAL_SWATCHES.signalRed,
-              padding: "5px 14px",
-              fontFamily: COURIER_PRIME,
-              fontWeight: 700,
-              fontSize: 18,
-              color: ARCHIVAL_SWATCHES.cutoutRim,
-            }}
-          >
-            WONOGIRI · WADUK
-          </div>
-        </>
-      )}
-
-      {/* Map title box top-left */}
+      {/* Map title tag */}
       <div
         style={{
           position: "absolute",
@@ -367,29 +170,83 @@ const VintageMapCard: React.FC<{
           fontSize: 18,
           letterSpacing: "0.08em",
           color: ARCHIVAL_SWATCHES.ink,
+          boxShadow: "2px 4px 8px rgba(0,0,0,0.28)",
         }}
       >
         {title}
       </div>
 
-      {/* Taut red cotton string & brass pushpins */}
+      {mode === "hub" ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 486,
+            top: 294,
+            backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight,
+            padding: "5px 14px",
+            fontFamily: COURIER_PRIME,
+            fontWeight: 700,
+            fontSize: 19,
+            color: ARCHIVAL_SWATCHES.ink,
+            boxShadow: "3px 5px 10px rgba(0,0,0,0.34)",
+          }}
+        >
+          PROBOLINGGO
+        </div>
+      ) : (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 650,
+              top: 318,
+              backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight,
+              padding: "5px 14px",
+              fontFamily: COURIER_PRIME,
+              fontWeight: 700,
+              fontSize: 18,
+              color: ARCHIVAL_SWATCHES.ink,
+              boxShadow: "3px 5px 10px rgba(0,0,0,0.32)",
+            }}
+          >
+            PROBOLINGGO
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 96,
+              top: 392,
+              backgroundColor: ARCHIVAL_SWATCHES.signalRed,
+              padding: "6px 14px",
+              fontFamily: COURIER_PRIME,
+              fontWeight: 700,
+              fontSize: 18,
+              color: ARCHIVAL_SWATCHES.cutoutRim,
+              boxShadow: "3px 5px 10px rgba(0,0,0,0.38)",
+            }}
+          >
+            WONOGIRI · WADUK
+          </div>
+        </>
+      )}
+
       <RedStringNetwork
         mode={mode === "hub" ? "hub" : "chain"}
         hubIndex={0}
         points={mode === "hub" ? hubPoints : routePoints}
         width={920}
-        height={540}
+        height={580}
         delayFrames={delayFrames + 9}
         staggerFrames={4}
-        pinSize={22}
+        pinSize={24}
       />
     </div>
   );
 };
 
 /**
- * Signature ref.mp4 closing artifact: torn parchment card with black zigzag hand-stitching
- * across the tear + taped index scraps.
+ * Signature ref-t43.png closing artifact: torn real parchment map/sheet
+ * stitched together with black zigzag hand-stitching + red yarn strip.
  */
 const StitchedParchmentVerdict: React.FC<{
   headline: string;
@@ -405,120 +262,123 @@ const StitchedParchmentVerdict: React.FC<{
       style={{
         position: "relative",
         width: 880,
-        backgroundColor: ARCHIVAL_SURFACES.kraft,
-        padding: "46px 44px",
+        padding: "48px 44px",
         boxShadow: ARCHIVAL_SWATCHES.deepPaperShadow,
         clipPath:
           "polygon(1% 3%, 14% 0%, 34% 2%, 58% 0%, 82% 3%, 99% 1%, 98% 97%, 84% 100%, 60% 98%, 35% 100%, 10% 97%, 0% 99%)",
-        transform: `scale(${interpolate(p, [0, 1], [0.94, 1])}) rotate(-0.8deg)`,
+        transform: `scale(${interpolate(p, [0, 1], [0.94, 1])}) rotate(-0.9deg)`,
+        overflow: "hidden",
       }}
     >
-      <div
+      <Img
+        src={staticFile(ARCHIVAL_DESK_ASSETS.parchment2)}
         style={{
-          fontFamily: OSWALD,
-          fontWeight: 700,
-          fontSize: 56,
-          lineHeight: 1.06,
-          textTransform: "uppercase",
-          color: ARCHIVAL_SWATCHES.ink,
-          textAlign: "center",
-          marginBottom: 24,
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
         }}
-      >
-        {headline}
-      </div>
+      />
+      <div style={{ position: "relative", zIndex: 2 }}>
+        <div
+          style={{
+            fontFamily: OSWALD,
+            fontWeight: 700,
+            fontSize: 56,
+            lineHeight: 1.06,
+            textTransform: "uppercase",
+            color: ARCHIVAL_SWATCHES.ink,
+            textAlign: "center",
+            marginBottom: 24,
+          }}
+        >
+          {headline}
+        </div>
 
-      {/* Black zigzag hand-stitching across torn seam (like ref.mp4 ending map) */}
-      <svg width="100%" height="36" viewBox="0 0 760 36" style={{ display: "block" }}>
-        <line
-          x1="10"
-          y1="18"
-          x2="750"
-          y2="18"
-          stroke="rgba(28,27,25,0.35)"
-          strokeWidth="2"
-        />
-        <polyline
-          fill="none"
-          stroke={ARCHIVAL_SWATCHES.ink}
-          strokeWidth="4.2"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-          points="30,18 52,6 74,30 96,6 118,30 140,6 162,30 184,6 206,30 228,6 250,30 272,6 294,30 316,6 338,30 360,6 382,30 404,6 426,30 448,6 470,30 492,6 514,30 536,6 558,30 580,6 602,30 624,6 646,30 668,6 690,30 712,6 730,18"
-        />
-      </svg>
+        <svg width="100%" height="36" viewBox="0 0 760 36" style={{ display: "block" }}>
+          <line x1="10" y1="18" x2="750" y2="18" stroke="rgba(28,27,25,0.4)" strokeWidth="2" />
+          <polyline
+            fill="none"
+            stroke={ARCHIVAL_SWATCHES.ink}
+            strokeWidth="4.4"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            points="30,18 52,6 74,30 96,6 118,30 140,6 162,30 184,6 206,30 228,6 250,30 272,6 294,30 316,6 338,30 360,6 382,30 404,6 426,30 448,6 470,30 492,6 514,30 536,6 558,30 580,6 602,30 624,6 646,30 668,6 690,30 712,6 730,18"
+          />
+        </svg>
 
-      <div
-        style={{
-          marginTop: 22,
-          fontFamily: COURIER_PRIME,
-          fontWeight: 700,
-          fontSize: 24,
-          letterSpacing: "0.06em",
-          textTransform: "uppercase",
-          color: ARCHIVAL_SWATCHES.ink,
-          textAlign: "center",
-        }}
-      >
-        {subline}
+        <div
+          style={{
+            marginTop: 20,
+            fontFamily: COURIER_PRIME,
+            fontWeight: 700,
+            fontSize: 24,
+            letterSpacing: "0.06em",
+            textTransform: "uppercase",
+            color: ARCHIVAL_SWATCHES.ink,
+            textAlign: "center",
+          }}
+        >
+          {subline}
+        </div>
       </div>
     </div>
   );
 };
 
 /**
- * Dedicated Thumbnail Frame (frame 0, silent, no caption bar, watermark drawn on top).
+ * Dedicated Thumbnail Frame (frame 0, silent, no caption bar, watermark drawn last).
+ * Photo-first archival dossier collage matching ref-t03.png / ref-t08.png.
  */
 const ThumbnailScene: React.FC = () => (
   <Freeze frame={28}>
-    <NoirStage beat="hook" cameraDrift={false}>
-      <div style={{ position: "absolute", top: 130, left: 68 }}>
-        <TypewriterStrip
-          text="BERKAS KASUS · PROBOLINGGO"
-          withTape
-          withRedYarn
+    <NoirStage beat="hook" stackVariant={0} animateBackground={false} cameraDrift={false}>
+      <div style={{ position: "absolute", top: 126, left: 68 }}>
+        <TypewriterStrip text="BERKAS KASUS · 2016" withTape withRedYarn delayFrames={0} />
+      </div>
+
+      {/* Real B&W news screenshot overlapping left */}
+      <div style={{ position: "absolute", top: 270, left: 64, width: 640 }}>
+        <NewsClipping
+          imageSrc={NEWS_CLIPPING_SRC}
+          sourceCredit="ANTARA · 2017"
+          stampText="ARSIP KASUS"
+          pinStyle="brass"
+          rotationDeg={-2.2}
           delayFrames={0}
         />
       </div>
-      <DeskStage top={290} gap={38}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 44,
-            width: "100%",
-          }}
-        >
-          <DossierFolderCover
-            title={"DIMAS\nKANJENG\n2016"}
-            rotationDeg={-5}
-            delayFrames={0}
-          />
-          <SilhouetteCutout
-            nameLabel="DIMAS KANJENG"
-            kind="person"
-            fillColor="#1C1B19"
-            rimStyle="crimson"
-            width={270}
-            rotationDeg={3}
-            delayFrames={0}
-          />
-        </div>
-        <ArchivalNoteCard
-          kicker="TRAGEDI PENGGANDAAN UANG"
-          body="DUA SANTRI TEWAS · RUGI RP 200 MILIAR"
-          subline="ARSIP KOMPAS · DETIK · ANTARA"
-          rotationDeg={-1}
+
+      {/* Overlapping cash cutout + crimson silhouette on right */}
+      <div style={{ position: "absolute", top: 960, right: 64, width: 520, height: 340 }}>
+        <ArchivalCutout
+          imageSrc={PHOTOS.cash}
+          rimStyle="white"
+          fastener="tape"
+          rotationDeg={3}
+          delayFrames={0}
+          style={{ width: 520, height: 340 }}
+        />
+      </div>
+      <div style={{ position: "absolute", top: 760, left: 86 }}>
+        <SilhouetteCutout
+          nameLabel="DIMAS KANJENG"
+          kind="person"
+          fillColor="#1C1B19"
+          rimStyle="crimson"
+          width={255}
+          rotationDeg={-3}
           delayFrames={0}
         />
-      </DeskStage>
+      </div>
+
       <RedStringNetwork
         mode="chain"
         points={[
-          { x: 160, y: 340, variant: "brass" },
-          { x: 760, y: 390, variant: "brass" },
-          { x: 540, y: 920, variant: "red" },
+          { x: 220, y: 860, variant: "brass" },
+          { x: 660, y: 310, variant: "brass" },
+          { x: 760, y: 1020, variant: "red" },
         ]}
         delayFrames={0}
       />
@@ -527,37 +387,38 @@ const ThumbnailScene: React.FC = () => (
 );
 
 /**
- * 20 Dark-Desk Archival Stop-Motion Tableaux synced frame-accurately to raw_whisper.json
- * (every scene <= 150 frames / 5s per flow.md; total = 2062 frames + 1 thumbnail frame).
+ * 20 Photo-First Archival Stop-Motion Tableaux matching vox-style-ref/frames (ref.mp4)
+ * Synced frame-accurately to raw_whisper.json (every scene <= 150 frames; total = 2062 + 1).
  */
 const SCENES: VideoSceneSpec[] = [
-  // Line 1 (0.0 -> 4.8s = 144f)
+  // Line 1 (0.0 -> 4.8s = 144f) — Real news clipping + brass pins + red string + shipping tag
   {
     id: "01a-hook-dossier",
     durationInFrames: 144,
     render: () => (
-      <NoirStage beat="hook" showFolderCrease>
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="hook" stackVariant={0}>
+        <div style={{ position: "absolute", top: 120, left: 68 }}>
           <TypewriterStrip text="BERKAS 01 · KASUS VIRAL" withTape withRedYarn delayFrames={3} />
         </div>
-        <DeskStage top={265} gap={36}>
+        <div style={{ position: "absolute", top: 270, left: 110, width: 780 }}>
           <NewsClipping
             imageSrc={NEWS_CLIPPING_SRC}
             sourceCredit="ANTARA NEWS · 2017"
             stampText="ARSIP KASUS"
             pinStyle="brass"
-            rotationDeg={-1.2}
+            rotationDeg={-1.4}
             delayFrames={6}
-            style={{ width: 760 }}
           />
-          <ShippingTag text="2 SANTRI TEWAS DIBUNUH" delayFrames={24} />
-        </DeskStage>
+        </div>
+        <div style={{ position: "absolute", top: 1245, left: 170 }}>
+          <ShippingTag text="2 SANTRI TEWAS DIBUNUH" rotationDeg={2} delayFrames={24} />
+        </div>
         <RedStringNetwork
           mode="chain"
           points={[
-            { x: 184, y: 455, variant: "brass" },
-            { x: 896, y: 440, variant: "brass" },
-            { x: 710, y: 1295, variant: "red" },
+            { x: 150, y: 300, variant: "brass" },
+            { x: 860, y: 285, variant: "brass" },
+            { x: 720, y: 1275, variant: "red" },
           ]}
           delayFrames={21}
         />
@@ -565,406 +426,460 @@ const SCENES: VideoSceneSpec[] = [
     ),
   },
 
-  // Line 2 (4.8 -> 9.6s = 144f)
+  // Line 2 (4.8 -> 9.6s = 144f) — B&W cash photo plate + crimson-rimmed Dimas Kanjeng silhouette + TIPUAN stamp (like ref-t03.png)
   {
     id: "01b-hook-trick",
     durationInFrames: 144,
     render: () => (
-      <NoirStage beat="hook">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
-          <TypewriterStrip text="TAAT PRIBADI · MODUS JUBAH" withTape delayFrames={3} />
+      <NoirStage beat="hook" stackVariant={1}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
+          <TypewriterStrip text="TAAT PRIBADI · BALIK JUBAH" withTape delayFrames={3} />
         </div>
-        <DeskStage top={270} gap={38}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 44,
-              width: "100%",
-            }}
-          >
-            <SilhouetteCutout
-              nameLabel="DIMAS KANJENG"
-              kind="person"
-              fillColor="#1C1B19"
-              rimStyle="crimson"
-              width={255}
-              rotationDeg={-3}
-              delayFrames={6}
-            />
-            <ArchivalNoteCard
-              kicker="TRIK BALIK JUBAH"
-              body="KANTONG RAHASIA & UANG SIMPANAN"
-              subline="BUKAN GANDA · CUMA SULAP"
-              graphPaper
-              rotationDeg={2.2}
-              delayFrames={15}
-              style={{ width: 520 }}
-            />
-          </div>
-          <FoldedRedArrow width={280} height={110} rotationDeg={-3} delayFrames={24} />
-          <RubberStamp
-            text="TIPUAN!"
-            color={ARCHIVAL_SWATCHES.signalRed}
-            rotationDeg={-8}
-            delayFrames={33}
+        {/* Large B&W archival cash plate bleeding right */}
+        <div style={{ position: "absolute", top: 340, right: 48, width: 760, height: 500 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.cash}
+            rimStyle="white"
+            fastener="tape"
+            tornEdge
+            rotationDeg={1.8}
+            delayFrames={6}
+            style={{ width: 760, height: 500 }}
           />
-        </DeskStage>
+        </div>
+        {/* Overlapping crimson-outlined silhouette left-foreground (like soldier in ref-t03.png) */}
+        <div style={{ position: "absolute", top: 610, left: 76 }}>
+          <SilhouetteCutout
+            nameLabel="DIMAS KANJENG"
+            kind="person"
+            fillColor="#1C1B19"
+            rimStyle="crimson"
+            width={290}
+            rotationDeg={-2.5}
+            delayFrames={15}
+          />
+        </div>
+        {/* Arrow pointing down-right from cash plate straight onto TIPUAN! stamp */}
+        <div style={{ position: "absolute", top: 870, left: 530 }}>
+          <FoldedRedArrow width={175} height={84} rotationDeg={90} delayFrames={24} />
+        </div>
+        <div style={{ position: "absolute", top: 1090, left: 465 }}>
+          <RubberStamp
+            text="CUMA TIPUAN!"
+            color={ARCHIVAL_SWATCHES.signalRed}
+            rotationDeg={-7}
+            delayFrames={33}
+            style={{ backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight }}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 1250, right: 76 }}>
+          <FilmStrip frames={3} rotationDeg={-4} delayFrames={36} />
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 3a (9.6 -> 12.4s = 84f)
+  // Line 3a (9.6 -> 12.4s = 84f) — Closed brown manila folder + taped 2016 milestone sheet (like ref-t34.png & ref-t25.png)
   {
     id: "02a-kompas-2016",
     durationInFrames: 84,
     render: () => (
-      <NoirStage beat="context">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="context" stackVariant={2}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="CATATAN KOMPAS · 2016" withTape delayFrames={3} />
         </div>
-        <DeskStage top={290} gap={42}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 40,
-            }}
-          >
-            <DossierFolderCover
-              title={"CATATAN\nKOMPAS\n2016"}
-              rotationDeg={-5}
-              delayFrames={6}
-            />
-            <MilestoneCard lead="TAHUN" year="2016" rotationDeg={2} delayFrames={15} />
-          </div>
-          <ShippingTag text="SUMBER: KOMPAS.COM · 2016" delayFrames={24} />
-        </DeskStage>
+        <div style={{ position: "absolute", top: 380, left: 82 }}>
+          <DossierFolderCover title={"CATATAN\nKOMPAS\n2016"} rotationDeg={-6} delayFrames={6} />
+        </div>
+        <div style={{ position: "absolute", top: 470, right: 74 }}>
+          <MilestoneCard lead="TAHUN" year="2016" rotationDeg={2.4} delayFrames={15} />
+        </div>
+        <div style={{ position: "absolute", top: 1030, left: 200 }}>
+          <ShippingTag text="SUMBER: KOMPAS.COM · 2016" rotationDeg={-2} delayFrames={24} />
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 3b (12.4 -> 15.2s = 84f)
+  // Line 3b (12.4 -> 15.2s = 84f) — Real vintage map w/ radial hub-and-spoke red string + B&W crowd photo overlapping bottom (like ref-t25.png)
   {
     id: "02b-probolinggo-map",
     durationInFrames: 84,
     render: () => (
-      <NoirStage beat="context">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="context" stackVariant={3}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="PADEPOKAN PROBOLINGGO" withTape withRedYarn delayFrames={3} />
         </div>
-        <DeskStage top={280} gap={36}>
-          <VintageMapCard title="JAWA TIMUR · JARINGAN PENGIKUT" mode="hub" delayFrames={6} />
-          <ArchivalNoteCard
-            kicker="BASIS PENGIKUT"
-            body="RIBUAN ORANG DARI BERBAGAI DAERAH"
-            rotationDeg={1}
-            delayFrames={24}
+        <div style={{ position: "absolute", top: 260, left: 80 }}>
+          <RealVintageMapCutout title="JAWA TIMUR · RIBUAN PENGIKUT" mode="hub" delayFrames={6} />
+        </div>
+        {/* Overlapping B&W documentary crowd photo pinned bottom-right */}
+        <div style={{ position: "absolute", top: 880, right: 72, width: 640, height: 420 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.crowd}
+            rimStyle="white"
+            fastener="brass"
+            rotationDeg={2.6}
+            delayFrames={18}
+            style={{ width: 640, height: 420 }}
           />
-        </DeskStage>
+        </div>
+        <div style={{ position: "absolute", top: 1220, left: 84 }}>
+          <TypewriterStrip text="RIBUAN PENGIKUT" withTape rotationDeg={-3} delayFrames={27} />
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 4 (15.2 -> 19.84s = 139f)
+  // Line 4 (15.2 -> 19.84s = 139f) — Stacked torn-paper step chart overlapping B&W cash photo (like ref-t16.png!)
   {
     id: "02c-mahar-chart",
     durationInFrames: 139,
     render: () => (
-      <NoirStage beat="context">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
-          <TypewriterStrip text="SKEMA SETORAN MAHAR" withTape delayFrames={3} />
+      <NoirStage beat="context" stackVariant={0}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
+          <TypewriterStrip text="SETORAN MAHAR" withTape delayFrames={3} />
         </div>
-        <DeskStage top={285} gap={44}>
+        {/* B&W cash stack peeking behind top-left */}
+        <div style={{ position: "absolute", top: 260, left: 68, width: 620, height: 410 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.cash}
+            rimStyle="white"
+            fastener="tape"
+            rotationDeg={-2.8}
+            delayFrames={6}
+            style={{ width: 620, height: 410 }}
+          />
+        </div>
+        {/* Ascending torn-paper step chart overlapping right-bottom */}
+        <div style={{ position: "absolute", top: 690, left: 64, right: 64 }}>
           <StackedTabChart
             rows={[
-              { label: "TAHAP 1: SETOR JUTAAN RP" },
-              { label: "TAHAP 2: PULUHAN JUTA RP" },
-              { label: "TAHAP 3: RATUSAN JUTA RP" },
+              { label: "TAHAP 1: JUTAAN RUPIAH" },
+              { label: "TAHAP 2: PULUHAN JUTA" },
+              { label: "TAHAP 3: RATUSAN JUTA" },
               { label: "PUNCAK: MILIARAN RUPIAH" },
             ]}
             peakTag="JANJI BERLIPAT GANDA"
-            delayFrames={9}
+            delayFrames={15}
             staggerFrames={9}
           />
-          <FilmStrip frames={3} rotationDeg={-4} delayFrames={42} />
-        </DeskStage>
+        </div>
+        <div style={{ position: "absolute", top: 1240, left: 100 }}>
+          <FilmStrip frames={3} rotationDeg={-3} delayFrames={45} />
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 5a (19.84 -> 23.3s = 104f)
+  // Line 5a (19.84 -> 23.3s = 104f) — Two labeled insider silhouettes wired with red string over crowd photo
   {
     id: "03a-insiders",
     durationInFrames: 104,
     render: () => (
-      <NoirStage beat="conflict">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="conflict" stackVariant={1}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="DUA ORANG DALAM" withTape withRedYarn delayFrames={3} />
         </div>
-        <DeskStage top={310} gap={40}>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "flex-end",
-              gap: 64,
-            }}
-          >
-            <SilhouetteCutout
-              nameLabel="ISMAIL HIDAYAH"
-              kind="person"
-              fillColor="#1C1B19"
-              rimStyle="white"
-              width={255}
-              rotationDeg={-3}
-              delayFrames={6}
-            />
-            <SilhouetteCutout
-              nameLabel="ABDUL GANI"
-              kind="person"
-              fillColor="#262421"
-              rimStyle="white"
-              width={255}
-              rotationDeg={3}
-              delayFrames={15}
-            />
-          </div>
-          <ArchivalNoteCard
-            kicker="SAKSI KUNCI"
-            body="TAHU RAHASIA PENIPUAN DI DALAM PADEPOKAN"
+        {/* Desaturated background crowd photo plate */}
+        <div style={{ position: "absolute", top: 280, left: 80, width: 920, height: 460 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.crowd}
+            rimStyle="white"
+            fastener="tape"
             rotationDeg={-1}
-            delayFrames={27}
+            delayFrames={6}
+            style={{ width: 920, height: 460 }}
           />
-        </DeskStage>
+        </div>
+        {/* Two labeled silhouettes overlapping the bottom of the photo plate */}
+        <div style={{ position: "absolute", top: 660, left: 110 }}>
+          <SilhouetteCutout
+            nameLabel="ISMAIL HIDAYAH"
+            kind="person"
+            fillColor="#1C1B19"
+            rimStyle="white"
+            width={280}
+            rotationDeg={-3}
+            delayFrames={12}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 680, right: 110 }}>
+          <SilhouetteCutout
+            nameLabel="ABDUL GANI"
+            kind="person"
+            fillColor="#262421"
+            rimStyle="white"
+            width={280}
+            rotationDeg={3}
+            delayFrames={18}
+          />
+        </div>
         <RedStringNetwork
           mode="chain"
           points={[
-            { x: 260, y: 420, variant: "brass" },
-            { x: 820, y: 420, variant: "brass" },
+            { x: 250, y: 760, variant: "brass" },
+            { x: 830, y: 780, variant: "brass" },
           ]}
-          delayFrames={21}
+          delayFrames={24}
         />
       </NoirStage>
     ),
   },
 
-  // Line 5b (23.3 -> 26.72s = 103f) — Signature ref.mp4 Torn Map Fissure!
+  // Line 5b (23.3 -> 26.72s = 103f) — Signature ref-t11.png REAL vintage map ripping apart to crimson chasm!
   {
     id: "03b-silenced-fissure",
     durationInFrames: 103,
     render: () => (
-      <TornMapFissure maxGapPx={128} delayFrames={6}>
-        <div style={{ position: "absolute", top: 140, left: 64 }}>
-          <TypewriterStrip text="MAU BONGKAR PENIPUAN" withTape delayFrames={9} />
+      <TornMapFissure maxGapPx={136} delayFrames={6}>
+        <div style={{ position: "absolute", top: 150, left: 64 }}>
+          <TypewriterStrip text="BONGKAR PENIPUAN" withTape delayFrames={9} />
         </div>
         <div style={{ position: "absolute", top: 520, right: 64 }}>
           <TypewriterStrip
-            text="NYAWA MEREKA DIHABISI"
+            text="NYAWA DIHABISI"
             withTape
             withRedYarn
-            rotationDeg={1.8}
+            rotationDeg={2}
             delayFrames={21}
           />
         </div>
-        <div
-          style={{
-            position: "absolute",
-            top: 840,
-            left: 0,
-            right: 0,
-            display: "flex",
-            justifyContent: "center",
-          }}
-        >
+        <div style={{ position: "absolute", top: 880, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
           <RubberStamp
             text="DIBUNGKAM"
-            color={ARCHIVAL_SWATCHES.ink}
+            color={ARCHIVAL_SWATCHES.signalRed}
             rotationDeg={-9}
-            delayFrames={33}
+            delayFrames={30}
             style={{ backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight }}
           />
         </div>
-        <BrassPushpin x={540} y={420} size={28} delayFrames={15} variant="brass" />
-        <BrassPushpin x={540} y={760} size={28} delayFrames={24} variant="brass" />
+        <BrassPushpin x={540} y={420} size={30} delayFrames={15} variant="brass" />
+        <BrassPushpin x={540} y={770} size={30} delayFrames={24} variant="brass" />
       </TornMapFissure>
     ),
   },
 
-  // Line 6a (26.72 -> 30.32s = 108f)
+  // Line 6a (26.72 -> 30.32s = 108f) — Real B&W sugarcane field photo + crimson Ismail silhouette + 2015 milestone
   {
     id: "03c-ismail-2015",
     durationInFrames: 108,
     render: () => (
-      <NoirStage beat="conflict">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
-          <TypewriterStrip text="KORBAN 1 · PROBOLINGGO 2015" withTape delayFrames={3} />
+      <NoirStage beat="conflict" stackVariant={2}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
+          <TypewriterStrip text="KEBUN TEBU · PROBOLINGGO" withTape delayFrames={3} />
         </div>
-        <DeskStage top={280} gap={36}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 48,
-            }}
-          >
-            <SilhouetteCutout
-              nameLabel="ISMAIL HIDAYAH"
-              kind="person"
-              fillColor="#1C1B19"
-              rimStyle="crimson"
-              width={230}
-              rotationDeg={-2}
-              delayFrames={6}
-            />
-            <MilestoneCard lead="TAHUN" year="2015" rotationDeg={2} delayFrames={12} />
-          </div>
-          <ArchivalNoteCard
-            kicker="LOKASI PENEMUAN"
-            body="KEBUN TEBU · PROBOLINGGO"
-            subline="KORBAN PERTAMA YANG MAU MEMBONGKAR"
-            rotationDeg={-1}
-            delayFrames={24}
+        {/* Real B&W archival sugarcane field photo */}
+        <div style={{ position: "absolute", top: 270, left: 74, width: 930, height: 560 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.sugarcane}
+            rimStyle="white"
+            fastener="tape"
+            tornEdge
+            rotationDeg={-1.4}
+            delayFrames={6}
+            style={{ width: 930, height: 560 }}
           />
-        </DeskStage>
+        </div>
+        {/* Overlapping crimson silhouette + 2015 milestone card */}
+        <div style={{ position: "absolute", top: 750, left: 100 }}>
+          <SilhouetteCutout
+            nameLabel="ISMAIL HIDAYAH"
+            kind="person"
+            fillColor="#1C1B19"
+            rimStyle="crimson"
+            width={240}
+            rotationDeg={-2.5}
+            delayFrames={15}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 860, right: 90 }}>
+          <MilestoneCard lead="TAHUN" year="2015" rotationDeg={2.5} delayFrames={21} />
+        </div>
+        <RedStringNetwork
+          mode="chain"
+          points={[
+            { x: 220, y: 820, variant: "brass" },
+            { x: 680, y: 540, variant: "red" },
+          ]}
+          delayFrames={27}
+        />
       </NoirStage>
     ),
   },
 
-  // Line 6b (30.32 -> 33.92s = 108f)
+  // Line 6b (30.32 -> 33.92s = 108f) — Closed police autopsy folder -> arrow down -> B&W police investigation photo (like ref-t34.png)
   {
     id: "03d-ismail-exhumed",
     durationInFrames: 108,
     render: () => (
-      <NoirStage beat="conflict">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
-          <TypewriterStrip text="PENYELIDIKAN POLISI" withTape delayFrames={3} />
+      <NoirStage beat="conflict" stackVariant={3}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
+          <TypewriterStrip text="MAKAM DIBONGKAR POLISI" withTape withRedYarn delayFrames={3} />
         </div>
-        <DeskStage top={290} gap={40}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 36,
-            }}
-          >
-            <DossierFolderCover
-              title={"BERKAS\nOTOPSI\nPOLISI"}
-              rotationDeg={-6}
-              delayFrames={6}
-            />
-            <FoldedRedArrow width={220} height={100} rotationDeg={0} delayFrames={18} />
-          </div>
-          <ArchivalNoteCard
-            kicker="TINDAK LANJUT"
-            body="MAKAM DIBONGKAR UNTUK BUKTI FORENSIK"
-            rotationDeg={1.4}
-            delayFrames={24}
+        <div style={{ position: "absolute", top: 270, left: 100 }}>
+          <DossierFolderCover
+            title={"BERKAS\nOTOPSI\nPOLISI"}
+            rotationDeg={-5}
+            delayFrames={6}
+            style={{ minHeight: 360 }}
           />
+        </div>
+        {/* Arrow pointing right-down from folder directly onto the forensic evidence photo */}
+        <div style={{ position: "absolute", top: 530, left: 480 }}>
+          <FoldedRedArrow width={170} height={82} rotationDeg={42} delayFrames={18} />
+        </div>
+        <div style={{ position: "absolute", top: 690, right: 70, width: 720, height: 470 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.policeRaid}
+            rimStyle="white"
+            fastener="brass"
+            rotationDeg={2}
+            delayFrames={21}
+            style={{ width: 720, height: 470 }}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 1120, left: 96 }}>
           <RubberStamp
             text="BUKTI FORENSIK"
             color={ARCHIVAL_SWATCHES.signalRed}
-            rotationDeg={-7}
-            delayFrames={36}
+            rotationDeg={-8}
+            delayFrames={33}
+            style={{ backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight }}
           />
-        </DeskStage>
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 7a (33.92 -> 36.48s = 77f)
+  // Line 7a (33.92 -> 36.48s = 77f) — Real vintage route map Probolinggo -> Wonogiri w/ red arrow directly on map
   {
     id: "04a-gani-route",
     durationInFrames: 77,
     render: () => (
-      <NoirStage beat="data">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="data" stackVariant={0}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="KORBAN 2 · LINTAS PROVINSI" withTape withRedYarn delayFrames={3} />
         </div>
-        <DeskStage top={280} gap={36}>
-          <VintageMapCard title="RUTE PEMBUANGAN · JATIM → JATENG" mode="route" delayFrames={6} />
-          <FoldedRedArrow width={280} height={105} rotationDeg={175} delayFrames={21} />
-        </DeskStage>
+        <div style={{ position: "absolute", top: 320, left: 80 }}>
+          <RealVintageMapCutout title="RUTE PEMBUANGAN · JATIM → JATENG" mode="route" delayFrames={6} />
+          <div style={{ position: "absolute", left: 320, top: 155 }}>
+            <FoldedRedArrow width={250} height={94} rotationDeg={172} delayFrames={18} />
+          </div>
+        </div>
+        <div style={{ position: "absolute", top: 960, left: 160 }}>
+          <ShippingTag text="PROBOLINGGO → WADUK GAJAH MUNGKUR" delayFrames={24} />
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 7b (36.48 -> 39.04s = 76f)
+  // Line 7b (36.48 -> 39.04s = 76f) — Real misty B&W reservoir lake photo + crimson Abdul Gani silhouette + film strip
   {
     id: "04b-gani-wonogiri",
     durationInFrames: 76,
     render: () => (
-      <NoirStage beat="data">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="data" stackVariant={1}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="WADUK GAJAH MUNGKUR · 2016" withTape delayFrames={3} />
         </div>
-        <DeskStage top={290} gap={34}>
+        <div style={{ position: "absolute", top: 270, left: 74, width: 930, height: 560 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.reservoir}
+            rimStyle="white"
+            fastener="tape"
+            tornEdge
+            rotationDeg={1.4}
+            delayFrames={6}
+            style={{ width: 930, height: 560 }}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 760, right: 100 }}>
           <SilhouetteCutout
             nameLabel="ABDUL GANI"
             kind="person"
             fillColor="#1C1B19"
             rimStyle="crimson"
-            width={235}
-            rotationDeg={2}
-            delayFrames={6}
+            width={240}
+            rotationDeg={2.5}
+            delayFrames={15}
           />
-          <ShippingTag text="LOKASI: WONOGIRI · 2016" delayFrames={18} />
-          <FilmStrip frames={3} rotationDeg={-3} delayFrames={24} />
-        </DeskStage>
+        </div>
+        <div style={{ position: "absolute", top: 960, left: 88 }}>
+          <ShippingTag text="LOKASI: WONOGIRI · 2016" rotationDeg={-3} delayFrames={21} />
+        </div>
+        <div style={{ position: "absolute", top: 1110, left: 100 }}>
+          <FilmStrip frames={3} rotationDeg={-4} delayFrames={27} />
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 8a (39.04 -> 42.64s = 108f)
+  // Line 8a (39.04 -> 42.64s = 108f) — Real vintage CRT TV photo + flipping 2016 wall calendar (matching ref-t29.png!)
   {
     id: "04c-makassar-loss",
     durationInFrames: 108,
     render: () => (
-      <NoirStage beat="data">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
-          <TypewriterStrip text="LAPORAN MEDIA · 2016" withTape delayFrames={3} />
+      <NoirStage beat="data" stackVariant={2}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
+          <TypewriterStrip text="LAPORAN MEDIA · MAKASSAR" withTape delayFrames={3} />
         </div>
-        <DeskStage top={280} gap={38}>
-          <ArchivalNoteCard
-            kicker="CATATAN KERUGIAN KORBAN"
-            body="SATU KORBAN ASAL MAKASSAR"
-            subline="MENYETOR MAHAR BERTAHAP DEMI JANJI GANDA"
-            graphPaper
-            rotationDeg={-1.4}
+        <div style={{ position: "absolute", top: 290, left: 74, width: 640, height: 480 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.vintageTv}
+            rimStyle="white"
+            fastener="tape"
+            rotationDeg={-2}
             delayFrames={6}
+            style={{ width: 640, height: 480 }}
           />
-          <ShippingTag text="SUMBER: LAPORAN MEDIA · 2016" delayFrames={21} />
-          <RubberStamp
-            text="TERCATAT 2016"
-            color={ARCHIVAL_SWATCHES.stampPurple}
-            rotationDeg={-8}
-            delayFrames={30}
-          />
-        </DeskStage>
+        </div>
+        <div style={{ position: "absolute", top: 690, right: 76 }}>
+          <WallCalendarFlip years={["2015", "2016"]} footer="LAPORAN MEDIA" rotationDeg={3.5} delayFrames={15} />
+        </div>
+        <div style={{ position: "absolute", top: 1020, left: 88 }}>
+          <ShippingTag text="1 KORBAN ASAL MAKASSAR" rotationDeg={-2} delayFrames={24} />
+        </div>
+        <RedStringNetwork
+          mode="chain"
+          points={[
+            { x: 390, y: 310, variant: "brass" },
+            { x: 840, y: 720, variant: "brass" },
+          ]}
+          delayFrames={21}
+        />
       </NoirStage>
     ),
   },
 
-  // Line 8b (42.64 -> 46.24s = 108f)
+  // Line 8b (42.64 -> 46.24s = 108f) — RP 200 M taped stat + stacked torn-paper chart overlapping cash photo
   {
     id: "04d-200-billion",
     durationInFrames: 108,
     render: () => (
-      <NoirStage beat="data">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="data" stackVariant={3}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="SKALA KERUGIAN" withTape withRedYarn delayFrames={3} />
         </div>
-        <DeskStage top={265} gap={38}>
+        <div style={{ position: "absolute", top: 270, right: 64, width: 680, height: 440 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.cash}
+            rimStyle="white"
+            fastener="brass"
+            rotationDeg={2.2}
+            delayFrames={6}
+            style={{ width: 680, height: 440 }}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 340, left: 68 }}>
           <CutoutStat
             value="RP 200 M"
-            label="RUGI 1 KORBAN MAKASSAR"
+            label="RUGI 1 KORBAN"
             color={ARCHIVAL_SWATCHES.signalRed}
-            delayFrames={6}
+            delayFrames={12}
           />
+        </div>
+        <div style={{ position: "absolute", top: 790, left: 64, right: 64 }}>
           <StackedTabChart
             rows={[
               { label: "SETORAN AWAL: JUTAAN" },
@@ -972,55 +887,59 @@ const SCENES: VideoSceneSpec[] = [
               { label: "1 KORBAN: RP 200 MILIAR" },
             ]}
             peakTag="ANGKA FANTASTIS"
-            delayFrames={18}
+            delayFrames={21}
             staggerFrames={8}
           />
-        </DeskStage>
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 9 (46.24 -> 51.2s = 149f)
+  // Line 9 (46.24 -> 51.2s = 149f) — Signature ref-t38.png ("APRIL 30, 1975"): B&W raid photo + huge crimson swallowtail arrow + 22 SEP 2016 + triangulated red string!
   {
     id: "05a-raid-2016",
     durationInFrames: 149,
     render: () => (
-      <NoirStage beat="digital">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="digital" stackVariant={0}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="PENGGEREBEKAN PADEPOKAN" withTape withRedYarn delayFrames={3} />
         </div>
-        <DeskStage top={270} gap={36}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 40,
-            }}
-          >
-            <MilestoneCard lead="22 SEP" year="2016" rotationDeg={-2} delayFrames={6} />
-            <FoldedRedArrow width={260} height={116} rotationDeg={18} delayFrames={18} />
-          </div>
-          <ArchivalNoteCard
-            kicker="OPERASI KEPOLISIAN"
-            body="POLISI MENGGEREBEK PADEPOKAN PROBOLINGGO"
-            subline="RATUSAN PERSONEL · PENANGKAPAN TAAT PRIBADI"
-            rotationDeg={1.2}
-            delayFrames={27}
+        {/* Real B&W police arrest photo */}
+        <div style={{ position: "absolute", top: 360, left: 72, width: 880, height: 580 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.policeRaid}
+            rimStyle="white"
+            fastener="tape"
+            tornEdge
+            rotationDeg={-1}
+            delayFrames={6}
+            style={{ width: 880, height: 580 }}
           />
+        </div>
+        {/* Stamped 22 SEP 2016 milestone card tucked top-right like APRIL 30, 1975 in ref-t38.png */}
+        <div style={{ position: "absolute", top: 210, right: 64 }}>
+          <MilestoneCard lead="22 SEP" year="2016" rotationDeg={4} delayFrames={15} />
+        </div>
+        {/* Bold crimson arrow sweeping diagonally from top-left directly onto the handcuffs in the photo! */}
+        <div style={{ position: "absolute", top: 420, left: 100 }}>
+          <FoldedRedArrow width={280} height={116} rotationDeg={28} delayFrames={24} />
+        </div>
+        {/* Purple-slate ARCHIVAL stamp bottom-right */}
+        <div style={{ position: "absolute", top: 1030, right: 90 }}>
           <RubberStamp
-            text="DIGEREBEK"
-            color={ARCHIVAL_SWATCHES.signalRed}
-            rotationDeg={-9}
-            delayFrames={42}
+            text="DIGEREBEK POLISI"
+            color={ARCHIVAL_SWATCHES.stampPurple}
+            rotationDeg={-7}
+            delayFrames={36}
+            style={{ backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight }}
           />
-        </DeskStage>
+        </div>
         <RedStringNetwork
           mode="chain"
           points={[
-            { x: 240, y: 310, variant: "brass" },
-            { x: 840, y: 760, variant: "brass" },
-            { x: 240, y: 950, variant: "red" },
+            { x: 180, y: 920, variant: "brass" },
+            { x: 540, y: 690, variant: "red" },
+            { x: 890, y: 890, variant: "brass" },
           ]}
           delayFrames={30}
         />
@@ -1028,175 +947,198 @@ const SCENES: VideoSceneSpec[] = [
     ),
   },
 
-  // Line 10a (51.2 -> 54.9s = 111f)
+  // Line 10a (51.2 -> 54.9s = 111f) — Real B&W courtroom gavel photo + 18 THN stat + closed PUTUSAN folder
   {
     id: "05b-verdict-18",
     durationInFrames: 111,
     render: () => (
-      <NoirStage beat="digital">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="digital" stackVariant={1}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="CATATAN ANTARA · 2017" withTape delayFrames={3} />
         </div>
-        <DeskStage top={270} gap={38}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 32,
-            }}
-          >
-            <DossierFolderCover
-              title={"PUTUSAN\nVONIS\n2017"}
-              rotationDeg={-5}
-              delayFrames={6}
-            />
-            <CutoutStat
-              value="18 THN"
-              label="VONIS PENJARA"
-              color={ARCHIVAL_SWATCHES.ink}
-              delayFrames={15}
-            />
-          </div>
-          <ShippingTag text="SUMBER: ANTARA · 2017" delayFrames={27} />
-        </DeskStage>
+        <div style={{ position: "absolute", top: 270, right: 68, width: 720, height: 470 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.gavel}
+            rimStyle="white"
+            fastener="brass"
+            rotationDeg={2}
+            delayFrames={6}
+            style={{ width: 720, height: 470 }}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 650, left: 72 }}>
+          <DossierFolderCover
+            title={"PUTUSAN\nVONIS\n2017"}
+            rotationDeg={-5}
+            delayFrames={12}
+            style={{ minHeight: 360 }}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 760, right: 76 }}>
+          <CutoutStat
+            value="18 THN"
+            label="VONIS PENJARA"
+            color={ARCHIVAL_SWATCHES.signalRed}
+            delayFrames={21}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 1160, right: 120 }}>
+          <ShippingTag text="SUMBER: ANTARA · 2017" delayFrames={30} />
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 10b (54.9 -> 58.56s = 110f)
+  // Line 10b (54.9 -> 58.56s = 110f) — Haunting B&W prison bars photo + flipping wall calendar 2017 -> 2025!
   {
     id: "05c-parole-2025",
     durationInFrames: 110,
     render: () => (
-      <NoirStage beat="digital">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
-          <TypewriterStrip text="PERKEMBANGAN TERBARU" withTape withRedYarn delayFrames={3} />
+      <NoirStage beat="digital" stackVariant={2}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
+          <TypewriterStrip text="BEBAS BERSYARAT · 2025" withTape withRedYarn delayFrames={3} />
         </div>
-        <DeskStage top={290} gap={40}>
-          <MilestoneCard lead="UPDATE" year="2025" rotationDeg={1.4} delayFrames={6} />
-          <ArchivalNoteCard
-            kicker="STATUS HUKUM"
-            body="BEBAS BERSYARAT DI TAHUN 2025"
-            subline="SETELAH MENJALANI MASA HUKUMAN"
-            rotationDeg={-1}
-            delayFrames={18}
+        <div style={{ position: "absolute", top: 280, left: 74, width: 880, height: 550 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.prison}
+            rimStyle="white"
+            fastener="tape"
+            tornEdge
+            rotationDeg={-1.5}
+            delayFrames={6}
+            style={{ width: 880, height: 550 }}
           />
+        </div>
+        {/* Flipping calendar overlapping bottom-right showing 2017 -> 2021 -> 2025! */}
+        <div style={{ position: "absolute", top: 760, right: 86 }}>
+          <WallCalendarFlip
+            years={["2017", "2021", "2025"]}
+            footer="BEBAS BERSYARAT"
+            rotationDeg={3}
+            delayFrames={12}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 1020, left: 90 }}>
           <RubberStamp
-            text="BEBAS BERSYARAT"
+            text="UPDATE 2025"
             color={ARCHIVAL_SWATCHES.stampPurple}
-            rotationDeg={-6}
+            rotationDeg={-8}
             delayFrames={30}
+            style={{ backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight }}
           />
-        </DeskStage>
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 11a (58.56 -> 61.12s = 77f) — NewsClipping 2nd & final appearance (15 scenes after 01a)
+  // Line 11a (58.56 -> 61.12s = 77f) — Desk evidence montage: real news clipping (2nd & final use) + 200M & 18 THN stats
   {
     id: "06a-payoff-recap",
     durationInFrames: 77,
     render: () => (
-      <NoirStage beat="verdict">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="verdict" stackVariant={3}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="RINGKASAN BERKAS" withTape delayFrames={3} />
         </div>
-        <DeskStage top={265} gap={32}>
+        <div style={{ position: "absolute", top: 250, left: 100, width: 620 }}>
           <NewsClipping
             imageSrc={NEWS_CLIPPING_SRC}
             sourceCredit="ANTARA NEWS · 2017"
             pinStyle="tape"
-            rotationDeg={-1.6}
+            rotationDeg={-2}
             delayFrames={6}
-            style={{ width: 580 }}
           />
-          <div style={{ display: "flex", gap: 28 }}>
-            <CutoutStat
-              value="200 M"
-              label="RUGI 1 KORBAN"
-              color={ARCHIVAL_SWATCHES.signalRed}
-              delayFrames={12}
-              style={{ transform: "scale(0.72) rotate(-2deg)" }}
-            />
-            <CutoutStat
-              value="18 THN"
-              label="VONIS PENJARA"
-              color={ARCHIVAL_SWATCHES.ink}
-              delayFrames={18}
-              style={{ transform: "scale(0.72) rotate(2deg)" }}
-            />
-          </div>
-        </DeskStage>
+        </div>
+        <div style={{ position: "absolute", top: 960, left: 90 }}>
+          <CutoutStat
+            value="200 M"
+            label="RUGI 1 KORBAN"
+            color={ARCHIVAL_SWATCHES.signalRed}
+            delayFrames={12}
+            style={{ transform: "scale(0.76) rotate(-2deg)" }}
+          />
+        </div>
+        <div style={{ position: "absolute", top: 980, right: 90 }}>
+          <CutoutStat
+            value="18 THN"
+            label="VONIS PENJARA"
+            color={ARCHIVAL_SWATCHES.ink}
+            delayFrames={18}
+            style={{ transform: "scale(0.76) rotate(2deg)" }}
+          />
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 11b (61.12 -> 63.68s = 77f) — Signature ref.mp4 stitched parchment!
+  // Line 11b (61.12 -> 63.68s = 77f) — Signature ref-t43.png stitched parchment over prison photo
   {
     id: "06b-stitched-lesson",
     durationInFrames: 77,
     render: () => (
-      <NoirStage beat="verdict">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="verdict" stackVariant={0}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="POLA YANG BERULANG" withTape withRedYarn delayFrames={3} />
         </div>
-        <DeskStage top={340} gap={40}>
+        <div style={{ position: "absolute", top: 380, left: 100 }}>
           <StitchedParchmentVerdict
             headline="JANJI UANG INSTAN TANPA LOGIKA"
             subline="UJUNGNYA SELALU MAKAN KORBAN"
             delayFrames={6}
           />
-        </DeskStage>
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 12a (63.68 -> 66.21s = 76f)
+  // Line 12a (63.68 -> 66.21s = 76f) — B&W gavel + crimson arrow pointing straight to CEK LOGIKANYA strip
   {
     id: "06c-check-logic",
     durationInFrames: 76,
     render: () => (
-      <NoirStage beat="verdict">
-        <div style={{ position: "absolute", top: 122, left: 64 }}>
+      <NoirStage beat="verdict" stackVariant={1}>
+        <div style={{ position: "absolute", top: 122, left: 68 }}>
           <TypewriterStrip text="CEK LOGIKANYA" withTape delayFrames={3} />
         </div>
-        <DeskStage top={310} gap={42}>
-          <FoldedRedArrow width={300} height={116} rotationDeg={-4} delayFrames={6} />
-          <ArchivalNoteCard
-            kicker="TANDA BAHAYA"
-            body="TIDAK ADA UANG GANDA DARI BALIK JUBAH"
-            graphPaper
-            rotationDeg={1.4}
-            delayFrames={12}
+        <div style={{ position: "absolute", top: 280, left: 120, width: 840, height: 520 }}>
+          <ArchivalCutout
+            imageSrc={PHOTOS.gavel}
+            rimStyle="white"
+            fastener="tape"
+            rotationDeg={-1.5}
+            delayFrames={6}
+            style={{ width: 840, height: 520 }}
           />
-          <FilmStrip frames={3} rotationDeg={-4} delayFrames={21} />
-        </DeskStage>
+        </div>
+        <div style={{ position: "absolute", top: 830, left: 500 }}>
+          <FoldedRedArrow width={155} height={76} rotationDeg={90} delayFrames={15} />
+        </div>
+        <div style={{ position: "absolute", top: 1030, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+          <TypewriterStrip text="TIDAK ADA UANG GANDA INSTAN" withTape withRedYarn delayFrames={21} />
+        </div>
       </NoirStage>
     ),
   },
 
-  // Line 12b (66.21 -> 68.71s = 75f) — Locked static rostrum payoff
+  // Line 12b (66.21 -> 68.71s = 75f) — Locked static ref-t43.png stitched parchment closing payoff
   {
     id: "06d-closing-verdict",
     durationInFrames: 75,
     render: () => (
-      <NoirStage beat="verdict" cameraDrift={false}>
-        <DeskStage top={280} gap={42}>
+      <NoirStage beat="verdict" stackVariant={2} cameraDrift={false}>
+        <div style={{ position: "absolute", top: 350, left: 100 }}>
           <StitchedParchmentVerdict
             headline="YANG BERLIPAT GANDA CUMA RISIKONYA"
             subline="WASPADA JANJI PENGGANDAAN UANG"
             delayFrames={3}
           />
-          <TypewriterStrip
-            text="ARSIP KASUS DITUTUP"
-            withTape
-            withRedYarn
-            rotationDeg={0}
-            delayFrames={12}
-          />
+        </div>
+        <div style={{ position: "absolute", top: 870, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+          <TypewriterStrip text="ARSIP KASUS DITUTUP" withTape withRedYarn rotationDeg={0} delayFrames={12} />
+        </div>
+        <div style={{ position: "absolute", top: 1020, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
           <ShippingTag text="SUMBER: KOMPAS · DETIK · ANTARA" delayFrames={18} />
-        </DeskStage>
+        </div>
       </NoirStage>
     ),
   },

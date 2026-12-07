@@ -1,26 +1,40 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
 import { DossierStage } from "../investigation/DossierStage";
 import { VIRAL_CASE_BEATS, ViralCaseBeatKey } from "./palette";
 
+const BEAT_VARIANT: Record<ViralCaseBeatKey, 0 | 1 | 2 | 3> = {
+  hook: 0,
+  context: 1,
+  conflict: 2,
+  data: 3,
+  digital: 1,
+  verdict: 2,
+};
+
 export type NoirStageProps = {
   beat: ViralCaseBeatKey;
+  /** Optional explicit layered paper stack arrangement & enter/exit direction (0-3) */
+  stackVariant?: 0 | 1 | 2 | 3;
   /** Deprecated legacy prop (ignored in ref.mp4 archival dark-desk style) */
   sunburst?: boolean;
-  /** Show subtle open folder center crease on the dark desk */
+  /** Show subtle open folder center crease on the stacked manila dossier */
   showFolderCrease?: boolean;
+  /** Animate background paper layers entering & exiting per scene (default true) */
+  animateBackground?: boolean;
   cameraDrift?: boolean;
   children: React.ReactNode;
 };
 
 /**
- * Dark-desk archival evidence-board stage for `viral-case` (rebuilt from ref.mp4).
- * Uses low-key overhead tungsten lighting over matte dark desk surfaces so cream
- * manila folders, typewriter strips, B&W cutouts, brass pins, and crimson string pop.
+ * Dark-desk animated multi-layered archival paper stack stage for `viral-case`:
+ * Physically stacks real vintage newspapers, worn brown manila folders, crumpled kraft,
+ * and coffee-stained parchment with stepped stop-motion ENTER & EXIT choreography per scene.
  */
 export const NoirStage: React.FC<NoirStageProps> = ({
   beat,
-  showFolderCrease = false,
+  stackVariant,
+  showFolderCrease = true,
+  animateBackground = true,
   cameraDrift = true,
   children,
 }) => {
@@ -30,20 +44,12 @@ export const NoirStage: React.FC<NoirStageProps> = ({
     <DossierStage
       surface="darkDesk"
       backgroundColor={palette.ground}
+      stackVariant={stackVariant ?? BEAT_VARIANT[beat]}
       showFolderCrease={showFolderCrease}
-      showNewsprintPeek={false}
+      layeredPaperStack
+      animateBackground={animateBackground}
       cameraDrift={cameraDrift}
     >
-      {/* Subtle dark-desk cutting-mat grid lines (very faint) */}
-      <AbsoluteFill
-        style={{
-          pointerEvents: "none",
-          opacity: 0.06,
-          backgroundImage:
-            "linear-gradient(to right, rgba(217,210,190,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(217,210,190,0.4) 1px, transparent 1px)",
-          backgroundSize: "100px 100px",
-        }}
-      />
       {children}
     </DossierStage>
   );

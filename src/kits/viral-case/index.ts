@@ -12,7 +12,7 @@ export {
   steppedProgress,
   microPaperJitter,
 } from "../investigation/stopMotion";
-export { DossierStage } from "../investigation/DossierStage";
+export { DossierStage, ARCHIVAL_DESK_ASSETS } from "../investigation/DossierStage";
 export { TypewriterStrip } from "../investigation/TypewriterStrip";
 export { TornBanner } from "../investigation/TornBanner";
 export { BrassPushpin, RedStringNetwork } from "../investigation/PinAndString";
@@ -25,6 +25,7 @@ export {
   DossierFolderCover,
   FilmStrip,
   ShippingTag,
+  WallCalendarFlip,
 } from "../investigation/ArchivalProps";
 export { NewsClipping } from "../investigation/NewsClipping";
 export { RubberStamp, CutoutStat } from "../investigation/RubberStamp";

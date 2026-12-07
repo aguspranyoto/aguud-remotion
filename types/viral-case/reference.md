@@ -67,10 +67,11 @@ All physical paper materials, B&W halftone cutouts, brass pushpins, and crimson 
 | Archival rubber stamp ink                | `#C0412D` (red) or `#6B5E8A` (slate) | Rectangular boxed stamps (`KASUS VIRAL`, `TERBUKTI`, `ARSIP`, `VONIS`)          |
 | Overhead physical drop shadow            | `rgba(6, 5, 4, 0.45–0.55)`          | Deeper directional overhead desk shadow (`+8/+12 px`, blur `12–18 px`)          |
 
-### Physical lighting & texture finish
+### Physical lighting, brightness & photo-first collage discipline
 
-- **Low-key overhead desk lamp:** Warm overhead vignette (brighter center stage, gently darkened outer corners) so manila folders, brass pins, curled paper corners, and cutouts feel physically lit on a late-night investigator's desk.
-- **Tactile paper imperfections:** Fine uncoated paper grain (4–6 % opacity), faint age stains on kraft folders, visible fold creases, and subtle halftone dot texture on B&W cutouts.
+- **Photo-first, NOT text cards:** Every scene must be **~80 % real silver-gelatin B&W documentary photography, real vintage map textures, and physical archival props** (`ArchivalCutout`, `NewsClipping`, `WallCalendarFlip`, `DossierFolderCover`, `FilmStrip`, `StackedTabChart`, `TornMapFissure`) and **~20 % compact taped typewriter strips** (`22–32 px`). **NEVER** build scenes from giant centered PowerPoint-style text boxes.
+- **Crisp archival paper brightness (no muddy dark brown):** Keep the stacked vintage newspapers, worn brown manila folders, and aged parchment clearly legible (`brightness(0.84–0.92)` with a moody desk-lamp corner vignette rather than crushing the paper into dark mud), so printed newspaper columns, coffee stains, and crimson red accents pop just like `vox-style-ref/frames`.
+- **Asymmetric overlapping collage blocking:** Place photos, maps, silhouettes, and props at overlapping coordinates and gentle `±1–4°` tilts (never rigid centered vertical stacks), with every `<FoldedRedArrow />` sweeping directly from source to target.
 - **No neon glow, no glossy 3D, no pop-art vector shapes.**
 
 ---
@@ -178,11 +179,13 @@ Motion is **100 % physical stop-motion paper craft** matching `ref.mp4`:
 - **Animate on 2s or 3s (~10–12 fps effective cadence on a 30 fps timeline):** Quantize element position, rotation, and scale updates to every 2–3 frames (`Math.floor(frame / 3) * 3`) so paper cutouts, unfolding maps, flipping calendar pages, and sliding folders feel genuinely shot under an overhead stop-motion camera.
 - **Subtle tactile hold:** Once pieces settle, a tiny `±0.4°` stepped micro-wiggle at 6–8 fps keeps the desk feeling hand-shot without distracting from readability.
 
-### 2. Progressive 4-Beat Desk Assembly (per ~4.3 s shot)
-- **Beat A (0.0 → 0.7 s):** Dark desk mat + open manila folder or creased map lays into place.
-- **Beat B (0.7 → 1.6 s):** Primary B&W cutouts, torn news clipping, or labeled silhouettes pop in / unfold along creases; map tears open on conflict beats.
-- **Beat C (1.6 → 2.6 s):** Red connective layer activates — brass pushpins tack down, red cotton strings stretch taut pin-to-pin, folded crimson arrows sweep across, or stacked paper-tab strips build upward step by step.
-- **Beat D (2.6 → 3.5 s):** Typewriter label strips tape down, shipping tags settle, and boxed rubber stamps land firmly — leaving ~0.8–1.0 s of clean hold before the next cut.
+### 2. Progressive 4-Beat Desk Assembly + Per-Scene Animated Paper Background (per ~4.3 s shot)
+Every shot uses a **per-scene animated multi-layered paper stack background** (`<NoirStage stackVariant={0|1|2|3} />` built from real photographic textures in `public/assets/archival-desk/`: `newspaper-1.jpg`, `newspaper-2.jpg`, `manila-brown.jpg`, `kraft-smooth.jpg`, `kraft-crumpled.jpg`, `parchment-1.jpg`, `parchment-2.jpg`, graded under low-key tungsten desk-lamp lighting) — **never** a single static flat background:
+- **Background Enter (0.0 → 0.4 s, frames 0–12, stepped on 3s):** Vintage newspaper spread slides in from left/top, torn kraft paper slides in from bottom-right, the worn brown manila dossier folder slides or unfolds from center spine (`stackVariant` rotates `0 → 1 → 2 → 3` per scene so adjacent scenes never repeat the same background or entry direction), and the taped newspaper corner scrap slaps down.
+- **Beat B (0.5 → 1.6 s):** Primary B&W cutouts, torn news clipping, or labeled silhouettes pop in / unfold along creases; map tears open on conflict beats.
+- **Beat C (1.6 → 2.6 s):** Red connective layer activates — brass pushpins tack down, red cotton strings stretch taut pin-to-pin, folded crimson arrows sweep directly from source to target (vertical `90°` between stacked cards or overlaid along the real map route — never pointing into empty space), or stacked paper-tab strips build upward step by step.
+- **Beat D (2.6 → 3.5 s):** Typewriter label strips tape down, shipping tags settle, and boxed rubber stamps land firmly — holding cleanly before the exit sweep.
+- **Background Exit (last 9 frames of scene, stepped on 3s):** Manila folder sweeps/folds off the dark desk while newspaper and kraft layers pull away in opposite directions so every cut feels like physical evidence files changing on a late-night desk.
 
 ### 3. Camera & Transitions
 - **Camera:** Locked overhead rostrum camera with at most a **subtle slow drift/push-in (2–4 % scale over 4 s)** — never dizzying pans, never 3D perspective text tilts, never zoom snaps.
