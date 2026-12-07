@@ -1,0 +1,158 @@
+# stove-open.forma — 2-burner LPG gas stove (fully closed) + 3 kg LPG tank, regulator & hose
+# Ref: kitabedah/images/fig/stove-open.webp (no floor, no wall; stove NOT cut away)
+# Interior mirrors the cutaway in the reference for BOTH burners: brass gas manifold, valve
+# housings + piezo igniter, air shutter, bent venturi mixing tube, burner cup, wire bracket,
+# ignition wire + ceramic electrode. Top_Plate can be faded in Remotion to reveal them.
+# Z-up, metres. Front faces -Y. Underscore parts are local helpers (not exported).
+
+# ---------- parameters ----------
+bxl = -0.17
+bxr = 0.17
+vxl = bxl - 0.06
+vxr = bxr - 0.06
+gz = 0.05
+
+# ============================================================================
+# STOVE BODY
+# ============================================================================
+Stove_Body = box(0.70, 0.38, 0.09, z0=0.012) | bevel(vertical, 0.012, segs=2)
+  | shell(0.003, open_top=true)
+  | cut(cyl(0.006, 0.03, axis=y), at=[(vxl, -0.19, gz), (vxr, -0.19, gz)])
+  | cut(cyl(0.0075, 0.03, axis=x), at=[(-0.35, -0.135, gz)])
+  | mat("stove_black", color=(0.17, 0.18, 0.20), roughness=0.55)
+
+Feet = cyl(0.012, 0.012, z0=0, at=[(-0.32, -0.16, 0), (0.32, -0.16, 0), (-0.32, 0.16, 0), (0.32, 0.16, 0)])
+  | mat("rubber", color=(0.08, 0.08, 0.09), roughness=0.9)
+
+# Top plate (full, no cutaway) with folded skirt + burner openings
+_burner_holes = cyl(0.116, 0.05, segs=64, at=[(bxl, 0, 0.1), (bxr, 0, 0.1)])
+Top_Plate = box(0.712, 0.392, 0.02, z0=0.087) | bevel(vertical, 0.014, segs=2)
+  | cut(box(0.706, 0.386, 0.03, z0=0.0745))
+  | cut(_burner_holes)
+  | mat("top_black", color=(0.20, 0.21, 0.23), roughness=0.5)
+
+# Recessed drip bowls (sloped rings)
+def bowl(x) = revolve([(0.05, 0.0975), (0.118, 0.1045), (0.118, 0.1075), (0.05, 0.1005)], segs=64) | move(x, 0, 0)
+Bowl_L = bowl(bxl) | mat("bowl_black", color=(0.11, 0.11, 0.12), roughness=0.6)
+Bowl_R = bowl(bxr) | mat("bowl_black", color=(0.11, 0.11, 0.12), roughness=0.6)
+
+# Pan-support grates
+_grate = box(0.218, 0.008, 0.008, at=(0, 0, 0))
+  | move(0, 0.105, 0)
+  | add(box(0.218, 0.008, 0.008), at=[(0, -0.105, 0)])
+  | add(box(0.008, 0.218, 0.008), at=[(0.105, 0, 0), (-0.105, 0, 0)])
+  | add(box(0.05, 0.008, 0.008), at=[(0.078, 0, 0), (-0.078, 0, 0)])
+  | add(box(0.008, 0.05, 0.008), at=[(0, 0.078, 0), (0, -0.078, 0)])
+  | add(box(0.008, 0.008, 0.04), at=[(0.105, 0.105, -0.02), (-0.105, 0.105, -0.02), (0.105, -0.105, -0.02), (-0.105, -0.105, -0.02)])
+  | move(0, 0, 0.145)
+Grate_L = _grate | move(bxl, 0, 0) | mat("grate_iron", color=(0.08, 0.08, 0.09), roughness=0.7)
+Grate_R = _grate | move(bxr, 0, 0) | mat("grate_iron", color=(0.08, 0.08, 0.09), roughness=0.7)
+
+# ============================================================================
+# BURNERS (visible above plate)
+# ============================================================================
+def crown(x) = gear(24, module=0.0032, h=0.013, z0=0.104) | move(x, 0, 0)
+def cap(x) = cyl(0.042, 0.007, segs=48, z0=0.117) | bevel(top_rim, 0.003, segs=2) | move(x, 0, 0)
+Burner_Crown_L = crown(bxl) | mat("brass", color=(0.92, 0.70, 0.32), roughness=0.4)
+Burner_Crown_R = crown(bxr) | mat("brass", color=(0.92, 0.70, 0.32), roughness=0.4)
+Burner_Cap_L = cap(bxl) | mat("brass_cap", color=(0.95, 0.77, 0.36), roughness=0.35)
+Burner_Cap_R = cap(bxr) | mat("brass_cap", color=(0.95, 0.77, 0.36), roughness=0.35)
+
+# Blue flame on the right burner (as in reference)
+Flame_R = cone(0.0055, 0.0005, 0.02, segs=12) | radial(24, r=0.046) | move(bxr, 0, 0.123)
+  | mat("flame_blue", color=(0.18, 0.33, 0.92), alpha=0.85, emissive=(0.15, 0.3, 0.95), emissive_strength=1.6)
+Flame_R_Core = cone(0.0035, 0.0003, 0.011, segs=10) | radial(24, r=0.046) | move(bxr, 0, 0.122)
+  | mat("flame_core", color=(0.40, 0.62, 1.0), alpha=0.9, emissive=(0.35, 0.6, 1.0), emissive_strength=1.6)
+
+# ============================================================================
+# INTERIOR GAS TRAIN (hidden under Top_Plate, same design as reference cutaway)
+# ============================================================================
+Gas_Inlet = cyl(0.006, 0.04, axis=x, at=(-0.36, -0.135, gz))
+  | add(cyl(0.0075, 0.006, axis=x, at=(-0.372, -0.135, gz)))
+  | mat("brass", color=(0.92, 0.70, 0.32), roughness=0.4)
+Gas_Manifold = cyl(0.0055, 0.38, axis=x, at=(-0.155, -0.135, gz))
+  | mat("brass", color=(0.92, 0.70, 0.32), roughness=0.4)
+
+# valve housing + stem + nozzle
+def valve(vx) = box(0.046, 0.04, 0.034, at=(vx, -0.14, gz)) | bevel(sharp, 0.003)
+def stem(vx) = cyl(0.004, 0.05, axis=y, at=(vx, -0.18, gz))
+def nozzle(vx) = cyl(0.0045, 0.014, axis=y, at=(vx, -0.115, gz))
+Valve_L = valve(vxl) | mat("steel", color=(0.75, 0.77, 0.80), metallic=0.3, roughness=0.35)
+Valve_R = valve(vxr) | mat("steel", color=(0.75, 0.77, 0.80), metallic=0.3, roughness=0.35)
+Valve_Stem_L = stem(vxl) | mat("steel", color=(0.75, 0.77, 0.80), metallic=0.3, roughness=0.35)
+Valve_Stem_R = stem(vxr) | mat("steel", color=(0.75, 0.77, 0.80), metallic=0.3, roughness=0.35)
+Nozzle_L = nozzle(vxl) | mat("brass", color=(0.92, 0.70, 0.32), roughness=0.4)
+Nozzle_R = nozzle(vxr) | mat("brass", color=(0.92, 0.70, 0.32), roughness=0.4)
+
+# piezo igniter on valve
+def piezo(vx) = box(0.02, 0.024, 0.02, at=(vx + 0.01, -0.142, gz + 0.027)) | bevel(sharp, 0.002)
+Piezo_L = piezo(vxl) | mat("piezo_violet", color=(0.48, 0.38, 0.72), roughness=0.5)
+Piezo_R = piezo(vxr) | mat("piezo_violet", color=(0.48, 0.38, 0.72), roughness=0.5)
+
+# air shutter + venturi mixing tube (bent, valve -> under burner)
+def shutter(vx) = pipe(0.0145, 0.0105, 0.014) | rot(90, 0, 0) | move(vx, -0.098, gz)
+def venturi(vx, bx) = tube(nurbs([(vx, -0.118, gz), (vx, -0.07, gz), (bx - 0.012, -0.03, gz), (bx, -0.004, gz + 0.006), (bx, 0, gz + 0.03)], degree=3, segs=32), r=0.011)
+Air_Shutter_L = shutter(vxl) | mat("steel_dark", color=(0.62, 0.64, 0.68), metallic=0.3, roughness=0.4)
+Air_Shutter_R = shutter(vxr) | mat("steel_dark", color=(0.62, 0.64, 0.68), metallic=0.3, roughness=0.4)
+Venturi_L = venturi(vxl, bxl) | mat("alu", color=(0.80, 0.82, 0.85), metallic=0.3, roughness=0.35)
+Venturi_R = venturi(vxr, bxr) | mat("alu", color=(0.80, 0.82, 0.85), metallic=0.3, roughness=0.35)
+
+# burner cup (under crown, through the bowl opening)
+def cup(x) = cone(0.022, 0.033, 0.03) | align_z0(0.075) | move(x, 0, 0)
+Burner_Cup_L = cup(bxl) | mat("alu", color=(0.80, 0.82, 0.85), metallic=0.3, roughness=0.35)
+Burner_Cup_R = cup(bxr) | mat("alu", color=(0.80, 0.82, 0.85), metallic=0.3, roughness=0.35)
+
+# wire support bracket (U frame from tray floor)
+def bracket(x) = tube([(x - 0.045, 0.012, 0.016), (x - 0.045, 0.012, 0.077), (x + 0.045, 0.012, 0.077), (x + 0.045, 0.012, 0.016)], r=0.0022)
+Bracket_L = bracket(bxl) | mat("steel", color=(0.75, 0.77, 0.80), metallic=0.3, roughness=0.35)
+Bracket_R = bracket(bxr) | mat("steel", color=(0.75, 0.77, 0.80), metallic=0.3, roughness=0.35)
+
+# ignition wire + ceramic electrode at burner rim
+def wire(vx, bx) = tube(nurbs([(vx + 0.01, -0.142, gz + 0.036), (vx + 0.03, -0.09, gz + 0.04), (bx - 0.04, -0.05, gz + 0.035), (bx - 0.038, -0.026, gz + 0.04)], degree=3, segs=24), r=0.0016)
+def electrode(bx) = cyl(0.003, 0.03, z0=0.09, at=(bx - 0.038, -0.026, 0))
+Ignition_Wire_L = wire(vxl, bxl) | mat("wire_red", color=(0.90, 0.28, 0.30), roughness=0.5)
+Ignition_Wire_R = wire(vxr, bxr) | mat("wire_red", color=(0.90, 0.28, 0.30), roughness=0.5)
+Electrode_L = electrode(bxl) | mat("ceramic", color=(0.94, 0.94, 0.92), roughness=0.6)
+Electrode_R = electrode(bxr) | mat("ceramic", color=(0.94, 0.94, 0.92), roughness=0.6)
+
+# ============================================================================
+# FRONT CONTROLS
+# ============================================================================
+def knob(vx) = cyl(0.02, 0.018, segs=40, axis=y, at=(vx, -0.2, gz)) | bevel(sharp, 0.003, segs=2)
+def bezel(vx) = pipe(0.025, 0.0195, 0.004, segs=40) | rot(90, 0, 0) | move(vx, -0.192, gz)
+def pointer(vx) = box(0.004, 0.004, 0.01, at=(vx, -0.2105, gz + 0.01))
+Knob_L = knob(vxl) | mat("knob_black", color=(0.10, 0.10, 0.11), roughness=0.5)
+Knob_R = knob(vxr) | mat("knob_black", color=(0.10, 0.10, 0.11), roughness=0.5)
+Knob_Bezel_L = bezel(vxl) | mat("bezel_white", color=(0.92, 0.93, 0.94), roughness=0.4)
+Knob_Bezel_R = bezel(vxr) | mat("bezel_white", color=(0.92, 0.93, 0.94), roughness=0.4)
+Knob_Pointer_L = pointer(vxl) | mat("pointer_orange", color=(0.92, 0.56, 0.32), roughness=0.5)
+Knob_Pointer_R = pointer(vxr) | mat("pointer_orange", color=(0.92, 0.56, 0.32), roughness=0.5)
+
+# orange "click" ignition arcs decal on front panel
+Ignite_Arcs = arc_tube(center=(0.03, -0.1915, gz), rx=0.012, rz=0.016, start=110, end=250, r=0.0017)
+  | add(arc_tube(center=(0.03, -0.1915, gz), rx=0.022, rz=0.026, start=115, end=245, r=0.0017))
+  | add(arc_tube(center=(0.03, -0.1915, gz), rx=0.032, rz=0.036, start=120, end=240, r=0.0017))
+  | mat("pointer_orange", color=(0.92, 0.56, 0.32), roughness=0.5)
+
+# ============================================================================
+# 3 kg LPG TANK + REGULATOR + HOSE
+# ============================================================================
+tx = -0.58
+ty = 0.10
+LPG_Tank = revolve([(0, 0), (0.10, 0), (0.105, 0.005), (0.105, 0.028), (0.098, 0.032), (0.112, 0.04), (0.12, 0.055), (0.12, 0.10), (0.124, 0.105), (0.124, 0.113), (0.12, 0.118), (0.12, 0.20), (0.124, 0.205), (0.124, 0.213), (0.12, 0.218), (0.12, 0.25), (0.112, 0.272), (0.09, 0.288), (0.05, 0.298), (0.02, 0.302), (0, 0.302)], segs=64)
+  | move(tx, ty, 0)
+  | mat("lpg_green", color=(0.22, 0.64, 0.33), roughness=0.5)
+LPG_Shroud = pipe(0.078, 0.071, 0.058, segs=64) | align_z0(0.275) | move(tx, ty, 0)
+  | mat("lpg_green", color=(0.22, 0.64, 0.33), roughness=0.5)
+LPG_Valve = cyl(0.014, 0.024, z0=0.298, at=(tx, ty, 0))
+  | mat("brass", color=(0.92, 0.70, 0.32), roughness=0.4)
+Regulator = cyl(0.032, 0.045, segs=10, z0=0.32, at=(tx, ty, 0)) | bevel(top_rim, 0.006, segs=2)
+  | add(cyl(0.006, 0.03, axis=x, at=(tx + 0.036, ty, 0.352)))
+  | mat("regulator_white", color=(0.90, 0.91, 0.92), roughness=0.45)
+Regulator_Knob = cyl(0.011, 0.012, segs=8, z0=0.364, at=(tx, ty, 0))
+  | mat("regulator_grey", color=(0.72, 0.74, 0.76), roughness=0.45)
+
+Gas_Hose = tube(nurbs([(tx + 0.046, ty, 0.352), (tx + 0.08, ty, 0.355), (-0.46, 0.07, 0.32), (-0.44, 0.02, 0.18), (-0.435, -0.09, 0.06), (-0.40, -0.135, gz), (-0.376, -0.135, gz)], degree=3, segs=48), r=0.0065)
+  | mat("hose_orange", color=(0.92, 0.48, 0.18), roughness=0.5)
+Hose_Clamp = pipe(0.009, 0.0062, 0.006) | rot(0, 90, 0) | move(-0.384, -0.135, gz)
+  | mat("steel", color=(0.75, 0.77, 0.80), metallic=0.3, roughness=0.35)
