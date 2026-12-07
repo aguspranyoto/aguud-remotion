@@ -1,0 +1,84 @@
+units("cm")
+# ===== Kipas Angin Berdiri (Pedestal Fan) - parametric =====
+# Z-up. Kipas menghadap +Y. Satuan cm.
+H = 120          # tinggi sumbu motor dari lantai
+R_guard = 20     # radius pelindung
+R_blade = 17
+
+# --- Kaki / base ---
+base = cyl(22, 3, segs=48, at=(0,-9,1.5))
+  | bevel(top_rim, 1, segs=1)
+  | mat("plastik_hitam", color=(0.08,0.08,0.09), metallic=0.1, roughness=0.55)
+
+base_cap = cyl(9, 4, segs=40, at=(0,-9,5))
+  | bevel(top_rim, 1.2, segs=1)
+  | mat("plastik_hitam2", color=(0.1,0.1,0.11), metallic=0.1, roughness=0.5)
+
+# --- Tiang (telescopic) ---
+pole_low = cyl(2.2, 62, segs=32, at=(0,-9,38))
+  | mat("krom", color=(0.82,0.84,0.88), metallic=0.95, roughness=0.2)
+pole_ring = cyl(3.0, 3, segs=32, at=(0,-9,67.5))
+  | mat("plastik_hitam3", color=(0.07,0.07,0.08), metallic=0.1, roughness=0.5)
+pole_up = cyl(1.8, 50, segs=32, at=(0,-9,92))
+  | mat("krom2", color=(0.82,0.84,0.88), metallic=0.95, roughness=0.2)
+
+# --- Leher / engsel kepala ---
+neck = box(9, 6, 7, at=(0, -9, H-8))
+  | bevel(vertical, 1.5, segs=1)
+  | mat("badan_putih", color=(0.93,0.94,0.95), metallic=0.05, roughness=0.4)
+yoke = cyl(3.2, 9, segs=24, axis=x, at=(0, -9, H-3))
+  | mat("badan_putih2", color=(0.93,0.94,0.95), metallic=0.05, roughness=0.4)
+
+# --- Rumah motor (sumbu Y) ---
+motor = cyl(8.5, 16, segs=40, axis=y, at=(0, -8, H))
+  | bevel(outer_rim, 1.5, segs=1)
+  | mat("badan_biru", color=(0.16,0.45,0.78), metallic=0.1, roughness=0.35)
+motor_back = cyl(6, 6, segs=40, axis=y, at=(0, -19, H))
+  | mat("badan_biru2", color=(0.14,0.4,0.72), metallic=0.1, roughness=0.35)
+nose = cyl(4.5, 4, segs=32, axis=y, at=(0, 2, H))
+  | mat("badan_putih3", color=(0.93,0.94,0.95), metallic=0.05, roughness=0.4)
+
+# --- Panel kontrol ---
+knob = cyl(1.8, 2, segs=24, axis=x, at=(8.5, -8, H-4))
+  | mat("knob", color=(0.95,0.95,0.95), metallic=0.1, roughness=0.4)
+knob_top = cyl(1.2, 3, segs=24, axis=z, at=(0, -8, H+9))
+  | mat("knob_oscillation", color=(0.9,0.2,0.15), metallic=0.1, roughness=0.4)
+
+# --- Hub & baling-baling ---
+hub = cyl(3.6, 3.5, segs=32, axis=y, at=(0, 4.5, H))
+  | mat("hub", color=(0.82,0.84,0.88), metallic=0.9, roughness=0.25)
+spinner = cone(3.3, 0.3, 3)
+  | rot(-90,0,0)
+  | move(0, 7.75, H)
+  | mat("spinner", color=(0.82,0.84,0.88), metallic=0.9, roughness=0.25)
+
+_blade = extrude2d([(3.2,-1.6),(7,-3.2),(12,-4.6),(16,-4.2),(R_blade,-2.0),(R_blade,2.0),(16,4.2),(12,4.6),(7,3.2),(3.2,1.6)], 0, 0.5)
+blades = _blade | rot(25,0,0) | move(0,0,0)
+  | radial(3, r=0, axis=z)
+  | rot(-90,0,0)
+  | move(0, 4.5, H)
+  | mat("baling2", color=(0.7,0.88,0.98,0.85), metallic=0.0, roughness=0.15, double_sided=true)
+
+# --- Pelindung (guard) depan: kubah, cincin + jari-jari ---
+def ring(R, y) = torus(R, 0.3) | rot(-90,0,0) | move(0, y, H)
+def dome(r) = 7 + 4*(1 - (r/R_guard)*(r/R_guard))
+rim_front = ring(R_guard, 7)
+  | mat("guard_krom", color=(0.85,0.86,0.9), metallic=0.95, roughness=0.18)
+rings_front = ring(6, dome(6))
+  | add(ring(10.5, dome(10.5)))
+  | add(ring(15, dome(15)))
+  | mat("guard_krom2", color=(0.85,0.86,0.9), metallic=0.95, roughness=0.18)
+
+_sp_pts = [(3, dome(3), 0), (6, dome(6), 0), (10.5, dome(10.5), 0), (15, dome(15), 0), (R_guard, 7, 0)]
+spokes_front = tube(_sp_pts, r=0.22)
+  | radial(18, r=0, axis=y)
+  | move(0, 0, H)
+  | mat("guard_krom3", color=(0.85,0.86,0.9), metallic=0.95, roughness=0.18)
+
+# --- Pelindung belakang ---
+rim_back = ring(R_guard, 5.8)
+  | mat("guard_krom4", color=(0.85,0.86,0.9), metallic=0.95, roughness=0.18)
+spokes_back = tube([(5, -0.5, 0), (10, 1.5, 0), (15, 4, 0), (R_guard, 5.8, 0)], r=0.22)
+  | radial(12, r=0, axis=y)
+  | move(0, 0, H)
+  | mat("guard_krom5", color=(0.85,0.86,0.9), metallic=0.95, roughness=0.18)
