@@ -1,0 +1,426 @@
+# matic-cvt.forma — forma-cad-pro 3-Tier Scooter CVT Cutaway (kitabedah matic.webp / matic-v3.mp4)
+# Uses pro CAD primitives: revolve() conical V-sheaves & tire profile, continuous helical tube()
+# shock & torque springs, gear() crankshaft spline/starter teeth, pipe() bushings, bevel(), inst().
+# Coordinate system: +X = rear wheel, -X = engine cylinder, -Y = cutaway front (+Z in Three.js), +Z = up.
+
+# ============================================================================
+# SHARED MICRO-PART PROTOTYPES (underscore-prefixed = excluded from .glb)
+# ============================================================================
+_cooling_fin = box(0.020, 0.44, 0.48)
+  | bevel(vertical, 0.006, segs=1)
+  | mat("engine_fin", color=(0.82, 0.83, 0.83), metallic=0.0, roughness=1.0)
+
+# M6 Hex Flange Bolt with Washer (Micro CAD fastener)
+_hex_bolt = cyl(0.024, 0.008, segs=14)
+  | add(cyl(0.017, 0.020, segs=6) | move(0, 0, -0.014))
+  | rot(90, 0, 0)
+  | mat("steel_bolt", color=(0.58, 0.61, 0.65), metallic=0.0, roughness=1.0)
+
+_cvt_rib = box(0.022, 0.042, 0.29)
+  | bevel(vertical, 0.005, segs=1)
+  | rot(0, 28, 0)
+  | mat("case_rib", color=(0.74, 0.76, 0.78), metallic=0.0, roughness=1.0)
+
+# Precision Centrifugal Roller (axis along Z by default -> rotated tangentially in X-Z plane!)
+# Sits strictly in rear variator chamber (y = +0.036 .. +0.108) — ZERO overlap with V_Belt!
+_roller_outer = pipe(0.058, 0.032, 0.082)
+  | bevel(top_rim, 0.004, segs=1)
+  | bevel(bottom_rim, 0.004, segs=1)
+
+_roller_core = pipe(0.031, 0.017, 0.086)
+
+# Variator Nylon Slide Piece (Micro detail on ramp plate)
+_slide_piece = box(0.042, 0.045, 0.055)
+  | bevel(vertical, 0.008, segs=1)
+  | mat("nylon_slider", color=(0.22, 0.23, 0.25), metallic=0.0, roughness=1.0)
+
+# V-Belt inner cog tooth (width 0.074 matches V_Belt)
+_belt_tooth = box(0.026, 0.074, 0.024)
+  | mat("belt_rubber", color=(0.16, 0.17, 0.19), metallic=0.0, roughness=1.0)
+
+# Tire sidewall tread block
+_tread_lug = box(0.065, 0.22, 0.026)
+  | mat("tire_tread", color=(0.15, 0.16, 0.17), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 1 — MACRO: Engine Block, Airbox, Contoured Rear Wheel & Helical Shock
+# ============================================================================
+Engine_Block = box(0.54, 0.36, 0.56)
+  | bevel(vertical, 0.05, segs=2)
+  | move(-1.12, 0.34, -0.06)
+  | mat("engine_alu", color=(0.80, 0.81, 0.81), metallic=0.0, roughness=1.0)
+
+Engine_Cylinder = box(0.38, 0.30, 0.36)
+  | move(-1.46, 0.28, -0.02)
+  | mat("cyl_core", color=(0.72, 0.74, 0.75), metallic=0.0, roughness=1.0)
+
+Engine_Fins = inst(_cooling_fin, at=[
+  (-1.28 - i * 0.046, 0.28, -0.02) for i in range(9)
+])
+
+_head_body = box(0.24, 0.32, 0.36) | bevel(vertical, 0.032, segs=2) | move(-1.78, 0.26, 0.04)
+_spark_boot = cyl(0.036, 0.10, segs=14) | rot(90, 0, 0) | move(-1.72, 0.09, 0.05)
+Engine_Head_Cover = _head_body
+  | add(_spark_boot)
+  | mat("head_black", color=(0.22, 0.23, 0.25), metallic=0.0, roughness=1.0)
+
+Spark_Cable = tube(bezier([
+  (-1.72, 0.05, 0.05),
+  (-1.46, 0.07, 0.08),
+  (-1.14, 0.14, 0.12),
+], segs=16), r=0.015)
+  | mat("cable_dark", color=(0.18, 0.19, 0.21), metallic=0.0, roughness=1.0)
+
+# Air Filter Box with recessed mid-seam, intake snorkel & cover bolts
+_airbox_body = box(0.90, 0.46, 0.40)
+  | bevel(vertical, 0.045, segs=2)
+  | move(-0.24, 0.06, 0.52)
+_airbox_seam = box(0.92, 0.48, 0.016) | move(-0.24, 0.06, 0.48)
+_airbox_snorkel = tube(bezier([
+  (-0.56, 0.12, 0.34),
+  (-0.68, 0.24, 0.24),
+  (-0.92, 0.30, 0.16),
+], segs=12), r=0.048)
+
+Airbox = _airbox_body
+  | cut(_airbox_seam)
+  | add(_airbox_snorkel)
+  | mat("airbox_dark", color=(0.26, 0.27, 0.29), metallic=0.0, roughness=1.0)
+
+Airbox_Bolts = inst(_hex_bolt, at=[
+  (-0.62, -0.172, 0.64),
+  ( 0.14, -0.172, 0.64),
+  (-0.62, -0.172, 0.38),
+  ( 0.14, -0.172, 0.38),
+])
+
+# Contoured Rear Scooter Tire via revolve() profile + radial tread lugs
+Rear_Tire = revolve([
+  (0.74, -0.14),
+  (0.84, -0.17),
+  (0.99, -0.16),
+  (1.07, -0.10),
+  (1.09,  0.00),
+  (1.07,  0.10),
+  (0.99,  0.16),
+  (0.84,  0.17),
+  (0.74,  0.14),
+], segs=40)
+  | cut(cyl(0.74, 0.44, segs=36))
+  | rot(90, 0, 0)
+  | move(0.68, 0.54, 0.06)
+  | mat("tire_rubber", color=(0.20, 0.21, 0.22), metallic=0.0, roughness=1.0)
+
+# 5-Spoke Alloy Wheel Rim + Brake Drum Hub
+_rim_ring = pipe(0.76, 0.68, 0.28)
+_rim_hub  = cyl(0.24, 0.30, segs=24)
+_spoke_1 = box(0.082, 1.38, 0.11)
+_spoke_2 = box(0.082, 1.38, 0.11) | rot(0, 0, 72)
+_spoke_3 = box(0.082, 1.38, 0.11) | rot(0, 0, 144)
+_spoke_4 = box(0.082, 1.38, 0.11) | rot(0, 0, 216)
+_spoke_5 = box(0.082, 1.38, 0.11) | rot(0, 0, 288)
+
+Rear_Rim = _rim_ring
+  | add(_rim_hub)
+  | add(_spoke_1)
+  | add(_spoke_2)
+  | add(_spoke_3)
+  | add(_spoke_4)
+  | add(_spoke_5)
+  | rot(90, 0, 0)
+  | move(0.68, 0.54, 0.06)
+  | mat("rim_alloy", color=(0.28, 0.29, 0.32), metallic=0.0, roughness=1.0)
+
+# Rear Shock Absorber with clevis mount, preload collar & TRUE continuous helical red spring!
+_clevis = box(0.18, 0.16, 0.16) | bevel(vertical, 0.02, segs=1) | move(0.58, 0.18, 0.40)
+_preload_collar = cyl(0.145, 0.045, segs=20) | move(0.58, 0.18, 0.50)
+Shock_Mount = _clevis
+  | add(_preload_collar)
+  | mat("shock_alu", color=(0.82, 0.84, 0.85), metallic=0.0, roughness=1.0)
+
+Shock_Rod = cyl(0.058, 0.70, segs=20)
+  | move(0.58, 0.18, 0.80)
+  | mat("shock_chrome", color=(0.86, 0.88, 0.90), metallic=0.0, roughness=1.0)
+
+Shock_Damper = cyl(0.095, 0.66, segs=20)
+  | add(cyl(0.145, 0.045, segs=20) | move(0, 0, 0.22))
+  | move(0.58, 0.18, 1.42)
+  | mat("shock_dark", color=(0.22, 0.23, 0.25), metallic=0.0, roughness=1.0)
+
+# True continuous 3D helical coil spring (9.5 turns, 114 sample points)
+Shock_Spring = tube([
+  (
+    0.58 + 0.132 * cos(rad(i * 30)),
+    0.18 + 0.132 * sin(rad(i * 30)),
+    0.52 + i * 0.0098
+  )
+  for i in range(114)
+], r=0.022)
+  | mat("shock_red", color=(0.88, 0.24, 0.20), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 2 — MESO: Hollow CVT Aluminum Crankcase + Gasket Lip + Ribs + Fasteners
+# ============================================================================
+_cvt_front_out = cyl(0.44, 0.34, segs=32) | rot(90, 0, 0) | move(-0.78, 0.04, -0.14)
+_cvt_rear_out  = cyl(0.42, 0.34, segs=32) | rot(90, 0, 0) | move( 0.58, 0.04,  0.00)
+_cvt_mid_out   = box(1.38, 0.34, 0.78) | rot(0, -5.8, 0) | move(-0.10, 0.04, -0.07)
+
+_cvt_front_in  = cyl(0.38, 0.30, segs=28) | rot(90, 0, 0) | move(-0.78, -0.02, -0.14)
+_cvt_rear_in   = cyl(0.36, 0.30, segs=28) | rot(90, 0, 0) | move( 0.58, -0.02,  0.00)
+_cvt_mid_in    = box(1.34, 0.30, 0.66) | rot(0, -5.8, 0) | move(-0.10, -0.02, -0.07)
+
+CVT_Case = _cvt_front_out
+  | add(_cvt_rear_out)
+  | add(_cvt_mid_out)
+  | cut(_cvt_front_in)
+  | cut(_cvt_rear_in)
+  | cut(_cvt_mid_in)
+  | mat("cvt_alu", color=(0.82, 0.83, 0.83), metallic=0.0, roughness=1.0)
+
+# Thin dark rubber CVT cover gasket around front mating flange (Micro CAD detail)
+_gask_f = cyl(0.435, 0.012, segs=30) | rot(90, 0, 0) | move(-0.78, -0.132, -0.14)
+_gask_r = cyl(0.415, 0.012, segs=30) | rot(90, 0, 0) | move( 0.58, -0.132,  0.00)
+_gask_m = box(1.37, 0.012, 0.77) | rot(0, -5.8, 0) | move(-0.10, -0.132, -0.07)
+CVT_Gasket = _gask_f
+  | add(_gask_r)
+  | add(_gask_m)
+  | cut(_cvt_front_in)
+  | cut(_cvt_rear_in)
+  | cut(_cvt_mid_in)
+  | mat("cvt_gasket", color=(0.24, 0.26, 0.28), metallic=0.0, roughness=1.0)
+
+# Shaded interior backing plate inside CVT cavity
+_cvt_back_f = cyl(0.37, 0.03, segs=24) | rot(90, 0, 0) | move(-0.78, 0.15, -0.14)
+_cvt_back_r = cyl(0.35, 0.03, segs=24) | rot(90, 0, 0) | move( 0.58, 0.15,  0.00)
+_cvt_back_m = box(1.32, 0.03, 0.64) | rot(0, -5.8, 0) | move(-0.10, 0.15, -0.07)
+CVT_Interior = _cvt_back_f
+  | add(_cvt_back_r)
+  | add(_cvt_back_m)
+  | mat("cvt_cavity", color=(0.56, 0.58, 0.61), metallic=0.0, roughness=1.0)
+
+CVT_Ribs = inst(_cvt_rib, at=[
+  (-0.26, 0.125, -0.09),
+  (-0.10, 0.125, -0.07),
+  ( 0.06, 0.125, -0.05),
+])
+
+CVT_Bolts = inst(_hex_bolt, at=[
+  (-1.06, -0.132, -0.44),
+  (-0.74, -0.132, -0.54),
+  (-0.34, -0.132, -0.48),
+  ( 0.10, -0.132, -0.42),
+  ( 0.58, -0.132, -0.38),
+  ( 0.94, -0.132,  0.02),
+  ( 0.58, -0.132,  0.38),
+])
+
+# ============================================================================
+# TIER 3A — FRONT VARIATOR (PULI DEPAN: REAR ROLLER CHAMBER | CONICAL WALL | FRONT BELT CHAMBER)
+# ============================================================================
+# Rear ramp plate behind rollers (y = +0.114 .. +0.140)
+Variator_Backplate = cyl(0.32, 0.026, segs=30)
+  | rot(90, 0, 0)
+  | move(-0.78, 0.127, -0.14)
+  | mat("variator_alu", color=(0.84, 0.85, 0.86), metallic=0.0, roughness=1.0)
+
+# 3 Nylon Slide Pieces mounted on Variator Backplate
+Variator_Sliders = inst(_slide_piece, at=[
+  (-0.78 + 0.28 * cos(rad(30)),  0.100, -0.14 + 0.28 * sin(rad(30))),
+  (-0.78 + 0.28 * cos(rad(150)), 0.100, -0.14 + 0.28 * sin(rad(150))),
+  (-0.78 + 0.28 * cos(rad(270)), 0.100, -0.14 + 0.28 * sin(rad(270))),
+])
+
+# Cutaway Conical Variator Bowl via revolve():
+# - Outer rim houses rollers at y = +0.025 .. +0.110
+# - Conical dividing wall sits at y = +0.005 .. +0.028, physically separating Rollers (+Y) from V_Belt (-Y)!
+_var_bowl_lathe = revolve([
+  (0.08, -0.025),
+  (0.33,  0.005),
+  (0.33,  0.085),
+  (0.28,  0.085),
+  (0.28,  0.022),
+  (0.08, -0.004),
+], segs=32)
+  | rot(90, 0, 0)
+  | move(-0.78, 0.022, -0.14)
+_var_cut_win = box(0.42, 0.26, 0.40) | move(-0.94, 0.04, 0.05)
+
+Variator_Bowl = _var_bowl_lathe
+  | cut(_var_cut_win)
+  | mat("variator_bowl", color=(0.76, 0.78, 0.80), metallic=0.0, roughness=1.0)
+
+# 6 Orange Centrifugal Rollers + Steel Cores in REAR chamber (y = +0.072, R = 0.225)
+# Oriented TANGENTIALLY in the X-Z plane so they roll radially outward on the ramps (exact match to matic-v3.webp)!
+_r_o_0 = _roller_outer | rot(0,   -0, 0) | move(-0.78 + 0.225 * cos(rad(  0)), 0.072, -0.14 + 0.225 * sin(rad(  0)))
+_r_o_1 = _roller_outer | rot(0,  -60, 0) | move(-0.78 + 0.225 * cos(rad( 60)), 0.072, -0.14 + 0.225 * sin(rad( 60)))
+_r_o_2 = _roller_outer | rot(0, -120, 0) | move(-0.78 + 0.225 * cos(rad(120)), 0.072, -0.14 + 0.225 * sin(rad(120)))
+_r_o_3 = _roller_outer | rot(0, -180, 0) | move(-0.78 + 0.225 * cos(rad(180)), 0.072, -0.14 + 0.225 * sin(rad(180)))
+_r_o_4 = _roller_outer | rot(0, -240, 0) | move(-0.78 + 0.225 * cos(rad(240)), 0.072, -0.14 + 0.225 * sin(rad(240)))
+_r_o_5 = _roller_outer | rot(0, -300, 0) | move(-0.78 + 0.225 * cos(rad(300)), 0.072, -0.14 + 0.225 * sin(rad(300)))
+
+Rollers_Orange = _r_o_0
+  | add(_r_o_1)
+  | add(_r_o_2)
+  | add(_r_o_3)
+  | add(_r_o_4)
+  | add(_r_o_5)
+  | mat("roller_orange", color=(0.95, 0.56, 0.16), metallic=0.0, roughness=1.0)
+
+_r_c_0 = _roller_core | rot(0,   -0, 0) | move(-0.78 + 0.225 * cos(rad(  0)), 0.072, -0.14 + 0.225 * sin(rad(  0)))
+_r_c_1 = _roller_core | rot(0,  -60, 0) | move(-0.78 + 0.225 * cos(rad( 60)), 0.072, -0.14 + 0.225 * sin(rad( 60)))
+_r_c_2 = _roller_core | rot(0, -120, 0) | move(-0.78 + 0.225 * cos(rad(120)), 0.072, -0.14 + 0.225 * sin(rad(120)))
+_r_c_3 = _roller_core | rot(0, -180, 0) | move(-0.78 + 0.225 * cos(rad(180)), 0.072, -0.14 + 0.225 * sin(rad(180)))
+_r_c_4 = _roller_core | rot(0, -240, 0) | move(-0.78 + 0.225 * cos(rad(240)), 0.072, -0.14 + 0.225 * sin(rad(240)))
+_r_c_5 = _roller_core | rot(0, -300, 0) | move(-0.78 + 0.225 * cos(rad(300)), 0.072, -0.14 + 0.225 * sin(rad(300)))
+
+Roller_Cores = _r_c_0
+  | add(_r_c_1)
+  | add(_r_c_2)
+  | add(_r_c_3)
+  | add(_r_c_4)
+  | add(_r_c_5)
+  | mat("roller_steel", color=(0.20, 0.21, 0.23), metallic=0.0, roughness=1.0)
+
+# Conical Primary Drive Face (in FRONT of V_Belt at y = -0.102, cutaway cleanly trims fins too!)
+_pface_conical = revolve([
+  (0.08, -0.018),
+  (0.33,  0.018),
+  (0.33, -0.014),
+  (0.08, -0.040),
+], segs=32)
+  | rot(90, 0, 0)
+  | move(-0.78, -0.102, -0.14)
+_pface_cut = box(0.46, 0.20, 0.44) | move(-0.98, -0.11, 0.08)
+
+_fin_1 = box(0.026, 0.026, 0.19) | move(0, 0, -0.20) | rot(0,   0, 0) | move(-0.78, -0.128, -0.14)
+_fin_2 = box(0.026, 0.026, 0.19) | move(0, 0, -0.20) | rot(0,  32, 0) | move(-0.78, -0.128, -0.14)
+_fin_3 = box(0.026, 0.026, 0.19) | move(0, 0, -0.20) | rot(0,  64, 0) | move(-0.78, -0.128, -0.14)
+_fin_4 = box(0.026, 0.026, 0.19) | move(0, 0, -0.20) | rot(0,  96, 0) | move(-0.78, -0.128, -0.14)
+_fin_5 = box(0.026, 0.026, 0.19) | move(0, 0, -0.20) | rot(0, 128, 0) | move(-0.78, -0.128, -0.14)
+_fin_6 = box(0.026, 0.026, 0.19) | move(0, 0, -0.20) | rot(0, -32, 0) | move(-0.78, -0.128, -0.14)
+_fin_7 = box(0.026, 0.026, 0.19) | move(0, 0, -0.20) | rot(0, -64, 0) | move(-0.78, -0.128, -0.14)
+
+Primary_Drive_Face = _pface_conical
+  | add(_fin_1)
+  | add(_fin_2)
+  | add(_fin_3)
+  | add(_fin_4)
+  | add(_fin_5)
+  | add(_fin_6)
+  | add(_fin_7)
+  | cut(_pface_cut)
+  | mat("primary_fan", color=(0.86, 0.87, 0.88), metallic=0.0, roughness=1.0)
+
+# Primary Crankshaft Boss with real involute spline gear() + hex nut!
+_p_spline = gear(16, module=0.0085, h=0.25, bore=0.03) | rot(90, 0, 0) | move(-0.78, -0.01, -0.14)
+_p_washer = pipe(0.082, 0.045, 0.012) | rot(90, 0, 0) | move(-0.78, -0.138, -0.14)
+_p_nut    = cyl(0.056, 0.042, segs=6) | rot(90, 0, 0) | move(-0.78, -0.160, -0.14)
+Primary_Shaft = _p_spline
+  | add(_p_washer)
+  | add(_p_nut)
+  | mat("shaft_steel", color=(0.74, 0.76, 0.78), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 3B — TOOTHED V-BELT (strictly in FRONT belt groove y = -0.050, R_front = 0.178)
+# ============================================================================
+# Tangent math: front (-0.78, -0.14) R_mid=0.157 -> rear (+0.58, 0.00) R_mid=0.234
+# Top tangent: (-0.80, +0.016) -> (+0.55, +0.232) => midpoint (-0.125, +0.124), len=1.38, angle=-9.1 deg
+# Bot tangent: (-0.77, -0.297) -> (+0.59, -0.234) => midpoint (-0.090, -0.265), len=1.38, angle=-2.6 deg
+_belt_front_arc = pipe(0.178, 0.136, 0.076)
+  | rot(90, 0, 0)
+  | move(-0.78, -0.050, -0.14)
+  | cut(box(0.24, 0.14, 0.44) | move(-0.66, -0.050, -0.14))
+
+_belt_rear_arc = pipe(0.255, 0.212, 0.076)
+  | rot(90, 0, 0)
+  | move(0.58, -0.050, 0.00)
+  | cut(box(0.30, 0.14, 0.58) | move(0.43, -0.050, 0.00))
+
+_belt_top_span = box(1.40, 0.076, 0.042) | rot(0, -9.1, 0) | move(-0.12, -0.050,  0.125)
+_belt_bot_span = box(1.40, 0.076, 0.042) | rot(0, -2.6, 0) | move(-0.09, -0.050, -0.266)
+
+V_Belt = _belt_front_arc
+  | add(_belt_rear_arc)
+  | add(_belt_top_span)
+  | add(_belt_bot_span)
+  | mat("v_belt", color=(0.20, 0.21, 0.23), metallic=0.0, roughness=1.0)
+
+V_Belt_Teeth = inst(_belt_tooth, at=[
+  (-0.56 + i * 0.14, -0.050,  0.032 + i * 0.022) for i in range(8)
+])
+
+V_Belt_Teeth_Bot = inst(_belt_tooth, at=[
+  (-0.56 + i * 0.14, -0.050, -0.275 + i * 0.006) for i in range(8)
+])
+
+# ============================================================================
+# TIER 3C — REAR DRIVEN PULLEY, TORQUE SPRING & CENTRIFUGAL CLUTCH
+# ============================================================================
+# Conical Rear Driven Sheave via revolve()
+Driven_Pulley = revolve([
+  (0.09, -0.018),
+  (0.30,  0.024),
+  (0.30,  0.052),
+  (0.09,  0.024),
+], segs=32)
+  | rot(90, 0, 0)
+  | move(0.58, 0.09, 0.00)
+  | mat("driven_alu", color=(0.76, 0.78, 0.80), metallic=0.0, roughness=1.0)
+
+# Heavy Rear CVT Torque Spring (helical coil between Driven_Pulley and Clutch_Hub)
+Torque_Spring = tube([
+  (
+    0.58 + 0.125 * cos(rad(i * 36)),
+    0.075 - i * 0.0022,
+    0.00 + 0.125 * sin(rad(i * 36))
+  )
+  for i in range(32)
+], r=0.0075)
+  | mat("torque_spring", color=(0.30, 0.32, 0.35), metallic=0.0, roughness=1.0)
+
+# Clutch Spider Hub with spline shaft & axle nut
+_c_spline = gear(14, module=0.009, h=0.22, bore=0.03) | rot(90, 0, 0) | move(0.58, -0.02, 0.00)
+_c_hub    = cyl(0.11, 0.12, segs=20) | rot(90, 0, 0) | move(0.58, -0.03, 0.00)
+_c_nut    = cyl(0.06, 0.045, segs=6) | rot(90, 0, 0) | move(0.58, -0.14, 0.00)
+Clutch_Hub = _c_spline
+  | add(_c_hub)
+  | add(_c_nut)
+  | mat("clutch_hub", color=(0.72, 0.74, 0.76), metallic=0.0, roughness=1.0)
+
+# 3 Centrifugal Clutch Shoes (Kampas Ganda metallic carrier) + 3 Pivot Pins
+_shoe_ring = pipe(0.245, 0.155, 0.095) | rot(90, 0, 0) | move(0.58, -0.04, 0.00)
+_shoe_gap_1 = box(0.042, 0.16, 0.36) | rot(0,  20, 0) | move(0.58, -0.04,  0.14)
+_shoe_gap_2 = box(0.042, 0.16, 0.36) | rot(0, 140, 0) | move(0.70, -0.04, -0.07)
+_shoe_gap_3 = box(0.042, 0.16, 0.36) | rot(0, 260, 0) | move(0.46, -0.04, -0.07)
+
+Clutch_Shoes = _shoe_ring
+  | cut(_shoe_gap_1)
+  | cut(_shoe_gap_2)
+  | cut(_shoe_gap_3)
+  | mat("clutch_shoe_metal", color=(0.76, 0.78, 0.80), metallic=0.0, roughness=1.0)
+
+# Copper-brown Friction Pads on outer arc of the 3 Clutch Shoes
+_pad_ring = pipe(0.278, 0.244, 0.092) | rot(90, 0, 0) | move(0.58, -0.04, 0.00)
+Clutch_Pads = _pad_ring
+  | cut(_shoe_gap_1)
+  | cut(_shoe_gap_2)
+  | cut(_shoe_gap_3)
+  | mat("clutch_pad_brown", color=(0.76, 0.44, 0.24), metallic=0.0, roughness=1.0)
+
+# Outer Clutch Bell (Mangkok Kopling — cutaway upper-left quadrant + cooling vents)
+_bell_outer = cyl(0.335, 0.16, segs=36) | rot(90, 0, 0) | move(0.58, -0.05, 0.00)
+_bell_inner = cyl(0.296, 0.14, segs=32) | rot(90, 0, 0) | move(0.58, -0.03, 0.00)
+_bell_hole  = cyl(0.11,  0.22, segs=20) | rot(90, 0, 0) | move(0.58, -0.05, 0.00)
+_bell_cut   = box(0.42, 0.26, 0.42) | move(0.40, -0.06, 0.18)
+_vent_1 = cyl(0.028, 0.06, segs=12) | rot(90, 0, 0) | move(0.76, -0.13,  0.00)
+_vent_2 = cyl(0.028, 0.06, segs=12) | rot(90, 0, 0) | move(0.67, -0.13, -0.16)
+_vent_3 = cyl(0.028, 0.06, segs=12) | rot(90, 0, 0) | move(0.49, -0.13, -0.16)
+
+Clutch_Bell = _bell_outer
+  | cut(_bell_inner)
+  | cut(_bell_hole)
+  | cut(_bell_cut)
+  | cut(_vent_1)
+  | cut(_vent_2)
+  | cut(_vent_3)
+  | mat("clutch_bell", color=(0.84, 0.85, 0.86), metallic=0.0, roughness=1.0)
