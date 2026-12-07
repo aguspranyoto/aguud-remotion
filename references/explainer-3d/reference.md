@@ -18,15 +18,15 @@ It uses the **exact `kitabedah.id` visual grammar** (`references/explainer/refer
 
 ---
 
-## 2. Stage Categories (`object` / `room` / `outdoor`)
+## 2. Stage Categories (`object` / `indoor` / `outdoor`)
 
 Always pick one category before designing the storyboard or `.forma` model, and follow both this core `reference.md` and the chosen `categories/<category>.md`:
 
-| Category | Scale | Stage Base | Examples | Spec |
+| Category | Scale & Lens | Stage Base | Examples | Spec |
 | --- | --- | --- | --- | --- |
-| **`object`** | cm – 1 m | Isolated floating product cutaway on `#FBFCFA` | Rice cooker, tumbler, power bank, meteran token | [categories/object.md](categories/object.md) |
-| **`room`** | 2 – 5 m | Open isometric L-cutaway room, indoor–outdoor divider, or cabin/shaft | Kipas angin, AC indoor–outdoor, lift, airbag/seatbelt | [categories/room.md](categories/room.md) |
-| **`outdoor`** | 10 – 100 m | Floating isometric earth-block diorama (houses, road, poles, trees + underground cutaway) | Bikin kolam renang, sumur bor/drainase, e-Toll, jalan raya | [categories/outdoor.md](categories/outdoor.md) |
+| **`object`** | cm – 1 m (`fov={28}`) | Isolated floating product cutaway on `#FBFCFA` | Rice cooker, tumbler, power bank, meteran token | [categories/object.md](categories/object.md) |
+| **`indoor`** | 1:1 real room (`fov={48}`–`52`) | Full enclosed room (4 walls + floor + ceiling), camera **inside** full-bleed | Kipas angin, AC indoor–outdoor, lift, airbag/seatbelt | [categories/indoor.md](categories/indoor.md) |
+| **`outdoor`** | 1:1 real site (`fov={48}`–`52`) | Continuous terrain + real-scale houses/road/poles/trees, eye-level full-bleed | Bikin kolam renang, sumur bor/drainase, e-Toll, jalan raya | [categories/outdoor.md](categories/outdoor.md) |
 
 ---
 
@@ -58,6 +58,7 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
   npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<slug>-explainer-3d/qa/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
   ```
 - Inspect `out/<slug>-explainer-3d/qa/<model>-preview.png` and verify every joint/seam at **4× zoom** — zero floating parts, zero clipping, zero z-fighting, and proportions must match the real product photos in `refs/`.
+- **Shared Reusable Models (`src/models/` → `public/models/`):** Always save any reusable `.forma` model (and its compiled `.glb`) to the shared models folder (`src/models/<name>.forma` → `public/models/<name>.glb`), such as `house1`, `tree1`, `chair1`, `desk1`. When saving a model type for the first time, append suffix `1` (e.g., `chair1`); if a model of that type already exists, increment the number (`chair2`, `chair3`, etc.).
 - *(Optional Blender fallback only for organic sculpting or custom UV painting that `forma-3d` cannot express; still export `+Y Up` `.glb` into `models/`.)*
 
 ### Step 4 — Frame-Accurate Remotion Rendering (`<BlenderScene3D />` + `<BlenderModel />`)

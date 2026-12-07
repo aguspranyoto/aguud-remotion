@@ -1,0 +1,11 @@
+units("m")
+# tree1.forma — Shared 1:1 Geometric Tree (Z-up, base at z = 0.0, ~4.2 m tall)
+
+Tree_Trunk = cyl(0.16, 2.20, segs=12)
+  | move(0, 0, 1.10)
+  | mat("tree_bark", color=(0.48, 0.34, 0.22), metallic=0.0, roughness=0.90)
+
+Tree_Canopy = (sphere(1.15, segs=16) | move(0, 0, 2.95))
+  | add(sphere(0.88, segs=14) | move(0.55, -0.35, 2.55))
+  | add(sphere(0.75, segs=14) | move(-0.48, 0.32, 2.65))
+  | mat("tree_foliage", color=(0.36, 0.62, 0.38), metallic=0.0, roughness=0.85)

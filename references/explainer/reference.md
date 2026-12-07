@@ -17,15 +17,15 @@ It replicates the **`kitabedah.id`** visual grammar 100% (verified against the 6
 
 ---
 
-## 2. Stage Categories (`object` / `room` / `outdoor`)
+## 2. Stage Categories (`object` / `indoor` / `outdoor`)
 
 Always pick one category before designing the storyboard or assets, and follow both this core `reference.md` and the chosen `categories/<category>.md`:
 
 | Category | Scale | Stage Base | Examples | Spec |
 | --- | --- | --- | --- | --- |
 | **`object`** | cm – 1 m | Isolated floating product cutaway on `#FBFCFA` | Rice cooker, tumbler, power bank, meteran token | [categories/object.md](categories/object.md) |
-| **`room`** | 2 – 5 m | Open isometric L-cutaway room, indoor–outdoor divider, or cabin/shaft | Kipas angin, AC indoor–outdoor, lift, airbag/seatbelt | [categories/room.md](categories/room.md) |
-| **`outdoor`** | 10 – 100 m | Floating isometric earth-block diorama (houses, road, poles, trees + underground cutaway) | Bikin kolam renang, sumur bor/drainase, e-Toll, jalan raya | [categories/outdoor.md](categories/outdoor.md) |
+| **`indoor`** | 1:1 real room | Full enclosed room (4 walls + floor + ceiling), shot **full-bleed** at eye level | Kipas angin, AC indoor–outdoor, lift, airbag/seatbelt | [categories/indoor.md](categories/indoor.md) |
+| **`outdoor`** | 1:1 real site | Continuous ground to frame edges (houses, fence, road, poles, trees), shot **full-bleed** at eye level | Bikin kolam renang, sumur bor/drainase, e-Toll, jalan raya | [categories/outdoor.md](categories/outdoor.md) |
 
 ---
 

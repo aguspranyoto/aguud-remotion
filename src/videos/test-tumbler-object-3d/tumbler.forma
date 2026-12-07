@@ -1,0 +1,65 @@
+units("m")
+# tumbler.forma — Category: object — Double-Wall Vacuum Tumbler Cutaway
+# Z-up. Front cutaway faces -Y (maps to +Z toward Remotion camera).
+H = 1.36
+R_out = 0.36
+R_gap_out = 0.325
+R_in_out = 0.285
+R_in = 0.255
+
+# Cutout box for front opening (y < -0.06) and back mask (y > -0.06)
+_cut_front = box(0.90, 0.50, H + 0.20) | move(0, -0.31, 0)
+_cut_back  = box(0.90, 0.60, H + 0.20) | move(0,  0.24, 0)
+
+# --- Shell_Back: Outer stainless cutaway wall + solid bottom base (MCB light-grey) ---
+_outer_solid = cyl(R_out, H, segs=48) | bevel(bottom_rim, 0.03, segs=2)
+_outer_void  = cyl(R_gap_out, H - 0.06, segs=48) | move(0, 0, 0.05)
+Shell_Back = _outer_solid
+  | cut(_outer_void)
+  | cut(_cut_front)
+  | mat("outer_steel", color=(0.84, 0.85, 0.84), metallic=0.05, roughness=0.85)
+
+# --- Shell_Front: Removable front outer casing arc (peels monotonically in Remotion) ---
+Shell_Front = _outer_solid
+  | cut(_outer_void)
+  | cut(_cut_back)
+  | mat("outer_steel_front", color=(0.84, 0.85, 0.84), metallic=0.05, roughness=0.85)
+
+# --- Copper_Lining: Thin warm-copper thermal shield on outer face of inner wall ---
+_cu_outer = cyl(R_in_out + 0.010, H - 0.16, segs=44) | move(0, 0, 0.04)
+_cu_inner = cyl(R_in_out - 0.002, H - 0.14, segs=44) | move(0, 0, 0.05)
+Copper_Lining = _cu_outer
+  | cut(_cu_inner)
+  | cut(_cut_front)
+  | mat("copper_lining", color=(0.92, 0.56, 0.32), metallic=0.15, roughness=0.6)
+
+# --- Inner_Wall: Inner stainless chamber (clearly separated from Shell_Back by vacuum gap) ---
+_in_solid = cyl(R_in_out, H - 0.12, segs=44) | move(0, 0, 0.06)
+_in_void  = cyl(R_in, H - 0.14, segs=44) | move(0, 0, 0.09)
+Inner_Wall = _in_solid
+  | cut(_in_void)
+  | cut(_cut_front)
+  | mat("inner_steel", color=(0.78, 0.79, 0.78), metallic=0.05, roughness=0.85)
+
+# --- Cold_Water: Icy blue liquid column inside Inner_Wall ---
+Cold_Water = cyl(R_in - 0.004, H - 0.34, segs=40)
+  | move(0, 0, -0.04)
+  | mat("cold_water", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=0.35)
+
+# --- Ice_Cubes: 3 beveled ice cubes floating near top of Cold_Water ---
+_ice = box(0.13, 0.13, 0.13) | bevel(all, 0.02, segs=2)
+Ice_Cubes = (_ice | rot(12, 18, 25) | move(-0.08, 0.03, 0.43))
+  | add(_ice | rot(-15, 10, 50) | move(0.09, -0.02, 0.45))
+  | add(_ice | rot(8, -14, 15) | move(0.00, 0.08, 0.40))
+  | mat("ice_cube", color=(0.80, 0.92, 0.99), metallic=0.0, roughness=0.25)
+
+# --- Lid_Assembly: Screw-on lid cap + silicone gasket + flip spout ---
+_lid_base = cyl(R_out + 0.008, 0.12, segs=48) | bevel(top_rim, 0.025, segs=2) | move(0, 0, H / 2 + 0.04)
+_lid_gasket = torus(R_in_out + 0.015, 0.018) | move(0, 0, H / 2 - 0.02)
+_spout = box(0.11, 0.14, 0.05) | bevel(all, 0.012, segs=2) | move(0, -0.14, H / 2 + 0.11)
+Lid_Assembly = _lid_base
+  | add(_spout)
+  | mat("lid_dark", color=(0.20, 0.22, 0.25), metallic=0.05, roughness=0.75)
+
+Lid_Gasket = _lid_gasket
+  | mat("lid_gasket", color=(0.19, 0.64, 0.42), metallic=0.0, roughness=0.75)

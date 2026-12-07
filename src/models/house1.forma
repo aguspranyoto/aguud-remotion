@@ -1,0 +1,265 @@
+units("m")
+# house1.forma — Shared Full-Furnished Colored House (1:1 meters, Z-up)
+# Interior floor top at z = 0.0. Front facade faces -Y (maps to +Z in Three.js).
+# Exterior: 6.12 x 5.52 m | Interior: 5.80 x 5.20 x 2.85 m
+# Every furniture item is written in its own `# === SLICEABLE FURNITURE ===` block
+# with a local-origin `def build_*()` helper so any piece can be sliced into its own .forma later.
+
+# ============================================================================
+# 1. ARCHITECTURAL SHELL
+# ============================================================================
+House_Foundation = box(6.24, 5.64, 0.18)
+  | move(0, 0, -0.09)
+  | mat("foundation_concrete", color=(0.76, 0.77, 0.75), metallic=0.0, roughness=0.92)
+
+House_Floor = box(5.84, 5.24, 0.04)
+  | move(0, 0, -0.02)
+  | mat("floor_honey_oak", color=(0.78, 0.62, 0.44), metallic=0.0, roughness=0.78)
+
+House_Ceiling = box(6.12, 5.52, 0.14)
+  | move(0, 0, 2.92)
+  | mat("ceiling_white", color=(0.96, 0.96, 0.95), metallic=0.0, roughness=0.90)
+
+House_CeilingLight = box(0.95, 0.45, 0.04)
+  | move(0, 0.10, 2.83)
+  | mat("ceiling_lamp", color=(0.99, 0.97, 0.90), metallic=0.0, roughness=0.45)
+
+# Walls (0.16 m thick, warm cream plaster) with cut() openings for windows & door
+_w_left  = box(0.16, 5.52, 2.85) | move(-2.98, 0, 1.425)
+_w_right = box(0.16, 5.52, 2.85) | move( 2.98, 0, 1.425)
+
+_w_back_raw = box(6.12, 0.16, 2.85) | move(0, 2.68, 1.425)
+_cut_win_b  = box(1.90, 0.24, 1.15) | move(-0.05, 2.68, 1.625)
+_w_back     = _w_back_raw | cut(_cut_win_b)
+
+_w_front_raw = box(6.12, 0.16, 2.85) | move(0, -2.68, 1.425)
+_cut_door_f  = box(0.95, 0.24, 2.10) | move(-1.65, -2.68, 1.05)
+_cut_win_f   = box(1.40, 0.24, 1.10) | move( 1.15, -2.68, 1.60)
+_w_front     = _w_front_raw | cut(_cut_door_f) | cut(_cut_win_f)
+
+House_Walls = _w_left
+  | add(_w_right) | add(_w_back) | add(_w_front)
+  | mat("wall_cream", color=(0.94, 0.93, 0.90), metallic=0.0, roughness=0.90)
+
+# Baseboard skirting trim along interior wall bottoms
+_bb_l = box(0.03, 5.20, 0.10) | move(-2.885, 0, 0.05)
+_bb_r = box(0.03, 5.20, 0.10) | move( 2.885, 0, 0.05)
+_bb_b = box(5.80, 0.03, 0.10) | move(0, 2.585, 0.05)
+House_Baseboard = _bb_l
+  | add(_bb_r) | add(_bb_b)
+  | mat("baseboard_wood", color=(0.58, 0.40, 0.25), metallic=0.0, roughness=0.82)
+
+# Modern tropical stepped/pitched roof with 0.45 m eaves overhang
+_roof_tier1 = box(7.02, 6.42, 0.34) | move(0, 0, 3.16)
+_roof_tier2 = box(5.60, 5.00, 0.42) | move(0, 0, 3.54)
+_roof_tier3 = box(3.80, 3.30, 0.36) | move(0, 0, 3.93)
+House_Roof = _roof_tier1
+  | add(_roof_tier2) | add(_roof_tier3)
+  | mat("roof_terracotta", color=(0.74, 0.36, 0.25), metallic=0.0, roughness=0.85)
+
+House_RoofTrim = box(7.08, 6.48, 0.08)
+  | move(0, 0, 2.99)
+  | mat("roof_fascia_dark", color=(0.32, 0.34, 0.36), metallic=0.05, roughness=0.80)
+
+# Warm teak window frames + sky-tinted glass (back & front)
+def win_frame(cx, cy, w, h, cz) = (
+  box(w + 0.06, 0.20, 0.06) | move(cx, cy, cz + h / 2)
+  | add(box(w + 0.08, 0.24, 0.06) | move(cx, cy, cz - h / 2))
+  | add(box(0.06, 0.20, h) | move(cx - w / 2, cy, cz))
+  | add(box(0.06, 0.20, h) | move(cx + w / 2, cy, cz))
+  | add(box(0.05, 0.14, h) | move(cx, cy, cz))
+)
+
+House_Windows = win_frame(-0.05, 2.68, 1.90, 1.15, 1.625)
+  | add(win_frame(1.15, -2.68, 1.40, 1.10, 1.60))
+  | mat("window_teak", color=(0.52, 0.34, 0.20), metallic=0.0, roughness=0.80)
+
+House_WindowGlass = (box(1.84, 0.04, 1.09) | move(-0.05, 2.71, 1.625))
+  | add(box(1.34, 0.04, 1.04) | move(1.15, -2.71, 1.60))
+  | mat("window_glass", color=(0.84, 0.92, 0.98), metallic=0.0, roughness=0.20)
+
+# Front door + frame + brass handle + porch step
+_door_frame = (box(1.03, 0.20, 0.06) | move(-1.65, -2.68, 2.13))
+  | add(box(0.06, 0.20, 2.10) | move(-2.14, -2.68, 1.05))
+  | add(box(0.06, 0.20, 2.10) | move(-1.16, -2.68, 1.05))
+_door_leaf = box(0.90, 0.08, 2.07) | move(-1.65, -2.68, 1.035)
+House_Door = _door_frame
+  | add(_door_leaf)
+  | mat("door_walnut", color=(0.48, 0.30, 0.18), metallic=0.0, roughness=0.78)
+
+House_DoorHandle = box(0.12, 0.14, 0.04)
+  | move(-1.28, -2.68, 1.02)
+  | mat("door_brass", color=(0.90, 0.75, 0.30), metallic=0.35, roughness=0.45)
+
+# ============================================================================
+# === SLICEABLE FURNITURE: AREA RUG ===
+# ============================================================================
+def build_rug() = box(2.60, 2.10, 0.016) | bevel(vertical, 0.04, segs=2)
+
+Furn_Rug = build_rug()
+  | move(0.0, 0.35, 0.008)
+  | mat("furn_rug_teal", color=(0.30, 0.54, 0.64), metallic=0.0, roughness=0.95)
+
+# ============================================================================
+# === SLICEABLE FURNITURE: STUDY DESK ===
+# ============================================================================
+def build_desk_top() = box(0.75, 1.35, 0.045) | bevel(vertical, 0.02, segs=2) | move(0, 0, 0.74)
+def build_desk_legs() = (
+  (box(0.055, 0.055, 0.72) | move(-0.31, -0.59, 0.36))
+  | add(box(0.055, 0.055, 0.72) | move(-0.31,  0.59, 0.36))
+  | add(box(0.055, 0.055, 0.72) | move( 0.31, -0.59, 0.36))
+  | add(box(0.055, 0.055, 0.72) | move( 0.31,  0.59, 0.36))
+)
+
+Furn_Desk = build_desk_top()
+  | move(1.85, 0.85, 0)
+  | mat("furn_desk_oak", color=(0.72, 0.52, 0.34), metallic=0.0, roughness=0.75)
+
+Furn_DeskLegs = build_desk_legs()
+  | move(1.85, 0.85, 0)
+  | mat("furn_desk_legs", color=(0.22, 0.24, 0.26), metallic=0.1, roughness=0.70)
+
+# ============================================================================
+# === SLICEABLE FURNITURE: STUDY CHAIR ===
+# ============================================================================
+def build_chair_seat() = (
+  (box(0.46, 0.46, 0.05) | bevel(vertical, 0.03, segs=2) | move(0, 0, 0.46))
+  | add(box(0.05, 0.46, 0.50) | bevel(vertical, 0.02, segs=2) | move(-0.21, 0, 0.72))
+)
+def build_chair_base() = (
+  (cyl(0.03, 0.44, segs=16) | move(0, 0, 0.22))
+  | add(cyl(0.24, 0.03, segs=20) | move(0, 0, 0.015))
+)
+
+Furn_Chair = build_chair_seat()
+  | move(1.12, 0.85, 0)
+  | mat("furn_chair_mustard", color=(0.90, 0.70, 0.22), metallic=0.0, roughness=0.75)
+
+Furn_ChairBase = build_chair_base()
+  | move(1.12, 0.85, 0)
+  | mat("furn_chair_base", color=(0.22, 0.24, 0.26), metallic=0.15, roughness=0.65)
+
+# ============================================================================
+# === SLICEABLE FURNITURE: SEATED PERSON SILHOUETTE ===
+# ============================================================================
+def build_person_body() = (
+  (cyl(0.15, 0.50, segs=20) | move(0, 0, 0.74))
+  | add(box(0.36, 0.28, 0.14) | bevel(all, 0.04, segs=2) | move(0.17, 0, 0.53))
+)
+def build_person_head() = sphere(0.115, segs=20) | move(0, 0, 1.13)
+
+Furn_PersonBody = build_person_body()
+  | move(1.12, 0.85, 0)
+  | mat("furn_person_navy", color=(0.22, 0.34, 0.56), metallic=0.0, roughness=0.82)
+
+Furn_PersonHead = build_person_head()
+  | move(1.12, 0.85, 0)
+  | mat("furn_person_head", color=(0.86, 0.76, 0.68), metallic=0.0, roughness=0.82)
+
+# ============================================================================
+# === SLICEABLE FURNITURE: 2-SEATER SOFA & CUSHIONS ===
+# ============================================================================
+def build_sofa_frame() = (
+  (box(0.78, 1.60, 0.26) | bevel(vertical, 0.04, segs=2) | move(0, 0, 0.25))
+  | add(box(0.18, 1.60, 0.54) | bevel(vertical, 0.04, segs=2) | move(-0.30, 0, 0.62))
+  | add(box(0.76, 0.16, 0.36) | bevel(vertical, 0.03, segs=2) | move(0, -0.72, 0.44))
+  | add(box(0.76, 0.16, 0.36) | bevel(vertical, 0.03, segs=2) | move(0,  0.72, 0.44))
+)
+def build_sofa_legs() = (
+  (cyl(0.03, 0.12, segs=10) | move(-0.30, -0.68, 0.06))
+  | add(cyl(0.03, 0.12, segs=10) | move(-0.30,  0.68, 0.06))
+  | add(cyl(0.03, 0.12, segs=10) | move( 0.30, -0.68, 0.06))
+  | add(cyl(0.03, 0.12, segs=10) | move( 0.30,  0.68, 0.06))
+)
+def build_sofa_cushions() = (
+  (box(0.14, 0.36, 0.30) | bevel(all, 0.03, segs=2) | move(-0.14, -0.36, 0.52))
+  | add(box(0.14, 0.36, 0.30) | bevel(all, 0.03, segs=2) | move(-0.14,  0.36, 0.52))
+)
+
+Furn_Sofa = build_sofa_frame()
+  | move(-2.35, -0.25, 0)
+  | mat("furn_sofa_sage", color=(0.26, 0.56, 0.46), metallic=0.0, roughness=0.88)
+
+Furn_SofaLegs = build_sofa_legs()
+  | move(-2.35, -0.25, 0)
+  | mat("furn_sofa_legs", color=(0.48, 0.31, 0.19), metallic=0.0, roughness=0.80)
+
+Furn_SofaCushions = build_sofa_cushions()
+  | move(-2.35, -0.25, 0)
+  | mat("furn_sofa_coral", color=(0.85, 0.42, 0.28), metallic=0.0, roughness=0.88)
+
+# ============================================================================
+# === SLICEABLE FURNITURE: COFFEE TABLE ===
+# ============================================================================
+def build_coffee_table() = (
+  (box(0.55, 0.95, 0.04) | bevel(vertical, 0.03, segs=2) | move(0, 0, 0.38))
+  | add(cyl(0.025, 0.36, segs=10) | move(-0.20, -0.38, 0.18))
+  | add(cyl(0.025, 0.36, segs=10) | move(-0.20,  0.38, 0.18))
+  | add(cyl(0.025, 0.36, segs=10) | move( 0.20, -0.38, 0.18))
+  | add(cyl(0.025, 0.36, segs=10) | move( 0.20,  0.38, 0.18))
+)
+
+Furn_CoffeeTable = build_coffee_table()
+  | move(-1.30, -0.25, 0)
+  | mat("furn_coffee_walnut", color=(0.56, 0.38, 0.24), metallic=0.0, roughness=0.78)
+
+# ============================================================================
+# === SLICEABLE FURNITURE: BOOKSHELF & BOOKS ===
+# ============================================================================
+def build_bookshelf() = (
+  (box(0.38, 0.04, 1.75) | move(0, -0.48, 0.875))
+  | add(box(0.38, 0.04, 1.75) | move(0,  0.48, 0.875))
+  | add(box(0.03, 1.00, 1.75) | move(-0.175, 0, 0.875))
+  | add(box(0.38, 0.96, 0.04) | move(0, 0, 0.08))
+  | add(box(0.38, 0.96, 0.04) | move(0, 0, 0.62))
+  | add(box(0.38, 0.96, 0.04) | move(0, 0, 1.16))
+  | add(box(0.38, 0.96, 0.04) | move(0, 0, 1.73))
+)
+def build_books() = (
+  (box(0.22, 0.28, 0.26) | move(0.02, -0.25, 0.77))
+  | add(box(0.22, 0.24, 0.24) | move(0.02,  0.22, 1.30))
+  | add(box(0.22, 0.30, 0.26) | move(0.02, -0.18, 0.23))
+)
+
+Furn_Bookshelf = build_bookshelf()
+  | move(-2.66, 1.75, 0)
+  | mat("furn_shelf_walnut", color=(0.48, 0.31, 0.19), metallic=0.0, roughness=0.80)
+
+Furn_Books = build_books()
+  | move(-2.66, 1.75, 0)
+  | mat("furn_books_accent", color=(0.82, 0.30, 0.26), metallic=0.0, roughness=0.82)
+
+# ============================================================================
+# === SLICEABLE FURNITURE: CREDENZA / SIDEBOARD (UNDER BACK WINDOW) ===
+# ============================================================================
+def build_sideboard() = (
+  (box(0.45, 1.65, 0.56) | bevel(vertical, 0.02, segs=2) | move(0, 0, 0.42))
+  | add(cyl(0.025, 0.14, segs=10) | move(-0.16, -0.72, 0.07))
+  | add(cyl(0.025, 0.14, segs=10) | move(-0.16,  0.72, 0.07))
+  | add(cyl(0.025, 0.14, segs=10) | move( 0.16, -0.72, 0.07))
+  | add(cyl(0.025, 0.14, segs=10) | move( 0.16,  0.72, 0.07))
+)
+
+Furn_Sideboard = build_sideboard()
+  | rot(0, 0, 90)
+  | move(-0.05, 2.32, 0)
+  | mat("furn_sideboard_oak", color=(0.76, 0.60, 0.42), metallic=0.0, roughness=0.78)
+
+# ============================================================================
+# === SLICEABLE FURNITURE: POTTED PLANT ===
+# ============================================================================
+def build_plant_pot() = cyl(0.20, 0.38, segs=18) | move(0, 0, 0.19)
+def build_plant_leaves() = (
+  (cyl(0.03, 0.45, segs=10) | move(0, 0, 0.55))
+  | add(sphere(0.24, segs=14) | move( 0.00,  0.00, 0.92))
+  | add(sphere(0.18, segs=14) | move(-0.14, -0.10, 0.80))
+  | add(sphere(0.18, segs=14) | move( 0.14,  0.10, 0.84))
+)
+
+Furn_PlantPot = build_plant_pot()
+  | move(2.42, 2.18, 0)
+  | mat("furn_pot_terracotta", color=(0.78, 0.40, 0.26), metallic=0.0, roughness=0.85)
+
+Furn_PlantLeaves = build_plant_leaves()
+  | move(2.42, 2.18, 0)
+  | mat("furn_plant_green", color=(0.24, 0.58, 0.32), metallic=0.0, roughness=0.82)

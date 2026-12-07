@@ -36,6 +36,18 @@ import {
   TOKEN_LISTRIK_EXPLAINER_3D_TOTAL_FRAMES,
   TokenListrikExplainer3D,
 } from "./videos/token-listrik-explainer-3d/TokenListrikExplainer3D";
+import {
+  TEST_TUMBLER_OBJECT_3D_TOTAL_FRAMES,
+  TestTumblerObject3D,
+} from "./videos/test-tumbler-object-3d/TestTumblerObject3D";
+import {
+  TEST_KIPAS_INDOOR_3D_TOTAL_FRAMES,
+  TestKipasIndoor3D,
+} from "./videos/test-kipas-indoor-3d/TestKipasIndoor3D";
+import {
+  TEST_KOLAM_OUTDOOR_3D_TOTAL_FRAMES,
+  TestKolamOutdoor3D,
+} from "./videos/test-kolam-outdoor-3d/TestKolamOutdoor3D";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -108,6 +120,30 @@ export const RemotionRoot: React.FC = () => {
         id="demo-all-kits"
         component={DemoAllKits}
         durationInFrames={ALL_KITS_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="test-tumbler-object-3d"
+        component={TestTumblerObject3D}
+        durationInFrames={TEST_TUMBLER_OBJECT_3D_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="test-kipas-indoor-3d"
+        component={TestKipasIndoor3D}
+        durationInFrames={TEST_KIPAS_INDOOR_3D_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="test-kolam-outdoor-3d"
+        component={TestKolamOutdoor3D}
+        durationInFrames={TEST_KOLAM_OUTDOOR_3D_TOTAL_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}
