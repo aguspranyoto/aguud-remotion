@@ -5,3 +5,4 @@ export * from "./TelemetryBar";
 export * from "./PartTag";
 export * from "./ImpactStamp";
 export * from "./MicroDataCard";
+export * from "./InspectorCard";

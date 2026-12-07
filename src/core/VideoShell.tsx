@@ -28,6 +28,12 @@ export type VideoShellProps = {
   elevatedCaptionShadow?: boolean;
   /** Watermark handle */
   handle?: string;
+  /**
+   * Optional persistent full-timeline background stage (e.g. single <BlenderScene3D />
+   * for explainer-3d) that stays mounted across scene boundaries to avoid WebGL
+   * context recreation and enable smooth continuous camera transitions.
+   */
+  persistentStage?: React.ReactNode;
 };
 
 /**
@@ -44,11 +50,17 @@ export const VideoShell: React.FC<VideoShellProps> = ({
   sfxCues = [],
   elevatedCaptionShadow = false,
   handle = "@aguud",
+  persistentStage,
 }) => {
   let cursor = 1; // Frame 0 is reserved for thumbnail
 
   return (
     <AbsoluteFill>
+      {/* Optional persistent 3D/canvas stage spanning the full video */}
+      {persistentStage ? (
+        <AbsoluteFill style={{ zIndex: 0 }}>{persistentStage}</AbsoluteFill>
+      ) : null}
+
       {/* Frame 0: Dedicated 1-frame thumbnail */}
       <Sequence durationInFrames={1} name="00-thumbnail">
         {thumbnail}

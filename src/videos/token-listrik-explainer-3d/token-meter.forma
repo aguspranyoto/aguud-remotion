@@ -1,0 +1,272 @@
+# token-meter.forma — Photo-Measured Prepaid kWh Meter (PLN Token) Cutaway
+# Proportions measured directly from kitabedah/images/fig/slider-token.webp & token-open.webp.
+# Front face points toward -Y (faces +Z toward Remotion camera after Y-up export).
+# Vertical axis is +Z in forma (+Y in Three.js).
+
+# ============================================================================
+# SHARED PROTOTYPES (underscore-prefixed = excluded from .glb export)
+# ============================================================================
+_screw = cyl(0.028, 0.020, segs=14)
+  | rot(90, 0, 0)
+  | mat("steel_screw", color=(0.74, 0.76, 0.78), metallic=0.0, roughness=1.0)
+
+_keypad_pad = cyl(0.034, 0.012, segs=16)
+  | cut(cyl(0.017, 0.018, segs=12))
+  | rot(90, 0, 0)
+  | mat("gold_pad", color=(0.94, 0.77, 0.30), metallic=0.0, roughness=1.0)
+
+_mcu_pin_h = box(0.022, 0.008, 0.010)
+  | mat("gold_pin", color=(0.94, 0.77, 0.30), metallic=0.0, roughness=1.0)
+
+_mcu_pin_v = box(0.010, 0.008, 0.022)
+  | mat("gold_pin", color=(0.94, 0.77, 0.30), metallic=0.0, roughness=1.0)
+
+_led_bulb = cyl(0.018, 0.026, segs=12)
+  | rot(90, 0, 0)
+
+# ============================================================================
+# TIER 1 — MACRO: Wooden Mounting Board, Meter Housing, Terminal Box, MCB
+# ============================================================================
+Papan_Kayu = box(1.36, 0.08, 2.58)
+  | bevel(vertical, 0.02, segs=2)
+  | move(0, 0.26, -0.08)
+  | mat("wood_board", color=(0.88, 0.77, 0.61), metallic=0.0, roughness=1.0)
+
+Board_Screws = inst(_screw, at=[
+  (-0.58, 0.215,  1.10),
+  ( 0.58, 0.215,  1.10),
+  (-0.58, 0.215, -1.24),
+  ( 0.58, 0.215, -1.24),
+])
+
+# Main Meter Outer Housing (hollow cutaway shell, MCB light-grey per reference.md)
+_shell_outer = box(1.06, 0.36, 1.32)
+  | bevel(vertical, 0.04, segs=3)
+  | move(0, 0.04, 0.44)
+_shell_cavity = box(0.96, 0.34, 1.22)
+  | bevel(vertical, 0.02, segs=2)
+  | move(0, -0.02, 0.44)
+
+Shell_Back = _shell_outer
+  | cut(_shell_cavity)
+  | mat("meter_chassis", color=(0.79, 0.80, 0.79), metallic=0.0, roughness=1.0)
+
+# Lower Terminal Cover Box directly below main housing
+_term_body = box(1.02, 0.28, 0.30)
+  | bevel(vertical, 0.025, segs=2)
+  | move(0, 0.08, -0.37)
+_seal_boss_l = cyl(0.032, 0.03, segs=14) | rot(90, 0, 0) | move(-0.38, -0.065, -0.33)
+_seal_boss_r = cyl(0.032, 0.03, segs=14) | rot(90, 0, 0) | move( 0.38, -0.065, -0.33)
+
+Terminal_Box = _term_body
+  | add(_seal_boss_l)
+  | add(_seal_boss_r)
+  | mat("terminal_box", color=(0.84, 0.85, 0.84), metallic=0.0, roughness=1.0)
+
+# Lower MCB Enclosure Backplate & DIN Rail
+MCB_Backplate = box(1.00, 0.05, 0.82)
+  | bevel(vertical, 0.02, segs=2)
+  | move(0, 0.195, -0.84)
+  | mat("mcb_back", color=(0.68, 0.70, 0.73), metallic=0.0, roughness=1.0)
+
+DIN_Rail = box(0.92, 0.045, 0.16)
+  | move(0, 0.155, -0.84)
+  | mat("din_rail", color=(0.82, 0.84, 0.86), metallic=0.0, roughness=1.0)
+
+# 6A MCB Breaker Body + Blue Toggle
+MCB_Body = box(0.24, 0.24, 0.60)
+  | bevel(vertical, 0.014, segs=2)
+  | move(-0.06, 0.04, -0.85)
+  | mat("mcb_body", color=(0.86, 0.87, 0.86), metallic=0.0, roughness=1.0)
+
+MCB_Toggle = box(0.11, 0.09, 0.10)
+  | move(-0.06, -0.10, -0.85)
+  | mat("mcb_blue", color=(0.24, 0.42, 0.88), metallic=0.0, roughness=1.0)
+
+# Power Cables (Black L/N, Red Phase through MCB, Blue Neutral)
+_cable_blk_l = tube(bezier([
+  (-0.30, 0.06, -0.50),
+  (-0.30, 0.06, -0.95),
+  (-0.30, 0.06, -1.52),
+], segs=12), r=0.026)
+
+_cable_blk_r = tube(bezier([
+  (0.14, 0.06, -0.50),
+  (0.16, 0.06, -0.95),
+  (0.16, 0.06, -1.52),
+], segs=12), r=0.026)
+
+Cables_Black = _cable_blk_l
+  | add(_cable_blk_r)
+  | mat("cable_black", color=(0.20, 0.21, 0.23), metallic=0.0, roughness=1.0)
+
+_cable_red_top = tube(bezier([
+  (-0.06, 0.05, -0.50),
+  (-0.06, 0.05, -0.58),
+], segs=8), r=0.025)
+
+_cable_red_bot = tube(bezier([
+  (-0.06, 0.05, -1.14),
+  (-0.08, 0.05, -1.32),
+  (-0.08, 0.05, -1.52),
+], segs=10), r=0.025)
+
+Cable_Red = _cable_red_top
+  | add(_cable_red_bot)
+  | mat("cable_red", color=(0.90, 0.28, 0.24), metallic=0.0, roughness=1.0)
+
+Cable_Blue = tube(bezier([
+  (0.34, 0.06, -0.50),
+  (0.36, 0.06, -0.95),
+  (0.36, 0.06, -1.52),
+], segs=12), r=0.024)
+  | mat("cable_blue", color=(0.24, 0.44, 0.86), metallic=0.0, roughness=1.0)
+
+# Removable Front Faceplate (Shell_Front — slides/fades away in cutaway scenes)
+_front_plate = box(1.06, 0.08, 1.32)
+  | bevel(vertical, 0.04, segs=3)
+  | move(0, -0.18, 0.44)
+_lcd_window_cut = box(0.44, 0.05, 0.20)
+  | move(-0.08, -0.21, 0.82)
+_keypad_well = box(0.40, 0.025, 0.46)
+  | move(0.24, -0.215, 0.34)
+_optical_ring = cyl(0.082, 0.03, segs=18)
+  | rot(90, 0, 0)
+  | move(0.32, -0.22, 0.78)
+
+Shell_Front = _front_plate
+  | cut(_lcd_window_cut)
+  | cut(_keypad_well)
+  | add(_optical_ring)
+  | mat("front_shell", color=(0.86, 0.87, 0.86), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 2 — MESO: Main Emerald PCB, Internal LCD, Otak MCU, Keypad Pads
+# ============================================================================
+PCB_Board = box(0.90, 0.026, 0.82)
+  | move(0, 0.11, 0.62)
+  | mat("pcb_emerald", color=(0.22, 0.64, 0.41), metallic=0.0, roughness=1.0)
+
+# Internal LCD Module mounted on PCB
+_lcd_frame = box(0.46, 0.08, 0.22)
+  | move(-0.08, 0.055, 0.84)
+_lcd_recess = box(0.40, 0.05, 0.16)
+  | move(-0.08, 0.025, 0.84)
+Internal_LCD_Frame = _lcd_frame
+  | cut(_lcd_recess)
+  | mat("lcd_bezel", color=(0.20, 0.21, 0.23), metallic=0.0, roughness=1.0)
+
+Internal_LCD_Glass = box(0.39, 0.015, 0.15)
+  | move(-0.08, 0.045, 0.84)
+  | mat("lcd_glass", color=(0.76, 0.80, 0.72), metallic=0.0, roughness=1.0)
+
+# Two black round optical/button housings flanking LCD
+_btn_l = cyl(0.058, 0.07, segs=18) | rot(90, 0, 0) | move(-0.37, 0.065, 0.85)
+_btn_r = cyl(0.072, 0.07, segs=18) | rot(90, 0, 0) | move( 0.32, 0.065, 0.78)
+PCB_Buttons = _btn_l
+  | add(_btn_r)
+  | mat("pcb_black_caps", color=(0.18, 0.19, 0.21), metallic=0.0, roughness=1.0)
+
+# Status LEDs below LCD
+LED_Kredit = _led_bulb | move(-0.14, 0.085, 0.69) | mat("led_green", color=(0.19, 0.68, 0.42), metallic=0.0, roughness=1.0)
+LED_Tamper = _led_bulb | move(-0.06, 0.085, 0.69) | mat("led_grey",  color=(0.72, 0.74, 0.76), metallic=0.0, roughness=1.0)
+LED_Pulse  = _led_bulb | move( 0.02, 0.085, 0.69) | mat("led_grey2", color=(0.72, 0.74, 0.76), metallic=0.0, roughness=1.0)
+
+# OTAK MCU CHIP (Microcontroller — central brain for STS decryption)
+Otak_MCU = box(0.14, 0.028, 0.14)
+  | move(-0.18, 0.082, 0.54)
+  | mat("mcu_chip", color=(0.16, 0.17, 0.19), metallic=0.0, roughness=1.0)
+
+MCU_Pins_H = inst(_mcu_pin_h, at=[
+  (-0.26, 0.092, 0.58), (-0.26, 0.092, 0.55), (-0.26, 0.092, 0.52), (-0.26, 0.092, 0.49),
+  (-0.10, 0.092, 0.58), (-0.10, 0.092, 0.55), (-0.10, 0.092, 0.52), (-0.10, 0.092, 0.49),
+])
+
+MCU_Pins_V = inst(_mcu_pin_v, at=[
+  (-0.22, 0.092, 0.62), (-0.19, 0.092, 0.62), (-0.16, 0.092, 0.62), (-0.13, 0.092, 0.62),
+  (-0.22, 0.092, 0.46), (-0.19, 0.092, 0.46), (-0.16, 0.092, 0.46), (-0.13, 0.092, 0.46),
+])
+
+# 3x4 Gold Keypad Contact Rings on right side of PCB
+Keypad_Pads = inst(_keypad_pad, at=[
+  (0.14, 0.094, 0.55), (0.25, 0.094, 0.55), (0.36, 0.094, 0.55),
+  (0.14, 0.094, 0.45), (0.25, 0.094, 0.45), (0.36, 0.094, 0.45),
+  (0.14, 0.094, 0.35), (0.25, 0.094, 0.35), (0.36, 0.094, 0.35),
+  (0.14, 0.094, 0.25), (0.25, 0.094, 0.25), (0.36, 0.094, 0.25),
+])
+
+# Electrolytic Capacitors, Crystal, Blue Varistor, Optocoupler
+_cap_1 = cyl(0.042, 0.085, segs=16) | rot(90, 0, 0) | move(-0.37, 0.055, 0.50)
+_cap_2 = cyl(0.042, 0.085, segs=16) | rot(90, 0, 0) | move(-0.37, 0.055, 0.38)
+PCB_Caps = _cap_1
+  | add(_cap_2)
+  | mat("cap_navy", color=(0.24, 0.31, 0.44), metallic=0.0, roughness=1.0)
+
+PCB_Varistor = cyl(0.044, 0.025, segs=16)
+  | rot(90, 0, 0)
+  | move(-0.04, 0.084, 0.42)
+  | mat("varistor_blue", color=(0.24, 0.48, 0.88), metallic=0.0, roughness=1.0)
+
+_crystal = box(0.09, 0.025, 0.042) | move(-0.33, 0.084, 0.62)
+_ic_small = box(0.075, 0.022, 0.055) | move(0.02, 0.084, 0.32)
+_conn_w = box(0.075, 0.036, 0.042) | move(-0.02, 0.080, 0.22)
+PCB_Aux = _crystal
+  | add(_ic_small)
+  | add(_conn_w)
+  | mat("pcb_aux", color=(0.86, 0.87, 0.86), metallic=0.0, roughness=1.0)
+
+# ============================================================================
+# TIER 3 — MECHANISM: Latching Relay (SAKLAR) & Copper Shunt (PENGHITUNG)
+# ============================================================================
+# Relay outer dark frame (open front so coil & armature are fully visible)
+_rel_outer = box(0.36, 0.18, 0.26) | move(-0.22, 0.04, 0.04)
+_rel_inner = box(0.28, 0.16, 0.18) | move(-0.22, 0.01, 0.04)
+Relay_Housing = _rel_outer
+  | cut(_rel_inner)
+  | mat("relay_dark", color=(0.19, 0.20, 0.22), metallic=0.0, roughness=1.0)
+
+# Blue solenoid actuator block sitting on top of relay
+Relay_Actuator = box(0.28, 0.12, 0.095)
+  | move(-0.20, 0.03, 0.215)
+  | mat("relay_blue", color=(0.24, 0.46, 0.88), metallic=0.0, roughness=1.0)
+
+# Copper electromagnetic coil inside relay housing
+Relay_Coil = cyl(0.062, 0.16, segs=20)
+  | move(-0.25, 0.04, 0.04)
+  | mat("relay_copper", color=(0.84, 0.48, 0.24), metallic=0.0, roughness=1.0)
+
+# Moving copper contact arm (SAKLAR — pivots open/closed in Remotion)
+_arm_bar = box(0.036, 0.055, 0.19) | move(-0.11, 0.02, 0.04)
+_arm_tip = box(0.075, 0.055, 0.055) | move(-0.07, 0.02, 0.11)
+Relay_Armature = _arm_bar
+  | add(_arm_tip)
+  | mat("armature_copper", color=(0.94, 0.60, 0.34), metallic=0.0, roughness=1.0)
+
+# PENGHITUNG: Copper Current Shunt Busbar + Terminal Legs
+_shunt_bar = box(0.26, 0.042, 0.068) | move(0.14, 0.04, 0.04)
+_shunt_leg_l = box(0.058, 0.042, 0.24) | move(-0.01, 0.04, -0.06)
+_shunt_leg_r = box(0.058, 0.042, 0.28) | move(0.26, 0.04, -0.08)
+_relay_leg = box(0.058, 0.042, 0.16) | move(-0.28, 0.04, -0.14)
+
+Shunt_Sensor = _shunt_bar
+  | add(_shunt_leg_l)
+  | add(_shunt_leg_r)
+  | add(_relay_leg)
+  | mat("shunt_copper", color=(0.90, 0.52, 0.28), metallic=0.0, roughness=1.0)
+
+# Yellow current-sense wires from Shunt_Sensor up to PCB connector
+_sense_w1 = tube(bezier([
+  (0.01, 0.04, 0.075),
+  (0.00, 0.05, 0.145),
+  (-0.03, 0.075, 0.21),
+], segs=12), r=0.009)
+
+_sense_w2 = tube(bezier([
+  (0.24, 0.04, 0.075),
+  (0.15, 0.05, 0.155),
+  (-0.01, 0.075, 0.21),
+], segs=12), r=0.009)
+
+Shunt_Wires = _sense_w1
+  | add(_sense_w2)
+  | mat("sense_yellow", color=(0.95, 0.80, 0.24), metallic=0.0, roughness=1.0)

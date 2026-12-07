@@ -92,18 +92,18 @@ export const BlenderScene3D: React.FC<BlenderScene3DProps> = ({
       }}
     >
       <CameraRig position={cameraPosition} lookAt={cameraLookAt} />
-      {/* High-key bright kitabedah studio light rig (calibrated to token.webp) */}
-      <ambientLight color="#FFFFFF" intensity={1.75} />
-      <hemisphereLight args={["#FFFFFF", "#E6EBF2", 1.05]} />
+      {/* Balanced 3-tone kitabedah studio light rig: crisp directional depth + bright neutral tones */}
+      <ambientLight color="#FFFFFF" intensity={0.95} />
+      <hemisphereLight args={["#FFFFFF", "#CED6E2", 0.72]} />
       <directionalLight
         color="#FFFFFF"
-        position={[4.5, 7.5, 7.0]}
-        intensity={1.35}
+        position={[5.0, 8.0, 6.5]}
+        intensity={1.55}
       />
       <directionalLight
-        color="#F6F9FF"
-        position={[-4.5, 3.5, 5.0]}
-        intensity={0.55}
+        color="#F2F7FF"
+        position={[-5.0, 2.5, 4.0]}
+        intensity={0.38}
       />
       {children}
     </ThreeCanvas>
@@ -242,11 +242,11 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
 
         if (kitabedahLook) {
           // Crisp kitabedah technical ink crease lines
-          const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 28);
+          const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 24);
           const edgesMat = new THREE.LineBasicMaterial({
             color: "#16171B",
             transparent: true,
-            opacity: 0.36,
+            opacity: 0.68,
           });
           const lines = new THREE.LineSegments(edgesGeo, edgesMat);
           lines.name = "__kitabedah_edges__";
@@ -348,7 +348,7 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
             const lineMat = (child as THREE.LineSegments).material as THREE.LineBasicMaterial;
             if (lineMat) {
               lineMat.transparent = true;
-              lineMat.opacity = 0.36 * cfg.opacity;
+              lineMat.opacity = 0.68 * cfg.opacity;
             }
             return;
           }
@@ -373,11 +373,24 @@ export const BlenderModel: React.FC<BlenderModelProps> = ({
                 (mat as THREE.MeshStandardMaterial).color
               ) {
                 const stdMat = mat as THREE.MeshStandardMaterial;
+                const orig = baseColors.get(mat);
                 if (cfg.highlightColor) {
-                  stdMat.color.set(cfg.highlightColor);
+                  const tint = new THREE.Color(cfg.highlightColor);
+                  if (orig) {
+                    stdMat.color.copy(orig).lerp(tint, 0.52);
+                  } else {
+                    stdMat.color.copy(tint);
+                  }
+                  if ("emissive" in stdMat && stdMat.emissive) {
+                    stdMat.emissive.copy(tint);
+                    stdMat.emissiveIntensity = 0.16;
+                  }
                 } else {
-                  const orig = baseColors.get(mat);
                   if (orig) stdMat.color.copy(orig);
+                  if ("emissive" in stdMat && stdMat.emissive) {
+                    stdMat.emissive.setRGB(0, 0, 0);
+                    stdMat.emissiveIntensity = 0;
+                  }
                 }
               }
             }

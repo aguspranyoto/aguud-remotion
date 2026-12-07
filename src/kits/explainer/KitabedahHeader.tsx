@@ -43,6 +43,7 @@ export const KitabedahHeader: React.FC<KitabedahHeaderProps> = ({
         letterSpacing: "-0.025em",
         color: KITABEDAH_PALETTE.ink,
         maxWidth: isLandscape ? 880 : 968,
+        whiteSpace: "pre-line",
       }}
     >
       {stepNumber !== undefined ? (

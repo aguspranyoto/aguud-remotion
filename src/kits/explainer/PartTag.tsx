@@ -15,6 +15,8 @@ export type PartTagProps = {
   variant?: PartTagVariant;
   /** Frame offset within current scene when tag pops in */
   delayFrames?: number;
+  /** Render immediately at full opacity & scale (use for frame-0 thumbnails) */
+  instant?: boolean;
 };
 
 const VARIANT_COLORS: Record<PartTagVariant, { bg: string; fg: string }> = {
@@ -35,22 +37,27 @@ export const PartTag: React.FC<PartTagProps> = ({
   arrow = "right",
   variant = "dark",
   delayFrames = 0,
+  instant = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const progress = spring({
-    frame: Math.max(0, frame - delayFrames),
-    fps,
-    config: { damping: 16, stiffness: 260, mass: 0.7 },
-  });
+  const progress = instant
+    ? 1
+    : spring({
+        frame: Math.max(0, frame - delayFrames),
+        fps,
+        config: { damping: 16, stiffness: 260, mass: 0.7 },
+      });
 
-  const opacity = interpolate(frame - delayFrames, [0, 5], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const opacity = instant
+    ? 1
+    : interpolate(frame - delayFrames, [0, 5], [0, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
 
-  if (frame < delayFrames) return null;
+  if (!instant && frame < delayFrames) return null;
 
   const colors = VARIANT_COLORS[variant];
   const scale = interpolate(progress, [0, 1], [0.82, 1]);

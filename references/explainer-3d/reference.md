@@ -50,11 +50,15 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
 
 ### Step 4 — Frame-Accurate Remotion Rendering (`<BlenderScene3D />` + `<BlenderModel />`)
 - Render `<BlenderScene3D>` inside `<KitabedahStage hud={...}>` so `#FBFCFA` studio white sits behind the transparent 3D canvas and the top soft gradient fade keeps `KitabedahHeader` + `TelemetryBar` razor-sharp.
-- **High-Key Studio Lighting (built into `<BlenderScene3D />`, matching `kitabedah/images/film/mcb-jeglek.webp` & `token.webp`):** Bright neutral studio rig (`ambientLight 1.75`, `hemisphereLight 1.05`, key `directionalLight 1.35`, front-left fill `directionalLight 0.55`), `NoToneMapping`, `SRGBColorSpace` — keeps MCB light-grey casings (`#D6D8D6` / `#C8C9C6`) cleanly separated from the `#FBFCFA` studio canvas and PCB greens bright emerald (`#38A369`).
+- **Single Persistent 3D Stage (WAJIB untuk performa & transisi kamera mulus):** Pass **satu** `<BlenderScene3D>` ke `<VideoShell persistentStage={...} />` (drive kamera & `parts` dari global `frame`) agar Chromium tidak membuat ulang WebGL context di tiap scene — memangkas waktu render 2–3× dan memungkinkan zoom/pan mulus lintas-beat.
+- **3-Tone Directional Studio Lighting (built into `<BlenderScene3D />`):** Balanced studio rig (`ambientLight 0.95`, `hemisphereLight 0.72`, key `directionalLight 1.55`, cool fill `directionalLight 0.38`), `NoToneMapping`, `SRGBColorSpace` — gives crisp 3-tone depth separation while keeping MCB light-grey casings (`#D6D8D6` / `#C8C9C6`) cleanly separated from `#FBFCFA` and PCB greens vibrant (`#38A369`).
 - **Isometric Camera:** Default low-FOV lens (`fov={28}` portrait / `22` landscape) gives the clean parallel isometric feel of `kitabedah.id`.
-- **Technical Ink Outlines (`kitabedahLook={true}`, default):** Normalizes materials to clean semi-matte (`roughness=0.88`, `metalness=0.05`) and adds crisp `#16171B` crease lines (`opacity=0.44`).
-- **Physics-Coupled Animation & Semantic Highlighting:**
-  - Drive every camera move (`cameraPosition`, `cameraLookAt`), cutaway peel (`parts.Shell_Front.opacity` / `positionOffset`), spinning/moving internal part (`rotationOffset`, `positionOffset`), and active part highlight (`parts.Impeller.highlightColor = "#FFD93B"`) strictly from `useCurrentFrame()` / `interpolate()` / `spring()`.
+- **Technical Ink Outlines (`kitabedahLook={true}`, default):** Normalizes materials to clean semi-matte (`roughness=0.88`, `metalness=0.05`) and adds crisp `#16171B` crease lines (`24°`, `opacity=0.68`).
+- **Physics-Coupled Animation, Blended Highlighting & 3D Flow:**
+  - Drive camera (`cameraPosition`, `cameraLookAt`), cutaway peel (`parts.Shell_Front.opacity` / `positionOffset`), moving parts (`rotationOffset`, `positionOffset`), and blended semantic highlights (`parts.Impeller.highlightColor = "#FFD93B"`, 52% lerp + subtle emissive so 3D shading stays intact) strictly from `useCurrentFrame()`.
+  - Use `<FlowPath3D points={[...]} color="#E5484D" />` for animated marching-dashes electrical current, fluid flow, or optical rays.
+  - Pin `<PartTag />` callouts to 3D parts via `projectWorldToScreen(...)` (pass `instant` on frame-0 thumbnails), and use `<InspectorCard />` for floating internal-state modals.
+  - Use `<KitabedahStage dimOpacity={...} />` for full-frame darkroom blackout beats (no top-fade washout).
   - **No-blink cutaway peel:** Saat scene membuka/mencopot casing (`Shell_Front`, `Display_Glass`, `Bus_Front`), langsung tampilkan casing dalam kondisi **transparan sejak frame 0** (mis. `opacity` monotonik `0.22 → 0.0`, **tanpa** mulai dari `1.0` solid dan **tanpa** spring overshoot) agar casing tidak pernah berkedip dari transparan ke warna awal/solid.
   - Compute `<TelemetryBar />` numbers and sparkline points from the **exact same state variable** as the 3D motion so visuals and numbers stay 100% locked together.
 
@@ -65,8 +69,8 @@ Never build complex real-world housings from rough guesswork. Follow this 4-step
 100% identical to `references/explainer/reference.md` §§2–4, plus strict 3D framing rules:
 - Canvas: `#FBFCFA` (zero grain, zero vignette)
 - Fonts: `Inter` (headlines, tags, stamps) + `JetBrains Mono` (tabular telemetry, sparkline, status pills)
-- HUD: `<KitabedahHud>` → `<KitabedahHeader>` + `<TelemetryBar>` backed by `<KitabedahStage>` long smooth top fade (`620 px` tall on 9:16 / `340 px` on 16:9; solid `#FBFCFA` from `0% → 64%` / `~397 px`, easing via `0.35` alpha at `82%` to `0` at `100%`) so the fade starts just a few pixels below `subReadout` / `subPill` (e.g. `TANPA KUOTA`, `KUOTA 0 KB/S`) and blends gently over `~220 px`.
-- **Empty-space overlay rule:** Always place `<PartTag>`, `<ImpactStamp>`, `<MicroDataCard>`, and `<CompactChecklistCard>` in **empty negative space** — NEVER cover or overlap the 3D main hero object.
+- HUD: `<KitabedahHud>` → `<KitabedahHeader>` (supports explicit `\n` breaks) + `<TelemetryBar>` backed by `<KitabedahStage>` crisp top fade (`430 px` tall on 9:16 / `280 px` on 16:9; solid `#FBFCFA` from `0% → 68%`, easing via `0.42` alpha at `86%` to `0` at `100%`) so the HUD stays legible without washing out cards/stamps at `y ≈ 410–530`. Use `dimOpacity` on `<KitabedahStage>` for darkroom blackout beats.
+- **Empty-space overlay rule:** Always place `<PartTag>`, `<ImpactStamp>`, `<InspectorCard>`, `<MicroDataCard>`, and `<CompactChecklistCard>` in **empty negative space** — NEVER cover or overlap the 3D main hero object.
 - **Hero framing & CaptionBar safe zone:** Keep the 3D main object cleanly **above `<CaptionBar />`** (`y ≈ 440–1520` on 9:16; **NEVER move `<CaptionBar />`**). Pull the 3D camera back enough so the object is never over-zoomed or cropped into the HUD / caption bar.
 - **NO fake moving 3D signal rings:** **Never ever** render floating/moving concentric rings or torus circles pretending to be radio/wireless signals in `explainer-3d`. Communicate signal flow strictly through clean physical hardware, semantic `highlightColor`, and HUD telemetry.
 - Core (kept untouched): `<CaptionBar />` + `<Watermark />` via `<VideoShell />`

@@ -24,10 +24,22 @@ import {
   KAMERA_ZOOM_EXPLAINER_3D_TOTAL_FRAMES,
   KameraZoomHpExplainer3D,
 } from "./videos/kamera-zoom-hp-explainer-3d/KameraZoomHpExplainer3D";
+import {
+  TOKEN_LISTRIK_EXPLAINER_3D_TOTAL_FRAMES,
+  TokenListrikExplainer3D,
+} from "./videos/token-listrik-explainer-3d/TokenListrikExplainer3D";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="token-listrik-explainer-3d"
+        component={TokenListrikExplainer3D}
+        durationInFrames={TOKEN_LISTRIK_EXPLAINER_3D_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="kamera-zoom-hp-explainer"
         component={KameraZoomHpExplainer}
