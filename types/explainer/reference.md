@@ -10,7 +10,7 @@ It replicates the **`kitabedah.id`** visual grammar 100% (verified against the 6
 | Property | Spec |
 | --- | --- |
 | **Canvas** | Vertical 9:16 (`1080 × 1920`, 30 fps) or Landscape 16:9 (`1920 × 1080`, 30 fps) |
-| **Target Length** | **35–45 s** (≈ 95–130 words, ~10 tight beats, zero dead air; every scene ≤ 5 s / 150 frames per `flow.md`) |
+| **Target Length** | **Portrait: 45–120 s** (≈ 95–130 words, ~10 tight beats, zero dead air; every scene ≤ 5 s / 150 frames per `flow.md`). **Landscape: 8–10 menit**. |
 | **Language** | Casual Indonesian ("nggak", "kayak", "muter", "nempel", "jeglek"). Explain every technical term in one breath. |
 | **Audio / Caption / Watermark** | Two-stage Colab VoxCPM2 VO + `flow.md` `<CaptionBar />` + `<Watermark />` + `<SfxTrack />` |
 | **Visual Reference** | `kitabedah/summary.md`, `kitabedah/videos/*.mp4`, `kitabedah/frames/*-sheet.png` |

@@ -17,7 +17,7 @@ Identitas konten:
 | Target      | Indonesia                              |
 | Bahasa      | Indonesia kasual                       |
 | Gaya bahasa | Aku/Kamu                               |
-| Durasi      | 45–120 detik                           |
+| Durasi      | **Portrait: 45–120 detik**. **Landscape: 8–10 menit**. |
 | Platform    | YouTube Shorts, TikTok, Reels          |
 | Format      | Animasi edukasi                        |
 | Tone        | Ceria, lucu, energik                   |

@@ -24,7 +24,7 @@ Four production-house rules from `flow.md` still apply verbatim:
 |          |                                                                                                                                                              |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Format   | **Vertical 9:16, 1080 × 1920 (primary)**, with a **16:9 (`1920 × 1080`)** native desk-spread layout matching `ref.mp4` — see §7 & §7a                        |
-| Length   | ~45–60 s at 30 fps (~10–12 tactile evidence-desk tableaux, each 3.5–5 s, never > 5 s per `flow.md`)                                                          |
+| Length   | **Portrait: ~45–120 s** at 30 fps (~10–12 tactile evidence-desk tableaux, each 3.5–5 s, never > 5 s per `flow.md`). **Landscape: 8–10 menit**.                                                          |
 | Language | Indonesian, casual Jakarta speech                                                                                                                            |
 | Genre    | Viral-case dramatization / true-crime & viral news-claim explainer, with on-screen captions read as if spoken                                                |
 | Method   | Top-down dark-desk physical archival stop-motion dossier: dark evidence-desk mats layered with aged manila folders, vintage maps, B&W archival cutouts with white/red rims, brass pushpins + taut crimson string, folded red paper arrows, typewriter label strips, stacked paper-tab charts, and boxed rubber stamps |

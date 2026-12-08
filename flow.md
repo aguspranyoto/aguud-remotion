@@ -11,7 +11,7 @@
 | viral-case    | `types/viral-case/reference.md`    | `src/kits/viral-case`               |
 
 The reference file describes the look (material, not instructions).
-Portrait = 9:16 canvas (`1080 × 1920`, 30 fps); Landscape = 16:9 canvas (`1920 × 1080`, 30 fps).
+Portrait = 9:16 canvas (`1080 × 1920`, 30 fps); Landscape = 16:9 canvas (`1920 × 1080`, 30 fps). Portrait durasi 45–120 s; Landscape durasi 8–10 menit.
 
 ## Project & output naming
 
@@ -107,7 +107,7 @@ Voice-over is **never generated locally on this device**. It runs in Google Cola
 3. **Ubah image → desain cutaway + QA zoom 4×:**
    - **`explainer` (2D):** Ubah foto referensi menjadi **2D isometric cutaway design** multi-layer (`Shell_Back`, `Shell_Front`, dan part internal bergerak) dengan warna semantik `kitabedah`, outline `#16171B`, tanpa logo merek, lalu cek sambungan di zoom 4×.
    - **`explainer-3d` (3D `forma-3d`):** Ubah foto referensi menjadi model `.forma` (`forma-3d` + `forma-cad-pro` 3-tier CAD detail) dengan part bernamakan jelas + cutaway solid + warna semantik `kitabedah`, jalankan `npx forma-3d eval --strict --critique --scene --out ... --render ...`, lalu cek 4-view preview & sambungan di zoom 4×.
-4. **Scene plan & narration script:** Susun scene plan (≤ 5 s per scene, total 35–45 s) dan tulis naskah ke `public/videos/<slug>-<type>/audio/vo/script.txt` (**one sentence per line**):
+4. **Scene plan & narration script:** Susun scene plan (≤ 5 s per scene, total 45–120 s) dan tulis naskah ke `public/videos/<slug>-<type>/audio/vo/script.txt` (**one sentence per line**):
    - Spell out all numbers as Indonesian words (`delapan dari sepuluh`, not `8/10`; `dua ribu dua puluh enam`, not `2026`).
    - Rewrite English words phonetically in Indonesian (`lowbet`, not `lowbat`; `be pe es`, not `BPS`).
    - Plain text only (no emotion tags or numbering prefixes).

@@ -1,0 +1,1 @@
+- Landscape videos should be 8–10 minutes long. Confidence: 0.9
