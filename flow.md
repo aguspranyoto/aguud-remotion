@@ -74,14 +74,15 @@ For `investigation` / `viral-case`, the headline + cover photo come from one rea
    ```bash
    curl -sIL -o /dev/null -w '%{url_effective}\n' "<redirect-url>"
    ```
-2. **Capture using `scripts/capture-news.mjs` (WAJIB):**
+2. **Capture using `scripts/capture-news.mjs` (WAJIB):** Capture **at least 2 distinct** screenshots (e.g. `news-clipping-1.png`, `news-clipping-2.png`, …). Topics may differ; a screenshot may be captured when discussing a specific detail of the topic. More than 2 is allowed.
    ```bash
-   node scripts/capture-news.mjs "<direct-news-url>" "public/videos/<slug>-<type>/assets/news-clipping.png" 1100 1200
+   node scripts/capture-news.mjs "<direct-news-url>" "public/videos/<slug>-<type>/assets/news-clipping-1.png" 1100 1200
+   node scripts/capture-news.mjs "<direct-news-url>" "public/videos/<slug>-<type>/assets/news-clipping-2.png" 1100 1200
    ```
    - Uses Remotion's bundled `chrome-headless-shell` via CDP (`deviceScaleFactor: 2`), blocks ad/tracker hosts, un-sticks fixed navbars, hides sidebars/popups, auto-crops tightly around `<h1>` + cover photo, and enforces a **hard 20 s kill timeout**.
    - **NEVER** run raw `chrome-headless-shell --screenshot` or raw headless Chrome CLI commands — news portals keep ad/analytics sockets open and hang indefinitely.
-3. **Visually inspect the PNG:** Open `public/videos/<slug>-<type>/assets/news-clipping.png` with `read_file` to verify the headline, date, and cover photo are all crisp and unobstructed (no login wall, no sidebar/popup covering text). If the article is paywalled or blocks headless loads, pick a different news portal URL and re-run step 2.
-4. **Wire into Remotion:** Render with `<NewsClipping imageSrc="videos/<slug>-<type>/assets/news-clipping.png" sourceCredit="PUBLISHER · YEAR" stampText="..." />` (max 3 total uses, never within a 2-scene radius).
+3. **Visually inspect the PNG(s):** Open each `public/videos/<slug>-<type>/assets/news-clipping-N.png` with `read_file` to verify the headline, date, and cover photo are all crisp and unobstructed (no login wall, no sidebar/popup covering text). If an article is paywalled or blocks headless loads, pick a different news portal URL and re-run step 2.
+4. **Wire into Remotion:** Render with `<NewsClipping imageSrc="videos/<slug>-<type>/assets/news-clipping-N.png" sourceCredit="PUBLISHER · YEAR" stampText="..." />` for **at least 2 distinct** news headline screenshots (more than 2 allowed; max 3 total uses per screenshot, never within a 2-scene radius). Topics may differ; a screenshot may be captured when discussing a specific detail of the topic.
    - Reference layout example: `types/headline-and-cover-news.png`.
 
 ## Image sourcing (Magnific MCP, only if needed)
