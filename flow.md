@@ -35,7 +35,8 @@ Every video lives under `src/videos/<slug>-<type>/` with its static media in `pu
    - Automatically scales sleekly for both 9:16 (`1080×1920`) and 16:9 (`1920×1080`)
 5. **SFX (`<SfxTrack />`):** Pass `sfxCues` into `<VideoShell />` with `{ src, atSec, volume }` (default volume `0.35` so VO stays crisp).
 6. **Visual rules:**
-   - Never draw humans or animals in code (except sourced Pixabay/Magnific/news screenshots, or `viral-case` flat single-colour paper-cutout silhouettes via `<SilhouetteCutout />` with mandatory ALL-CAPS name labels).
+   - Never draw or AI-generate humans or animals (except sourced Pixabay/Magnific/news screenshots, or `viral-case` flat single-colour paper-cutout silhouettes via `<SilhouetteCutout />` with mandatory ALL-CAPS name labels).
+   - AI-generated images (props, objects, textures, editorial scenes — **strictly no humans, no animals**) are allowed to achieve production-grade visuals; remove backgrounds offline via Python `rembg` when transparent cutouts are needed.
    - Never reuse the same image more than 3 times total or within a 2-scene radius.
 
 ## Photo-Measured Design Pipeline (`explainer` 2D & `explainer-3d` `forma-3d` — kitabedah style)
@@ -89,6 +90,24 @@ When a project needs an image that cannot be cleanly built in code or Blender, u
 - Search (`mcp__magnific__stock_search`), inspect (`mcp__magnific__stock_get`), download (`mcp__magnific__stock_download`), and save into `public/videos/<slug>-<type>/assets/`.
 - Humans and animals are allowed when sourced from Magnific.
 
+## AI image generation & offline background removal
+
+To achieve production-grade visuals (props, objects, editorial textures, symbolic illustrations), native AI image generation directly by the agent itself (built-in image generation capability, no external paid API) is allowed and encouraged:
+
+- **Strict constraint:** **NO humans and NO animals** (including faces, hands, or body parts). Keep humans/animals strictly to real news screenshots, Magnific stock, Pixabay clips, or `viral-case` `<SilhouetteCutout />`.
+- **Prompting for clean cutouts:** Match the target type's visual reference (`types/<type>/reference.md`). Whenever an asset needs transparency (e.g. paper-collage cutouts in `viral-case` / `investigation` / `storyteller`), prompt for the subject **isolated on a flat solid `#FFFFFF` studio background with no cast shadow and crisp edges**, and save to `public/videos/<slug>-<type>/assets/`.
+- **Offline background removal (Python `rembg` via `uv`):** Remove backgrounds 100% offline (no cloud API; downloads ONNX model once into local cache):
+  ```bash
+  uv run --with "rembg[cpu]" --with pillow python3 -c "
+  from rembg import remove, new_session
+  from PIL import Image
+  inp = Image.open('public/videos/<slug>-<type>/assets/<name>.png')
+  out = remove(inp, session=new_session('isnet-general-use'), alpha_matting=True)
+  out.save('public/videos/<slug>-<type>/assets/<name>-cutout.png')
+  "
+  ```
+- **Visual QA:** Always inspect both the generated PNG and `*-cutout.png` with `read_file` to verify zero humans/animals, clean edges, and no white halo before wiring into Remotion.
+
 ## Video sourcing (Pixabay API, only if needed)
 
 When a project needs stock video footage, use the Pixabay Video API:
@@ -111,6 +130,7 @@ Voice-over is **never generated locally on this device**. It runs in Google Cola
    - Spell out all numbers as Indonesian words (`delapan dari sepuluh`, not `8/10`; `dua ribu dua puluh enam`, not `2026`).
    - Rewrite English words phonetically in Indonesian (`lowbet`, not `lowbat`; `be pe es`, not `BPS`).
    - Plain text only (no emotion tags or numbering prefixes).
+   - Key bespoke AI assets (+ offline `rembg` cutouts) and news clippings may also be prepared during Stage 1 while waiting for Colab VO.
 5. **Stop here** and send `script.txt` (path + contents) to the user for Colab VO generation.
 
 ### Stage 2 — VO import & final production

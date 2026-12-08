@@ -1,0 +1,98 @@
+[
+  {
+    "line": 1,
+    "file": "line_001.wav",
+    "text": "Viral ucapan Presiden Prabowo di panggung wisuda yang bertanya buat apa jadi sarjana kalau tidak ada makan.",
+    "dur": 5.76,
+    "globalStart": 0.0,
+    "globalEnd": 5.76
+  },
+  {
+    "line": 2,
+    "file": "line_002.wav",
+    "text": "Menurut laporan Jawa Pos Solo Balapan pada enam Desember dua ribu dua puluh enam, pernyataan itu disampaikan saat wisuda Universitas Kebangsaan Republik Indonesia di Bandung.",
+    "dur": 9.92,
+    "globalStart": 5.76,
+    "globalEnd": 15.68
+  },
+  {
+    "line": 3,
+    "file": "line_003.wav",
+    "text": "Di depan empat ratus tiga puluh delapan wisudawan, Prabowo menegaskan bahwa pangan adalah fondasi paling utama bagi sebuah negara.",
+    "dur": 6.88,
+    "globalStart": 15.68,
+    "globalEnd": 22.56
+  },
+  {
+    "line": 4,
+    "file": "line_004.wav",
+    "text": "Ia menyinggung pentingnya kemandirian pangan dan kelancaran distribusi pupuk agar hasil panen petani tidak terhambat.",
+    "dur": 5.92,
+    "globalStart": 22.56,
+    "globalEnd": 28.48
+  },
+  {
+    "line": 5,
+    "file": "line_005.wav",
+    "text": "Di pidato yang sama, ia juga mengingatkan agar para sarjana punya integritas dan kejujuran, bukan sekadar pintar secara akademis.",
+    "dur": 8.16,
+    "globalStart": 28.48,
+    "globalEnd": 36.64
+  },
+  {
+    "line": 6,
+    "file": "line_006.wav",
+    "text": "Namun potongan kalimat soal buat apa jadi sarjana itu langsung memicu debat panas di media sosial.",
+    "dur": 5.44,
+    "globalStart": 36.64,
+    "globalEnd": 42.08
+  },
+  {
+    "line": 7,
+    "file": "line_007.wav",
+    "text": "Banyak warganet dan pengamat menilai kalimat tersebut terkesan mengecilkan perjuangan kuliah, apalagi diucapkan di hari kelulusan.",
+    "dur": 7.2,
+    "globalStart": 42.08,
+    "globalEnd": 49.28
+  },
+  {
+    "line": 8,
+    "file": "line_008.wav",
+    "text": "Mereka berpendapat negara modern tidak seharusnya membenturkan urusan perut dengan pendidikan, karena riset dan pangan harus jalan beriringan.",
+    "dur": 6.72,
+    "globalStart": 49.28,
+    "globalEnd": 56.0
+  },
+  {
+    "line": 9,
+    "file": "line_009.wav",
+    "text": "Selain itu, sejumlah warganet menyoroti masalah utama sarjana hari ini bukan cuma soal pangan, melainkan sempitnya lapangan kerja yang sesuai.",
+    "dur": 8.0,
+    "globalStart": 56.0,
+    "globalEnd": 64.0
+  },
+  {
+    "line": 10,
+    "file": "line_010.wav",
+    "text": "Di sisi lain, para pendukung menilai ucapan Prabowo sebagai bentuk realisme pemimpin menghadapi ancaman krisis pangan global.",
+    "dur": 7.2,
+    "globalStart": 64.0,
+    "globalEnd": 71.2
+  },
+  {
+    "line": 11,
+    "file": "line_011.wav",
+    "text": "Menurut kubu pendukung, pendidikan tinggi justru didorong agar lebih membumi dan ikut menyelesaikan persoalan nyata di sektor pertanian.",
+    "dur": 7.2,
+    "globalStart": 71.2,
+    "globalEnd": 78.4
+  },
+  {
+    "line": 12,
+    "file": "line_012.wav",
+    "text": "Pada akhirnya, perdebatan ini kembali mengingatkan satu hal, perut kenyang dan kepala pintar sama-sama dibutuhkan untuk membangun masa depan bangsa.",
+    "dur": 8.32,
+    "globalStart": 78.4,
+    "globalEnd": 86.72
+  }
+]
