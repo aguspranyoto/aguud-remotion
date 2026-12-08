@@ -104,3 +104,24 @@ export type {
   CompareColumn,
   SplitCompareBoardProps,
 } from "../investigation/EditorialCards";
+export {
+  ArchiveHeaderBar,
+  CropMarks,
+  SideRulerTicks,
+  VerticalBarcode,
+  FadedArchiveStamp,
+  WashiTapeStrip,
+  MarginDoodle,
+  EditorialAccessories,
+} from "../investigation/EditorialAccessories";
+export type {
+  ArchiveHeaderBarProps,
+  CropMarksProps,
+  SideRulerTicksProps,
+  VerticalBarcodeProps,
+  FadedArchiveStampProps,
+  WashiTapeStripProps,
+  MarginDoodleVariant,
+  MarginDoodleProps,
+  EditorialAccessoriesProps,
+} from "../investigation/EditorialAccessories";

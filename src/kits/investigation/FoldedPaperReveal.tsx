@@ -1,5 +1,5 @@
 import React from "react";
-import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { useCurrentFrame } from "remotion";
 import { DOT_GRID_PALETTE } from "./dotGridPalette";
 import { computeBreathing } from "./motion";
 
@@ -16,16 +16,25 @@ export type FoldedPaperRevealProps = {
   children: React.ReactNode;
 };
 
-const UNFOLD_EASE = Easing.bezier(0.22, 1, 0.36, 1);
+const TORN_EDGE_CLIP =
+  "polygon(1% 2%, 18% 0.5%, 42% 1.8%, 68% 0.4%, 99% 1.5%, 99.6% 28%, 98.5% 58%, 99.5% 88%, 98.8% 99%, 74% 98.4%, 46% 99.6%, 18% 98.6%, 0.8% 99.2%, 0.4% 70%, 1.2% 38%)";
+
+const STEP_CLIPS = [
+  "polygon(48% 48%, 52% 48%, 52% 52%, 48% 52%)",
+  "polygon(30% 24%, 68% 20%, 74% 72%, 28% 76%)",
+  "polygon(12% 10%, 84% 8%, 88% 86%, 10% 90%)",
+  "polygon(2% 2%, 82% 1%, 98% 22%, 98% 98%, 16% 99%, 1% 80%)",
+  TORN_EDGE_CLIP,
+] as const;
 
 /**
- * Animates images, news clippings, or cards with a tactile 3D origami / creased-paper
- * unfold effect (matching frames 0004–0006 & 0013 in ref-viral-case-and-investigation).
+ * 12 fps stop-motion origami / creased-paper unfold reveal (matched 1:1 to
+ * frames 0004-0006, 0008-0010, 0012-0014 in ref-viral-case-and-investigation).
+ * Paper flaps share exact vertex coordinates with the expanding polygonal opening.
  */
 export const FoldedPaperReveal: React.FC<FoldedPaperRevealProps> = ({
   delayFrames = 4,
-  durationFrames = 20,
-  foldOrigin = "center",
+  durationFrames = 18,
   tornEdges = true,
   rotationDeg = 0,
   chromaticShadow = true,
@@ -33,66 +42,33 @@ export const FoldedPaperReveal: React.FC<FoldedPaperRevealProps> = ({
   children,
 }) => {
   const frame = useCurrentFrame();
-  const local = Math.max(0, frame - delayFrames);
+  const local = frame - delayFrames;
+
+  if (local < 0) {
+    return (
+      <div style={{ opacity: 0, ...style }}>
+        {children}
+      </div>
+    );
+  }
+
   const raw = Math.max(0, Math.min(1, local / Math.max(1, durationFrames)));
-  const p = UNFOLD_EASE(raw);
+  // Quantize to 5 tactile stop-motion unfold steps (0..4)
+  const step = raw >= 1 ? 4 : Math.min(3, Math.floor(raw * 4));
+  const breath = computeBreathing(frame, 11, 0.3, 0.005);
 
-  // Subtle living breath after unfold completes
-  const breath = computeBreathing(frame, 11, 0.35, 0.006);
-
-  const opacity = interpolate(raw, [0, 0.14], [0, 1], {
-    extrapolateRight: "clamp",
-  });
-
-  // 3D fold perspective flattening out to 0 deg
-  const rotateX =
-    foldOrigin === "top"
-      ? interpolate(p, [0, 1], [-48, 0])
-      : interpolate(p, [0, 1], [18, 0]);
-  const rotateY =
-    foldOrigin === "left"
-      ? interpolate(p, [0, 1], [44, 0])
-      : foldOrigin === "right"
-        ? interpolate(p, [0, 1], [-44, 0])
-        : interpolate(p, [0, 1], [-14, 0]);
-  const scale = interpolate(p, [0, 1], [0.78, 1]) * breath.scaleMult;
-
-  // Expanding octagonal reveal from center crease
-  const insetPct = interpolate(p, [0, 1], [42, 0]);
+  const scale = step === 0 ? 0.92 : step === 1 ? 0.96 : step === 2 ? 0.99 : breath.scaleMult;
   const clipPath =
-    foldOrigin === "left"
-      ? `inset(0% ${insetPct * 2}% 0% 0%)`
-      : foldOrigin === "right"
-        ? `inset(0% 0% 0% ${insetPct * 2}%)`
-        : foldOrigin === "top"
-          ? `inset(0% 0% ${insetPct * 2}% 0%)`
-          : `polygon(${insetPct}% ${insetPct * 0.4}%, ${100 - insetPct * 0.3}% ${insetPct * 0.2}%, ${100 - insetPct * 0.2}% ${100 - insetPct * 0.3}%, ${insetPct * 0.4}% ${100 - insetPct * 0.2}%)`;
-
-  // White creased paper flaps that peel open and fold away (visible during unfold)
-  const flapOpacity = interpolate(raw, [0, 0.2, 0.78, 1], [0, 0.95, 0.45, 0], {
-    extrapolateRight: "clamp",
-  });
-  const leftFlapAngle = interpolate(p, [0, 1], [15, -145]);
-  const rightFlapAngle = interpolate(p, [0, 1], [-15, 145]);
-  const topFlapAngle = interpolate(p, [0, 1], [-20, 135]);
+    step === 4 ? (tornEdges ? TORN_EDGE_CLIP : undefined) : STEP_CLIPS[step];
 
   return (
     <div
       style={{
         position: "relative",
-        opacity,
-        transform: `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(4)}) rotate(${(rotationDeg + breath.rotateDelta).toFixed(2)}deg)`,
-        transformOrigin:
-          foldOrigin === "left"
-            ? "0% 50%"
-            : foldOrigin === "right"
-              ? "100% 50%"
-              : foldOrigin === "top"
-                ? "50% 0%"
-                : "50% 50%",
+        transform: `scale(${scale.toFixed(4)}) rotate(${(rotationDeg + (step === 4 ? breath.rotateDelta : 0)).toFixed(2)}deg)`,
         filter: chromaticShadow
-          ? `drop-shadow(1.5px 0 0 ${DOT_GRID_PALETTE.chromaticRed}) drop-shadow(-1.5px 0 0 ${DOT_GRID_PALETTE.chromaticCyan}) drop-shadow(0 16px 28px rgba(15, 14, 12, 0.26))`
-          : "drop-shadow(0 16px 28px rgba(15, 14, 12, 0.26))",
+          ? `drop-shadow(1.5px 0 0 ${DOT_GRID_PALETTE.chromaticRed}) drop-shadow(-1.5px 0 0 ${DOT_GRID_PALETTE.chromaticCyan}) drop-shadow(0 14px 24px rgba(15, 14, 12, 0.24))`
+          : "drop-shadow(0 14px 24px rgba(15, 14, 12, 0.24))",
         ...style,
       }}
     >
@@ -100,69 +76,79 @@ export const FoldedPaperReveal: React.FC<FoldedPaperRevealProps> = ({
       <div
         style={{
           position: "relative",
-          clipPath: raw >= 0.98 ? undefined : clipPath,
-          borderRadius: tornEdges ? 2 : 0,
+          clipPath,
         }}
       >
         {children}
       </div>
 
-      {/* Left Creased Paper Flap */}
-      {flapOpacity > 0.01 ? (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              top: "-4%",
-              left: "-3%",
-              width: "46%",
-              height: "108%",
-              pointerEvents: "none",
-              opacity: flapOpacity,
-              background: `linear-gradient(115deg, ${DOT_GRID_PALETTE.paperFoldFront} 0%, #DFDDD6 72%, ${DOT_GRID_PALETTE.paperFoldShadow} 100%)`,
-              clipPath: "polygon(0 0, 100% 18%, 72% 100%, 0 88%)",
-              transformOrigin: "0% 50%",
-              transform: `perspective(900px) rotateY(${leftFlapAngle.toFixed(1)}deg)`,
-              boxShadow: "4px 6px 14px rgba(15, 14, 12, 0.18)",
-              zIndex: 8,
-            }}
-          />
-          {/* Right Creased Paper Flap */}
-          <div
-            style={{
-              position: "absolute",
-              top: "-4%",
-              right: "-3%",
-              width: "46%",
-              height: "108%",
-              pointerEvents: "none",
-              opacity: flapOpacity,
-              background: `linear-gradient(245deg, ${DOT_GRID_PALETTE.paperFoldFront} 0%, #DFDDD6 72%, ${DOT_GRID_PALETTE.paperFoldShadow} 100%)`,
-              clipPath: "polygon(0 16%, 100% 0, 100% 90%, 28% 100%)",
-              transformOrigin: "100% 50%",
-              transform: `perspective(900px) rotateY(${rightFlapAngle.toFixed(1)}deg)`,
-              boxShadow: "-4px 6px 14px rgba(15, 14, 12, 0.18)",
-              zIndex: 8,
-            }}
-          />
-          {/* Top Creased Paper Flap */}
-          <div
-            style={{
-              position: "absolute",
-              top: "-4%",
-              left: "10%",
-              width: "80%",
-              height: "42%",
-              pointerEvents: "none",
-              opacity: flapOpacity * 0.88,
-              background: `linear-gradient(180deg, ${DOT_GRID_PALETTE.paperFoldFront} 0%, #E3E1DA 80%, ${DOT_GRID_PALETTE.paperFoldShadow} 100%)`,
-              clipPath: "polygon(0 0, 100% 0, 82% 100%, 16% 86%)",
-              transformOrigin: "50% 0%",
-              transform: `perspective(900px) rotateX(${topFlapAngle.toFixed(1)}deg)`,
-              zIndex: 7,
-            }}
-          />
-        </>
+      {/* Attached Origami Creased Paper Flaps (steps 0..3) */}
+      {step < 4 ? (
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            pointerEvents: "none",
+            overflow: "visible",
+            zIndex: 8,
+          }}
+        >
+          <defs>
+            <linearGradient id="fold-light" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#F8F7F3" />
+              <stop offset="100%" stopColor="#E1DFD7" />
+            </linearGradient>
+            <linearGradient id="fold-mid" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#EFECE5" />
+              <stop offset="100%" stopColor="#CFCBC0" />
+            </linearGradient>
+            <linearGradient id="fold-dark" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#DFDDD4" />
+              <stop offset="100%" stopColor="#BDBAB0" />
+            </linearGradient>
+          </defs>
+
+          {step === 0 ? (
+            <g>
+              {/* Closed folded white paper packet */}
+              <polygon points="24,18 56,14 52,52 22,56" fill="url(#fold-light)" stroke="#D0CEC5" strokeWidth="0.4" />
+              <polygon points="56,14 80,24 76,58 52,52" fill="url(#fold-mid)" stroke="#C6C3B8" strokeWidth="0.4" />
+              <polygon points="22,56 52,52 48,86 26,80" fill="url(#fold-mid)" stroke="#C6C3B8" strokeWidth="0.4" />
+              <polygon points="52,52 76,58 72,84 48,86" fill="url(#fold-dark)" stroke="#B8B5AA" strokeWidth="0.4" />
+            </g>
+          ) : null}
+
+          {step === 1 ? (
+            <g>
+              {/* 4 attached creased flaps peeling from polygon(30,24 68,20 74,72 28,76) */}
+              <polygon points="30,24 68,20 62,4 20,8" fill="url(#fold-light)" stroke="#D4D2C9" strokeWidth="0.35" />
+              <polygon points="68,20 74,72 94,64 88,12" fill="url(#fold-mid)" stroke="#C6C3B8" strokeWidth="0.35" />
+              <polygon points="74,72 28,76 22,94 82,90" fill="url(#fold-dark)" stroke="#BDBAB0" strokeWidth="0.35" />
+              <polygon points="28,76 30,24 8,30 10,82" fill="url(#fold-mid)" stroke="#C6C3B8" strokeWidth="0.35" />
+            </g>
+          ) : null}
+
+          {step === 2 ? (
+            <g>
+              {/* 3 attached flaps along edges of polygon(12,10 84,8 88,86 10,90) */}
+              <polygon points="12,10 54,9 46,-4 4,-2" fill="url(#fold-light)" stroke="#D4D2C9" strokeWidth="0.35" />
+              <polygon points="84,8 88,86 102,74 98,18" fill="url(#fold-mid)" stroke="#C6C3B8" strokeWidth="0.35" />
+              <polygon points="10,90 12,10 -2,22 0,80" fill="url(#fold-dark)" stroke="#BDBAB0" strokeWidth="0.35" />
+            </g>
+          ) : null}
+
+          {step === 3 ? (
+            <g>
+              {/* 2 subtle corner paper folds curling back (1:1 with frame_0005 & frame_0013) */}
+              <polygon points="82,1 98,22 80,20" fill="url(#fold-light)" stroke="#CFCBC0" strokeWidth="0.35" />
+              <polygon points="1,80 16,99 18,78" fill="url(#fold-mid)" stroke="#C6C3B8" strokeWidth="0.35" />
+            </g>
+          ) : null}
+        </svg>
       ) : null}
     </div>
   );

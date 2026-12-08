@@ -46,15 +46,16 @@ The hook lands in **≤ 3 s** with a bold claim or provocative question unfolded
 | Token              | Hex / Value                  | Usage                                                                 |
 | ------------------ | ---------------------------- | --------------------------------------------------------------------- |
 | `paperBase`        | `#E6E5E0`                    | Primary archival off-white dot-grid paper ground (`<DotGridStage />`) |
-| `gridDot`          | `#1A1A18`                    | Crisp `54 px` grid intersection dots (with `1.2 px` RGB print offset) |
-| `gridLine`         | `rgba(26, 26, 24, 0.14)`     | Fine graph hairlines connecting grid dots                             |
+| `gridDot`          | `rgba(20, 20, 18, 0.78)`     | Centered unclipped `84 px` intersection dots (`r=3.1`, faded analog ink + `1.7 px` RGB offset) |
+| `gridLine`         | `rgba(24, 24, 22, 0.22)`     | Broken/faded dashed hairlines (`strokeDasharray="7 3 13 4 4 3"`, SVG `feTurbulence` + `feDisplacementMap` + `feGaussianBlur`) |
 | `highlighter`      | `#C8FF3D`                    | Neon lime-yellow marker highlight sweeps (`<HighlighterSweep />`)     |
 | `markerRed`        | `#C81D25`                    | Urgent red marker circles, underlines, vertical dividers, squiggles   |
+| `stampBlue`        | `#1D4ED8`                    | Circular `@aguud` double-ring rubber stamp accessory (`<FadedArchiveStamp />`) |
 | `inkBlack`         | `#141413`                    | Stark matte black evidence/stat/quote cards, label strips, serif ink  |
 | `inkMuted`         | `#3E3E3A`                    | Secondary body copy and subtitles                                     |
 | `cardText`         | `#F5F5F2`                    | Crisp off-white text inside black cards and `<InkLabelStrip />`       |
-| `paperFoldFront`   | `#F4F3EE`                    | Creased white paper flaps during `<FoldedPaperReveal />`              |
-| `chromaticRed/Cyan`| `rgba(220,38,38,0.42)` / `rgba(0,206,209,0.42)` | Subtle 1–2 px RGB print misregistration on headlines & grid dots |
+| `paperFoldFront`   | `#F4F3EE`                    | Creased white paper flaps & archival sheet backing for transparent cutouts |
+| `chromaticRed/Cyan`| `rgba(210,32,38,0.45)` / `rgba(0,196,202,0.40)` | Subtle 1–2 px RGB print misregistration on headlines & grid dots |
 
 ---
 
@@ -65,27 +66,39 @@ The hook lands in **≤ 3 s** with a bold claim or provocative question unfolded
 - **Silhouette & Source Labels:** `COURIER_PRIME` (`700`, ALL-CAPS) on `<SilhouetteCutout />` taped strips and `<NewsClipping />` (`SUMBER: PUBLISHER · YEAR`).
 - **Print Texture:** Oversized SVG dot-grid canvas (`bleed 45%`), radial lighting vignette, and subtle `4.5%` archival paper grain.
 
+### Minimum Font Size Rules (9:16 Portrait)
+
+| Role | Minimum Size | Examples |
+| --- | --- | --- |
+| Kickers, labels, credits, attributions | **`≥ 32 px`** | `POSISI`, `PERAN`, `KUBU A`, `SUMBER: ...`, `— Attribution` |
+| Body, sublabels, card details | **`≥ 36 px`** | `Riset & inovasi maju`, `FactStack` sublabels, `context` |
+| Card / section titles | **`≥ 52 px`** | `EditorialQuoteCard`, `Kenyang` / `Pintar`, `Satu Kesimpulan` |
+| Hero headlines & big stats | **`≥ 72 px`** | `Babak 1`, `438`, `PINTAR`, `SAMA-SAMA DIBUTUHKAN` |
+
 ---
 
 ## 4. Must-Have Motion Language (`cameraRig.ts`, `DotGridStage.tsx`, `FoldedPaperReveal.tsx`, `FoldedTextReveal.tsx`)
 
-1. **1:1 Infinite Dot-Grid World & Camera (`<DotGridWorldCanvas />` + `<DotGridBeat />`):**
-   - **Primary multi-beat camera system:** Place every narrative beat at world coordinates `(x, y)` inside `<DotGridWorldCanvas keyframes={...}>` using `<DotGridBeat x={...} y={...}>`. The SVG dot-grid (`54 px` spacing) is mathematically infinite and locked 1:1 to `(x, y, zoom)` via `patternTransform`, so when the camera drags side-to-side (`x: 0 → width → 2 * width`), Beat A physically slides off-screen while Beat B slides in on the exact same unbroken dot grid.
-   - **Dramatic Zoom In & Zoom Out:** Animate `zoom` cleanly between wide (`0.75×–1.0×`) and tight detail (`1.35×–1.8×`) centered on any `(x, y)` focal point.
-   - **Snappy S-Curve Whip Drags & Velocity Motion Blur:** `computeCameraTrack()` uses S-curve `whip` easing (`Easing.bezier(0.78, 0, 0.22, 1)`) and computes instantaneous velocity to apply subtle optical blur (`0 → 3.2 px`) during fast drags and zooms, snapping razor-sharp at rest.
-   - **Standalone single-scene fallback:** `<DotGridStage cameraMove="zoom_in" | "zoom_out" | "drag_left" | "drag_right" | "drag_up" | "drag_down" | "zoom_drag_left" | "zoom_drag_right" />` also uses the infinite dot-grid renderer and velocity-coupled motion blur. Never repeat the exact same camera move on adjacent scenes.
-3. **Animate Anything — Folded Effects for Both Images & Text:**
-   - **Images, news clippings, silhouettes & cards (`<FoldedPaperReveal />`):** Enter from a 3D creased/folded white paper state (`perspective(1200px)`, expanding polygonal clip-path, peeling triangular paper flaps) and maintain gentle micro-breathing once flat.
-   - **All text (`<FoldedTextReveal />`):** Headlines, years, labels, quotes, and body lines unfold word-by-word or line-by-line via 3D paper-crease `rotateX` + `clipPath` unfold — never static text.
+1. **1:1 Infinite Faded Dot-Grid World & Camera (`<DotGridWorldCanvas />` + `<DotGridBeat />`):**
+   - **Unique world `(x, y)` per beat + Pre-mounted Opposite-Drag:** Give every beat its own unique `(x, y)` cell on the infinite `84 px` faded dot-grid canvas (`feTurbulence` + `feDisplacementMap` + `feGaussianBlur` + centered unclipped dots). Mount incoming beats **~28 frames early** with fast primary reveals (`delayFrames: 0–6`) so destination components are **already present** at `(x, y)` during camera drags and glide in opposite to the camera movement.
+   - **Deep Zoom-In Math (Zero Clipping):** Keep zoom-in focal blocks compact at `~396–410 px` world width (`scale(0.45)` of `880 px`) so the camera can zoom dramatically **`1.0× → 2.10×–2.15×`** without clipping left/right edges.
+   - **True Zoom-Out Math:** Start tightly zoomed in (**`1.62×–1.65×`**, outer edges intentionally outside the frame) and pull back to `1.0×` to reveal the full spread.
+   - **Fast 2× Snappy Zoom Timing & Motion Blur:** Complete zoom-in and zoom-out transitions in **~30–50 frames** followed by a clean reading hold, using `whip` S-curve easing (`Easing.bezier(0.78, 0, 0.22, 1)`) and velocity-coupled motion blur (`maxBlurPx: 3.2`).
+   - **Standalone single-scene fallback:** `<DotGridStage />` also uses the infinite faded dot-grid renderer and velocity-coupled motion blur. Never repeat the exact same camera move on adjacent scenes.
+2. **Animate Anything — 12 fps Origami Fold & 15 fps Stepped Ink:**
+   - **Images, news clippings, silhouettes & cards (`<FoldedPaperReveal />`):** 12 fps stop-motion origami unfold (closed multi-facet packet → attached triangular flaps sharing exact polygonal opening vertices → jagged `tornEdges` settle + gentle micro-breathing). Mount transparent PNG cutouts on a solid `#F4F3EE` archival sheet so flaps never float over transparency.
+   - **All text (`<FoldedTextReveal />`):** 15 fps stepped editorial ink/paper unmask reveal with subtle RGB chromatic fringe — never static text.
    - **Editorial marks (`EditorialMarks.tsx`):** `<HighlighterSweep />` sweeps left-to-right, `<RedMarkerStroke />` and `<DashedGuidePath />` draw on via `strokeDashoffset`, and `<InkLabelStrip />` wipes open.
+   - **Reusable 100%-Opacity Accessories (`EditorialAccessories.tsx`):** Render `<EditorialAccessories />` (`<ArchiveHeaderBar />`, `<CropMarks />`, `<SideRulerTicks />`, `<VerticalBarcode />`, `<FadedArchiveStamp />`, `<WashiTapeStrip />`, `<MarginDoodle />`) at bold scale and **`opacity: 1` (100%, never faint)** on every beat. Keep red editorial stamps (`ARSIP`, `VIRAL`, `FAKTA`, `PIDATO`, `#C81D25`) across beats, and insert the **blue (`#1D4ED8`) circular `@aguud` double-ring stamp** (`showAguudStamp`) **exactly once per video (min 1×, max 1×)**, keeping `y: 1560–1920` clear for `<CaptionBar />` and `<Watermark />`.
 
 ---
 
 ## 5. Stage Layout (9:16 primary, 1080 × 1920; 16:9 `1920 × 1080`)
 
-- `y 0 → 100`: Top safe margin (dot-grid + dashed guide paths).
-- `y 110 → 360`: Editorial headline zone (`<HighlighterSweep />` + `<FoldedTextReveal />` serif title / year + `<InkLabelStrip />` kicker).
-- `y 370 → 1540`: Main unfolded documentary stage (`<FoldedPaperReveal />` wrapping `<NewsClipping />`, `<SilhouetteCutout />`, archival/AI cutouts, `<EditorialStatCard />`, `<FactStackCard />`, `<EditorialQuoteCard />`, or `<SplitCompareBoard />`, annotated with `<RedMarkerStroke />`).
-- `y 1595 → 1685`: `<CaptionBar />` — see `flow.md`.
-- `y 1685 → 1920`: Bottom safe margin + `<Watermark />` drawn last.
-- **16:9 (`1920 × 1080`):** Wide side-by-side editorial spreads (headline + photo/silhouette left, `<FactStackCard />` or `<SplitCompareBoard />` right) with `<CaptionBar />` at `y 890 → 1050`.
+- **Portrait (`9:16`, `1080 × 1920`) — `flex-col` priority:** Prioritize **`flex-col`** vertical stacking and bold mobile-scale typography (`52–112 px` headlines/quotes/stats) so every beat fills **65%–80%** of the `y 110 → 1530` safe zone with zero awkward empty voids.
+  - `y 0 → 100`: Top safe margin (dot-grid + dashed guide paths).
+  - `y 110 → 360`: Editorial headline zone (`<HighlighterSweep />` + `<FoldedTextReveal />` serif title / year + `<InkLabelStrip />` kicker).
+  - `y 370 → 1540`: Main unfolded documentary stage (`<FoldedPaperReveal />` wrapping `<NewsClipping />`, `<SilhouetteCutout />`, archival/AI cutouts, `<EditorialStatCard />`, `<FactStackCard />`, `<EditorialQuoteCard />`, or stacked `<SplitCompareBoard />`, annotated with `<RedMarkerStroke />`).
+  - `y 1595 → 1685`: `<CaptionBar />` — see `flow.md`.
+  - `y 1685 → 1920`: Bottom safe margin + `<Watermark />` drawn last.
+- **Landscape (`16:9`, `1920 × 1080`) — `flex-row` priority:** Prioritize **`flex-row`** side-by-side editorial spreads (headline + photo/silhouette left, `<FactStackCard />` or `<SplitCompareBoard />` right) with `<CaptionBar />` at `y 890 → 1050`.

@@ -6,8 +6,8 @@ export const DOT_GRID_PALETTE = {
   paperBase: "#E6E5E0",
   paperLight: "#EFECE6",
   paperVignette: "rgba(20, 20, 18, 0.22)",
-  gridLine: "rgba(26, 26, 24, 0.14)",
-  gridDot: "#1A1A18",
+  gridLine: "rgba(24, 24, 22, 0.22)",
+  gridDot: "rgba(20, 20, 18, 0.78)",
   highlighter: "#C8FF3D",
   highlighterDark: "#B5EE26",
   markerRed: "#C81D25",
@@ -16,8 +16,8 @@ export const DOT_GRID_PALETTE = {
   cardText: "#F5F5F2",
   paperFoldFront: "#F4F3EE",
   paperFoldShadow: "rgba(20, 20, 18, 0.26)",
-  chromaticRed: "rgba(220, 38, 38, 0.42)",
-  chromaticCyan: "rgba(0, 206, 209, 0.42)",
+  chromaticRed: "rgba(210, 32, 38, 0.45)",
+  chromaticCyan: "rgba(0, 196, 202, 0.40)",
 } as const;
 
 export type DotGridPalette = typeof DOT_GRID_PALETTE;

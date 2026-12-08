@@ -28,6 +28,8 @@ const InfiniteDotGridLayer: React.FC<InfiniteDotGridLayerProps> = ({
   idSuffix,
 }) => {
   const patternId = `infinite-dot-grid-${gridSpacing}-${chromaticAberration ? "rgb" : "mono"}-${idSuffix}`;
+  const inkFilterId = `faded-ink-filter-${idSuffix}`;
+  const half = gridSpacing / 2;
 
   return (
     <svg
@@ -40,6 +42,22 @@ const InfiniteDotGridLayer: React.FC<InfiniteDotGridLayerProps> = ({
       }}
     >
       <defs>
+        <filter id={inkFilterId} x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.16"
+            numOctaves="3"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="2.2"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+          <feGaussianBlur stdDeviation="0.45" />
+        </filter>
         <pattern
           id={patternId}
           width={gridSpacing}
@@ -47,35 +65,48 @@ const InfiniteDotGridLayer: React.FC<InfiniteDotGridLayerProps> = ({
           patternUnits="userSpaceOnUse"
           patternTransform={patternTransform}
         >
-          {/* Fine graph hairlines */}
+          {/* Faded broken-ink graph hairlines centered in tile */}
           <path
-            d={`M ${gridSpacing} 0 L 0 0 0 ${gridSpacing}`}
+            d={`M 0 ${half} L ${gridSpacing} ${half} M ${half} 0 L ${half} ${gridSpacing}`}
             fill="none"
             stroke={DOT_GRID_PALETTE.gridLine}
-            strokeWidth="1"
+            strokeWidth="1.2"
+            strokeDasharray="7 3 13 4 4 3"
+            opacity={0.62}
           />
           {/* Subtle RGB print misregistration on intersection dots */}
           {chromaticAberration ? (
             <>
               <circle
-                cx={1.2}
-                cy={0}
-                r={2.1}
+                cx={half + 1.7}
+                cy={half}
+                r={2.8}
                 fill={DOT_GRID_PALETTE.chromaticRed}
               />
               <circle
-                cx={-1.2}
-                cy={0}
-                r={2.1}
+                cx={half - 1.7}
+                cy={half}
+                r={2.8}
                 fill={DOT_GRID_PALETTE.chromaticCyan}
               />
             </>
           ) : null}
-          {/* Crisp primary intersection dot */}
-          <circle cx={0} cy={0} r={2.2} fill={DOT_GRID_PALETTE.gridDot} />
+          {/* Faded analog intersection dot */}
+          <circle
+            cx={half}
+            cy={half}
+            r={3.1}
+            fill={DOT_GRID_PALETTE.gridDot}
+            opacity={0.82}
+          />
         </pattern>
       </defs>
-      <rect width={width} height={height} fill={`url(#${patternId})`} />
+      <rect
+        width={width}
+        height={height}
+        fill={`url(#${patternId})`}
+        filter={`url(#${inkFilterId})`}
+      />
     </svg>
   );
 };
@@ -139,7 +170,7 @@ export type DotGridWorldCanvasProps = {
  */
 export const DotGridWorldCanvas: React.FC<DotGridWorldCanvasProps> = ({
   keyframes,
-  gridSpacing = 54,
+  gridSpacing = 84,
   chromaticAberration = true,
   enableMotionBlur = true,
   maxBlurPx = 3.2,
@@ -258,7 +289,7 @@ export type DotGridStageProps = {
   exitDrag?: "left" | "right" | "up" | "down";
   enableMotionBlur?: boolean;
   maxBlurPx?: number;
-  /** Dot-grid cell size in px (default 54) */
+  /** Dot-grid cell size in px (default 84) */
   gridSpacing?: number;
   /** Enable subtle 1px RGB print chromatic fringe on grid dots (default true) */
   chromaticAberration?: boolean;
@@ -282,7 +313,7 @@ export const DotGridStage: React.FC<DotGridStageProps> = ({
   exitDrag,
   enableMotionBlur = true,
   maxBlurPx = 3.2,
-  gridSpacing = 54,
+  gridSpacing = 84,
   chromaticAberration = true,
   paperColor = DOT_GRID_PALETTE.paperBase,
   children,

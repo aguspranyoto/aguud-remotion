@@ -23,3 +23,4 @@ export * from "./FoldedPaperReveal";
 export * from "./FoldedTextReveal";
 export * from "./EditorialMarks";
 export * from "./EditorialCards";
+export * from "./EditorialAccessories";

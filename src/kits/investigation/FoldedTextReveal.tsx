@@ -1,5 +1,5 @@
 import React from "react";
-import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { interpolate, useCurrentFrame } from "remotion";
 import { DOT_GRID_PALETTE } from "./dotGridPalette";
 
 export type FoldedTextRevealProps = {
@@ -12,17 +12,15 @@ export type FoldedTextRevealProps = {
   style?: React.CSSProperties;
 };
 
-const FOLD_TEXT_EASE = Easing.bezier(0.2, 1, 0.34, 1);
-
 /**
- * Animates text (headlines, years, labels, body copy) with a folded paper crease
- * unfold effect so every piece of typography enters kinetically.
+ * Tactile 15 fps stepped editorial ink/paper unmask reveal (matched to
+ * frames 0001, 0030, 0050, 0063 in ref-viral-case-and-investigation).
  */
 export const FoldedTextReveal: React.FC<FoldedTextRevealProps> = ({
   text,
   delayFrames = 2,
-  durationFrames = 12,
-  staggerFrames = 3,
+  durationFrames = 10,
+  staggerFrames = 2,
   mode = "word",
   chromatic = true,
   style,
@@ -55,16 +53,16 @@ export const FoldedTextReveal: React.FC<FoldedTextRevealProps> = ({
       {tokens.map((token, idx) => {
         const start = delayFrames + idx * staggerFrames;
         const local = Math.max(0, frame - start);
-        const raw = Math.max(0, Math.min(1, local / Math.max(1, durationFrames)));
-        const p = FOLD_TEXT_EASE(raw);
+        // Quantize to 15 fps (2-frame steps) for crisp editorial print feel
+        const steppedLocal = Math.floor(local / 2) * 2;
+        const raw = Math.max(
+          0,
+          Math.min(1, steppedLocal / Math.max(1, durationFrames))
+        );
 
-        const rotateX = interpolate(p, [0, 1], [-84, 0]);
-        const translateY = interpolate(p, [0, 1], [14, 0]);
-        const scaleY = interpolate(p, [0, 1], [0.45, 1]);
-        const opacity = interpolate(raw, [0, 0.18], [0, 1], {
-          extrapolateRight: "clamp",
-        });
-        const clipBottom = interpolate(p, [0, 1], [100, 0]);
+        const opacity = local <= 0 ? 0 : raw > 0 ? 1 : 0.25;
+        const rightClip = interpolate(raw, [0, 1], [100, 0]);
+        const jitterY = raw >= 1 ? 0 : interpolate(raw, [0, 1], [3, 0]);
 
         return (
           <span
@@ -72,10 +70,11 @@ export const FoldedTextReveal: React.FC<FoldedTextRevealProps> = ({
             style={{
               display: "inline-block",
               opacity,
-              transformOrigin: "50% 100%",
-              transform: `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) translateY(${translateY.toFixed(1)}px) scaleY(${scaleY.toFixed(3)})`,
+              transform: `translateY(${jitterY.toFixed(1)}px)`,
               clipPath:
-                raw >= 0.98 ? undefined : `inset(0% 0% ${clipBottom.toFixed(1)}% 0%)`,
+                raw >= 1
+                  ? undefined
+                  : `polygon(0% 0%, ${(100 - rightClip).toFixed(1)}% 0%, ${(96 - rightClip * 0.96).toFixed(1)}% 100%, 0% 100%)`,
               whiteSpace: mode === "char" && token === " " ? "pre" : undefined,
             }}
           >
