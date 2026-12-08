@@ -3,20 +3,16 @@ import { ThumbnailFrame } from "../../core/ThumbnailFrame";
 import { WordTiming } from "../../core/types";
 import { VideoSceneSpec, VideoShell } from "../../core/VideoShell";
 import {
-  DossierStage,
-  FoldedRedArrow,
+  CollageStage,
+  CutoutStat,
   NewsClipping,
-  RedStringNetwork,
-  ShippingTag,
-  StackedTabChart,
-  TypewriterStrip,
+  TornBanner,
 } from "../../kits/investigation";
 import {
-  FilmStrip,
   NoirStage,
-  RedStringNetwork as ViralStringNetwork,
+  RubberStamp,
   SilhouetteCutout,
-  TypewriterStrip as ViralTypewriterStrip,
+  TornBanner as ViralTornBanner,
 } from "../../kits/viral-case";
 import {
   EditorialStage,
@@ -40,67 +36,45 @@ const DEMO_WORDS: WordTiming[] = [
 ];
 
 const InvestigationScene: React.FC = () => (
-  <DossierStage surface="manila" showFolderCrease showNewsprintPeek>
-    <div style={{ position: "absolute", top: 122, left: 68 }}>
-      <TypewriterStrip text="MARET 2024 · ARSIP" withTape withRedYarn delayFrames={3} />
-    </div>
+  <CollageStage beat="hook" cameraMove="push_in" confetti scraps scrapsVariant={0}>
+    <TornBanner lead="KLAIM VIRAL" accent="CEK DATA" sealText="2024" />
     <div
       style={{
         position: "absolute",
-        top: 260,
-        left: 64,
-        right: 64,
+        top: 390,
+        left: 72,
+        right: 72,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 42,
+        gap: 48,
       }}
     >
       <NewsClipping
         fallbackHeadline="Benarkah klaim viral ini didukung data resmi nasional?"
         sourceCredit="BPS.GO.ID · 2024"
         stampText="ARSIP"
-        pinStyle="brass"
+        pinStyle="tape"
         style={{ width: "100%" }}
       />
-      <StackedTabChart
-        rows={[
-          { label: "2022: 184.300" },
-          { label: "2023: 385.300" },
-          { label: "2024: 536.100" },
-        ]}
-        peakTag="ANGKA NAIK"
-        delayFrames={15}
-      />
-      <ShippingTag text="ROLL 3 · DATA BPS 2024" delayFrames={30} />
+      <CutoutStat value="536 RB" label="DATA RESMI 2024" delayFrames={16} />
     </div>
-    <RedStringNetwork
-      mode="chain"
-      points={[
-        { x: 100, y: 295, variant: "brass" },
-        { x: 960, y: 295, variant: "brass" },
-        { x: 930, y: 780, variant: "red" },
-      ]}
-      delayFrames={24}
-    />
-  </DossierStage>
+  </CollageStage>
 );
 
 const ViralCaseScene: React.FC = () => (
-  <NoirStage beat="hook">
-    <div style={{ position: "absolute", top: 124, left: 68 }}>
-      <ViralTypewriterStrip text="KASUS VIRAL · BERKAS 01" withTape withRedYarn delayFrames={3} />
-    </div>
+  <NoirStage beat="conflict" cameraMove="parallax" sunburst confetti scraps scrapsVariant={2}>
+    <ViralTornBanner lead="KASUS" accent="VIRAL" sealText="FAKTA" />
     <div
       style={{
         position: "absolute",
-        top: 320,
+        top: 430,
         left: 64,
         right: 64,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 44,
+        gap: 54,
       }}
     >
       <div
@@ -126,21 +100,11 @@ const ViralCaseScene: React.FC = () => (
           rimStyle="white"
           width={235}
           rotationDeg={3}
-          delayFrames={12}
+          delayFrames={10}
         />
       </div>
-      <FoldedRedArrow width={150} height={74} rotationDeg={90} delayFrames={21} />
-      <FilmStrip frames={3} rotationDeg={-5} delayFrames={24} />
+      <RubberStamp variant="seal" text="TERBUKTI" delayFrames={18} />
     </div>
-    <ViralStringNetwork
-      mode="chain"
-      points={[
-        { x: 260, y: 420, variant: "brass" },
-        { x: 800, y: 440, variant: "brass" },
-        { x: 540, y: 920, variant: "red" },
-      ]}
-      delayFrames={18}
-    />
   </NoirStage>
 );
 

@@ -1,20 +1,20 @@
 import React from "react";
-import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { Img, staticFile, useCurrentFrame } from "remotion";
 import { COURIER_PRIME, INTER_TIGHT } from "../../core/fonts";
-import { ARCHIVAL_SURFACES, ARCHIVAL_SWATCHES } from "./palette";
+import { computeBreathing, computeEntrance } from "./motion";
+import { COLLAGE_SWATCHES } from "./palette";
 import { RubberStamp } from "./RubberStamp";
-import { microPaperJitter, steppedProgress } from "./stopMotion";
 
 export type NewsClippingProps = {
-  /** Path inside public/ to real news screenshot PNG (optional; falls back to archival broadsheet) */
+  /** Path inside public/ to real news screenshot PNG (optional; falls back to editorial broadsheet) */
   imageSrc?: string;
   /** Fallback headline text when previewing without screenshot */
   fallbackHeadline?: string;
-  /** Printed archival credit strip, e.g. "KOMPAS.COM · 2024" */
+  /** Printed editorial credit strip, e.g. "KOMPAS.COM · 2024" */
   sourceCredit: string;
-  /** Optional boxed archival rubber stamp overlay, e.g. "ARSIP", "CEK FAKTA" */
+  /** Optional bold rubber stamp overlay, e.g. "ARSIP", "CEK FAKTA" */
   stampText?: string;
-  /** Pin top corners with brass pushpins instead of masking tape */
+  /** Pin top corners with brass pushpins or angled washi tape */
   pinStyle?: "tape" | "brass";
   rotationDeg?: number;
   delayFrames?: number;
@@ -22,8 +22,9 @@ export type NewsClippingProps = {
 };
 
 /**
- * Torn archival newsprint evidence clipping pinned with yellowed masking tape or brass pushpins,
- * matching ref.mp4's physical desk-dossier material language + flow.md research capture rule.
+ * Torn-paper news evidence clipping (vox-director editorial collage style):
+ * crisp scissor-cut #FAF6EC rim, warm #F2EAD8 newsprint frame, real drop shadow,
+ * angled washi tape, and crisp high-contrast printed screenshot.
  */
 export const NewsClipping: React.FC<NewsClippingProps> = ({
   imageSrc,
@@ -36,26 +37,31 @@ export const NewsClipping: React.FC<NewsClippingProps> = ({
   style,
 }) => {
   const frame = useCurrentFrame();
-  const p = steppedProgress(frame, delayFrames, 12, 3);
-  const jitter = microPaperJitter(frame, 17, 6);
-
-  const translateY = interpolate(p, [0, 1], [38, 0]);
-  const opacity = p > 0 ? 1 : 0;
+  const ent = computeEntrance(frame, {
+    mode: "fly_in",
+    from: "B",
+    delayFrames,
+    durationFrames: 14,
+    baseRotate: rotationDeg,
+    spinDeg: 4,
+    distancePx: 260,
+  });
+  const breath = computeBreathing(frame, 17, 0.45, 0.007);
 
   return (
     <div
       style={{
         position: "relative",
-        backgroundColor: ARCHIVAL_SURFACES.agedParchment,
+        backgroundColor: COLLAGE_SWATCHES.newsprint,
         padding: 18,
-        border: `5px solid ${ARCHIVAL_SWATCHES.cutoutRim}`,
-        boxShadow: ARCHIVAL_SWATCHES.paperShadow,
-        transform: `translate(${jitter.dx * 0.3}px, ${translateY + jitter.dy * 0.3}px) rotate(${rotationDeg + jitter.rot * 0.3}deg)`,
-        opacity,
+        border: `8px solid ${COLLAGE_SWATCHES.cutoutEdge}`,
+        boxShadow: COLLAGE_SWATCHES.deepPaperShadow,
+        opacity: ent.opacity,
+        transform: `translate(${ent.translateX.toFixed(1)}px, ${ent.translateY.toFixed(1)}px) scale(${(ent.scale * breath.scaleMult).toFixed(4)}) rotate(${(ent.rotate + breath.rotateDelta).toFixed(2)}deg)`,
         ...style,
       }}
     >
-      {/* Top corner fasteners: yellowed masking tape or antique brass pushpins */}
+      {/* Top corner fasteners: angled washi tape or gold-brass pins */}
       {pinStyle === "brass" ? (
         <>
           <div
@@ -63,10 +69,10 @@ export const NewsClipping: React.FC<NewsClippingProps> = ({
               position: "absolute",
               top: 10,
               left: 16,
-              width: 22,
-              height: 22,
+              width: 24,
+              height: 24,
               borderRadius: "50%",
-              background: `radial-gradient(circle at 34% 30%, #EFE0AC 0%, ${ARCHIVAL_SWATCHES.brassMid} 62%, ${ARCHIVAL_SWATCHES.brassShadow} 100%)`,
+              background: `radial-gradient(circle at 34% 30%, #FFF2B2 0%, ${COLLAGE_SWATCHES.gold} 62%, #7C5B18 100%)`,
               boxShadow: "3px 5px 8px rgba(14, 10, 6, 0.5)",
               zIndex: 5,
             }}
@@ -76,10 +82,10 @@ export const NewsClipping: React.FC<NewsClippingProps> = ({
               position: "absolute",
               top: 10,
               right: 16,
-              width: 22,
-              height: 22,
+              width: 24,
+              height: 24,
               borderRadius: "50%",
-              background: `radial-gradient(circle at 34% 30%, #EFE0AC 0%, ${ARCHIVAL_SWATCHES.brassMid} 62%, ${ARCHIVAL_SWATCHES.brassShadow} 100%)`,
+              background: `radial-gradient(circle at 34% 30%, #FFF2B2 0%, ${COLLAGE_SWATCHES.gold} 62%, #7C5B18 100%)`,
               boxShadow: "3px 5px 8px rgba(14, 10, 6, 0.5)",
               zIndex: 5,
             }}
@@ -90,33 +96,37 @@ export const NewsClipping: React.FC<NewsClippingProps> = ({
           <div
             style={{
               position: "absolute",
-              top: -16,
-              left: 38,
-              width: 106,
-              height: 26,
-              backgroundColor: ARCHIVAL_SWATCHES.maskingTape,
-              transform: "rotate(-7deg)",
-              boxShadow: "0 2px 5px rgba(22,18,14,0.18)",
+              top: -18,
+              left: 34,
+              width: 112,
+              height: 28,
+              backgroundColor: COLLAGE_SWATCHES.washiTape,
+              transform: "rotate(-8deg)",
+              boxShadow: "0 3px 6px rgba(15,12,10,0.24)",
+              clipPath:
+                "polygon(2% 0%, 98% 5%, 100% 94%, 95% 100%, 3% 96%, 0% 88%)",
               zIndex: 5,
             }}
           />
           <div
             style={{
               position: "absolute",
-              top: -15,
-              right: 38,
-              width: 106,
-              height: 26,
-              backgroundColor: ARCHIVAL_SWATCHES.maskingTape,
-              transform: "rotate(6deg)",
-              boxShadow: "0 2px 5px rgba(22,18,14,0.18)",
+              top: -16,
+              right: 34,
+              width: 112,
+              height: 28,
+              backgroundColor: COLLAGE_SWATCHES.washiTape,
+              transform: "rotate(7deg)",
+              boxShadow: "0 3px 6px rgba(15,12,10,0.24)",
+              clipPath:
+                "polygon(2% 0%, 98% 5%, 100% 94%, 95% 100%, 3% 96%, 0% 88%)",
               zIndex: 5,
             }}
           />
         </>
       )}
 
-      {/* News screenshot (archival B&W / warm desaturated tone) or fallback broadsheet card */}
+      {/* News screenshot or fallback broadsheet card */}
       {imageSrc ? (
         <Img
           src={staticFile(imageSrc)}
@@ -124,19 +134,19 @@ export const NewsClipping: React.FC<NewsClippingProps> = ({
             width: "100%",
             height: "auto",
             display: "block",
-            filter: "grayscale(0.85) sepia(0.14) contrast(1.12)",
+            filter: "contrast(1.08) saturate(0.92)",
           }}
         />
       ) : (
         <div
           style={{
             padding: "22px 20px",
-            borderTop: `3px solid ${ARCHIVAL_SWATCHES.ink}`,
-            borderBottom: `1.5px solid ${ARCHIVAL_SWATCHES.ink}`,
+            borderTop: `4px solid ${COLLAGE_SWATCHES.ink}`,
+            borderBottom: `2px solid ${COLLAGE_SWATCHES.ink}`,
             display: "flex",
             flexDirection: "column",
             gap: 12,
-            backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight,
+            backgroundColor: COLLAGE_SWATCHES.cutoutEdge,
           }}
         >
           <div
@@ -145,7 +155,7 @@ export const NewsClipping: React.FC<NewsClippingProps> = ({
               fontWeight: 800,
               fontSize: 34,
               lineHeight: 1.1,
-              color: ARCHIVAL_SWATCHES.ink,
+              color: COLLAGE_SWATCHES.ink,
             }}
           >
             {fallbackHeadline ?? "Headline berita utama dari tangkapan layar riset"}
@@ -153,7 +163,7 @@ export const NewsClipping: React.FC<NewsClippingProps> = ({
           <div
             style={{
               height: 150,
-              backgroundColor: "rgba(28, 27, 25, 0.1)",
+              backgroundColor: "rgba(28, 27, 25, 0.08)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -161,36 +171,36 @@ export const NewsClipping: React.FC<NewsClippingProps> = ({
               fontWeight: 700,
               fontSize: 18,
               letterSpacing: "0.06em",
-              color: "rgba(28, 27, 25, 0.52)",
+              color: "rgba(28, 27, 25, 0.55)",
             }}
           >
-            [ARCHIVAL NEWS CAPTURE]
+            [NEWS CAPTURE]
           </div>
         </div>
       )}
 
-      {/* Typewriter source + year credit strip */}
+      {/* Source + year credit strip */}
       <div
         style={{
           marginTop: 14,
           display: "inline-flex",
           alignItems: "center",
           gap: 10,
-          backgroundColor: ARCHIVAL_SWATCHES.labelPaper,
-          color: ARCHIVAL_SWATCHES.ink,
+          backgroundColor: COLLAGE_SWATCHES.ink,
+          color: COLLAGE_SWATCHES.newsprint,
           fontFamily: COURIER_PRIME,
           fontWeight: 700,
           fontSize: 19,
           letterSpacing: "0.06em",
           textTransform: "uppercase",
           padding: "7px 14px",
-          borderLeft: `4px solid ${ARCHIVAL_SWATCHES.signalRed}`,
+          borderLeft: `5px solid ${COLLAGE_SWATCHES.stampRed}`,
         }}
       >
         SUMBER: {sourceCredit}
       </div>
 
-      {/* Optional boxed archival rubber stamp */}
+      {/* Optional rubber stamp / red seal */}
       {stampText ? (
         <RubberStamp
           text={stampText}
@@ -198,7 +208,7 @@ export const NewsClipping: React.FC<NewsClippingProps> = ({
           style={{
             position: "absolute",
             right: -12,
-            bottom: 20,
+            bottom: 18,
           }}
         />
       ) : null}

@@ -1,15 +1,17 @@
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { COURIER_PRIME } from "../../core/fonts";
-import { ARCHIVAL_SWATCHES } from "./palette";
-import { steppedProgress } from "./stopMotion";
+import { Interactive, useCurrentFrame, useVideoConfig } from "remotion";
+import { ANTON, COURIER_PRIME } from "../../core/fonts";
+import { computeBreathing, computeEntrance } from "./motion";
+import { COLLAGE_SWATCHES } from "./palette";
 
 export type TornBannerProps = {
-  /** Primary ALL-CAPS documentary header text (1-3 words) */
+  /** Primary ALL-CAPS headline word(s) */
   lead: string;
-  /** Optional contrasting crimson ALL-CAPS word */
+  /** Optional contrasting bold accent word(s) */
   accent?: string;
   accentColor?: string;
+  /** Optional small red circular seal sticker (e.g. "2024", "FAKTA") */
+  sealText?: string;
   rotationDeg?: number;
   withTape?: boolean;
   delayFrames?: number;
@@ -17,14 +19,16 @@ export type TornBannerProps = {
 };
 
 /**
- * Compact archival typewriter header strip pinned at top safe zone (rebuilt from ref.mp4).
- * Replaces the old loud pop-art poster banner with a documentary taped paper label strip.
+ * Signature vox-director torn-paper ALL-CAPS headline banner (used on WIDE / title shots).
+ * Bold ANTON typography on jagged #F2EAD8 newsprint with real paper drop shadow,
+ * angled washi tape, slight print misregistration, and optional circular red seal.
  */
 export const TornBanner: React.FC<TornBannerProps> = ({
   lead,
   accent,
-  accentColor = ARCHIVAL_SWATCHES.signalRed,
-  rotationDeg = -1.2,
+  accentColor = COLLAGE_SWATCHES.stampRed,
+  sealText,
+  rotationDeg = -1.6,
   withTape = true,
   delayFrames = 3,
   style,
@@ -33,48 +37,58 @@ export const TornBanner: React.FC<TornBannerProps> = ({
   const { width, height } = useVideoConfig();
   const isLandscape = width > height;
 
-  const p = steppedProgress(frame, delayFrames, 9, 3);
-  const translateY = interpolate(p, [0, 1], [-22, 0]);
-  const opacity = p > 0 ? 1 : 0;
+  const ent = computeEntrance(frame, {
+    mode: "slap",
+    delayFrames,
+    durationFrames: 11,
+    baseRotate: rotationDeg,
+    spinDeg: 3,
+  });
+  const breath = computeBreathing(frame, lead.length + 2, 0.45, 0.008);
 
-  const fontSize = isLandscape ? 38 : 42;
+  const fontSize = isLandscape ? 72 : 82;
 
   return (
-    <div
+    <Interactive.Div
+      name="TornBanner"
       style={{
         position: "absolute",
-        top: isLandscape ? 54 : 118,
-        left: isLandscape ? 72 : 56,
-        right: isLandscape ? 72 : 56,
+        top: isLandscape ? 48 : 114,
+        left: isLandscape ? 72 : 44,
+        right: isLandscape ? 72 : 44,
         display: "flex",
         justifyContent: "center",
         zIndex: 40,
-        opacity,
-        transform: `translateY(${translateY}px) rotate(${rotationDeg}deg)`,
+        opacity: ent.opacity,
+        translate: `${ent.translateX.toFixed(1)}px ${ent.translateY.toFixed(1)}px`,
+        scale: (ent.scale * breath.scaleMult).toFixed(4),
+        rotate: `${(ent.rotate + breath.rotateDelta).toFixed(2)}deg`,
         ...style,
       }}
     >
       <div
         style={{
           position: "relative",
-          backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight,
-          padding: isLandscape ? "14px 34px" : "16px 32px",
-          boxShadow: ARCHIVAL_SWATCHES.paperShadow,
-          border: "1px solid rgba(28, 27, 25, 0.1)",
+          maxWidth: isLandscape ? 1280 : 980,
+          backgroundColor: COLLAGE_SWATCHES.newsprint,
+          padding: isLandscape ? "18px 46px" : "20px 40px",
+          boxShadow: COLLAGE_SWATCHES.deepPaperShadow,
+          border: `3px solid ${COLLAGE_SWATCHES.cutoutEdge}`,
           clipPath:
-            "polygon(0% 4%, 3% 0%, 97% 2%, 100% 6%, 99% 96%, 96% 100%, 2% 98%, 0% 94%)",
+            "polygon(0% 5%, 4% 0%, 16% 2%, 31% 0%, 52% 2%, 74% 0%, 96% 3%, 100% 8%, 99% 93%, 95% 100%, 73% 98%, 49% 100%, 24% 97%, 3% 100%, 0% 92%)",
         }}
       >
         <div
           style={{
-            fontFamily: COURIER_PRIME,
-            fontWeight: 700,
+            fontFamily: ANTON,
+            fontWeight: 400,
             fontSize,
-            lineHeight: 1.05,
-            letterSpacing: "0.06em",
+            lineHeight: 0.96,
+            letterSpacing: "0.02em",
             textTransform: "uppercase",
-            color: ARCHIVAL_SWATCHES.ink,
+            color: COLLAGE_SWATCHES.ink,
             textAlign: "center",
+            textShadow: "2px 2px 0px rgba(209, 59, 46, 0.18)",
           }}
         >
           {lead}
@@ -87,21 +101,73 @@ export const TornBanner: React.FC<TornBannerProps> = ({
         </div>
       </div>
 
-      {/* Translucent yellowed masking tape */}
+      {/* Angled translucent washi tape */}
       {withTape ? (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              top: -16,
+              left: "18%",
+              width: 112,
+              height: 28,
+              backgroundColor: COLLAGE_SWATCHES.washiTape,
+              transform: "rotate(-10deg)",
+              boxShadow: "0 3px 6px rgba(15,12,10,0.22)",
+              clipPath:
+                "polygon(2% 0%, 98% 4%, 100% 94%, 95% 100%, 3% 96%, 0% 88%)",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              top: -14,
+              right: "18%",
+              width: 108,
+              height: 26,
+              backgroundColor: COLLAGE_SWATCHES.washiTape,
+              transform: "rotate(9deg)",
+              boxShadow: "0 3px 6px rgba(15,12,10,0.22)",
+              clipPath:
+                "polygon(2% 0%, 98% 4%, 100% 94%, 95% 100%, 3% 96%, 0% 88%)",
+            }}
+          />
+        </>
+      ) : null}
+
+      {/* Optional red circular seal sticker */}
+      {sealText ? (
         <div
           style={{
             position: "absolute",
-            top: -16,
-            left: "50%",
-            width: 112,
-            height: 26,
-            backgroundColor: ARCHIVAL_SWATCHES.maskingTape,
-            transform: "translateX(-50%) rotate(-2deg)",
-            boxShadow: "0 2px 6px rgba(22,18,14,0.18)",
+            right: "4%",
+            bottom: -24,
+            width: 82,
+            height: 82,
+            borderRadius: "50%",
+            backgroundColor: COLLAGE_SWATCHES.stampRed,
+            border: `4px solid ${COLLAGE_SWATCHES.cutoutEdge}`,
+            boxShadow: "4px 8px 14px rgba(10, 8, 6, 0.45)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            transform: "rotate(12deg)",
           }}
-        />
+        >
+          <span
+            style={{
+              fontFamily: COURIER_PRIME,
+              fontWeight: 700,
+              fontSize: 18,
+              letterSpacing: "0.06em",
+              color: COLLAGE_SWATCHES.cutoutEdge,
+              textTransform: "uppercase",
+            }}
+          >
+            {sealText}
+          </span>
+        </div>
       ) : null}
-    </div>
+    </Interactive.Div>
   );
 };

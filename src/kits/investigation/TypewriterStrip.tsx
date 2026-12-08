@@ -1,15 +1,15 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { useCurrentFrame } from "remotion";
 import { COURIER_PRIME } from "../../core/fonts";
-import { ARCHIVAL_SWATCHES } from "./palette";
-import { microPaperJitter, steppedProgress } from "./stopMotion";
+import { computeBreathing, computeEntrance } from "./motion";
+import { COLLAGE_SWATCHES } from "./palette";
 
 export type TypewriterStripProps = {
-  /** Short ALL-CAPS documentary label (2-5 words, e.g. "MARET 2024", "ESKALASI") */
+  /** Short ALL-CAPS label (2-5 words, e.g. "MARET 2024", "ESKALASI") */
   text: string;
-  /** Show translucent masking tape strip across top edge */
+  /** Show translucent washi tape strip across top edge */
   withTape?: boolean;
-  /** Show physical red cotton yarn underline directly beneath the strip (like ref.mp4 ending) */
+  /** Show physical red underline accent directly beneath the strip */
   withRedYarn?: boolean;
   fontSize?: number;
   rotationDeg?: number;
@@ -18,25 +18,27 @@ export type TypewriterStripProps = {
 };
 
 /**
- * Physical cut/torn paper strip carrying monospaced typewriter ALL-CAPS ink,
- * matching ref.mp4's primary documentary typography ("MARCH 8, 1965", "ESCALATION", "MILLIONS OF LIVES").
+ * Torn newsprint label strip carrying monospaced ALL-CAPS ink,
+ * entering via vox-director slap/fly_in + subtle breathing sway.
  */
 export const TypewriterStrip: React.FC<TypewriterStripProps> = ({
   text,
   withTape = true,
   withRedYarn = false,
-  fontSize = 32,
-  rotationDeg = -1.2,
+  fontSize = 30,
+  rotationDeg = -1.4,
   delayFrames = 6,
   style,
 }) => {
   const frame = useCurrentFrame();
-  const p = steppedProgress(frame, delayFrames, 9, 3);
-  const jitter = microPaperJitter(frame, text.length, 6);
-
-  const translateY = interpolate(p, [0, 1], [-18, 0]);
-  const scale = interpolate(p, [0, 1], [1.06, 1]);
-  const opacity = p > 0 ? 1 : 0;
+  const ent = computeEntrance(frame, {
+    mode: "slap",
+    delayFrames,
+    durationFrames: 10,
+    baseRotate: rotationDeg,
+    spinDeg: 3,
+  });
+  const breath = computeBreathing(frame, text.length, 0.4, 0.006);
 
   return (
     <div
@@ -45,23 +47,22 @@ export const TypewriterStrip: React.FC<TypewriterStripProps> = ({
         display: "inline-flex",
         flexDirection: "column",
         alignItems: "center",
-        opacity,
-        transform: `translate(${jitter.dx * 0.4}px, ${translateY + jitter.dy * 0.4}px) scale(${scale}) rotate(${rotationDeg + jitter.rot * 0.4}deg)`,
+        opacity: ent.opacity,
+        transform: `scale(${(ent.scale * breath.scaleMult).toFixed(4)}) rotate(${(ent.rotate + breath.rotateDelta).toFixed(2)}deg)`,
         ...style,
       }}
     >
-      {/* Translucent yellowed masking tape */}
       {withTape ? (
         <div
           style={{
             position: "absolute",
-            top: -16,
+            top: -15,
             left: "50%",
             width: 88,
             height: 24,
-            transform: "translateX(-50%) rotate(-2deg)",
-            backgroundColor: ARCHIVAL_SWATCHES.maskingTape,
-            boxShadow: "0 2px 5px rgba(22,18,14,0.16)",
+            transform: "translateX(-50%) rotate(-3deg)",
+            backgroundColor: COLLAGE_SWATCHES.washiTape,
+            boxShadow: "0 2px 5px rgba(15,12,10,0.2)",
             zIndex: 2,
             clipPath:
               "polygon(2% 0%, 98% 4%, 100% 94%, 95% 100%, 4% 96%, 0% 88%)",
@@ -69,13 +70,12 @@ export const TypewriterStrip: React.FC<TypewriterStripProps> = ({
         />
       ) : null}
 
-      {/* Cut paper strip */}
       <div
         style={{
-          backgroundColor: ARCHIVAL_SWATCHES.labelPaperLight,
+          backgroundColor: COLLAGE_SWATCHES.newsprint,
           padding: "12px 26px",
-          boxShadow: ARCHIVAL_SWATCHES.paperShadow,
-          border: "1px solid rgba(28,27,25,0.08)",
+          boxShadow: COLLAGE_SWATCHES.paperShadow,
+          border: `3px solid ${COLLAGE_SWATCHES.cutoutEdge}`,
           clipPath:
             "polygon(0% 3%, 4% 0%, 96% 1%, 100% 5%, 99% 97%, 95% 100%, 3% 98%, 0% 95%)",
         }}
@@ -87,7 +87,7 @@ export const TypewriterStrip: React.FC<TypewriterStripProps> = ({
             fontSize,
             letterSpacing: "0.06em",
             textTransform: "uppercase",
-            color: ARCHIVAL_SWATCHES.ink,
+            color: COLLAGE_SWATCHES.ink,
             lineHeight: 1.05,
             whiteSpace: "nowrap",
           }}
@@ -96,7 +96,6 @@ export const TypewriterStrip: React.FC<TypewriterStripProps> = ({
         </span>
       </div>
 
-      {/* Optional red cotton yarn underline (signature ref.mp4 verdict motif) */}
       {withRedYarn ? (
         <svg
           width="96%"
@@ -105,13 +104,13 @@ export const TypewriterStrip: React.FC<TypewriterStripProps> = ({
           preserveAspectRatio="none"
           style={{
             marginTop: 6,
-            filter: "drop-shadow(1px 3px 3px rgba(22,18,14,0.32))",
+            filter: "drop-shadow(1px 3px 3px rgba(15,12,10,0.34))",
           }}
         >
           <path
             d="M 4 8 Q 68 4, 130 7 T 256 6"
             fill="none"
-            stroke={ARCHIVAL_SWATCHES.signalRed}
+            stroke={COLLAGE_SWATCHES.stampRed}
             strokeWidth={5}
             strokeLinecap="round"
           />

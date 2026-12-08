@@ -1,5 +1,7 @@
 import React from "react";
-import { DossierStage } from "../investigation/DossierStage";
+import { CollageStage } from "../investigation/CollageStage";
+import { VoxCameraMove } from "../investigation/motion";
+import { COLLAGE_SWATCHES, VoxThemeKey } from "../investigation/palette";
 import { VIRAL_CASE_BEATS, ViralCaseBeatKey } from "./palette";
 
 const BEAT_VARIANT: Record<ViralCaseBeatKey, 0 | 1 | 2 | 3> = {
@@ -13,44 +15,70 @@ const BEAT_VARIANT: Record<ViralCaseBeatKey, 0 | 1 | 2 | 3> = {
 
 export type NoirStageProps = {
   beat: ViralCaseBeatKey;
-  /** Optional explicit layered paper stack arrangement & enter/exit direction (0-3) */
-  stackVariant?: 0 | 1 | 2 | 3;
-  /** Deprecated legacy prop (ignored in ref.mp4 archival dark-desk style) */
+  /** Flat-safe 2D camera move (vary per adjacent beat; static on payoff) */
+  cameraMove?: VoxCameraMove;
+  /** Optional frame where impact camera shake fires */
+  impactFrame?: number;
+  /** Theme preset from vox-director styles.py */
+  theme?: VoxThemeKey;
+  /** Rotating sunburst rays (defaults to true on verdict beat) */
   sunburst?: boolean;
-  /** Show subtle open folder center crease on the stacked manila dossier */
+  sunburstColor?: string;
+  halftone?: boolean;
+  confetti?: boolean;
+  scraps?: boolean;
+  scrapsVariant?: 0 | 1 | 2 | 3;
+  /** Backwards-compatible aliases */
+  stackVariant?: 0 | 1 | 2 | 3;
   showFolderCrease?: boolean;
-  /** Animate background paper layers entering & exiting per scene (default true) */
   animateBackground?: boolean;
   cameraDrift?: boolean;
   children: React.ReactNode;
 };
 
 /**
- * Dark-desk animated multi-layered archival paper stack stage for `viral-case`:
- * Physically stacks real vintage newspapers, worn brown manila folders, crumpled kraft,
- * and coffee-stained parchment with stepped stop-motion ENTER & EXIT choreography per scene.
+ * Dark-mood vox-director paper-collage stage for `viral-case`:
+ * Bold flat dark-graded colored paper grounds + halftone vignette + geometric scraps +
+ * drifting paper confetti + optional sunburst rays + uncoated paper grain.
  */
 export const NoirStage: React.FC<NoirStageProps> = ({
   beat,
+  cameraMove,
+  impactFrame,
+  theme = "american-retro",
+  sunburst,
+  sunburstColor,
+  halftone = true,
+  confetti = true,
+  scraps = true,
+  scrapsVariant,
   stackVariant,
-  showFolderCrease = true,
-  animateBackground = true,
   cameraDrift = true,
   children,
 }) => {
   const palette = VIRAL_CASE_BEATS[beat];
+  const resolvedMove: VoxCameraMove =
+    cameraMove ?? (cameraDrift ? "push_in" : "static");
+  const resolvedVariant = scrapsVariant ?? stackVariant ?? BEAT_VARIANT[beat];
+  const showSunburst = sunburst ?? beat === "verdict";
 
   return (
-    <DossierStage
-      surface="darkDesk"
+    <CollageStage
       backgroundColor={palette.ground}
-      stackVariant={stackVariant ?? BEAT_VARIANT[beat]}
-      showFolderCrease={showFolderCrease}
-      layeredPaperStack
-      animateBackground={animateBackground}
-      cameraDrift={cameraDrift}
+      accentColor={palette.accent}
+      companionColor={palette.companion}
+      theme={theme}
+      cameraMove={resolvedMove}
+      impactFrame={impactFrame}
+      sunburst={showSunburst}
+      sunburstColor={sunburstColor ?? COLLAGE_SWATCHES.gold}
+      halftone={halftone}
+      confetti={confetti}
+      scraps={scraps}
+      scrapsVariant={resolvedVariant}
+      darkVignette
     >
       {children}
-    </DossierStage>
+    </CollageStage>
   );
 };

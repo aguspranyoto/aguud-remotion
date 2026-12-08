@@ -1,39 +1,45 @@
-import { ARCHIVAL_SURFACES, ARCHIVAL_SWATCHES } from "../investigation/palette";
+import { COLLAGE_SWATCHES } from "../investigation/palette";
 
 /**
- * Dark-desk archival evidence-board surfaces for `viral-case`
- * (same ref.mp4 paper/crimson/brass dossier craft staged on low-key dark desk surfaces).
+ * Dark-mood paper-collage beat palette for `viral-case`
+ * (vox-director mixed-media collage graded for true-crime / viral-case tension).
  */
 export const VIRAL_CASE_BEATS = {
   hook: {
-    ground: "#1E1C1A", // Aged Charcoal Desk Mat
-    accent: ARCHIVAL_SWATCHES.signalRed,
-    companion: ARCHIVAL_SURFACES.manila,
+    ground: "#241A12", // Deep Espresso Clay
+    accent: "#E04A3A",
+    companion: "#5B8DD6",
+    secondary: COLLAGE_SWATCHES.newsprint,
   },
   context: {
-    ground: "#261E18", // Deep Espresso Ledger Desk
-    accent: ARCHIVAL_SWATCHES.signalRed,
-    companion: ARCHIVAL_SURFACES.kraft,
+    ground: "#3A2A0E", // Dark Amber / Mustard Ink
+    accent: COLLAGE_SWATCHES.newsprint,
+    companion: "#4ABFAE",
+    secondary: COLLAGE_SWATCHES.gold,
   },
   conflict: {
-    ground: "#2E1614", // Dark Oxblood Evidence Board
-    accent: ARCHIVAL_SWATCHES.crimsonChasm,
-    companion: ARCHIVAL_SURFACES.agedParchment,
+    ground: "#431210", // Deep Crimson Oxblood
+    accent: COLLAGE_SWATCHES.newsprint,
+    companion: COLLAGE_SWATCHES.gold,
+    secondary: "#E04A3A",
   },
   data: {
-    ground: "#1D2226", // Smoked Slate Archival Mat
-    accent: ARCHIVAL_SWATCHES.crimsonDot,
-    companion: ARCHIVAL_SURFACES.manila,
+    ground: "#1A2736", // Deep Steel Navy
+    accent: "#F07A45",
+    companion: COLLAGE_SWATCHES.newsprint,
+    secondary: COLLAGE_SWATCHES.gold,
   },
   digital: {
-    ground: "#222520", // Dark Olive Evidence Mat
-    accent: ARCHIVAL_SWATCHES.crimsonArrow,
-    companion: ARCHIVAL_SURFACES.agedParchment,
+    ground: "#121417", // Charcoal Ink + Neon Cyan / Orange
+    accent: "#2CE6D2",
+    companion: "#F58A1F",
+    secondary: COLLAGE_SWATCHES.newsprint,
   },
   verdict: {
-    ground: "#151516", // Deep Ink Archival Desk
-    accent: ARCHIVAL_SWATCHES.signalRed,
-    companion: ARCHIVAL_SURFACES.newsprint,
+    ground: "#0E0E10", // Deep Ink Black + Gold Sunburst
+    accent: "#F2C14E",
+    companion: "#D93829",
+    secondary: COLLAGE_SWATCHES.newsprint,
   },
 } as const;
 

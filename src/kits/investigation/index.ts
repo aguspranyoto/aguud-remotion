@@ -1,7 +1,10 @@
 export * from "./palette";
+export * from "./motion";
 export * from "./stopMotion";
-export * from "./DossierStage";
+export * from "./PaperConfetti";
+export * from "./GeometricScraps";
 export * from "./CollageStage";
+export * from "./DossierStage";
 export * from "./TypewriterStrip";
 export * from "./TornBanner";
 export * from "./PinAndString";
@@ -12,3 +15,4 @@ export * from "./ArchivalCutout";
 export * from "./ArchivalProps";
 export * from "./NewsClipping";
 export * from "./RubberStamp";
+export * from "./ScrapbookEnding";

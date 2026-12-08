@@ -1,21 +1,26 @@
 import React from "react";
-import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { ARCHIVAL_SWATCHES } from "./palette";
-import { microPaperJitter, steppedProgress } from "./stopMotion";
+import { Img, staticFile, useCurrentFrame } from "remotion";
+import { computeBreathing, computeEntrance, VoxEntranceMode } from "./motion";
+import { COLLAGE_SWATCHES } from "./palette";
 
 export type ArchivalCutoutProps = {
-  /** Path inside public/ to a sourced archival/documentary photo */
+  /** Path inside public/ to a sourced photo or graphic */
   imageSrc?: string;
   /** Optional custom React children (SVG/diagram/prop) when not using imageSrc */
   children?: React.ReactNode;
-  /** Crisp scissor-cut rim style: off-white paper rim or thin crimson contour (like ref-t03.png / ref-t16.png) */
+  /** Scissor-cut rim style: crisp off-white paper rim or bold crimson outline */
   rimStyle?: "white" | "crimson";
-  /** Desaturate image to B&W silver-gelatin archival tone (default true) */
+  /** Desaturate image to high-contrast halftone-print tone (default false for vivid collage; pass true for archival B&W) */
   monochrome?: boolean;
-  /** Pin top edge with yellowed masking tape or antique brass pushpin */
+  /** Overlay subtle Ben-Day halftone print dots on photo cutouts (default true) */
+  halftoneOverlay?: boolean;
+  /** Pin top edge with angled washi tape or gold pushpin */
   fastener?: "none" | "tape" | "brass";
   /** Apply subtle jagged torn-photo edge */
   tornEdge?: boolean;
+  /** Entrance choreography from vox-director motion.py */
+  entrance?: VoxEntranceMode;
+  entranceFrom?: "L" | "R" | "T" | "B";
   rotationDeg?: number;
   delayFrames?: number;
   style?: React.CSSProperties;
@@ -25,43 +30,50 @@ const TORN_PHOTO_CLIP =
   "polygon(0% 2%, 14% 0%, 34% 2%, 58% 0%, 82% 2%, 100% 0%, 99% 97%, 85% 100%, 62% 98%, 37% 100%, 12% 98%, 0% 99%)";
 
 /**
- * Physical B&W silver-gelatin archival photo cutout with scissor-cut rim, fastener,
- * and overhead drop shadow — entering in stepped stop-motion beats (ref-t03.png / ref-t08.png).
+ * Printed-texture paper cutout with crisp 8px scissor-cut #FAF6EC border,
+ * subtle halftone dot overlay, real paper drop shadow, and vox-director fly_in/pop_settle motion.
  */
 export const ArchivalCutout: React.FC<ArchivalCutoutProps> = ({
   imageSrc,
   children,
   rimStyle = "white",
-  monochrome = true,
+  monochrome = false,
+  halftoneOverlay = true,
   fastener = "none",
   tornEdge = false,
+  entrance = "fly_in",
+  entranceFrom = "B",
   rotationDeg = 0,
   delayFrames = 6,
   style,
 }) => {
   const frame = useCurrentFrame();
-  const p = steppedProgress(frame, delayFrames, 12, 3);
-  const jitter = microPaperJitter(frame, delayFrames + 3, 6);
-
-  const translateY = interpolate(p, [0, 1], [42, 0]);
-  const scale = interpolate(p, [0, 1], [0.92, 1]);
-  const opacity = p > 0 ? 1 : 0;
+  const ent = computeEntrance(frame, {
+    mode: entrance,
+    from: entranceFrom,
+    delayFrames,
+    durationFrames: 14,
+    baseRotate: rotationDeg,
+    spinDeg: 6,
+    distancePx: 260,
+  });
+  const breath = computeBreathing(frame, delayFrames + 3, 0.55, 0.008);
 
   const rimColor =
     rimStyle === "crimson"
-      ? ARCHIVAL_SWATCHES.signalRed
-      : ARCHIVAL_SWATCHES.cutoutRim;
+      ? COLLAGE_SWATCHES.stampRed
+      : COLLAGE_SWATCHES.cutoutEdge;
 
   return (
     <div
       style={{
         position: "relative",
         display: "inline-block",
-        padding: rimStyle === "crimson" ? 5 : 8,
+        padding: rimStyle === "crimson" ? 6 : 8,
         backgroundColor: rimColor,
-        boxShadow: ARCHIVAL_SWATCHES.deepPaperShadow,
-        opacity,
-        transform: `translate(${jitter.dx * 0.35}px, ${translateY + jitter.dy * 0.35}px) scale(${scale}) rotate(${rotationDeg + jitter.rot * 0.35}deg)`,
+        boxShadow: COLLAGE_SWATCHES.deepPaperShadow,
+        opacity: ent.opacity,
+        transform: `translate(${ent.translateX.toFixed(1)}px, ${ent.translateY.toFixed(1)}px) scale(${(ent.scale * breath.scaleMult).toFixed(4)}) rotate(${(ent.rotate + breath.rotateDelta).toFixed(2)}deg)`,
         ...style,
       }}
     >
@@ -74,8 +86,10 @@ export const ArchivalCutout: React.FC<ArchivalCutoutProps> = ({
             width: 112,
             height: 26,
             transform: "translateX(-50%) rotate(-3deg)",
-            backgroundColor: ARCHIVAL_SWATCHES.maskingTape,
-            boxShadow: "0 2px 5px rgba(22,18,14,0.22)",
+            backgroundColor: COLLAGE_SWATCHES.washiTape,
+            boxShadow: "0 2px 5px rgba(15,12,10,0.22)",
+            clipPath:
+              "polygon(2% 0%, 98% 4%, 100% 94%, 95% 100%, 3% 96%, 0% 88%)",
             zIndex: 5,
           }}
         />
@@ -91,7 +105,7 @@ export const ArchivalCutout: React.FC<ArchivalCutoutProps> = ({
             height: 24,
             transform: "translateX(-50%)",
             borderRadius: "50%",
-            background: `radial-gradient(circle at 34% 30%, #EFE0AC 0%, ${ARCHIVAL_SWATCHES.brassMid} 62%, ${ARCHIVAL_SWATCHES.brassShadow} 100%)`,
+            background: `radial-gradient(circle at 34% 30%, #FFF2B2 0%, ${COLLAGE_SWATCHES.gold} 62%, #7C5B18 100%)`,
             boxShadow: "3px 6px 8px rgba(14, 10, 6, 0.52)",
             zIndex: 5,
           }}
@@ -99,19 +113,42 @@ export const ArchivalCutout: React.FC<ArchivalCutoutProps> = ({
       ) : null}
 
       {imageSrc ? (
-        <Img
-          src={staticFile(imageSrc)}
+        <div
           style={{
+            position: "relative",
             width: "100%",
             height: "100%",
-            objectFit: "cover",
-            display: "block",
+            overflow: "hidden",
             clipPath: tornEdge ? TORN_PHOTO_CLIP : undefined,
-            filter: monochrome
-              ? "grayscale(1) contrast(1.18) sepia(0.10)"
-              : "sepia(0.18) contrast(1.06)",
           }}
-        />
+        >
+          <Img
+            src={staticFile(imageSrc)}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              display: "block",
+              filter: monochrome
+                ? "grayscale(1) contrast(1.20) brightness(0.98)"
+                : "contrast(1.12) saturate(0.92)",
+            }}
+          />
+          {halftoneOverlay ? (
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                pointerEvents: "none",
+                opacity: 0.14,
+                backgroundImage:
+                  "radial-gradient(#1C1B19 1.4px, transparent 1.4px)",
+                backgroundSize: "7px 7px",
+                mixBlendMode: "multiply",
+              }}
+            />
+          ) : null}
+        </div>
       ) : (
         children
       )}
