@@ -45,3 +45,62 @@ export {
 } from "../investigation/ArchivalProps";
 export { NewsClipping } from "../investigation/NewsClipping";
 export { RubberStamp, CutoutStat } from "../investigation/RubberStamp";
+export { DOT_GRID_PALETTE } from "../investigation/dotGridPalette";
+export type { DotGridPalette } from "../investigation/dotGridPalette";
+export {
+  computeCameraRig,
+  computeCameraTrack,
+  cameraRigToCssTransform,
+} from "../investigation/cameraRig";
+export type {
+  DotGridCameraMove,
+  CameraRigState,
+  CameraRigOptions,
+  CameraKeyframe,
+  CameraEaseStyle,
+  CameraWorldState,
+} from "../investigation/cameraRig";
+export {
+  DotGridStage,
+  DotGridWorldCanvas,
+  DotGridBeat,
+} from "../investigation/DotGridStage";
+export type {
+  DotGridStageProps,
+  DotGridWorldCanvasProps,
+  DotGridBeatProps,
+} from "../investigation/DotGridStage";
+export { FoldedPaperReveal } from "../investigation/FoldedPaperReveal";
+export type {
+  FoldOrigin,
+  FoldedPaperRevealProps,
+} from "../investigation/FoldedPaperReveal";
+export { FoldedTextReveal } from "../investigation/FoldedTextReveal";
+export type { FoldedTextRevealProps } from "../investigation/FoldedTextReveal";
+export {
+  HighlighterSweep,
+  RedMarkerStroke,
+  DashedGuidePath,
+  InkLabelStrip,
+} from "../investigation/EditorialMarks";
+export type {
+  HighlighterSweepProps,
+  RedMarkerVariant,
+  RedMarkerStrokeProps,
+  DashedGuidePathProps,
+  InkLabelStripProps,
+} from "../investigation/EditorialMarks";
+export {
+  EditorialStatCard,
+  FactStackCard,
+  EditorialQuoteCard,
+  SplitCompareBoard,
+} from "../investigation/EditorialCards";
+export type {
+  EditorialStatCardProps,
+  FactStackRow,
+  FactStackCardProps,
+  EditorialQuoteCardProps,
+  CompareColumn,
+  SplitCompareBoardProps,
+} from "../investigation/EditorialCards";

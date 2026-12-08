@@ -4,6 +4,8 @@ import { loadFont as loadJetBrainsMono } from "@remotion/google-fonts/JetBrainsM
 import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
 import { loadFont as loadCourierPrime } from "@remotion/google-fonts/CourierPrime";
 import { loadFont as loadOswald } from "@remotion/google-fonts/Oswald";
+import { loadFont as loadMerriweather } from "@remotion/google-fonts/Merriweather";
+import { loadFont as loadPlayfairDisplay } from "@remotion/google-fonts/PlayfairDisplay";
 
 export const { fontFamily: INTER } = loadInter("normal", {
   weights: ["500", "600", "700", "800", "900"],
@@ -32,5 +34,15 @@ export const { fontFamily: COURIER_PRIME } = loadCourierPrime("normal", {
 
 export const { fontFamily: OSWALD } = loadOswald("normal", {
   weights: ["500", "600", "700"],
+  subsets: ["latin"],
+});
+
+export const { fontFamily: MERRIWEATHER } = loadMerriweather("normal", {
+  weights: ["400", "700", "900"],
+  subsets: ["latin"],
+});
+
+export const { fontFamily: PLAYFAIR_DISPLAY } = loadPlayfairDisplay("normal", {
+  weights: ["400", "700", "900"],
   subsets: ["latin"],
 });

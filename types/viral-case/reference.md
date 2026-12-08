@@ -1,80 +1,91 @@
-# Reference: Vox-Style Dark-Mood Paper-Collage Shorts (`vox-director`) — Viral-Case
+# Reference: Dot-Grid Editorial & Folded-Paper Documentary Shorts — Viral-Case
 
-This file describes the visual look of the **dark-mood Vox-style mixed-media paper-collage shorts** adapted from [`Alisa0808/vox-director`](https://github.com/Alisa0808/vox-director) (`styles.py`, `prompt-guide.md`, `beat-layer.md`, `motion.py`, `confetti.py`, and `mg_scrapbook.py`) for **true-crime / viral-case** stories in `aguud-remotion`. It is a description of **material**, not instructions.
+This file describes the visual look for **`viral-case`** shorts in `aguud-remotion`, modeled **visually only** after the reference frames in `ref-viral-case-and-investigation/frames/`. It is a description of **material**, not instructions.
 
-**About the style:** Every shot uses `vox-director`'s tactile, punchy **mixed-media paper-collage** mechanics — torn-paper ALL-CAPS `ANTON` headline banners (`<TornBanner />`), crisp `#FAF6EC` 8 px scissor-cut rims, halftone photographic cutouts, real paper drop shadows, angled washi tape, distressed ink stamps & circular red seals, scattered geometric paper scraps (`<GeometricScraps />`), drifting paper confetti (`<PaperConfetti />`), and rotating gold sunburst payoff rays — staged on **deep, dark-graded colored paper grounds** (`<NoirStage />`) so cream newsprint, crimson accents, and neon/gold highlights command immediate true-crime tension.
+**About the style:** Every shot lives on a tactile **archival dot-grid paper canvas** (`<DotGridStage />`) that physically **zooms in, zooms out, and drags side-to-side** with the camera (`cameraRig.ts`). For `viral-case` storytelling, the editorial look leans into sharp documentary contrast — bold serif headlines (`MERRIWEATHER` / `PLAYFAIR_DISPLAY`), neon lime-yellow marker sweeps (`<HighlighterSweep />`), urgent crimson marker circles/underlines/dividers (`<RedMarkerStroke />`), dashed guide paths (`<DashedGuidePath />`), stark matte-black evidence/stat/quote cards (`<EditorialStatCard />`, `<FactStackCard />`, `<EditorialQuoteCard />`, `<SplitCompareBoard />`), and **3D folded-paper reveals** (`<FoldedPaperReveal />` & `<FoldedTextReveal />`) for every image, news clipping, silhouette, and text block.
 
 ---
 
-## 0. Non-negotiables (visuals from `vox-director`; workflow, captions, research & watermark from `flow.md`)
+## 0. Non-negotiables (workflow, captions, research, screenshot, asset generation & watermark from `flow.md`)
 
-All **visuals** (palette, backgrounds, typography, collage components, print textures, layout, and `motion.py` choreography) come from `Alisa0808/vox-director` (graded to dark-mood paper grounds for `viral-case`).
+All **visuals** (dot-grid paper background, typography, folded-paper reveals, highlighter sweeps, red marker strokes, matte-black cards, and camera motion) come from `ref-viral-case-and-investigation/frames/`.
 
-Four production-house rules from `flow.md` still apply verbatim:
+Six production-house rules from `flow.md` still apply verbatim:
 
 1. **Voice-over flow.** See `flow.md` — two-stage Colab VoxCPM2 workflow (AI stops after `script.txt`, user supplies per-line WAVs + `audio_concat.wav` + `raw_whisper.json`, AI syncs scene timing to audio; all numbers spelled out in Indonesian words, English/acronyms written phonetically).
-2. **Caption bar.** See `flow.md` — single-line near-black rounded bar (`#1F1F1E`, radius 24, max 4 words per chunk, current word yellow chip `#F4D44C` with dark text, other words `#FFFFFF`, soft drop shadow to separate cleanly from collage grain).
+2. **Caption bar.** See `flow.md` — `<CaptionBar />` driven by `raw_whisper.json`: single-line near-black rounded bar (`#1F1F1E`, radius 24, max 4 words per chunk, current word yellow chip `#F4D44C` with dark text, other words `#FFFFFF`, soft drop shadow).
 3. **Watermark & thumbnail.** See `flow.md` — frame 0 is a dedicated 1-frame `<ThumbnailFrame />`; every deliverable scene draws `<Watermark />` last on top (bottom-right `aguud-media-blue-on-white.png` ~90 × 90 px on 1080 × 1920, bottom-left `@aguud` pill badge, 40 px margin).
-4. **Scene duration & visual rules.** See `flow.md` — every scene **≤ 5 s** (≤ 150 frames at 30 fps); same visual rules as investigation, **PLUS the `viral-case` silhouette exception**: humans/animals are allowed in code strictly as flat single-colour paper-cutout silhouettes (`<SilhouetteCutout />`, crisp scissor-cut `#FAF6EC` or `#D13B2E` paper rim + real drop shadow, no faces/features/shading) with a small taped ALL-CAPS name label directly above each one; humans/animals are otherwise allowed only when sourced from a real news screenshot, Magnific stock asset, or Pixabay clip.
+4. **Research & real news screenshot flow.** See `flow.md`:
+   - Collect facts from credible sources and credit source + year on screen and in VO.
+   - Capture one clean desktop screenshot (`deviceScaleFactor: 2`) holding both the headline block and cover photo using `node scripts/capture-news.mjs "<direct-news-url>" "public/videos/<slug>-viral-case/assets/news-clipping.png" 1100 1200` (or the interactive `browser` subagent — **never** raw `chrome-headless-shell --screenshot`). Visually inspect the PNG with `read_file`.
+   - Render with `<NewsClipping />` wrapped inside `<FoldedPaperReveal />` (max 3 total uses, never within a 2-scene radius).
+5. **AI image generation, asset sourcing & `viral-case` silhouette exception.** See `flow.md`:
+   - Native AI image generation is encouraged for props, objects, textures, and editorial scenes (**strictly NO humans and NO animals**). Prompt for subjects isolated on a flat `#FFFFFF` background with no cast shadow, remove backgrounds offline via Python `rembg` (`uv run --with "rembg[cpu]" --with pillow ...`), and visually QA both PNGs before wiring into Remotion inside `<FoldedPaperReveal />`.
+   - **`viral-case` silhouette exception:** Humans/animals are allowed in code strictly as flat single-colour paper-cutout silhouettes (`<SilhouetteCutout />`, crisp scissor-cut `#FAF6EC` or `#D13B2E` paper rim + drop shadow, no faces/features/shading) with a small taped ALL-CAPS name label directly above each one, animated in via `<FoldedPaperReveal />`. Humans/animals are otherwise allowed only when sourced from a real news screenshot, Magnific stock asset, or Pixabay clip (`<Video>`).
+6. **Scene duration & SFX.** Every scene **≤ 5 s** (≤ 150 frames at 30 fps). Split longer VO lines across multiple scenes so visuals and camera moves keep changing. Pass `sfxCues` into `<VideoShell />` (`<SfxTrack />`, default volume `0.35`).
 
 ---
 
 ## 1. What the deliverable is
 
-|          |                                                                                                                                                              |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Format   | **Vertical 9:16, 1080 × 1920 (primary)**, with a **16:9 (`1920 × 1080`)** native layout — see §5                                                             |
-| Length   | **Portrait: ~45–120 s** at 30 fps (~6–12 narrative beats × 2 shots = ~12–24 shots, each shot 3–5 s, never > 5 s per `flow.md`). **Landscape: 8–10 menit**. |
-| Language | Indonesian, casual Jakarta speech                                                                                                                            |
-| Genre    | Viral-case dramatization / true-crime & viral news-claim explainer, with on-screen captions read as if spoken                                                |
-| Method   | Dark-mood mixed-media paper collage: deep per-beat colored paper grounds, torn-paper ALL-CAPS headline banners, scissor-cut halftone cutouts & labeled `<SilhouetteCutout />` pieces, news clippings, angled washi tape, circular red seals, geometric scraps, drifting confetti, and gold sunburst payoff rays |
-| Audio    | Voice-over + tactile paper/stamp/whoosh foley. See `flow.md` for `<SfxTrack />` (default volume `0.35`).                                                     |
-| Ending   | Verdict / payoff scrapbook montage (`<ScrapbookEnding />` tilted cards over rotating gold sunburst rays, no channel handle or end-screen CTA)                |
+|          |                                                                                                                                      |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Format   | **Vertical 9:16, 1080 × 1920 (primary)**, with a **16:9 (`1920 × 1080`)** native layout — see §5                                     |
+| Length   | **Portrait: ~45–120 s** at 30 fps (~10–24 scenes, each scene ≤ 5 s / ≤ 150 frames). **Landscape: 8–10 menit**.                       |
+| Language | Indonesian, casual Jakarta speech                                                                                                    |
+| Genre    | Viral-case dramatization / true-crime & viral news-claim explainer, with on-screen captions read as if spoken                        |
+| Method   | Archival dot-grid paper stage, kinetic camera zoom & side-to-side drags, 3D folded-paper image & text reveals, lime highlighter sweeps, urgent crimson marker strokes, matte-black evidence/stat/quote cards, and labeled `<SilhouetteCutout />` pieces |
+| Audio    | Voice-over + crisp paper-fold, marker-stroke, and camera-whoosh foley (`<SfxTrack />`, volume `0.35`).                               |
 
-The hook lands in **≤ 3 s** with a bold, punchy claim or provocative question on a torn-paper banner (`<TornBanner />`). The body unpacks the case beat by beat — **viral claim → context/origin → conflict/contradiction → data/evidence → raid/verdict → payoff** — alternating `WIDE` (`TornBanner` present) → `CLOSE`/`DETAIL` (no `TornBanner`, tight focal cutout/stat/clipping).
-
-**Research capture: one screenshot holding the headline and its cover photo, taken during research.** Before building, open the viral news URL in a desktop browser (`devicePixelRatio 2`), and screenshot a single frame that contains both the headline block (publisher masthead + headline + author + date/time if visible) and the cover photo below or beside it. **NEVER run raw `chrome-headless-shell --screenshot` CLI commands** (they hang indefinitely on ad/analytics connections) — always capture with `node scripts/capture-news.mjs "<url>" "public/videos/<slug>-viral-case/assets/news-clipping.png"` (CDP + ad-blocking + 20 s hard timeout) or the interactive `browser` subagent. Save the PNG (≥ 1600 px wide) into the project's `refs/`, then copy what the scene uses into `public/videos/<slug>-viral-case/assets/`. Render it with `<NewsClipping />` (8 px `#FAF6EC` scissor-cut rim, `#F2EAD8` newsprint mat, angled washi tape, crisp print contrast, `<RubberStamp />`, and `SUMBER: PUBLISHER · YEAR`). Humans and animals inside the real news screenshot are allowed per `flow.md`. Credit the source + year on screen and in VO.
+The hook lands in **≤ 3 s** with a bold claim or provocative question unfolded with `<FoldedTextReveal />` over a `<HighlighterSweep />`. The body unpacks the case beat by beat — **viral claim → context/origin → conflict/contradiction → data/evidence → raid/verdict → payoff** — alternating tight focal evidence shots with wide comparison/timeline spreads.
 
 ---
 
-## 2. Palette (`VIRAL_CASE_BEATS` in `src/kits/viral-case/palette.ts`)
+## 2. Palette & Dot-Grid Paper Background (`DOT_GRID_PALETTE` in `src/kits/investigation/dotGridPalette.ts`)
 
-| Beat role                      | Dark Paper Ground             | Primary Hex | Accent & Companion                            |
-| ------------------------------ | ----------------------------- | ----------- | --------------------------------------------- |
-| `hook` · Opening Case          | Deep Espresso Clay            | `#241A12`   | Crimson `#E04A3A`, Steel Blue `#5B8DD6`       |
-| `context` · Origin / Timeline  | Dark Amber / Mustard Ink      | `#3A2A0E`   | Newsprint `#F2EAD8`, Teal `#4ABFAE`           |
-| `conflict` · Twist / Violence  | Deep Crimson Oxblood          | `#431210`   | Newsprint `#F2EAD8`, Gold `#F2C14E`           |
-| `data` · Losses / Route / Tally| Deep Steel Navy               | `#1A2736`   | Coral `#F07A45`, Newsprint `#F2EAD8`          |
-| `digital` · Raid / Court / Now | Charcoal Ink + Neon Accent    | `#121417`   | Neon Cyan `#2CE6D2`, Orange `#F58A1F`         |
-| `verdict` · Payoff / Montage   | Deep Ink Black + Gold Rays    | `#0E0E10`   | Sunburst Gold `#F2C14E`, Vermilion `#D93829`  |
-
-Shared collage swatches (`COLLAGE_SWATCHES`): `#F2EAD8` newsprint, `#FAF6EC` scissor-cut rim, `#1C1B19` ink, `#D13B2E` stamp/seal red, `#F2C14E` gold, `rgba(232, 213, 183, 0.82)` washi tape, `0 18px 30px rgba(10, 8, 6, 0.52)` paper shadow.
+| Token              | Hex / Value                  | Usage                                                                 |
+| ------------------ | ---------------------------- | --------------------------------------------------------------------- |
+| `paperBase`        | `#E6E5E0`                    | Primary archival off-white dot-grid paper ground (`<DotGridStage />`) |
+| `gridDot`          | `#1A1A18`                    | Crisp `54 px` grid intersection dots (with `1.2 px` RGB print offset) |
+| `gridLine`         | `rgba(26, 26, 24, 0.14)`     | Fine graph hairlines connecting grid dots                             |
+| `highlighter`      | `#C8FF3D`                    | Neon lime-yellow marker highlight sweeps (`<HighlighterSweep />`)     |
+| `markerRed`        | `#C81D25`                    | Urgent red marker circles, underlines, vertical dividers, squiggles   |
+| `inkBlack`         | `#141413`                    | Stark matte black evidence/stat/quote cards, label strips, serif ink  |
+| `inkMuted`         | `#3E3E3A`                    | Secondary body copy and subtitles                                     |
+| `cardText`         | `#F5F5F2`                    | Crisp off-white text inside black cards and `<InkLabelStrip />`       |
+| `paperFoldFront`   | `#F4F3EE`                    | Creased white paper flaps during `<FoldedPaperReveal />`              |
+| `chromaticRed/Cyan`| `rgba(220,38,38,0.42)` / `rgba(0,206,209,0.42)` | Subtle 1–2 px RGB print misregistration on headlines & grid dots |
 
 ---
 
 ## 3. Typography & Print Finish
 
-- **Headline banners (`<TornBanner />`):** `ANTON` ALL-CAPS (`76–88 px` on 9:16; `68–76 px` on 16:9), two-tone `#1C1B19` + `#D13B2E` accent word, on jagged `#F2EAD8` torn newsprint with angled washi tape and optional circular red seal (`sealText`).
-- **Big cut-out stats (`<CutoutStat />`):** `ANTON` (`108 px`) on `#F2EAD8` paper with `#FAF6EC` rim + `COURIER_PRIME` label.
-- **Silhouette labels (`<SilhouetteCutout />`):** `COURIER_PRIME` ALL-CAPS (`20 px`) on taped `#F2EAD8` paper strip directly above each flat single-colour silhouette.
-- **Print texture:** Uncoated paper grain (`~6%`), Ben-Day halftone vignette (`~14%`), dark vignette for mood, and halftone dots on photographic cutouts.
+- **Editorial Serif Headlines & Giant Years:** `MERRIWEATHER` (`700`/`900`) and `PLAYFAIR_DISPLAY` (`700`/`900`) rendered with `<FoldedTextReveal />` and subtle RGB chromatic fringe.
+- **Evidence Stats, Cards & Label Strips:** `INTER_TIGHT` (`700`/`800`) and `INTER` (`500`/`600`) for `<EditorialStatCard />`, `<FactStackCard />`, `<InkLabelStrip />`, and `<SplitCompareBoard />`.
+- **Silhouette & Source Labels:** `COURIER_PRIME` (`700`, ALL-CAPS) on `<SilhouetteCutout />` taped strips and `<NewsClipping />` (`SUMBER: PUBLISHER · YEAR`).
+- **Print Texture:** Oversized SVG dot-grid canvas (`bleed 45%`), radial lighting vignette, and subtle `4.5%` archival paper grain.
 
 ---
 
-## 4. Motion & Anti-Monotony Camera Rhythm (`motion.ts` & `beat-layer.md`)
+## 4. Must-Have Motion Language (`cameraRig.ts`, `DotGridStage.tsx`, `FoldedPaperReveal.tsx`, `FoldedTextReveal.tsx`)
 
-- **Element entrances (`computeEntrance`):** `fly_in` (`easeBack`), `slap` (`1.42× → 1.0×` `easeBack`), `drop` (`easeBounce`), `pop_settle` (`1.28× → 1.0×`).
-- **Continuous breathing (`computeBreathing`):** Gentle `±0.5–0.8°` sway and `~1%` scale breath once settled.
-- **Impact camera shake (`impactShake`):** Exponential-decay sine on heavy slams/stamps.
-- **Anti-monotony `cameraMove` alternation:** **Never repeat the same `cameraMove` on adjacent scenes.** Alternate across `push_in` · `pan` · `parallax` · `pull_out` · `tilt` · and reserve `static` for the final payoff/verdict beat.
-- **Perpetual tactile energy:** `<GeometricScraps />` around margins + `<PaperConfetti />` gently drifting across the frame (kept clear of `<CaptionBar />` and `<Watermark />`).
+1. **1:1 Infinite Dot-Grid World & Camera (`<DotGridWorldCanvas />` + `<DotGridBeat />`):**
+   - **Primary multi-beat camera system:** Place every narrative beat at world coordinates `(x, y)` inside `<DotGridWorldCanvas keyframes={...}>` using `<DotGridBeat x={...} y={...}>`. The SVG dot-grid (`54 px` spacing) is mathematically infinite and locked 1:1 to `(x, y, zoom)` via `patternTransform`, so when the camera drags side-to-side (`x: 0 → width → 2 * width`), Beat A physically slides off-screen while Beat B slides in on the exact same unbroken dot grid.
+   - **Dramatic Zoom In & Zoom Out:** Animate `zoom` cleanly between wide (`0.75×–1.0×`) and tight detail (`1.35×–1.8×`) centered on any `(x, y)` focal point.
+   - **Snappy S-Curve Whip Drags & Velocity Motion Blur:** `computeCameraTrack()` uses S-curve `whip` easing (`Easing.bezier(0.78, 0, 0.22, 1)`) and computes instantaneous velocity to apply subtle optical blur (`0 → 3.2 px`) during fast drags and zooms, snapping razor-sharp at rest.
+   - **Standalone single-scene fallback:** `<DotGridStage cameraMove="zoom_in" | "zoom_out" | "drag_left" | "drag_right" | "drag_up" | "drag_down" | "zoom_drag_left" | "zoom_drag_right" />` also uses the infinite dot-grid renderer and velocity-coupled motion blur. Never repeat the exact same camera move on adjacent scenes.
+3. **Animate Anything — Folded Effects for Both Images & Text:**
+   - **Images, news clippings, silhouettes & cards (`<FoldedPaperReveal />`):** Enter from a 3D creased/folded white paper state (`perspective(1200px)`, expanding polygonal clip-path, peeling triangular paper flaps) and maintain gentle micro-breathing once flat.
+   - **All text (`<FoldedTextReveal />`):** Headlines, years, labels, quotes, and body lines unfold word-by-word or line-by-line via 3D paper-crease `rotateX` + `clipPath` unfold — never static text.
+   - **Editorial marks (`EditorialMarks.tsx`):** `<HighlighterSweep />` sweeps left-to-right, `<RedMarkerStroke />` and `<DashedGuidePath />` draw on via `strokeDashoffset`, and `<InkLabelStrip />` wipes open.
 
 ---
 
-## 5. Stage layout (9:16 primary, 1080 × 1920; 16:9 `1920 × 1080`)
+## 5. Stage Layout (9:16 primary, 1080 × 1920; 16:9 `1920 × 1080`)
 
-- `y 0 → 100`: Top safe margin.
-- `y 114 → 280`: `<TornBanner />` (`WIDE` / `title: true` shots only; omitted on `CLOSE` cut-in shots).
-- `y 290 → 1520`: Main layered collage stage (`<NewsClipping />`, `<ArchivalCutout />`, `<SilhouetteCutout />`, `<CutoutStat />`, `<StackedTabChart />`, `<TornMapFissure />`, `<FoldedRedArrow />`, `<ScrapbookEnding />`).
+- `y 0 → 100`: Top safe margin (dot-grid + dashed guide paths).
+- `y 110 → 360`: Editorial headline zone (`<HighlighterSweep />` + `<FoldedTextReveal />` serif title / year + `<InkLabelStrip />` kicker).
+- `y 370 → 1540`: Main unfolded documentary stage (`<FoldedPaperReveal />` wrapping `<NewsClipping />`, `<SilhouetteCutout />`, archival/AI cutouts, `<EditorialStatCard />`, `<FactStackCard />`, `<EditorialQuoteCard />`, or `<SplitCompareBoard />`, annotated with `<RedMarkerStroke />`).
 - `y 1595 → 1685`: `<CaptionBar />` — see `flow.md`.
 - `y 1685 → 1920`: Bottom safe margin + `<Watermark />` drawn last.
+- **16:9 (`1920 × 1080`):** Wide side-by-side editorial spreads (headline + photo/silhouette left, `<FactStackCard />` or `<SplitCompareBoard />` right) with `<CaptionBar />` at `y 890 → 1050`.
