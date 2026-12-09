@@ -100,7 +100,7 @@ Editorial modern yang bersih, minimalis, dan berani, disusun untuk layar tegak 1
 
 ## 4b. Anatomy (isometric 4-tone SVG) — ilustrasi teknis
 
-Anatomy illustrations are the primary visual vehicle for technical concepts, objects, and mechanisms inside a storyteller video (lihat AGENTS.md §Type-to-Skill Mapping item 4). Storyteller kits (`src/kits/storyteller/`) handle typography, layout, escalation, and editorial pacing; anatomy kits (`src/kits/anatomy/`) handle the isometric cutaway visuals. Both must be present.
+Anatomy illustrations are the primary visual vehicle for technical concepts, objects, and mechanisms inside a storyteller video, **but only when the story has a tangible mechanism/object to dissect** (e.g. body systems, devices, physical processes). For pure behavioral/nutritional/myth topics with no physical mechanism, rely on `src/kits/storyteller/` + diagrams/text. `src/kits/storyteller/` (`EditorialStage`, `KineticPhrase`, `EscalationBlock`) is always present; `src/kits/anatomy/` is present only when a physical mechanism is being illustrated (lihat AGENTS.md §Type-to-Skill Mapping item 4).
 
 - Use `src/kits/anatomy/` (**Anatomy** + **Anatomy Reveal** isometric 4-tone SVG) + `@lucasmarkes/hairline` + **Remotion** (`remotion-markup`, `remotion-interactivity`).
 - Decompose every hero object into named sub-assemblies (grip pads, base caps, gaskets, fasteners, threads, knurls, inner chambers) so every part can animate and explode cleanly.
@@ -109,7 +109,7 @@ Anatomy illustrations are the primary visual vehicle for technical concepts, obj
 
 ## 4c. Photo-to-2D Isometric Cutaway Pipeline (WAJIB)
 
-To match `kitabedah.id`'s solid, proportioned, non-AI-slop look, **never draw complex objects from imagination** — always start from real product photos and convert them into a measured 2D isometric cutaway design using `src/kits/anatomy/`:
+To match `kitabedah.id`'s solid, proportioned, non-AI-slop look, **never draw complex objects from imagination** — when the story has a tangible mechanism/object to dissect, always start from real product photos and convert them into a measured 2D isometric cutaway design using `src/kits/anatomy/`. For topics without a physical mechanism, skip this pipeline and use storyteller kits + diagrams/text:
 
 1. **Step 1 — Search Real Product Images:**
    - Search real product photos (front view, side view, 3/4 isometric view, and internal teardown/diagram photos) via `search_web`, browser, or Magnific MCP (`mcp__magnific__stock_search` → `stock_download`).
