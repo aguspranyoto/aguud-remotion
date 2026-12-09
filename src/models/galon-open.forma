@@ -1,5 +1,5 @@
 # galon-open.forma — water dispenser + inverted 19 L galon (open-top reservoir view)
-# Ref: kitabedah/images/fig/galon-open.webp (wooden base intentionally omitted)
+# Ref: examples/kitabedah/images/fig/galon-open.webp (wooden base intentionally omitted)
 # Z-up, metres. Front faces -Y. Underscore parts are local helpers (not exported).
 
 # ---------- Lower cabinet ----------

@@ -9,35 +9,35 @@ Dokumen ini merangkum **100% informasi penting, sistem visual, aset gambar, dan 
 
 ---
 
-## 1. Inventaris Aset yang Sudah Diunduh ke `kitabedah/`
+## 1. Inventaris Aset yang Sudah Diunduh ke `examples/kitabedah/`
 
-### A. Video Film Asli (`kitabedah/videos/`)
+### A. Video Film Asli (`examples/kitabedah/videos/`)
 Semua 6 film contoh dari `/panduan` + 1 video kelas gratis sudah diunduh utuh:
 
 | File | Topik | Resolusi & FPS | Durasi | Views (per 20 Okt 2026) |
 | --- | --- | --- | --- | --- |
-| [meteran-air-v6.mp4](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/videos/meteran-air-v6.mp4) | Kok PDAM tahu kita pakai berapa kubik? | 540×960 · 30 fps (9:16) | 38.9 s | 1,77 jt IG · 426 rb TT |
-| [matic-v3.mp4](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/videos/matic-v3.mp4) | Kok motor matic nggak pernah oper gigi? | 540×960 · 30 fps (9:16) | 42.2 s | 2,05 jt IG · 888 rb TT |
-| [magic-com-v6.mp4](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/videos/magic-com-v6.mp4) | Kok magic com tahu nasinya sudah matang? | 540×960 · 30 fps (9:16) | 34.9 s | 299 rb IG · 283 rb TT |
-| [mcb-jeglek-v5.mp4](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/videos/mcb-jeglek-v5.mp4) | Kenapa listrik jeglek kalau banyak alat nyala? | 540×960 · 30 fps (9:16) | 39.3 s | 297 rb IG · 129 rb TT |
-| [presto-v3.mp4](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/videos/presto-v3.mp4) | Kenapa duri bandeng presto bisa lunak? | 540×960 · 30 fps (9:16) | 42.9 s | 792 rb TT · 362 rb IG |
-| [token-v3.mp4](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/videos/token-v3.mp4) | Kok meteran tahu kamu udah beli token? | 540×960 · 30 fps (9:16) | 44.1 s | 429 rb IG · 145 rb TT |
-| [bagian-0.mp4](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/videos/bagian-0.mp4) | Kelas Bagian 0: Lihat hasilnya dulu (Gratis) | 1280×720 · 30 fps (16:9) | 7:29 | — |
+| [meteran-air-v6.mp4](examples/kitabedah/videos/meteran-air-v6.mp4) | Kok PDAM tahu kita pakai berapa kubik? | 540×960 · 30 fps (9:16) | 38.9 s | 1,77 jt IG · 426 rb TT |
+| [matic-v3.mp4](examples/kitabedah/videos/matic-v3.mp4) | Kok motor matic nggak pernah oper gigi? | 540×960 · 30 fps (9:16) | 42.2 s | 2,05 jt IG · 888 rb TT |
+| [magic-com-v6.mp4](examples/kitabedah/videos/magic-com-v6.mp4) | Kok magic com tahu nasinya sudah matang? | 540×960 · 30 fps (9:16) | 34.9 s | 299 rb IG · 283 rb TT |
+| [mcb-jeglek-v5.mp4](examples/kitabedah/videos/mcb-jeglek-v5.mp4) | Kenapa listrik jeglek kalau banyak alat nyala? | 540×960 · 30 fps (9:16) | 39.3 s | 297 rb IG · 129 rb TT |
+| [presto-v3.mp4](examples/kitabedah/videos/presto-v3.mp4) | Kenapa duri bandeng presto bisa lunak? | 540×960 · 30 fps (9:16) | 42.9 s | 792 rb TT · 362 rb IG |
+| [token-v3.mp4](examples/kitabedah/videos/token-v3.mp4) | Kok meteran tahu kamu udah beli token? | 540×960 · 30 fps (9:16) | 44.1 s | 429 rb IG · 145 rb TT |
+| [bagian-0.mp4](examples/kitabedah/videos/bagian-0.mp4) | Kelas Bagian 0: Lihat hasilnya dulu (Gratis) | 1280×720 · 30 fps (16:9) | 7:29 | — |
 
 *(Catatan: di produksi kita tetap render output final di `1080×1920` 30 fps untuk 9:16 dan `1920×1080` 30 fps untuk 16:9.)*
 
-### B. Contact Sheets & Frame Referensi (`kitabedah/frames/`)
+### B. Contact Sheets & Frame Referensi (`examples/kitabedah/frames/`)
 Diekstrak langsung dari 6 film di atas untuk bedah pixel-per-pixel:
 - Contact sheets:
-  - [meteran-air-v6-sheet.png](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/frames/meteran-air-v6-sheet.png)
-  - [matic-v3-sheet.png](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/frames/matic-v3-sheet.png)
-  - [magic-com-v6-sheet.png](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/frames/magic-com-v6-sheet.png)
-  - [mcb-jeglek-v5-sheet.png](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/frames/mcb-jeglek-v5-sheet.png)
-  - [presto-v3-sheet.png](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/frames/presto-v3-sheet.png)
-  - [token-v3-sheet.png](file:///Users/aguud/Documents/agus/projects/aguud-remotion/kitabedah/frames/token-v3-sheet.png)
+  - [meteran-air-v6-sheet.png](examples/kitabedah/frames/meteran-air-v6-sheet.png)
+  - [matic-v3-sheet.png](examples/kitabedah/frames/matic-v3-sheet.png)
+  - [magic-com-v6-sheet.png](examples/kitabedah/frames/magic-com-v6-sheet.png)
+  - [mcb-jeglek-v5-sheet.png](examples/kitabedah/frames/mcb-jeglek-v5-sheet.png)
+  - [presto-v3-sheet.png](examples/kitabedah/frames/presto-v3-sheet.png)
+  - [token-v3-sheet.png](examples/kitabedah/frames/token-v3-sheet.png)
 - Stills detail: `meteran-air-t01.png`, `meteran-air-t12.png`, `meteran-air-t25.png`, `meteran-air-t35.png`, `matic-t01.png`, `matic-t15.png`, `matic-t28.png`.
 
-### C. Gambar Ilustrasi & Referensi Web (`kitabedah/images/`)
+### C. Gambar Ilustrasi & Referensi Web (`examples/kitabedah/images/`)
 - **`images/fig/` (18 ilustrasi potongan benda):** `fan.webp`, `galon-open.webp`, `jam.webp`, `kettle-open.webp`, `magic-com.webp`, `matic.webp`, `mcb.webp`, `presto.webp`, `pump-open.webp`, `remote.webp`, `slider-token.webp`, `slider-token-open.webp`, `stove-open.webp`, `tabung.webp`, `teflon.webp`, `token-open.webp`, `wc.webp`, `zipper.webp`.
 - **`images/hero/` (3 layer cutaway meteran air):** `meter-base-2000.webp`, `meter-front-body-1520.webp`, `meter-front-top-1520.webp`.
 - **`images/film/` (7 poster & filmstrip):** `magic-com.webp`, `matic-v3.webp`, `matic-v3-strip.webp`, `mcb-jeglek.webp`, `meteran-air.webp`, `presto.webp`, `token.webp`.

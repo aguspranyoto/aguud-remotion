@@ -1,7 +1,7 @@
 # Reference: `explainer` — 100% kitabedah.id Isometric Cutaway Style
 
 This document is the single source of truth for the `explainer` video type in `aguud-remotion`.
-It replicates the **`kitabedah.id`** visual grammar 100% (verified against the 6 reference films in `kitabedah/videos/` and contact sheets in `kitabedah/frames/`), while preserving this repo's **`<CaptionBar />`** and **`<Watermark />`** via `<VideoShell />`.
+It replicates the **`kitabedah.id`** visual grammar 100% (verified against the 6 reference films in `examples/kitabedah/videos/` and contact sheets in `examples/kitabedah/frames/`), while preserving this repo's **`<CaptionBar />`** and **`<Watermark />`** via `<VideoShell />`.
 
 ---
 
@@ -13,30 +13,31 @@ It replicates the **`kitabedah.id`** visual grammar 100% (verified against the 6
 | **Target Length** | **Portrait: 45–120 s** (≈ 95–130 words, ~10 tight beats, zero dead air; every scene ≤ 5 s / 150 frames per `flow.md`). **Landscape: 8–10 menit**. |
 | **Language** | Casual Indonesian ("nggak", "kayak", "muter", "nempel", "jeglek"). Explain every technical term in one breath. |
 | **Audio / Caption / Watermark** | Two-stage Colab VoxCPM2 VO + `flow.md` `<CaptionBar />` + `<Watermark />` + `<SfxTrack />` |
-| **Visual Reference** | `kitabedah/summary.md`, `kitabedah/videos/*.mp4`, `kitabedah/frames/*-sheet.png` |
+| **Visual Reference** | `examples/kitabedah/summary.md`, `examples/kitabedah/videos/*.mp4`, `examples/kitabedah/frames/*-sheet.png` |
 
 ---
 
-## 2. Stage Categories (`object` / `indoor` / `outdoor`)
-
+## 2. Stage Categories (`object` / `indoor` / `outdoor` / `how-to`)
+ 
 Always pick one category before designing the storyboard or assets, and follow both this core `reference.md` and the chosen `categories/<category>.md`:
-
+ 
 | Category | Scale | Stage Base | Examples | Spec |
 | --- | --- | --- | --- | --- |
 | **`object`** | cm – 1 m | Isolated floating product cutaway on `#FBFCFA` | Rice cooker, tumbler, power bank, meteran token | [categories/object.md](categories/object.md) |
 | **`indoor`** | 1:1 real room | Full enclosed room (4 walls + floor + ceiling), shot **full-bleed** at eye level | Kipas angin, AC indoor–outdoor, lift, airbag/seatbelt | [categories/indoor.md](categories/indoor.md) |
 | **`outdoor`** | 1:1 real site | Continuous ground to frame edges (houses, fence, road, poles, trees), shot **full-bleed** at eye level | Bikin kolam renang, sumur bor/drainase, e-Toll, jalan raya | [categories/outdoor.md](categories/outdoor.md) |
+| **`how-to`** | 1:1 real site | DIY build cutaway on full-bleed yard/site (default) or indoor room; step-by-step construction ending in a working system | Cara bikin biogas sendiri di halaman rumah, komposter, sumur bor sederhana, lampu tenaga surya sederhana | [categories/how-to.md](categories/how-to.md) |
 
 ---
 
 ## 3. Exact Palette (`src/kits/explainer/palette.ts`)
 
-Colors are **strictly semantic, never decorative**. Base objects use neutral MCB light-grey casing tones from `kitabedah/images/film/mcb-jeglek.webp` (`#D6D8D6` main outer casing, `#C8C9C6` inner/shaded walls — **never** near-white `#F2F5FA` that blends into the `#FBFCFA` canvas) so the hero silhouette and active mechanism pop immediately.
+Colors are **strictly semantic, never decorative**. Base objects use neutral MCB light-grey casing tones from `examples/kitabedah/images/film/mcb-jeglek.webp` (`#D6D8D6` main outer casing, `#C8C9C6` inner/shaded walls — **never** near-white `#F2F5FA` that blends into the `#FBFCFA` canvas) so the hero silhouette and active mechanism pop immediately.
 
 | Role | Hex | Meaning / Usage |
 | --- | --- | --- |
 | **Studio Canvas** | `#FBFCFA` | Pure bright off-white studio backdrop. **NO cream/beige tint, NO paper grain, NO vignette.** |
-| **Main Object Casing** | `#D6D8D6` / `#C8C9C6` | Neutral MCB light-grey outer casing (`#D6D8D6`) & shaded/inner walls (`#C8C9C6`) matching `kitabedah/images/film/mcb-jeglek.webp`. **NEVER use near-white `#F2F5FA` that blends into `#FBFCFA`.** |
+| **Main Object Casing** | `#D6D8D6` / `#C8C9C6` | Neutral MCB light-grey outer casing (`#D6D8D6`) & shaded/inner walls (`#C8C9C6`) matching `examples/kitabedah/images/film/mcb-jeglek.webp`. **NEVER use near-white `#F2F5FA` that blends into `#FBFCFA`.** |
 | **Floating Card** | `#FFFFFF` | Clean floating cards (`MicroDataCard`, `InspectorCard`) with subtle `#E8E8E3` border & soft shadow |
 | **Dark Card / Tag** | `#1F2024` / `#2B2B30` | `CompactChecklistCard` & dark `PartTag` pills |
 | **Primary Ink** | `#16171B` | Headline, normal telemetry counter, crisp technical outlines |

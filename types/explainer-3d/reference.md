@@ -18,15 +18,16 @@ It uses the **exact `kitabedah.id` visual grammar** (`types/explainer/reference.
 
 ---
 
-## 2. Stage Categories (`object` / `indoor` / `outdoor`)
-
+## 2. Stage Categories (`object` / `indoor` / `outdoor` / `how-to`)
+ 
 Always pick one category before designing the storyboard or `.forma` model, and follow both this core `reference.md` and the chosen `categories/<category>.md`:
-
+ 
 | Category | Scale & Lens | Stage Base | Examples | Spec |
 | --- | --- | --- | --- | --- |
 | **`object`** | cm – 1 m (`fov={28}`) | Isolated floating product cutaway on `#FBFCFA` | Rice cooker, tumbler, power bank, meteran token | [categories/object.md](categories/object.md) |
 | **`indoor`** | 1:1 real room (`fov={48}`–`52`) | Full enclosed room (4 walls + floor + ceiling), camera **inside** full-bleed | Kipas angin, AC indoor–outdoor, lift, airbag/seatbelt | [categories/indoor.md](categories/indoor.md) |
 | **`outdoor`** | 1:1 real site (`fov={48}`–`52`) | Continuous terrain + real-scale houses/road/poles/trees, eye-level full-bleed | Bikin kolam renang, sumur bor/drainase, e-Toll, jalan raya | [categories/outdoor.md](categories/outdoor.md) |
+| **`how-to`** | 1:1 real site (`fov={48}`–`52`) | DIY build cutaway on full-bleed yard/site (default) or indoor room; step-by-step construction ending in a working system | Cara bikin biogas sendiri di halaman rumah, komposter, sumur bor sederhana, lampu tenaga surya sederhana | [categories/how-to.md](categories/how-to.md) |
 
 ---
 

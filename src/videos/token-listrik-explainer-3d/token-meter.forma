@@ -1,5 +1,5 @@
 # token-meter.forma — Photo-Measured Prepaid kWh Meter (PLN Token) Cutaway
-# Proportions measured directly from kitabedah/images/fig/slider-token.webp & token-open.webp.
+# Proportions measured directly from examples/kitabedah/images/fig/slider-token.webp & token-open.webp.
 # Front face points toward -Y (faces +Z toward Remotion camera after Y-up export).
 # Vertical axis is +Z in forma (+Y in Three.js).
 

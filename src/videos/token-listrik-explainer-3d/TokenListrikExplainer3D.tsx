@@ -28,7 +28,7 @@ const WORDS = parseWhisperLines(WHISPER_LINES);
 const METER_GLB = "videos/token-listrik-explainer-3d/models/token-meter.glb";
 const AUDIO_SRC = "videos/token-listrik-explainer-3d/audio/audio_concat.wav";
 
-// Exact scene durations matching kitabedah/videos/token-v3.mp4 (44.07s = 1322 frames + 1 thumbnail = 1323)
+// Exact scene durations matching examples/kitabedah/videos/token-v3.mp4 (44.07s = 1322 frames + 1 thumbnail = 1323)
 // Every scene strictly <= 150 frames (5.0 s) per flow.md.
 const SCENE_DURATIONS = {
   s01: 75, // f 1..75     (0.00 - 2.50s)

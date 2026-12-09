@@ -1,4 +1,4 @@
-# matic-cvt.forma — forma-cad-pro 3-Tier Scooter CVT Cutaway (kitabedah matic.webp / matic-v3.mp4)
+# matic-cvt.forma — forma-cad-pro 3-Tier Scooter CVT Cutaway (examples/kitabedah matic.webp / matic-v3.mp4)
 # Uses pro CAD primitives: revolve() conical V-sheaves & tire profile, continuous helical tube()
 # shock & torque springs, gear() crankshaft spline/starter teeth, pipe() bushings, bevel(), inst().
 # Coordinate system: +X = rear wheel, -X = engine cylinder, -Y = cutaway front (+Z in Three.js), +Z = up.

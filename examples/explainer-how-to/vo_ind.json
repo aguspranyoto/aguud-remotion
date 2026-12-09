@@ -1,0 +1,2001 @@
+{
+  "language_code": "ind",
+  "segments": [
+    {
+      "text": "Kalau kamu gali lubang di halaman, terus buang sisa dapur kayak kulit buah, sayuran layu, sama potongan rumput, kamu udah punya lubang kompos. Tapi pas musim hujan, lubangnya kebanjiran, becek, bau busuk, dan lalatnya di mana-mana. Jadi kamu tanam tangki tertutup di lubang itu, lalu timbun tanah. Udara dan hujan enggak bisa masuk. Di dalam yang gelap tanpa udara, bakteri kecil makan sisa-sisa tadi dan ngeluarin gas. Namanya gas metana. Gas yang bisa nyala biru kayak api kompor. Tapi tiap kamu buka tutupnya buat nambah sampah, gasnya kabur. Makanya kamu pasang pipa masuk yang ujungnya tercelup di bawah cairan. Sampah meluncur ke dalam, gasnya tetap terkunci. Tapi gasnya makin banyak sampai neken tutup tangki. Jadi kamu sambung pipa dari atas tangki lewat bawah tanah ke kompor di dapur. Putar kerannya, nyalain korek, dan apinya nyala biru. Sampah dapur tadi sekarang bisa buat masak. Tapi ingat, jangan pernah ada api di dekat tangki. Tapi tangkinya terus penuh, jadi kamu bikin saluran keluar. Ampasnya meluap ke kolam kecil, jadi pupuk cair buat kebun. Sekarang sisa makanan hari ini masak makan malam kamu dan nyuburin tomat minggu depan. Selamat! Kamu udah punya instalasi biogas sendiri. Habis ini mau kita bikin apa lagi?",
+      "start_time": 0.12,
+      "end_time": 87.96,
+      "speaker": {
+        "id": "speaker_0",
+        "name": "Speaker 0"
+      },
+      "words": [
+        {
+          "text": "Kalau",
+          "start_time": 0.12,
+          "end_time": 0.38
+        },
+        {
+          "text": " ",
+          "start_time": 0.38,
+          "end_time": 0.44
+        },
+        {
+          "text": "kamu",
+          "start_time": 0.44,
+          "end_time": 0.78
+        },
+        {
+          "text": " ",
+          "start_time": 0.78,
+          "end_time": 0.84
+        },
+        {
+          "text": "gali",
+          "start_time": 0.84,
+          "end_time": 1.04
+        },
+        {
+          "text": " ",
+          "start_time": 1.04,
+          "end_time": 1.08
+        },
+        {
+          "text": "lubang",
+          "start_time": 1.08,
+          "end_time": 1.4
+        },
+        {
+          "text": " ",
+          "start_time": 1.4,
+          "end_time": 1.42
+        },
+        {
+          "text": "di",
+          "start_time": 1.42,
+          "end_time": 1.52
+        },
+        {
+          "text": " ",
+          "start_time": 1.52,
+          "end_time": 1.56
+        },
+        {
+          "text": "halaman,",
+          "start_time": 1.56,
+          "end_time": 2.06
+        },
+        {
+          "text": " ",
+          "start_time": 2.06,
+          "end_time": 2.36
+        },
+        {
+          "text": "terus",
+          "start_time": 2.36,
+          "end_time": 2.6
+        },
+        {
+          "text": " ",
+          "start_time": 2.6,
+          "end_time": 2.66
+        },
+        {
+          "text": "buang",
+          "start_time": 2.66,
+          "end_time": 2.9
+        },
+        {
+          "text": " ",
+          "start_time": 2.9,
+          "end_time": 2.94
+        },
+        {
+          "text": "sisa",
+          "start_time": 2.94,
+          "end_time": 3.14
+        },
+        {
+          "text": " ",
+          "start_time": 3.14,
+          "end_time": 3.16
+        },
+        {
+          "text": "dapur",
+          "start_time": 3.16,
+          "end_time": 3.46
+        },
+        {
+          "text": " ",
+          "start_time": 3.46,
+          "end_time": 3.5
+        },
+        {
+          "text": "kayak",
+          "start_time": 3.52,
+          "end_time": 3.74
+        },
+        {
+          "text": " ",
+          "start_time": 3.74,
+          "end_time": 3.78
+        },
+        {
+          "text": "kulit",
+          "start_time": 3.78,
+          "end_time": 4.04
+        },
+        {
+          "text": " ",
+          "start_time": 4.04,
+          "end_time": 4.1
+        },
+        {
+          "text": "buah,",
+          "start_time": 4.1,
+          "end_time": 4.38
+        },
+        {
+          "text": " ",
+          "start_time": 4.38,
+          "end_time": 4.8
+        },
+        {
+          "text": "sayuran",
+          "start_time": 4.8,
+          "end_time": 5.16
+        },
+        {
+          "text": " ",
+          "start_time": 5.16,
+          "end_time": 5.2
+        },
+        {
+          "text": "layu,",
+          "start_time": 5.2,
+          "end_time": 5.52
+        },
+        {
+          "text": " ",
+          "start_time": 5.52,
+          "end_time": 6.02
+        },
+        {
+          "text": "sama",
+          "start_time": 6.02,
+          "end_time": 6.34
+        },
+        {
+          "text": " ",
+          "start_time": 6.34,
+          "end_time": 6.38
+        },
+        {
+          "text": "potongan",
+          "start_time": 6.38,
+          "end_time": 6.72
+        },
+        {
+          "text": " ",
+          "start_time": 6.72,
+          "end_time": 6.78
+        },
+        {
+          "text": "rumput,",
+          "start_time": 6.78,
+          "end_time": 7.14
+        },
+        {
+          "text": " ",
+          "start_time": 7.14,
+          "end_time": 7.66
+        },
+        {
+          "text": "kamu",
+          "start_time": 7.66,
+          "end_time": 8.14
+        },
+        {
+          "text": " ",
+          "start_time": 8.14,
+          "end_time": 8.22
+        },
+        {
+          "text": "udah",
+          "start_time": 8.22,
+          "end_time": 8.4
+        },
+        {
+          "text": " ",
+          "start_time": 8.4,
+          "end_time": 8.44
+        },
+        {
+          "text": "punya",
+          "start_time": 8.44,
+          "end_time": 8.7
+        },
+        {
+          "text": " ",
+          "start_time": 8.7,
+          "end_time": 8.74
+        },
+        {
+          "text": "lubang",
+          "start_time": 8.74,
+          "end_time": 8.98
+        },
+        {
+          "text": " ",
+          "start_time": 8.98,
+          "end_time": 9.02
+        },
+        {
+          "text": "kompos.",
+          "start_time": 9.02,
+          "end_time": 9.54
+        },
+        {
+          "text": " ",
+          "start_time": 9.54,
+          "end_time": 10.26
+        },
+        {
+          "text": "Tapi",
+          "start_time": 10.26,
+          "end_time": 10.46
+        },
+        {
+          "text": " ",
+          "start_time": 10.46,
+          "end_time": 10.5
+        },
+        {
+          "text": "pas",
+          "start_time": 10.5,
+          "end_time": 10.62
+        },
+        {
+          "text": " ",
+          "start_time": 10.62,
+          "end_time": 10.66
+        },
+        {
+          "text": "musim",
+          "start_time": 10.66,
+          "end_time": 10.88
+        },
+        {
+          "text": " ",
+          "start_time": 10.88,
+          "end_time": 10.92
+        },
+        {
+          "text": "hujan,",
+          "start_time": 10.92,
+          "end_time": 11.34
+        },
+        {
+          "text": " ",
+          "start_time": 11.34,
+          "end_time": 11.56
+        },
+        {
+          "text": "lubangnya",
+          "start_time": 11.56,
+          "end_time": 11.92
+        },
+        {
+          "text": " ",
+          "start_time": 11.92,
+          "end_time": 11.94
+        },
+        {
+          "text": "kebanjiran,",
+          "start_time": 11.94,
+          "end_time": 12.62
+        },
+        {
+          "text": " ",
+          "start_time": 12.62,
+          "end_time": 12.98
+        },
+        {
+          "text": "becek,",
+          "start_time": 12.98,
+          "end_time": 13.44
+        },
+        {
+          "text": " ",
+          "start_time": 13.44,
+          "end_time": 13.86
+        },
+        {
+          "text": "bau",
+          "start_time": 13.86,
+          "end_time": 14.02
+        },
+        {
+          "text": " ",
+          "start_time": 14.02,
+          "end_time": 14.08
+        },
+        {
+          "text": "busuk,",
+          "start_time": 14.08,
+          "end_time": 14.46
+        },
+        {
+          "text": " ",
+          "start_time": 14.46,
+          "end_time": 14.8
+        },
+        {
+          "text": "dan",
+          "start_time": 14.8,
+          "end_time": 14.92
+        },
+        {
+          "text": " ",
+          "start_time": 14.92,
+          "end_time": 14.98
+        },
+        {
+          "text": "lalatnya",
+          "start_time": 14.98,
+          "end_time": 15.44
+        },
+        {
+          "text": " ",
+          "start_time": 15.44,
+          "end_time": 15.46
+        },
+        {
+          "text": "di",
+          "start_time": 15.46,
+          "end_time": 15.54
+        },
+        {
+          "text": " ",
+          "start_time": 15.54,
+          "end_time": 15.58
+        },
+        {
+          "text": "mana-mana.",
+          "start_time": 15.58,
+          "end_time": 16.059
+        },
+        {
+          "text": " ",
+          "start_time": 16.059,
+          "end_time": 16.84
+        },
+        {
+          "text": "Jadi",
+          "start_time": 16.84,
+          "end_time": 17.0
+        },
+        {
+          "text": " ",
+          "start_time": 17.0,
+          "end_time": 17.04
+        },
+        {
+          "text": "kamu",
+          "start_time": 17.04,
+          "end_time": 17.24
+        },
+        {
+          "text": " ",
+          "start_time": 17.24,
+          "end_time": 17.3
+        },
+        {
+          "text": "tanam",
+          "start_time": 17.3,
+          "end_time": 17.6
+        },
+        {
+          "text": " ",
+          "start_time": 17.6,
+          "end_time": 17.64
+        },
+        {
+          "text": "tangki",
+          "start_time": 17.64,
+          "end_time": 17.88
+        },
+        {
+          "text": " ",
+          "start_time": 17.88,
+          "end_time": 17.94
+        },
+        {
+          "text": "tertutup",
+          "start_time": 17.94,
+          "end_time": 18.36
+        },
+        {
+          "text": " ",
+          "start_time": 18.36,
+          "end_time": 18.4
+        },
+        {
+          "text": "di",
+          "start_time": 18.4,
+          "end_time": 18.46
+        },
+        {
+          "text": " ",
+          "start_time": 18.46,
+          "end_time": 18.5
+        },
+        {
+          "text": "lubang",
+          "start_time": 18.5,
+          "end_time": 18.74
+        },
+        {
+          "text": " ",
+          "start_time": 18.74,
+          "end_time": 18.8
+        },
+        {
+          "text": "itu,",
+          "start_time": 18.8,
+          "end_time": 19.04
+        },
+        {
+          "text": " ",
+          "start_time": 19.04,
+          "end_time": 19.48
+        },
+        {
+          "text": "lalu",
+          "start_time": 19.48,
+          "end_time": 19.78
+        },
+        {
+          "text": " ",
+          "start_time": 19.78,
+          "end_time": 19.82
+        },
+        {
+          "text": "timbun",
+          "start_time": 19.84,
+          "end_time": 20.1
+        },
+        {
+          "text": " ",
+          "start_time": 20.1,
+          "end_time": 20.16
+        },
+        {
+          "text": "tanah.",
+          "start_time": 20.16,
+          "end_time": 20.5
+        },
+        {
+          "text": " ",
+          "start_time": 20.5,
+          "end_time": 21.18
+        },
+        {
+          "text": "Udara",
+          "start_time": 21.18,
+          "end_time": 21.48
+        },
+        {
+          "text": " ",
+          "start_time": 21.48,
+          "end_time": 21.52
+        },
+        {
+          "text": "dan",
+          "start_time": 21.52,
+          "end_time": 21.64
+        },
+        {
+          "text": " ",
+          "start_time": 21.64,
+          "end_time": 21.68
+        },
+        {
+          "text": "hujan",
+          "start_time": 21.68,
+          "end_time": 22.12
+        },
+        {
+          "text": " ",
+          "start_time": 22.12,
+          "end_time": 22.18
+        },
+        {
+          "text": "enggak",
+          "start_time": 22.18,
+          "end_time": 22.36
+        },
+        {
+          "text": " ",
+          "start_time": 22.36,
+          "end_time": 22.4
+        },
+        {
+          "text": "bisa",
+          "start_time": 22.4,
+          "end_time": 22.58
+        },
+        {
+          "text": " ",
+          "start_time": 22.58,
+          "end_time": 22.62
+        },
+        {
+          "text": "masuk.",
+          "start_time": 22.62,
+          "end_time": 22.98
+        },
+        {
+          "text": " ",
+          "start_time": 22.98,
+          "end_time": 23.46
+        },
+        {
+          "text": "Di",
+          "start_time": 23.46,
+          "end_time": 23.54
+        },
+        {
+          "text": " ",
+          "start_time": 23.54,
+          "end_time": 23.6
+        },
+        {
+          "text": "dalam",
+          "start_time": 23.6,
+          "end_time": 23.88
+        },
+        {
+          "text": " ",
+          "start_time": 23.88,
+          "end_time": 23.94
+        },
+        {
+          "text": "yang",
+          "start_time": 23.94,
+          "end_time": 24.08
+        },
+        {
+          "text": " ",
+          "start_time": 24.08,
+          "end_time": 24.14
+        },
+        {
+          "text": "gelap",
+          "start_time": 24.14,
+          "end_time": 24.5
+        },
+        {
+          "text": " ",
+          "start_time": 24.5,
+          "end_time": 24.54
+        },
+        {
+          "text": "tanpa",
+          "start_time": 24.54,
+          "end_time": 24.82
+        },
+        {
+          "text": " ",
+          "start_time": 24.82,
+          "end_time": 24.9
+        },
+        {
+          "text": "udara,",
+          "start_time": 24.9,
+          "end_time": 25.3
+        },
+        {
+          "text": " ",
+          "start_time": 25.3,
+          "end_time": 25.78
+        },
+        {
+          "text": "bakteri",
+          "start_time": 25.78,
+          "end_time": 26.1
+        },
+        {
+          "text": " ",
+          "start_time": 26.1,
+          "end_time": 26.14
+        },
+        {
+          "text": "kecil",
+          "start_time": 26.14,
+          "end_time": 26.62
+        },
+        {
+          "text": " ",
+          "start_time": 26.62,
+          "end_time": 26.7
+        },
+        {
+          "text": "makan",
+          "start_time": 26.7,
+          "end_time": 27.06
+        },
+        {
+          "text": " ",
+          "start_time": 27.06,
+          "end_time": 27.1
+        },
+        {
+          "text": "sisa-sisa",
+          "start_time": 27.1,
+          "end_time": 27.54
+        },
+        {
+          "text": " ",
+          "start_time": 27.54,
+          "end_time": 27.6
+        },
+        {
+          "text": "tadi",
+          "start_time": 27.6,
+          "end_time": 27.9
+        },
+        {
+          "text": " ",
+          "start_time": 27.9,
+          "end_time": 28.58
+        },
+        {
+          "text": "dan",
+          "start_time": 28.58,
+          "end_time": 28.84
+        },
+        {
+          "text": " ",
+          "start_time": 28.84,
+          "end_time": 29.08
+        },
+        {
+          "text": "ngeluarin",
+          "start_time": 29.08,
+          "end_time": 29.48
+        },
+        {
+          "text": " ",
+          "start_time": 29.48,
+          "end_time": 29.54
+        },
+        {
+          "text": "gas.",
+          "start_time": 29.54,
+          "end_time": 29.9
+        },
+        {
+          "text": " ",
+          "start_time": 29.9,
+          "end_time": 30.48
+        },
+        {
+          "text": "Namanya",
+          "start_time": 30.48,
+          "end_time": 30.98
+        },
+        {
+          "text": " ",
+          "start_time": 30.98,
+          "end_time": 31.06
+        },
+        {
+          "text": "gas",
+          "start_time": 31.06,
+          "end_time": 31.22
+        },
+        {
+          "text": " ",
+          "start_time": 31.22,
+          "end_time": 31.26
+        },
+        {
+          "text": "metana.",
+          "start_time": 31.26,
+          "end_time": 31.78
+        },
+        {
+          "text": " ",
+          "start_time": 31.78,
+          "end_time": 32.34
+        },
+        {
+          "text": "Gas",
+          "start_time": 32.34,
+          "end_time": 32.54
+        },
+        {
+          "text": " ",
+          "start_time": 32.54,
+          "end_time": 32.619
+        },
+        {
+          "text": "yang",
+          "start_time": 32.619,
+          "end_time": 32.72
+        },
+        {
+          "text": " ",
+          "start_time": 32.72,
+          "end_time": 32.74
+        },
+        {
+          "text": "bisa",
+          "start_time": 32.74,
+          "end_time": 32.92
+        },
+        {
+          "text": " ",
+          "start_time": 32.92,
+          "end_time": 32.96
+        },
+        {
+          "text": "nyala",
+          "start_time": 32.96,
+          "end_time": 33.18
+        },
+        {
+          "text": " ",
+          "start_time": 33.18,
+          "end_time": 33.22
+        },
+        {
+          "text": "biru",
+          "start_time": 33.22,
+          "end_time": 33.74
+        },
+        {
+          "text": " ",
+          "start_time": 33.74,
+          "end_time": 33.82
+        },
+        {
+          "text": "kayak",
+          "start_time": 33.82,
+          "end_time": 34.18
+        },
+        {
+          "text": " ",
+          "start_time": 34.18,
+          "end_time": 34.24
+        },
+        {
+          "text": "api",
+          "start_time": 34.24,
+          "end_time": 34.4
+        },
+        {
+          "text": " ",
+          "start_time": 34.4,
+          "end_time": 34.44
+        },
+        {
+          "text": "kompor.",
+          "start_time": 34.44,
+          "end_time": 34.88
+        },
+        {
+          "text": " ",
+          "start_time": 34.88,
+          "end_time": 35.56
+        },
+        {
+          "text": "Tapi",
+          "start_time": 35.56,
+          "end_time": 35.76
+        },
+        {
+          "text": " ",
+          "start_time": 35.76,
+          "end_time": 35.8
+        },
+        {
+          "text": "tiap",
+          "start_time": 35.8,
+          "end_time": 35.98
+        },
+        {
+          "text": " ",
+          "start_time": 35.98,
+          "end_time": 36.02
+        },
+        {
+          "text": "kamu",
+          "start_time": 36.02,
+          "end_time": 36.24
+        },
+        {
+          "text": " ",
+          "start_time": 36.24,
+          "end_time": 36.28
+        },
+        {
+          "text": "buka",
+          "start_time": 36.28,
+          "end_time": 36.54
+        },
+        {
+          "text": " ",
+          "start_time": 36.54,
+          "end_time": 36.6
+        },
+        {
+          "text": "tutupnya",
+          "start_time": 36.6,
+          "end_time": 37.04
+        },
+        {
+          "text": " ",
+          "start_time": 37.04,
+          "end_time": 37.06
+        },
+        {
+          "text": "buat",
+          "start_time": 37.06,
+          "end_time": 37.22
+        },
+        {
+          "text": " ",
+          "start_time": 37.22,
+          "end_time": 37.26
+        },
+        {
+          "text": "nambah",
+          "start_time": 37.26,
+          "end_time": 37.5
+        },
+        {
+          "text": " ",
+          "start_time": 37.5,
+          "end_time": 37.58
+        },
+        {
+          "text": "sampah,",
+          "start_time": 37.58,
+          "end_time": 37.98
+        },
+        {
+          "text": " ",
+          "start_time": 37.98,
+          "end_time": 38.4
+        },
+        {
+          "text": "gasnya",
+          "start_time": 38.4,
+          "end_time": 38.68
+        },
+        {
+          "text": " ",
+          "start_time": 38.68,
+          "end_time": 38.72
+        },
+        {
+          "text": "kabur.",
+          "start_time": 38.72,
+          "end_time": 39.16
+        },
+        {
+          "text": " ",
+          "start_time": 39.16,
+          "end_time": 39.88
+        },
+        {
+          "text": "Makanya",
+          "start_time": 39.88,
+          "end_time": 40.26
+        },
+        {
+          "text": " ",
+          "start_time": 40.26,
+          "end_time": 40.32
+        },
+        {
+          "text": "kamu",
+          "start_time": 40.32,
+          "end_time": 40.52
+        },
+        {
+          "text": " ",
+          "start_time": 40.52,
+          "end_time": 40.56
+        },
+        {
+          "text": "pasang",
+          "start_time": 40.56,
+          "end_time": 40.86
+        },
+        {
+          "text": " ",
+          "start_time": 40.86,
+          "end_time": 40.9
+        },
+        {
+          "text": "pipa",
+          "start_time": 40.9,
+          "end_time": 41.1
+        },
+        {
+          "text": " ",
+          "start_time": 41.1,
+          "end_time": 41.16
+        },
+        {
+          "text": "masuk",
+          "start_time": 41.16,
+          "end_time": 41.68
+        },
+        {
+          "text": " ",
+          "start_time": 41.68,
+          "end_time": 41.76
+        },
+        {
+          "text": "yang",
+          "start_time": 41.76,
+          "end_time": 41.86
+        },
+        {
+          "text": " ",
+          "start_time": 41.86,
+          "end_time": 41.94
+        },
+        {
+          "text": "ujungnya",
+          "start_time": 41.94,
+          "end_time": 42.28
+        },
+        {
+          "text": " ",
+          "start_time": 42.28,
+          "end_time": 42.34
+        },
+        {
+          "text": "tercelup",
+          "start_time": 42.34,
+          "end_time": 42.76
+        },
+        {
+          "text": " ",
+          "start_time": 42.76,
+          "end_time": 42.8
+        },
+        {
+          "text": "di",
+          "start_time": 42.8,
+          "end_time": 42.88
+        },
+        {
+          "text": " ",
+          "start_time": 42.88,
+          "end_time": 42.92
+        },
+        {
+          "text": "bawah",
+          "start_time": 42.92,
+          "end_time": 43.12
+        },
+        {
+          "text": " ",
+          "start_time": 43.12,
+          "end_time": 43.16
+        },
+        {
+          "text": "cairan.",
+          "start_time": 43.18,
+          "end_time": 43.62
+        },
+        {
+          "text": " ",
+          "start_time": 43.62,
+          "end_time": 44.4
+        },
+        {
+          "text": "Sampah",
+          "start_time": 44.4,
+          "end_time": 44.74
+        },
+        {
+          "text": " ",
+          "start_time": 44.74,
+          "end_time": 44.76
+        },
+        {
+          "text": "meluncur",
+          "start_time": 44.76,
+          "end_time": 45.12
+        },
+        {
+          "text": " ",
+          "start_time": 45.12,
+          "end_time": 45.16
+        },
+        {
+          "text": "ke",
+          "start_time": 45.16,
+          "end_time": 45.24
+        },
+        {
+          "text": " ",
+          "start_time": 45.24,
+          "end_time": 45.3
+        },
+        {
+          "text": "dalam,",
+          "start_time": 45.3,
+          "end_time": 45.64
+        },
+        {
+          "text": " ",
+          "start_time": 45.64,
+          "end_time": 46.14
+        },
+        {
+          "text": "gasnya",
+          "start_time": 46.14,
+          "end_time": 46.54
+        },
+        {
+          "text": " ",
+          "start_time": 46.54,
+          "end_time": 46.6
+        },
+        {
+          "text": "tetap",
+          "start_time": 46.6,
+          "end_time": 46.92
+        },
+        {
+          "text": " ",
+          "start_time": 46.92,
+          "end_time": 46.96
+        },
+        {
+          "text": "terkunci.",
+          "start_time": 46.96,
+          "end_time": 47.5
+        },
+        {
+          "text": " ",
+          "start_time": 47.5,
+          "end_time": 48.16
+        },
+        {
+          "text": "Tapi",
+          "start_time": 48.16,
+          "end_time": 48.38
+        },
+        {
+          "text": " ",
+          "start_time": 48.38,
+          "end_time": 48.48
+        },
+        {
+          "text": "gasnya",
+          "start_time": 48.48,
+          "end_time": 48.76
+        },
+        {
+          "text": " ",
+          "start_time": 48.76,
+          "end_time": 48.8
+        },
+        {
+          "text": "makin",
+          "start_time": 48.8,
+          "end_time": 49.02
+        },
+        {
+          "text": " ",
+          "start_time": 49.02,
+          "end_time": 49.06
+        },
+        {
+          "text": "banyak",
+          "start_time": 49.06,
+          "end_time": 49.82
+        },
+        {
+          "text": " ",
+          "start_time": 49.82,
+          "end_time": 49.9
+        },
+        {
+          "text": "sampai",
+          "start_time": 49.9,
+          "end_time": 50.32
+        },
+        {
+          "text": " ",
+          "start_time": 50.32,
+          "end_time": 50.38
+        },
+        {
+          "text": "neken",
+          "start_time": 50.38,
+          "end_time": 50.68
+        },
+        {
+          "text": " ",
+          "start_time": 50.68,
+          "end_time": 50.74
+        },
+        {
+          "text": "tutup",
+          "start_time": 50.74,
+          "end_time": 50.96
+        },
+        {
+          "text": " ",
+          "start_time": 50.96,
+          "end_time": 51.0
+        },
+        {
+          "text": "tangki.",
+          "start_time": 51.0,
+          "end_time": 51.4
+        },
+        {
+          "text": " ",
+          "start_time": 51.4,
+          "end_time": 52.12
+        },
+        {
+          "text": "Jadi",
+          "start_time": 52.12,
+          "end_time": 52.32
+        },
+        {
+          "text": " ",
+          "start_time": 52.32,
+          "end_time": 52.36
+        },
+        {
+          "text": "kamu",
+          "start_time": 52.36,
+          "end_time": 52.58
+        },
+        {
+          "text": " ",
+          "start_time": 52.58,
+          "end_time": 52.64
+        },
+        {
+          "text": "sambung",
+          "start_time": 52.64,
+          "end_time": 52.98
+        },
+        {
+          "text": " ",
+          "start_time": 52.98,
+          "end_time": 53.02
+        },
+        {
+          "text": "pipa",
+          "start_time": 53.02,
+          "end_time": 53.34
+        },
+        {
+          "text": " ",
+          "start_time": 53.34,
+          "end_time": 53.38
+        },
+        {
+          "text": "dari",
+          "start_time": 53.38,
+          "end_time": 53.54
+        },
+        {
+          "text": " ",
+          "start_time": 53.54,
+          "end_time": 53.58
+        },
+        {
+          "text": "atas",
+          "start_time": 53.58,
+          "end_time": 53.8
+        },
+        {
+          "text": " ",
+          "start_time": 53.8,
+          "end_time": 53.84
+        },
+        {
+          "text": "tangki",
+          "start_time": 53.84,
+          "end_time": 54.48
+        },
+        {
+          "text": " ",
+          "start_time": 54.48,
+          "end_time": 54.56
+        },
+        {
+          "text": "lewat",
+          "start_time": 54.56,
+          "end_time": 54.86
+        },
+        {
+          "text": " ",
+          "start_time": 54.86,
+          "end_time": 54.9
+        },
+        {
+          "text": "bawah",
+          "start_time": 54.9,
+          "end_time": 55.1
+        },
+        {
+          "text": " ",
+          "start_time": 55.1,
+          "end_time": 55.16
+        },
+        {
+          "text": "tanah",
+          "start_time": 55.16,
+          "end_time": 55.62
+        },
+        {
+          "text": " ",
+          "start_time": 55.62,
+          "end_time": 55.68
+        },
+        {
+          "text": "ke",
+          "start_time": 55.68,
+          "end_time": 55.76
+        },
+        {
+          "text": " ",
+          "start_time": 55.76,
+          "end_time": 55.82
+        },
+        {
+          "text": "kompor",
+          "start_time": 55.82,
+          "end_time": 56.18
+        },
+        {
+          "text": " ",
+          "start_time": 56.18,
+          "end_time": 56.22
+        },
+        {
+          "text": "di",
+          "start_time": 56.22,
+          "end_time": 56.3
+        },
+        {
+          "text": " ",
+          "start_time": 56.3,
+          "end_time": 56.34
+        },
+        {
+          "text": "dapur.",
+          "start_time": 56.34,
+          "end_time": 56.74
+        },
+        {
+          "text": " ",
+          "start_time": 56.74,
+          "end_time": 57.4
+        },
+        {
+          "text": "Putar",
+          "start_time": 57.4,
+          "end_time": 57.66
+        },
+        {
+          "text": " ",
+          "start_time": 57.66,
+          "end_time": 57.7
+        },
+        {
+          "text": "kerannya,",
+          "start_time": 57.7,
+          "end_time": 58.1
+        },
+        {
+          "text": " ",
+          "start_time": 58.1,
+          "end_time": 58.6
+        },
+        {
+          "text": "nyalain",
+          "start_time": 58.6,
+          "end_time": 58.98
+        },
+        {
+          "text": " ",
+          "start_time": 58.98,
+          "end_time": 59.02
+        },
+        {
+          "text": "korek,",
+          "start_time": 59.02,
+          "end_time": 59.32
+        },
+        {
+          "text": " ",
+          "start_time": 59.32,
+          "end_time": 59.74
+        },
+        {
+          "text": "dan",
+          "start_time": 59.74,
+          "end_time": 59.86
+        },
+        {
+          "text": " ",
+          "start_time": 59.86,
+          "end_time": 59.92
+        },
+        {
+          "text": "apinya",
+          "start_time": 59.92,
+          "end_time": 60.32
+        },
+        {
+          "text": " ",
+          "start_time": 60.32,
+          "end_time": 60.38
+        },
+        {
+          "text": "nyala",
+          "start_time": 60.38,
+          "end_time": 60.7
+        },
+        {
+          "text": " ",
+          "start_time": 60.7,
+          "end_time": 60.74
+        },
+        {
+          "text": "biru.",
+          "start_time": 60.76,
+          "end_time": 61.06
+        },
+        {
+          "text": " ",
+          "start_time": 61.06,
+          "end_time": 61.76
+        },
+        {
+          "text": "Sampah",
+          "start_time": 61.76,
+          "end_time": 62.02
+        },
+        {
+          "text": " ",
+          "start_time": 62.02,
+          "end_time": 62.06
+        },
+        {
+          "text": "dapur",
+          "start_time": 62.06,
+          "end_time": 62.3
+        },
+        {
+          "text": " ",
+          "start_time": 62.3,
+          "end_time": 62.34
+        },
+        {
+          "text": "tadi",
+          "start_time": 62.34,
+          "end_time": 62.66
+        },
+        {
+          "text": " ",
+          "start_time": 62.66,
+          "end_time": 62.7
+        },
+        {
+          "text": "sekarang",
+          "start_time": 62.7,
+          "end_time": 63.06
+        },
+        {
+          "text": " ",
+          "start_time": 63.06,
+          "end_time": 63.1
+        },
+        {
+          "text": "bisa",
+          "start_time": 63.1,
+          "end_time": 63.38
+        },
+        {
+          "text": " ",
+          "start_time": 63.38,
+          "end_time": 63.42
+        },
+        {
+          "text": "buat",
+          "start_time": 63.42,
+          "end_time": 63.6
+        },
+        {
+          "text": " ",
+          "start_time": 63.6,
+          "end_time": 63.64
+        },
+        {
+          "text": "masak.",
+          "start_time": 63.64,
+          "end_time": 64.04
+        },
+        {
+          "text": " ",
+          "start_time": 64.04,
+          "end_time": 64.64
+        },
+        {
+          "text": "Tapi",
+          "start_time": 64.64,
+          "end_time": 64.86
+        },
+        {
+          "text": " ",
+          "start_time": 64.86,
+          "end_time": 64.92
+        },
+        {
+          "text": "ingat,",
+          "start_time": 64.92,
+          "end_time": 65.18
+        },
+        {
+          "text": " ",
+          "start_time": 65.18,
+          "end_time": 65.86
+        },
+        {
+          "text": "jangan",
+          "start_time": 65.86,
+          "end_time": 66.16
+        },
+        {
+          "text": " ",
+          "start_time": 66.16,
+          "end_time": 66.18
+        },
+        {
+          "text": "pernah",
+          "start_time": 66.18,
+          "end_time": 66.4
+        },
+        {
+          "text": " ",
+          "start_time": 66.4,
+          "end_time": 66.46
+        },
+        {
+          "text": "ada",
+          "start_time": 66.46,
+          "end_time": 66.58
+        },
+        {
+          "text": " ",
+          "start_time": 66.58,
+          "end_time": 66.66
+        },
+        {
+          "text": "api",
+          "start_time": 66.68,
+          "end_time": 66.92
+        },
+        {
+          "text": " ",
+          "start_time": 66.92,
+          "end_time": 66.96
+        },
+        {
+          "text": "di",
+          "start_time": 66.96,
+          "end_time": 67.04
+        },
+        {
+          "text": " ",
+          "start_time": 67.04,
+          "end_time": 67.06
+        },
+        {
+          "text": "dekat",
+          "start_time": 67.06,
+          "end_time": 67.28
+        },
+        {
+          "text": " ",
+          "start_time": 67.28,
+          "end_time": 67.32
+        },
+        {
+          "text": "tangki.",
+          "start_time": 67.32,
+          "end_time": 67.72
+        },
+        {
+          "text": " ",
+          "start_time": 67.72,
+          "end_time": 68.38
+        },
+        {
+          "text": "Tapi",
+          "start_time": 68.38,
+          "end_time": 68.58
+        },
+        {
+          "text": " ",
+          "start_time": 68.58,
+          "end_time": 68.64
+        },
+        {
+          "text": "tangkinya",
+          "start_time": 68.64,
+          "end_time": 69.0
+        },
+        {
+          "text": " ",
+          "start_time": 69.0,
+          "end_time": 69.04
+        },
+        {
+          "text": "terus",
+          "start_time": 69.04,
+          "end_time": 69.24
+        },
+        {
+          "text": " ",
+          "start_time": 69.24,
+          "end_time": 69.3
+        },
+        {
+          "text": "penuh,",
+          "start_time": 69.3,
+          "end_time": 69.58
+        },
+        {
+          "text": " ",
+          "start_time": 69.58,
+          "end_time": 70.06
+        },
+        {
+          "text": "jadi",
+          "start_time": 70.06,
+          "end_time": 70.32
+        },
+        {
+          "text": " ",
+          "start_time": 70.32,
+          "end_time": 70.36
+        },
+        {
+          "text": "kamu",
+          "start_time": 70.36,
+          "end_time": 70.54
+        },
+        {
+          "text": " ",
+          "start_time": 70.54,
+          "end_time": 70.58
+        },
+        {
+          "text": "bikin",
+          "start_time": 70.58,
+          "end_time": 70.88
+        },
+        {
+          "text": " ",
+          "start_time": 70.88,
+          "end_time": 70.92
+        },
+        {
+          "text": "saluran",
+          "start_time": 70.92,
+          "end_time": 71.24
+        },
+        {
+          "text": " ",
+          "start_time": 71.24,
+          "end_time": 71.28
+        },
+        {
+          "text": "keluar.",
+          "start_time": 71.28,
+          "end_time": 71.68
+        },
+        {
+          "text": " ",
+          "start_time": 71.68,
+          "end_time": 71.68
+        },
+        {
+          "text": "Ampasnya",
+          "start_time": 72.48,
+          "end_time": 72.92
+        },
+        {
+          "text": " ",
+          "start_time": 72.92,
+          "end_time": 72.96
+        },
+        {
+          "text": "meluap",
+          "start_time": 72.96,
+          "end_time": 73.28
+        },
+        {
+          "text": " ",
+          "start_time": 73.28,
+          "end_time": 73.3
+        },
+        {
+          "text": "ke",
+          "start_time": 73.3,
+          "end_time": 73.38
+        },
+        {
+          "text": " ",
+          "start_time": 73.38,
+          "end_time": 73.44
+        },
+        {
+          "text": "kolam",
+          "start_time": 73.44,
+          "end_time": 73.64
+        },
+        {
+          "text": " ",
+          "start_time": 73.64,
+          "end_time": 73.68
+        },
+        {
+          "text": "kecil,",
+          "start_time": 73.68,
+          "end_time": 74.12
+        },
+        {
+          "text": " ",
+          "start_time": 74.12,
+          "end_time": 74.48
+        },
+        {
+          "text": "jadi",
+          "start_time": 74.48,
+          "end_time": 74.64
+        },
+        {
+          "text": " ",
+          "start_time": 74.64,
+          "end_time": 74.68
+        },
+        {
+          "text": "pupuk",
+          "start_time": 74.68,
+          "end_time": 74.94
+        },
+        {
+          "text": " ",
+          "start_time": 74.94,
+          "end_time": 75.0
+        },
+        {
+          "text": "cair",
+          "start_time": 75.0,
+          "end_time": 75.3
+        },
+        {
+          "text": " ",
+          "start_time": 75.3,
+          "end_time": 75.32
+        },
+        {
+          "text": "buat",
+          "start_time": 75.32,
+          "end_time": 75.48
+        },
+        {
+          "text": " ",
+          "start_time": 75.48,
+          "end_time": 75.52
+        },
+        {
+          "text": "kebun.",
+          "start_time": 75.52,
+          "end_time": 75.88
+        },
+        {
+          "text": " ",
+          "start_time": 75.88,
+          "end_time": 75.88
+        },
+        {
+          "text": "Sekarang",
+          "start_time": 76.64,
+          "end_time": 77.0
+        },
+        {
+          "text": " ",
+          "start_time": 77.0,
+          "end_time": 77.02
+        },
+        {
+          "text": "sisa",
+          "start_time": 77.02,
+          "end_time": 77.2
+        },
+        {
+          "text": " ",
+          "start_time": 77.2,
+          "end_time": 77.24
+        },
+        {
+          "text": "makanan",
+          "start_time": 77.24,
+          "end_time": 77.56
+        },
+        {
+          "text": " ",
+          "start_time": 77.56,
+          "end_time": 77.6
+        },
+        {
+          "text": "hari",
+          "start_time": 77.6,
+          "end_time": 77.78
+        },
+        {
+          "text": " ",
+          "start_time": 77.78,
+          "end_time": 77.84
+        },
+        {
+          "text": "ini",
+          "start_time": 77.84,
+          "end_time": 78.18
+        },
+        {
+          "text": " ",
+          "start_time": 78.18,
+          "end_time": 78.28
+        },
+        {
+          "text": "masak",
+          "start_time": 78.28,
+          "end_time": 78.56
+        },
+        {
+          "text": " ",
+          "start_time": 78.56,
+          "end_time": 78.6
+        },
+        {
+          "text": "makan",
+          "start_time": 78.6,
+          "end_time": 78.82
+        },
+        {
+          "text": " ",
+          "start_time": 78.82,
+          "end_time": 78.84
+        },
+        {
+          "text": "malam",
+          "start_time": 78.84,
+          "end_time": 79.06
+        },
+        {
+          "text": " ",
+          "start_time": 79.06,
+          "end_time": 79.12
+        },
+        {
+          "text": "kamu",
+          "start_time": 79.12,
+          "end_time": 79.42
+        },
+        {
+          "text": " ",
+          "start_time": 79.42,
+          "end_time": 79.94
+        },
+        {
+          "text": "dan",
+          "start_time": 79.94,
+          "end_time": 80.08
+        },
+        {
+          "text": " ",
+          "start_time": 80.08,
+          "end_time": 80.1
+        },
+        {
+          "text": "nyuburin",
+          "start_time": 80.1,
+          "end_time": 80.5
+        },
+        {
+          "text": " ",
+          "start_time": 80.5,
+          "end_time": 80.56
+        },
+        {
+          "text": "tomat",
+          "start_time": 80.56,
+          "end_time": 80.82
+        },
+        {
+          "text": " ",
+          "start_time": 80.82,
+          "end_time": 80.86
+        },
+        {
+          "text": "minggu",
+          "start_time": 80.86,
+          "end_time": 81.04
+        },
+        {
+          "text": " ",
+          "start_time": 81.04,
+          "end_time": 81.08
+        },
+        {
+          "text": "depan.",
+          "start_time": 81.08,
+          "end_time": 81.44
+        },
+        {
+          "text": " ",
+          "start_time": 81.44,
+          "end_time": 81.48
+        },
+        {
+          "text": "Selamat!",
+          "start_time": 82.18,
+          "end_time": 82.58
+        },
+        {
+          "text": " ",
+          "start_time": 82.58,
+          "end_time": 82.58
+        },
+        {
+          "text": "Kamu",
+          "start_time": 83.08,
+          "end_time": 83.4
+        },
+        {
+          "text": " ",
+          "start_time": 83.4,
+          "end_time": 83.46
+        },
+        {
+          "text": "udah",
+          "start_time": 83.46,
+          "end_time": 83.62
+        },
+        {
+          "text": " ",
+          "start_time": 83.62,
+          "end_time": 83.66
+        },
+        {
+          "text": "punya",
+          "start_time": 83.66,
+          "end_time": 83.9
+        },
+        {
+          "text": " ",
+          "start_time": 83.9,
+          "end_time": 83.92
+        },
+        {
+          "text": "instalasi",
+          "start_time": 83.92,
+          "end_time": 84.46
+        },
+        {
+          "text": " ",
+          "start_time": 84.46,
+          "end_time": 84.5
+        },
+        {
+          "text": "biogas",
+          "start_time": 84.5,
+          "end_time": 84.8
+        },
+        {
+          "text": " ",
+          "start_time": 84.8,
+          "end_time": 84.84
+        },
+        {
+          "text": "sendiri.",
+          "start_time": 84.84,
+          "end_time": 85.22
+        },
+        {
+          "text": " ",
+          "start_time": 85.22,
+          "end_time": 85.22
+        },
+        {
+          "text": "Habis",
+          "start_time": 85.94,
+          "end_time": 86.2
+        },
+        {
+          "text": " ",
+          "start_time": 86.2,
+          "end_time": 86.28
+        },
+        {
+          "text": "ini",
+          "start_time": 86.28,
+          "end_time": 86.54
+        },
+        {
+          "text": " ",
+          "start_time": 86.54,
+          "end_time": 86.8
+        },
+        {
+          "text": "mau",
+          "start_time": 86.8,
+          "end_time": 86.94
+        },
+        {
+          "text": " ",
+          "start_time": 86.94,
+          "end_time": 86.98
+        },
+        {
+          "text": "kita",
+          "start_time": 86.98,
+          "end_time": 87.16
+        },
+        {
+          "text": " ",
+          "start_time": 87.16,
+          "end_time": 87.2
+        },
+        {
+          "text": "bikin",
+          "start_time": 87.2,
+          "end_time": 87.4
+        },
+        {
+          "text": " ",
+          "start_time": 87.4,
+          "end_time": 87.46
+        },
+        {
+          "text": "apa",
+          "start_time": 87.46,
+          "end_time": 87.58
+        },
+        {
+          "text": " ",
+          "start_time": 87.58,
+          "end_time": 87.62
+        },
+        {
+          "text": "lagi?",
+          "start_time": 87.62,
+          "end_time": 87.96
+        }
+      ]
+    }
+  ]
+}

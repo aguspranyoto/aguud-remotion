@@ -1,5 +1,5 @@
 # stove-open.forma — 2-burner LPG gas stove (fully closed) + 3 kg LPG tank, regulator & hose
-# Ref: kitabedah/images/fig/stove-open.webp (no floor, no wall; stove NOT cut away)
+# Ref: examples/kitabedah/images/fig/stove-open.webp (no floor, no wall; stove NOT cut away)
 # Interior mirrors the cutaway in the reference for BOTH burners: brass gas manifold, valve
 # housings + piezo igniter, air shutter, bent venturi mixing tube, burner cup, wire bracket,
 # ignition wire + ceramic electrode. Top_Plate can be faded in Remotion to reveal them.
