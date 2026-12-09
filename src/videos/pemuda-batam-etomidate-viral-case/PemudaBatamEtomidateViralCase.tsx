@@ -95,73 +95,59 @@ const BEATS: BeatRange[] = [
 // Camera keyframes: whip drags + zoom in/out, varied directions
 const CAMERA_KEYFRAMES: CameraKeyframe[] = [
   { frame: 1, x: 0, y: 0, zoom: 1.0 },
-  { frame: Math.max(1, STARTS[1] - 10), x: 0, y: 0, zoom: 1.04, ease: "smooth" },
-  // beat2 drag right
-  { frame: STARTS[1], x: 1080, y: 0, zoom: 1.0, ease: "whip" },
-  { frame: Math.max(STARTS[1], STARTS[2] - 10), x: 1080, y: 0, zoom: 1.04, ease: "smooth" },
-  // beat3 drag right
-  { frame: STARTS[2], x: 2160, y: 0, zoom: 1.0, ease: "whip" },
-  { frame: Math.max(STARTS[2], STARTS[3] - 10), x: 2160, y: 0, zoom: 1.03, ease: "smooth" },
-  // beat4 drag right + zoom in
-  { frame: STARTS[3], x: 3240, y: -120, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[3] + 40), x: 3240, y: -120, zoom: 2.1, ease: "whip" },
-  { frame: Math.min(T, STARTS[3] + 70), x: 3240, y: -120, zoom: 2.1, ease: "smooth" },
-  // beat5 drag down + reset
-  { frame: STARTS[4], x: 3240, y: 1920, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[5] - 10), x: 3240, y: 1920, zoom: 1.04, ease: "smooth" },
-  // beat6 drag left
-  { frame: STARTS[5], x: 2160, y: 1920, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[6] - 10), x: 2160, y: 1920, zoom: 1.04, ease: "smooth" },
-  // beat7 drag left + zoom in
-  { frame: STARTS[6], x: 1080, y: 1800, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[6] + 40), x: 1080, y: 1800, zoom: 2.1, ease: "whip" },
-  { frame: Math.min(T, STARTS[6] + 70), x: 1080, y: 1800, zoom: 2.1, ease: "smooth" },
-  // beat8 drag left + reset
-  { frame: STARTS[7], x: 0, y: 1920, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[8] - 10), x: 0, y: 1920, zoom: 1.03, ease: "smooth" },
-  // beat9 drag down + zoom in
-  { frame: STARTS[8], x: 0, y: 3720, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[8] + 40), x: 0, y: 3720, zoom: 2.1, ease: "whip" },
-  { frame: Math.min(T, STARTS[8] + 70), x: 0, y: 3720, zoom: 2.1, ease: "smooth" },
-  // beat10 drag right + zoom out
-  { frame: STARTS[9], x: 1080, y: 3780, zoom: 1.62, ease: "whip" },
-  { frame: Math.min(T, STARTS[9] + 40), x: 1080, y: 3840, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[10] - 10), x: 1080, y: 3840, zoom: 1.0, ease: "smooth" },
-  // beat11 drag right
-  { frame: STARTS[10], x: 2160, y: 3840, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[11] - 10), x: 2160, y: 3840, zoom: 1.04, ease: "smooth" },
-  // beat12 drag right + zoom in
-  { frame: STARTS[11], x: 3240, y: 3720, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[11] + 40), x: 3240, y: 3720, zoom: 2.1, ease: "whip" },
-  { frame: Math.min(T, STARTS[11] + 70), x: 3240, y: 3720, zoom: 2.1, ease: "smooth" },
-  // beat13 drag down + reset
-  { frame: STARTS[12], x: 3240, y: 5760, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[13] - 10), x: 3240, y: 5760, zoom: 1.04, ease: "smooth" },
-  // beat14 drag left
-  { frame: STARTS[13], x: 2160, y: 5760, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[14] - 10), x: 2160, y: 5760, zoom: 1.04, ease: "smooth" },
-  // beat15 drag left + zoom in
-  { frame: STARTS[14], x: 1080, y: 5640, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[14] + 40), x: 1080, y: 5640, zoom: 2.1, ease: "whip" },
-  { frame: Math.min(T, STARTS[14] + 70), x: 1080, y: 5640, zoom: 2.1, ease: "smooth" },
-  // beat16 drag left + zoom out
-  { frame: STARTS[15], x: 0, y: 5460, zoom: 1.65, ease: "whip" },
-  { frame: Math.min(T, STARTS[15] + 40), x: 0, y: 5760, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[16] - 10), x: 0, y: 5760, zoom: 1.0, ease: "smooth" },
-  // beat17 drag down + zoom in
-  { frame: STARTS[16], x: 0, y: 7560, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[16] + 40), x: 0, y: 7560, zoom: 2.1, ease: "whip" },
-  { frame: Math.min(T, STARTS[16] + 70), x: 0, y: 7560, zoom: 2.1, ease: "smooth" },
-  // beat18 drag right
-  { frame: STARTS[17], x: 1080, y: 7680, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[18] - 10), x: 1080, y: 7680, zoom: 1.04, ease: "smooth" },
-  // beat19 drag right + zoom in
-  { frame: STARTS[18], x: 2160, y: 7560, zoom: 1.0, ease: "whip" },
-  { frame: Math.min(T, STARTS[18] + 40), x: 2160, y: 7560, zoom: 2.1, ease: "whip" },
-  { frame: Math.min(T, STARTS[18] + 70), x: 2160, y: 7560, zoom: 2.1, ease: "smooth" },
-  // beat20 drag right + final settle
-  { frame: STARTS[19], x: 3240, y: 7680, zoom: 1.0, ease: "whip" },
-  { frame: T, x: 3240, y: 7680, zoom: 1.05, ease: "smooth" },
+  { frame: 236, x: 0, y: 0, zoom: 1.04, ease: "smooth" },
+  { frame: 246, x: 1080, y: 0, zoom: 1.0, ease: "whip" },
+  { frame: 471, x: 1080, y: 0, zoom: 1.04, ease: "smooth" },
+  { frame: 481, x: 2160, y: 0, zoom: 1.0, ease: "whip" },
+  { frame: 629, x: 2160, y: 0, zoom: 1.03, ease: "smooth" },
+  { frame: 639, x: 3240, y: -120, zoom: 1.0, ease: "whip" },
+  { frame: 679, x: 3240, y: -120, zoom: 2.1, ease: "whip" },
+  { frame: 709, x: 3240, y: -120, zoom: 2.1, ease: "smooth" },
+  { frame: 768, x: 3240, y: -120, zoom: 2.1, ease: "smooth" },
+  { frame: 778, x: 3240, y: 1920, zoom: 1.0, ease: "whip" },
+  { frame: 859, x: 3240, y: 1920, zoom: 1.04, ease: "smooth" },
+  { frame: 869, x: 2160, y: 1920, zoom: 1.0, ease: "whip" },
+  { frame: 1000, x: 2160, y: 1920, zoom: 1.04, ease: "smooth" },
+  { frame: 1008, x: 1080, y: 1800, zoom: 1.0, ease: "whip" },
+  { frame: 1048, x: 1080, y: 1800, zoom: 2.1, ease: "whip" },
+  { frame: 1078, x: 1080, y: 1800, zoom: 2.1, ease: "smooth" },
+  { frame: 1190, x: 1080, y: 1800, zoom: 2.1, ease: "smooth" },
+  { frame: 1210, x: 0, y: 1920, zoom: 1.0, ease: "whip" },
+  { frame: 1411, x: 0, y: 1920, zoom: 1.03, ease: "smooth" },
+  { frame: 1421, x: 0, y: 3720, zoom: 1.0, ease: "whip" },
+  { frame: 1461, x: 0, y: 3720, zoom: 2.1, ease: "whip" },
+  { frame: 1491, x: 0, y: 3720, zoom: 2.1, ease: "smooth" },
+  { frame: 1550, x: 0, y: 3720, zoom: 2.1, ease: "smooth" },
+  { frame: 1560, x: 1080, y: 3780, zoom: 1.62, ease: "whip" },
+  { frame: 1600, x: 1080, y: 3840, zoom: 1.0, ease: "whip" },
+  { frame: 1776, x: 1080, y: 3840, zoom: 1.0, ease: "smooth" },
+  { frame: 1786, x: 2160, y: 3720, zoom: 1.0, ease: "whip" },
+  { frame: 1826, x: 2160, y: 3720, zoom: 2.1, ease: "whip" },
+  { frame: 1856, x: 2160, y: 3720, zoom: 2.1, ease: "smooth" },
+  { frame: 1949, x: 2160, y: 3720, zoom: 2.1, ease: "smooth" },
+  { frame: 1959, x: 3240, y: 3840, zoom: 1.0, ease: "whip" },
+  { frame: 2107, x: 3240, y: 3840, zoom: 1.04, ease: "smooth" },
+  { frame: 2117, x: 3240, y: 5760, zoom: 1.0, ease: "whip" },
+  { frame: 2313, x: 3240, y: 5760, zoom: 1.04, ease: "smooth" },
+  { frame: 2323, x: 2160, y: 5640, zoom: 1.0, ease: "whip" },
+  { frame: 2363, x: 2160, y: 5640, zoom: 2.1, ease: "whip" },
+  { frame: 2393, x: 2160, y: 5640, zoom: 2.1, ease: "smooth" },
+  { frame: 2433, x: 2160, y: 5640, zoom: 2.1, ease: "smooth" },
+  { frame: 2443, x: 1080, y: 5760, zoom: 1.0, ease: "whip" },
+  { frame: 2558, x: 1080, y: 5760, zoom: 1.04, ease: "smooth" },
+  { frame: 2568, x: 0, y: 5460, zoom: 1.65, ease: "whip" },
+  { frame: 2608, x: 0, y: 5760, zoom: 1.0, ease: "whip" },
+  { frame: 2683, x: 0, y: 5760, zoom: 1.0, ease: "smooth" },
+  { frame: 2693, x: 0, y: 7560, zoom: 1.0, ease: "whip" },
+  { frame: 2733, x: 0, y: 7560, zoom: 2.1, ease: "whip" },
+  { frame: 2763, x: 0, y: 7560, zoom: 2.1, ease: "smooth" },
+  { frame: 2885, x: 0, y: 7560, zoom: 2.1, ease: "smooth" },
+  { frame: 2895, x: 1080, y: 7680, zoom: 1.0, ease: "whip" },
+  { frame: 3000, x: 1080, y: 7680, zoom: 1.04, ease: "smooth" },
+  { frame: 3005, x: 2160, y: 7680, zoom: 1.0, ease: "whip" },
+  { frame: 3144, x: 2160, y: 7680, zoom: 1.04, ease: "smooth" },
+  { frame: 3154, x: 3240, y: 7680, zoom: 1.0, ease: "whip" },
+  { frame: 3303, x: 3240, y: 7680, zoom: 1.05, ease: "smooth" },
 ];
 
 // Local helpers
