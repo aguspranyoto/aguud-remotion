@@ -6,7 +6,7 @@
 | ------------- | --------------------------------------- | ---------------------------------------------- |
 | explainer     | `types/explainer/reference.md`     | `src/kits/explainer` + `src/kits/anatomy`      |
 | explainer-3d  | `types/explainer-3d/reference.md`  | `src/kits/blender` + `explainer` (`forma-3d`)  |
-| storyteller   | `types/storyteller/reference.md`   | `src/kits/storyteller`              |
+| storyteller   | `types/storyteller/reference.md`   | `src/kits/storyteller` + `src/kits/anatomy` |
 | investigation | `types/investigation/reference.md` | `src/kits/investigation`            |
 | viral-case    | `types/viral-case/reference.md`    | `src/kits/viral-case`               |
 
