@@ -39,11 +39,11 @@ Every video lives under `src/videos/<slug>-<type>/` with its static media in `pu
    - AI-generated images (props, objects, textures, editorial scenes — **strictly no humans, no animals**) are allowed to achieve production-grade visuals; remove backgrounds offline via Python `rembg` when transparent cutouts are needed.
    - Never reuse the same image more than 3 times total or within a 2-scene radius.
 
-## Photo-Measured Design Pipeline (`explainer` 2D & `explainer-3d` `forma-3d` — kitabedah style)
+## Photo-Measured Design Pipeline (`explainer` 2D, `explainer-3d` `forma-3d` & `storyteller` anatomy — kitabedah style)
 
-To achieve real-world proportions and studio-grade cutaway quality (matching `kitabedah.id`), **always start with real product image search**, measure exact proportions from the photos, and then convert those reference images into either a **2D isometric cutaway design (`explainer`)** or a **`forma-3d` 3D cutaway model (`explainer-3d`)**:
+To achieve real-world proportions and studio-grade cutaway quality (matching `kitabedah.id`), **always start with real product image search**, measure exact proportions from the photos, and then convert those reference images into a **2D isometric cutaway design (`explainer` / `storyteller` anatomy)** or a **`forma-3d` 3D cutaway model (`explainer-3d`)**:
 
-1. **Step 1 — Search & Measure Real Product Images (WAJIB untuk `explainer` & `explainer-3d`):**
+1. **Step 1 — Search & Measure Real Product Images (WAJIB untuk `explainer`, `explainer-3d` & `storyteller`):**
    - Search real product photos (front view, side view, 3/4 isometric view, and internal teardown/diagram photos) via `search_web`, browser, or Magnific MCP (`mcp__magnific__stock_search` → `stock_download`).
    - Save the collected photos to `public/videos/<slug>-<type>/refs/` (e.g. `real-front.jpg`, `real-34.jpg`, `real-teardown.jpg`).
    - Measure real-world proportions (height:width:depth ratio, wall thickness, port/fastener placement, internal part layout) directly from the photos before drawing or modeling. Strip all brand logos.
@@ -59,8 +59,14 @@ To achieve real-world proportions and studio-grade cutaway quality (matching `ki
      ```bash
      npx forma-3d eval --strict --critique --scene --out public/videos/<slug>-explainer-3d/models/<model>.glb --render out/<slug>-explainer-3d/qa/<model>-preview.png --size 1024 < src/videos/<slug>-explainer-3d/<model>.forma
      ```
-   - Inspect the 4-view preview and every joint at **4× zoom** (zero floating/clipping parts). *(Optional Blender fallback only for organic sculpting or custom UV painting that `forma-3d` cannot express.)*
-4. **Step 3 — Remotion Composition (`<KitabedahStage />` + `<BlenderScene3D />`):**
+    - Inspect the 4-view preview and every joint at **4× zoom** (zero floating/clipping parts). *(Optional Blender fallback only for organic sculpting or custom UV painting that `forma-3d` cannot express.)*
+4. **Step 2C — `storyteller` (Image → 2D Isometric Cutaway Design pakai Anatomy):**
+   - Convert the measured product photos into a crisp **2D isometric cutaway design** using `src/kits/anatomy/` (**Anatomy** + **Anatomy Reveal** 4-tone isometric SVG) and `@lucasmarkes/hairline` (sama seperti `explainer` 2D):
+     - Separate `Shell_Back` / `Base_Cutaway`, removable `Shell_Front` (untuk smooth in-place cutaway reveal), dan setiap part internal bergerak (`Impeller`, `Magnet`, `Gear`, `Bimetal`, `Roller`, dll.).
+     - Apply `kitabedah` + Anatomy material colors (`#E4E7EC` / `#D6D9DF` steel, `#E59862` copper, `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/gasket, `#FFD93B` active part) + crisp `#16171B` thin outlines + clean 4-tone directional shading.
+     - Inspect every joint/seam at **4× zoom** before wiring into Remotion.
+   - Anatomy illustrations adalah kendaraan visual utama untuk konsep teknis/objek/mekanisme di storyteller; kits `storyteller` handle typography/layout/escalation, kits `anatomy` handle visual cutaway isometrik. Keduanya wajib ada.
+5. **Step 3 — Remotion Composition (`<KitabedahStage />` + `<BlenderScene3D />`):**
    - Render on pure `#FBFCFA` studio backdrop (`<KitabedahStage />`) with `<KitabedahHud>` (`<KitabedahHeader />` + physics-coupled `<TelemetryBar />`), `<PartTag />`, `<ImpactStamp />`, and `<MicroDataCard />`.
    - Apply **Anatomy Reveal** motion choreography (continuous eased camera beats with `Easing.bezier` / `Easing.spring`, whip-zoom macro, staggered 3D exploded teardown, implode hero) and **Remotion Interactivity** (`<Interactive.Div name="...">`, inline `interpolate()`).
    - Keep `<CaptionBar />` and `<Watermark />` via `<VideoShell />`.
@@ -123,10 +129,11 @@ Voice-over is **never generated locally on this device**. It runs in Google Cola
 
 ### Stage 1 — Research, Image Search, 2D/3D Cutaway Build & Script Prep (AI stops here)
 1. **Riset fakta:** Kumpulkan spesifikasi/angka dari sumber resmi (manual/datasheet/SNI) dan beri label (*Resmi* / *Dari media* / *Dimodelkan*).
-2. **Search image produk asli (WAJIB untuk `explainer` & `explainer-3d`):** Cari foto produk asli (tampak depan, samping, 3/4 isometrik, dan foto bongkaran/diagram dalam) via `search_web` / browser / Magnific MCP, simpan di `public/videos/<slug>-<type>/refs/`, dan ukur proporsi nyatanya.
+2. **Search image produk asli (WAJIB untuk `explainer`, `explainer-3d` & `storyteller`):** Cari foto produk asli (tampak depan, samping, 3/4 isometrik, dan foto bongkaran/diagram dalam) via `search_web` / browser / Magnific MCP, simpan di `public/videos/<slug>-<type>/refs/`, dan ukur proporsi nyatanya.
 3. **Ubah image → desain cutaway + QA zoom 4×:**
    - **`explainer` (2D):** Ubah foto referensi menjadi **2D isometric cutaway design** multi-layer (`Shell_Back`, `Shell_Front`, dan part internal bergerak) dengan warna semantik `kitabedah`, outline `#16171B`, tanpa logo merek, lalu cek sambungan di zoom 4×.
    - **`explainer-3d` (3D `forma-3d`):** Ubah foto referensi menjadi model `.forma` (`forma-3d` + `forma-cad-pro` 3-tier CAD detail) dengan part bernamakan jelas + cutaway solid + warna semantik `kitabedah`, jalankan `npx forma-3d eval --strict --critique --scene --out ... --render ...`, lalu cek 4-view preview & sambungan di zoom 4×.
+   - **`storyteller` (2D anatomy):** Ubah foto referensi menjadi **2D isometric cutaway design** multi-layer (`Shell_Back`, `Shell_Front`, dan part internal bergerak) pakai `src/kits/anatomy/` + `@lucasmarkes/hairline`, warna semantik `kitabedah` + Anatomy Light-Theme Material Palette, outline `#16171B`, tanpa logo merek, lalu cek sambungan di zoom 4×. Anatomy illustrations adalah kendaraan visual utama untuk konsep teknis/objek/mekanisme.
 4. **Scene plan & narration script:** Susun scene plan (≤ 5 s per scene, total 45–120 s) dan tulis naskah ke `public/videos/<slug>-<type>/audio/vo/script.txt` (**one sentence per line**):
    - Spell out all numbers as Indonesian words (`delapan dari sepuluh`, not `8/10`; `dua ribu dua puluh enam`, not `2026`).
    - Rewrite English words phonetically in Indonesian (`lowbet`, not `lowbat`; `be pe es`, not `BPS`).

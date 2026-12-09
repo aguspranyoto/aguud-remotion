@@ -98,6 +98,33 @@ Editorial modern yang bersih, minimalis, dan berani, disusun untuk layar tegak 1
 
 ---
 
+## 4b. Anatomy (isometric 4-tone SVG) — ilustrasi teknis
+
+Anatomy illustrations are the primary visual vehicle for technical concepts, objects, and mechanisms inside a storyteller video (lihat AGENTS.md §Type-to-Skill Mapping item 4). Storyteller kits (`src/kits/storyteller/`) handle typography, layout, escalation, and editorial pacing; anatomy kits (`src/kits/anatomy/`) handle the isometric cutaway visuals. Both must be present.
+
+- Use `src/kits/anatomy/` (**Anatomy** + **Anatomy Reveal** isometric 4-tone SVG) + `@lucasmarkes/hairline` + **Remotion** (`remotion-markup`, `remotion-interactivity`).
+- Decompose every hero object into named sub-assemblies (grip pads, base caps, gaskets, fasteners, threads, knurls, inner chambers) so every part can animate and explode cleanly.
+- Follow the Anatomy Light-Theme Material Palette (lihat AGENTS.md §explainer-3d item 2) for any `.forma`/3D hero.
+- Keep `<CaptionBar />` and `<Watermark />` via `<VideoShell />` unchanged (lihat `flow.md`).
+
+## 4c. Photo-to-2D Isometric Cutaway Pipeline (WAJIB)
+
+To match `kitabedah.id`'s solid, proportioned, non-AI-slop look, **never draw complex objects from imagination** — always start from real product photos and convert them into a measured 2D isometric cutaway design using `src/kits/anatomy/`:
+
+1. **Step 1 — Search Real Product Images:**
+   - Search real product photos (front view, side view, 3/4 isometric view, and internal teardown/diagram photos) via `search_web`, browser, or Magnific MCP (`mcp__magnific__stock_search` → `stock_download`).
+   - Save collected photos to `public/videos/<slug>-storyteller/refs/` (`real-front.jpg`, `real-34.jpg`, `real-teardown.jpg`) and measure real proportions (aspect ratios, wall thickness, port/fastener layout, internal parts).
+2. **Step 2 — Convert Image → 2D Isometric Cutaway Design:**
+   - Rebuild the object in clean **isometric 3/4 perspective** as multi-layer SVG/React components or layered transparent PNG/WebP assets using `src/kits/anatomy/` (**Anatomy** + **Anatomy Reveal** 4-tone isometric SVG) and `@lucasmarkes/hairline`:
+     - `Base_Cutaway` / `Shell_Back` (interior housing & cross-section with solid wall thickness)
+     - `Shell_Front` (removable front casing for smooth in-place cutaway reveal)
+     - Individual animatable internal parts (`Impeller`, `Magnet`, `Gear`, `Bimetal`, `Roller`, `Valve`, etc.) + animated marching-dashes flow paths (electric current `#E5484D`, water `#3E63DD`) driven by `useCurrentFrame()` and coupled 1:1 to telemetry numbers.
+   - Apply `kitabedah` + Anatomy material colors (`#E4E7EC` / `#D6D9DF` steel, `#E59862` copper, `#E5484D` heat/electric, `#F2461C` overheat, `#3E63DD` magnet/water, `#30A46C` safe/gasket, `#FFD93B` active part) + crisp `#16171B` ink outlines.
+3. **Step 3 — 4× Zoom Joint QA:**
+   - Inspect every joint, shaft, wall edge, and overlap at **4× zoom** before rendering — zero floating parts, zero broken seams, zero logo marks.
+
+Anatomy illustrations are the primary visual vehicle for technical concepts/objects/mechanisms in storyteller; `src/kits/storyteller/` handles typography, layout, escalation, and editorial pacing. Both kits must be present (lihat `flow.md` §Photo-Measured Design Pipeline).
+
 ## 5. Kinetic typography
 
 Teks ikut bercerita, bukan cuma subtitle.
