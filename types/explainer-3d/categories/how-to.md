@@ -9,6 +9,11 @@ Extends `types/explainer-3d/reference.md`. All core `forma-3d` → `.glb` pipeli
 - **Examples:** Cara bikin biogas sendiri di halaman rumah, cara bikin komposter, cara bikin sumur bor sederhana, cara bikin kolam ikan mini, cara bikin lampu tenaga surya sederhana.
 - **Visual anchor:** The hero is a **cutaway of the thing being built** (e.g. biogas digester tank) plus its inputs/outputs, set in its real usage site (yard, kitchen, roof), rendered as a `.glb` cutaway.
 
+## 1b. Subject Exclusion (WAJIB)
+- **NO humans and NO animals** in the scene — the reference video (`examples/explainer-how-to/`) contains human figures for scale/context, but they must never be rendered. The hero is the **build** and its inputs/outputs; surrounding context is limited to houses, fences, roads, poles, and trees.
+- Humans/animals are never drawn, AI-generated, or modeled. If a real person must appear, source it only from a real photo/video/stock per the global rule in `flow.md` (Pixabay/Magnific/news screenshot).
+- Human silhouettes may be used **only** as an invisible scale reference for sizing (never rendered as visible figures).
+
 ## 2. `.forma` Full-Bleed Site & Build Cutaway Structure
 - **Continuous Terrain (NO Floating Miniature Slab):** Build `Terrain_Ground` (≥ 40 m × 40 m) extending past screen edges so the shot is 100% full bleed from a real-life eye-level camera standing on site. Carve any pit/excavation directly into the ground.
 - **True 1:1 Architectural Scale:** Neighboring houses (`4.2–5.5 m`), perimeter fence (`1.6 m`), road (`5.5 m`), utility poles (`7.5 m`), trees (`4.0–5.5 m`) at true human-eye proportions relative to the hero build.

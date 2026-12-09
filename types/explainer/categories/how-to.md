@@ -9,6 +9,11 @@ Extends `types/explainer/reference.md`. All core palette, typography, HUD, `<Cap
 - **Examples:** Cara bikin biogas sendiri di halaman rumah, cara bikin komposter, cara bikin sumur bor sederhana, cara bikin kolam ikan mini, cara bikin lampu tenaga surya sederhana.
 - **Visual anchor:** The hero is a **cutaway of the thing being built** (e.g. biogas digester tank) plus its inputs/outputs, set in its real usage site (yard, kitchen, roof).
 
+## 1b. Subject Exclusion (WAJIB)
+- **NO humans and NO animals** in the scene — the reference video (`examples/explainer-how-to/`) contains human figures for scale/context, but they must never be rendered. The hero is the **build** and its inputs/outputs; surrounding context is limited to houses, fences, roads, poles, and trees.
+- Humans/animals are never drawn, AI-generated, or modeled. If a real person must appear, source it only from a real photo/video/stock per the global rule in `flow.md` (Pixabay/Magnific/news screenshot).
+- Human silhouettes may be used **only** as an invisible scale reference for sizing (never rendered as visible figures).
+
 ## 2. Stage Geometry (Full-Bleed Site, Build Cutaway)
 - **NO Floating Miniature Slab:** Ground, yard, and surrounding context extend continuously to the frame edges (full bleed) — camera stands on site at eye level, same as `outdoor`.
 - **1:1 Real-Life Scale:** Houses, fences, roads, poles, trees at true human-eye proportions relative to the hero build.
