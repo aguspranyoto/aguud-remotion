@@ -1,0 +1,13 @@
+{
+  "bundle_version": 1,
+  "profile_name": "dako",
+  "ref_text": "Kalo lu cari voice yang keren buat social media, voice gua paling pas deh. Tapi bisa juga sih buat storytelling atau iklan.",
+  "instruct": "",
+  "language": "Indonesian",
+  "personality": "",
+  "seed": null,
+  "kind": "clone",
+  "vd_states": null,
+  "is_locked": false,
+  "omnivoice_version": "0.5.6"
+}
