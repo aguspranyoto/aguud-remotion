@@ -1,0 +1,13 @@
+{
+  "bundle_version": 1,
+  "profile_name": "amad",
+  "ref_text": "Kejujuran itu menarik berkah, dan berkah itu lebih berharga dari sekedar untung besar.",
+  "instruct": "",
+  "language": "Indonesian",
+  "personality": "",
+  "seed": null,
+  "kind": "clone",
+  "vd_states": null,
+  "is_locked": false,
+  "omnivoice_version": "0.5.6"
+}
