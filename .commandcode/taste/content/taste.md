@@ -1,2 +1,0 @@
-- Landscape videos should be 8–10 minutes long. Confidence: 0.9
-- Viral-case videos must follow the Dot-Grid Editorial style defined in types/viral-case/reference.md, not NoirStage paper-collage. Confidence: 0.8
