@@ -1,0 +1,13 @@
+{
+  "bundle_version": 1,
+  "profile_name": "putra",
+  "ref_text": "Halo sahabat, jika kamu mencari suara untuk kebutuhan konten sosial mediamu, cobalah gunakan suara ini. Semoga kontenmu makin berkembang.",
+  "instruct": "",
+  "language": "Indonesian",
+  "personality": "",
+  "seed": null,
+  "kind": "clone",
+  "vd_states": null,
+  "is_locked": false,
+  "omnivoice_version": "0.5.6"
+}
