@@ -5,9 +5,9 @@ import {
   PrabowoSarjanaPanganViralCase,
 } from "./videos/prabowo-sarjana-pangan-viral-case/PrabowoSarjanaPanganViralCase";
 import {
-  DIMAS_KANJENG_VIRAL_CASE_TOTAL_FRAMES,
-  DimasKanjengViralCase,
-} from "./videos/dimas-kanjeng-viral-case/DimasKanjengViralCase";
+  PEMUDA_BATAM_ETOMIDATE_VIRAL_CASE_TOTAL_FRAMES,
+  PemudaBatamEtomidateViralCase,
+} from "./videos/pemuda-batam-etomidate-viral-case/PemudaBatamEtomidateViralCase";
 import {
   ALL_KITS_TOTAL_FRAMES,
   DemoAllKits,
@@ -69,9 +69,9 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
       <Composition
-        id="dimas-kanjeng-viral-case"
-        component={DimasKanjengViralCase}
-        durationInFrames={DIMAS_KANJENG_VIRAL_CASE_TOTAL_FRAMES}
+        id="pemuda-batam-etomidate-viral-case"
+        component={PemudaBatamEtomidateViralCase}
+        durationInFrames={PEMUDA_BATAM_ETOMIDATE_VIRAL_CASE_TOTAL_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}

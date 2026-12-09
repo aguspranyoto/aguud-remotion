@@ -517,13 +517,17 @@ const WorldContent: React.FC = () => {
     const to = Math.min(T, b.end + 26);
     const chapterTag = idx < 11 ? "01 / 03" : idx < 19 ? "02 / 03" : "03 / 03";
     const stampText =
-      idx % 4 === 0
+      idx % 6 === 0
         ? "ARSIP"
-        : idx % 4 === 1
+        : idx % 6 === 1
           ? "VIRAL"
-          : idx % 4 === 2
+          : idx % 6 === 2
             ? "FAKTA"
-            : "PIDATO";
+            : idx % 6 === 3
+              ? "KASUS"
+              : idx % 6 === 4
+                ? "DATA"
+                : "BUKTI";
     return (
       <DotGridBeat key={b.id} x={b.x} y={b.y}>
         <Sequence from={from} durationInFrames={Math.max(1, to - from)} layout="none">

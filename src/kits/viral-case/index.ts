@@ -1,5 +1,4 @@
 export * from "./palette";
-export * from "./NoirStage";
 export * from "./SilhouetteCutout";
 export {
   ARCHIVAL_SURFACES,

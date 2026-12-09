@@ -9,12 +9,6 @@ import {
   TornBanner,
 } from "../../kits/investigation";
 import {
-  NoirStage,
-  RubberStamp,
-  SilhouetteCutout,
-  TornBanner as ViralTornBanner,
-} from "../../kits/viral-case";
-import {
   EditorialStage,
   EscalationBlock,
   KineticPhrase,
@@ -62,52 +56,6 @@ const InvestigationScene: React.FC = () => (
   </CollageStage>
 );
 
-const ViralCaseScene: React.FC = () => (
-  <NoirStage beat="conflict" cameraMove="parallax" sunburst confetti scraps scrapsVariant={2}>
-    <ViralTornBanner lead="KASUS" accent="VIRAL" sealText="FAKTA" />
-    <div
-      style={{
-        position: "absolute",
-        top: 430,
-        left: 64,
-        right: 64,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: 54,
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "flex-end",
-          gap: 64,
-        }}
-      >
-        <SilhouetteCutout
-          nameLabel="RIZAL"
-          kind="person"
-          fillColor="#1C1B19"
-          rimStyle="crimson"
-          width={250}
-          rotationDeg={-3}
-        />
-        <SilhouetteCutout
-          nameLabel="SAKSI A"
-          kind="person"
-          fillColor="#2A2825"
-          rimStyle="white"
-          width={235}
-          rotationDeg={3}
-          delayFrames={10}
-        />
-      </div>
-      <RubberStamp variant="seal" text="TERBUKTI" delayFrames={18} />
-    </div>
-  </NoirStage>
-);
-
 const StorytellerScene: React.FC = () => (
   <EditorialStage
     backgroundColor={STORYTELLER_PALETTE.softGrey}
@@ -142,7 +90,6 @@ const StorytellerScene: React.FC = () => (
 
 export const ALL_KITS_SCENES: VideoSceneSpec[] = [
   { id: "01-investigation", durationInFrames: 90, render: () => <InvestigationScene /> },
-  { id: "02-viral-case", durationInFrames: 90, render: () => <ViralCaseScene /> },
   { id: "03-storyteller", durationInFrames: 90, render: () => <StorytellerScene /> },
 ];
 
