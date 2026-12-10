@@ -37,7 +37,7 @@ Every video lives under `src/videos/<slug>-<type>/` with its static media in `pu
 6. **Visual rules:**
    - Never draw or AI-generate humans or animals (except sourced Pixabay/Magnific/news screenshots, or `viral-case` flat single-colour paper-cutout silhouettes via `<SilhouetteCutout />` with mandatory ALL-CAPS name labels).
    - AI-generated images (props, objects, textures, editorial scenes — **strictly no humans, no animals**) are allowed to achieve production-grade visuals; remove backgrounds offline via Python `rembg` when transparent cutouts are needed.
-   - Never reuse the same image more than 3 times total or within a 2-scene radius.
+   - Never reuse the same image/asset more than once (each asset may only be used a single time).
 
 ## Photo-Measured Design Pipeline (`explainer` 2D, `explainer-3d` `forma-3d` & `storyteller` anatomy — kitabedah style)
 
@@ -88,7 +88,7 @@ For `investigation` / `viral-case`, the headline + cover photo come from one rea
    - Uses Remotion's bundled `chrome-headless-shell` via CDP (`deviceScaleFactor: 2`), blocks ad/tracker hosts, un-sticks fixed navbars, hides sidebars/popups, auto-crops tightly around `<h1>` + cover photo, and enforces a **hard 20 s kill timeout**.
    - **NEVER** run raw `chrome-headless-shell --screenshot` or raw headless Chrome CLI commands — news portals keep ad/analytics sockets open and hang indefinitely.
 3. **Visually inspect the PNG(s):** Open each `public/videos/<slug>-<type>/assets/news-clipping-N.png` with `read_file` to verify the headline, date, and cover photo are all crisp and unobstructed (no login wall, no sidebar/popup covering text). If an article is paywalled or blocks headless loads, pick a different news portal URL and re-run step 2.
-4. **Wire into Remotion:** Render with `<NewsClipping imageSrc="videos/<slug>-<type>/assets/news-clipping-N.png" sourceCredit="PUBLISHER · YEAR" stampText="..." />` for **at least 2 distinct** news headline screenshots (more than 2 allowed; max 3 total uses per screenshot, never within a 2-scene radius). Topics may differ; a screenshot may be captured when discussing a specific detail of the topic.
+4. **Wire into Remotion:** Render with `<NewsClipping imageSrc="videos/<slug>-<type>/assets/news-clipping-N.png" sourceCredit="PUBLISHER · YEAR" stampText="..." />` for **at least 2 distinct** news headline screenshots (each used only once). Topics may differ; a screenshot may be captured when discussing a specific detail of the topic.
    - Reference layout example: `types/headline-and-cover-news.png`.
 
 ## Image sourcing (Magnific MCP, only if needed)
