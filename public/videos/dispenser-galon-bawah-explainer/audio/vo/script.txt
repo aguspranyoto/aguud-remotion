@@ -1,0 +1,12 @@
+Galonnya ditaruh di bawah, tapi kok airnya bisa naik ke atas lalu langsung keluar panas atau dingin?
+Padahal dispenser biasa cuma ngandelin gravitasi biar airnya jatuh sendiri ke bawah.
+Kita bongkar.
+Begitu pintu bawah dibuka dan pipa sedot dicelupin ke dasar galon sembilan belas liter, semua kerjaan dimulai dari pompa kecil dua belas volt.
+Di dalam pompa ini ada membran karet yang bergetar cepat buat nyiptain ruang hampa, jadi air tersedot naik melawan gravitasi.
+Tepat di atas pompa ada katup satu arah yang otomatis nutup, supaya air nggak pernah turun balik lagi ke galon.
+Air lalu naik lewat selang silikon menuju tangki penampung di paling atas.
+Di dalamnya ada pelampung otomatis yang kerjanya kayak sakelar, begitu air berkurang pelampung turun dan langsung nyalain pompa lagi.
+Dari tangki atas inilah air dibagi ke dua jalur terpisah, ke tangki panas dan ke tangki dingin.
+Di tangki panas, elemen pemanas sekitar tiga ratus delapan puluh watt manasin air sampai sembilan puluh derajat, lalu termostat otomatis mutus listrik biar nggak kepanasan.
+Sementara di tangki dingin, kompresor mini ngalirin freon lewat lilitan pipa tembaga di sekeliling tangki, nyedot panas air sampai dingin di kisaran lima sampai sepuluh derajat.
+Selamat! Kamu sudah tahu gimana dispenser galon bawah nyedot air naik lalu bikin air jadi panas atau dingin.

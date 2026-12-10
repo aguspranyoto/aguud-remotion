@@ -1,0 +1,1113 @@
+[
+  {
+    "line": 1,
+    "dur": 5.44,
+    "globalStart": 0.0,
+    "globalEnd": 5.44,
+    "words": [
+      {
+        "word": "galonnya",
+        "start": 0.0,
+        "end": 0.5
+      },
+      {
+        "word": "ditaruh",
+        "start": 0.5,
+        "end": 0.9
+      },
+      {
+        "word": "di",
+        "start": 0.9,
+        "end": 1.02
+      },
+      {
+        "word": "bawah,",
+        "start": 1.02,
+        "end": 1.66
+      },
+      {
+        "word": "tapi",
+        "start": 1.66,
+        "end": 2.06
+      },
+      {
+        "word": "kok",
+        "start": 2.06,
+        "end": 2.24
+      },
+      {
+        "word": "airnya",
+        "start": 2.24,
+        "end": 2.68
+      },
+      {
+        "word": "bisa",
+        "start": 2.68,
+        "end": 2.82
+      },
+      {
+        "word": "naik",
+        "start": 2.82,
+        "end": 3.22
+      },
+      {
+        "word": "ke",
+        "start": 3.22,
+        "end": 3.3
+      },
+      {
+        "word": "atas",
+        "start": 3.3,
+        "end": 3.54
+      },
+      {
+        "word": "lalu",
+        "start": 3.54,
+        "end": 3.76
+      },
+      {
+        "word": "langsung",
+        "start": 3.76,
+        "end": 4.08
+      },
+      {
+        "word": "keluar",
+        "start": 4.08,
+        "end": 4.26
+      },
+      {
+        "word": "panas",
+        "start": 4.26,
+        "end": 4.72
+      },
+      {
+        "word": "atau",
+        "start": 4.72,
+        "end": 4.9
+      },
+      {
+        "word": "dingin.",
+        "start": 4.9,
+        "end": 5.28
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "dur": 4.0,
+    "globalStart": 5.44,
+    "globalEnd": 9.44,
+    "words": [
+      {
+        "word": "Padahal",
+        "start": 0.0,
+        "end": 0.42
+      },
+      {
+        "word": "dispenser",
+        "start": 0.42,
+        "end": 0.84
+      },
+      {
+        "word": "biasa",
+        "start": 0.84,
+        "end": 1.1
+      },
+      {
+        "word": "cuma",
+        "start": 1.1,
+        "end": 1.26
+      },
+      {
+        "word": "ngandalin",
+        "start": 1.26,
+        "end": 1.68
+      },
+      {
+        "word": "gravitasi",
+        "start": 1.68,
+        "end": 2.28
+      },
+      {
+        "word": "biar",
+        "start": 2.28,
+        "end": 2.56
+      },
+      {
+        "word": "airnya",
+        "start": 2.56,
+        "end": 2.9
+      },
+      {
+        "word": "jatuh",
+        "start": 2.9,
+        "end": 3.24
+      },
+      {
+        "word": "sendiri",
+        "start": 3.24,
+        "end": 3.48
+      },
+      {
+        "word": "ke",
+        "start": 3.48,
+        "end": 3.62
+      },
+      {
+        "word": "bawah.",
+        "start": 3.62,
+        "end": 3.92
+      }
+    ]
+  },
+  {
+    "line": 3,
+    "dur": 0.96,
+    "globalStart": 9.44,
+    "globalEnd": 10.4,
+    "words": [
+      {
+        "word": "Kita",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": "bongkar.",
+        "start": 0.28,
+        "end": 0.78
+      }
+    ]
+  },
+  {
+    "line": 4,
+    "dur": 7.04,
+    "globalStart": 10.4,
+    "globalEnd": 17.44,
+    "words": [
+      {
+        "word": "Begit",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "-git",
+        "start": 0.34,
+        "end": 0.42
+      },
+      {
+        "word": "pintu",
+        "start": 0.42,
+        "end": 0.58
+      },
+      {
+        "word": "bawah",
+        "start": 0.58,
+        "end": 0.84
+      },
+      {
+        "word": "dibuka",
+        "start": 0.84,
+        "end": 1.24
+      },
+      {
+        "word": "dan",
+        "start": 1.24,
+        "end": 1.38
+      },
+      {
+        "word": "pipa",
+        "start": 1.38,
+        "end": 1.7
+      },
+      {
+        "word": "sedot",
+        "start": 1.7,
+        "end": 1.98
+      },
+      {
+        "word": "dicelupin",
+        "start": 1.98,
+        "end": 2.52
+      },
+      {
+        "word": "ke",
+        "start": 2.52,
+        "end": 2.64
+      },
+      {
+        "word": "dasar",
+        "start": 2.64,
+        "end": 2.94
+      },
+      {
+        "word": "galon",
+        "start": 2.94,
+        "end": 3.2
+      },
+      {
+        "word": "19",
+        "start": 3.2,
+        "end": 3.58
+      },
+      {
+        "word": "liter,",
+        "start": 3.58,
+        "end": 3.84
+      },
+      {
+        "word": "semua",
+        "start": 4.4,
+        "end": 4.56
+      },
+      {
+        "word": "kerjaan",
+        "start": 4.56,
+        "end": 4.98
+      },
+      {
+        "word": "dimulai",
+        "start": 4.98,
+        "end": 5.32
+      },
+      {
+        "word": "dari",
+        "start": 5.32,
+        "end": 5.44
+      },
+      {
+        "word": "pompa",
+        "start": 5.44,
+        "end": 5.84
+      },
+      {
+        "word": "kecil",
+        "start": 5.84,
+        "end": 6.12
+      },
+      {
+        "word": "12",
+        "start": 6.12,
+        "end": 6.52
+      },
+      {
+        "word": "volt.",
+        "start": 6.52,
+        "end": 6.82
+      }
+    ]
+  },
+  {
+    "line": 5,
+    "dur": 7.04,
+    "globalStart": 17.44,
+    "globalEnd": 24.48,
+    "words": [
+      {
+        "word": "Di",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "dalam",
+        "start": 0.22,
+        "end": 0.44
+      },
+      {
+        "word": "pomba",
+        "start": 0.44,
+        "end": 0.78
+      },
+      {
+        "word": "ini",
+        "start": 0.78,
+        "end": 0.96
+      },
+      {
+        "word": "ada",
+        "start": 0.96,
+        "end": 1.18
+      },
+      {
+        "word": "memberan",
+        "start": 1.18,
+        "end": 1.66
+      },
+      {
+        "word": "karet",
+        "start": 1.66,
+        "end": 1.94
+      },
+      {
+        "word": "yang",
+        "start": 1.94,
+        "end": 2.14
+      },
+      {
+        "word": "bergetar",
+        "start": 2.14,
+        "end": 2.54
+      },
+      {
+        "word": "cepat",
+        "start": 2.54,
+        "end": 2.9
+      },
+      {
+        "word": "buat",
+        "start": 2.9,
+        "end": 3.08
+      },
+      {
+        "word": "nyiptain",
+        "start": 3.08,
+        "end": 3.56
+      },
+      {
+        "word": "ruang",
+        "start": 3.56,
+        "end": 3.88
+      },
+      {
+        "word": "hampa.",
+        "start": 3.88,
+        "end": 4.6
+      },
+      {
+        "word": "Jadi",
+        "start": 4.6,
+        "end": 4.82
+      },
+      {
+        "word": "air",
+        "start": 4.82,
+        "end": 5.04
+      },
+      {
+        "word": "tersedot",
+        "start": 5.04,
+        "end": 5.46
+      },
+      {
+        "word": "naik",
+        "start": 5.46,
+        "end": 5.8
+      },
+      {
+        "word": "melawan",
+        "start": 5.8,
+        "end": 6.16
+      },
+      {
+        "word": "gravitasi.",
+        "start": 6.16,
+        "end": 6.74
+      }
+    ]
+  },
+  {
+    "line": 6,
+    "dur": 6.56,
+    "globalStart": 24.48,
+    "globalEnd": 31.04,
+    "words": [
+      {
+        "word": "tepat",
+        "start": 0.0,
+        "end": 0.46
+      },
+      {
+        "word": "di",
+        "start": 0.46,
+        "end": 0.56
+      },
+      {
+        "word": "atas",
+        "start": 0.56,
+        "end": 0.76
+      },
+      {
+        "word": "pomba",
+        "start": 0.76,
+        "end": 1.16
+      },
+      {
+        "word": "ada",
+        "start": 1.16,
+        "end": 1.42
+      },
+      {
+        "word": "katup",
+        "start": 1.42,
+        "end": 2.02
+      },
+      {
+        "word": "satu",
+        "start": 2.02,
+        "end": 2.26
+      },
+      {
+        "word": "arah",
+        "start": 2.26,
+        "end": 3.0
+      },
+      {
+        "word": "yang",
+        "start": 3.0,
+        "end": 3.12
+      },
+      {
+        "word": "otomatis",
+        "start": 3.12,
+        "end": 3.62
+      },
+      {
+        "word": "nutup",
+        "start": 3.62,
+        "end": 4.08
+      },
+      {
+        "word": "supaya",
+        "start": 4.08,
+        "end": 4.62
+      },
+      {
+        "word": "air",
+        "start": 4.62,
+        "end": 4.8
+      },
+      {
+        "word": "gak",
+        "start": 4.8,
+        "end": 4.96
+      },
+      {
+        "word": "pernah",
+        "start": 4.96,
+        "end": 5.2
+      },
+      {
+        "word": "turun",
+        "start": 5.2,
+        "end": 5.46
+      },
+      {
+        "word": "balik",
+        "start": 5.46,
+        "end": 5.76
+      },
+      {
+        "word": "lagi",
+        "start": 5.76,
+        "end": 5.98
+      },
+      {
+        "word": "ke",
+        "start": 5.98,
+        "end": 6.12
+      },
+      {
+        "word": "galon.",
+        "start": 6.12,
+        "end": 6.46
+      }
+    ]
+  },
+  {
+    "line": 7,
+    "dur": 4.96,
+    "globalStart": 31.04,
+    "globalEnd": 36.0,
+    "words": [
+      {
+        "word": "Air",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "lalu",
+        "start": 0.34,
+        "end": 0.74
+      },
+      {
+        "word": "naik",
+        "start": 0.74,
+        "end": 1.02
+      },
+      {
+        "word": "lewat",
+        "start": 1.02,
+        "end": 1.26
+      },
+      {
+        "word": "selang",
+        "start": 1.26,
+        "end": 1.56
+      },
+      {
+        "word": "silikon,",
+        "start": 1.56,
+        "end": 2.08
+      },
+      {
+        "word": "menuju",
+        "start": 2.22,
+        "end": 2.7
+      },
+      {
+        "word": "tanki",
+        "start": 2.7,
+        "end": 3.14
+      },
+      {
+        "word": "penampung",
+        "start": 3.14,
+        "end": 3.76
+      },
+      {
+        "word": "di",
+        "start": 3.76,
+        "end": 3.9
+      },
+      {
+        "word": "paling",
+        "start": 3.9,
+        "end": 4.14
+      },
+      {
+        "word": "atas.",
+        "start": 4.14,
+        "end": 4.72
+      }
+    ]
+  },
+  {
+    "line": 8,
+    "dur": 6.56,
+    "globalStart": 36.0,
+    "globalEnd": 42.56,
+    "words": [
+      {
+        "word": "di",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "dalamnya",
+        "start": 0.24,
+        "end": 0.62
+      },
+      {
+        "word": "ada",
+        "start": 0.62,
+        "end": 0.76
+      },
+      {
+        "word": "pelampung",
+        "start": 0.76,
+        "end": 1.14
+      },
+      {
+        "word": "otomatis",
+        "start": 1.14,
+        "end": 1.58
+      },
+      {
+        "word": "yang",
+        "start": 1.58,
+        "end": 1.68
+      },
+      {
+        "word": "kerjanya",
+        "start": 1.68,
+        "end": 2.02
+      },
+      {
+        "word": "kayak",
+        "start": 2.02,
+        "end": 2.18
+      },
+      {
+        "word": "saklar",
+        "start": 2.18,
+        "end": 2.92
+      },
+      {
+        "word": "begitu",
+        "start": 2.92,
+        "end": 3.42
+      },
+      {
+        "word": "air",
+        "start": 3.42,
+        "end": 3.68
+      },
+      {
+        "word": "berkurang",
+        "start": 3.68,
+        "end": 4.12
+      },
+      {
+        "word": "pelampung",
+        "start": 4.12,
+        "end": 4.5
+      },
+      {
+        "word": "turun",
+        "start": 4.5,
+        "end": 4.86
+      },
+      {
+        "word": "dan",
+        "start": 4.86,
+        "end": 5.0
+      },
+      {
+        "word": "langsung",
+        "start": 5.0,
+        "end": 5.38
+      },
+      {
+        "word": "nyalain",
+        "start": 5.38,
+        "end": 5.7
+      },
+      {
+        "word": "pompa",
+        "start": 5.7,
+        "end": 6.06
+      },
+      {
+        "word": "lagi",
+        "start": 6.06,
+        "end": 6.32
+      }
+    ]
+  },
+  {
+    "line": 9,
+    "dur": 5.92,
+    "globalStart": 42.56,
+    "globalEnd": 48.48,
+    "words": [
+      {
+        "word": "Dari",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "tangki",
+        "start": 0.44,
+        "end": 0.92
+      },
+      {
+        "word": "atas",
+        "start": 0.92,
+        "end": 1.24
+      },
+      {
+        "word": "inilah",
+        "start": 1.24,
+        "end": 1.56
+      },
+      {
+        "word": "air",
+        "start": 1.56,
+        "end": 1.92
+      },
+      {
+        "word": "dibagi",
+        "start": 1.92,
+        "end": 2.28
+      },
+      {
+        "word": "kedua",
+        "start": 2.28,
+        "end": 2.64
+      },
+      {
+        "word": "jalur",
+        "start": 2.64,
+        "end": 2.96
+      },
+      {
+        "word": "terpisah,",
+        "start": 2.96,
+        "end": 3.52
+      },
+      {
+        "word": "ke",
+        "start": 3.62,
+        "end": 3.8
+      },
+      {
+        "word": "tangki",
+        "start": 3.8,
+        "end": 4.18
+      },
+      {
+        "word": "panas",
+        "start": 4.18,
+        "end": 4.6
+      },
+      {
+        "word": "dan",
+        "start": 4.6,
+        "end": 4.78
+      },
+      {
+        "word": "ke",
+        "start": 4.78,
+        "end": 4.94
+      },
+      {
+        "word": "tangki",
+        "start": 4.94,
+        "end": 5.42
+      },
+      {
+        "word": "dingin.",
+        "start": 5.42,
+        "end": 5.8
+      }
+    ]
+  },
+  {
+    "line": 10,
+    "dur": 8.64,
+    "globalStart": 48.48,
+    "globalEnd": 57.12,
+    "words": [
+      {
+        "word": "di",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "tangki",
+        "start": 0.26,
+        "end": 0.62
+      },
+      {
+        "word": "panas,",
+        "start": 0.62,
+        "end": 1.04
+      },
+      {
+        "word": "element",
+        "start": 1.1,
+        "end": 1.36
+      },
+      {
+        "word": "pemanas",
+        "start": 1.36,
+        "end": 1.76
+      },
+      {
+        "word": "sekitar",
+        "start": 1.76,
+        "end": 2.08
+      },
+      {
+        "word": "380W",
+        "start": 2.08,
+        "end": 3.26
+      },
+      {
+        "word": "manasin",
+        "start": 3.26,
+        "end": 3.76
+      },
+      {
+        "word": "air",
+        "start": 3.76,
+        "end": 4.0
+      },
+      {
+        "word": "sampai",
+        "start": 4.0,
+        "end": 4.3
+      },
+      {
+        "word": "90",
+        "start": 4.3,
+        "end": 4.86
+      },
+      {
+        "word": "derajat",
+        "start": 4.86,
+        "end": 5.58
+      },
+      {
+        "word": "lalu",
+        "start": 5.58,
+        "end": 5.92
+      },
+      {
+        "word": "termostat",
+        "start": 5.92,
+        "end": 6.26
+      },
+      {
+        "word": "otomatis",
+        "start": 6.26,
+        "end": 6.78
+      },
+      {
+        "word": "mutus",
+        "start": 6.78,
+        "end": 7.06
+      },
+      {
+        "word": "listrik",
+        "start": 7.06,
+        "end": 7.42
+      },
+      {
+        "word": "biar",
+        "start": 7.42,
+        "end": 7.64
+      },
+      {
+        "word": "nggak",
+        "start": 7.64,
+        "end": 7.78
+      },
+      {
+        "word": "kepanasan",
+        "start": 7.78,
+        "end": 8.34
+      }
+    ]
+  },
+  {
+    "line": 11,
+    "dur": 9.6,
+    "globalStart": 57.12,
+    "globalEnd": 66.72,
+    "words": [
+      {
+        "word": "Sementara",
+        "start": 0.0,
+        "end": 0.48
+      },
+      {
+        "word": "di",
+        "start": 0.48,
+        "end": 0.62
+      },
+      {
+        "word": "tangki",
+        "start": 0.62,
+        "end": 0.94
+      },
+      {
+        "word": "dingin,",
+        "start": 0.94,
+        "end": 1.26
+      },
+      {
+        "word": "kompresor",
+        "start": 1.5,
+        "end": 1.96
+      },
+      {
+        "word": "mini",
+        "start": 1.96,
+        "end": 2.18
+      },
+      {
+        "word": "ngalirin",
+        "start": 2.18,
+        "end": 2.62
+      },
+      {
+        "word": "freon,",
+        "start": 2.62,
+        "end": 3.0
+      },
+      {
+        "word": "lewat",
+        "start": 3.34,
+        "end": 3.66
+      },
+      {
+        "word": "lilitan",
+        "start": 3.66,
+        "end": 4.04
+      },
+      {
+        "word": "pipa",
+        "start": 4.04,
+        "end": 4.44
+      },
+      {
+        "word": "tembaga",
+        "start": 4.44,
+        "end": 4.86
+      },
+      {
+        "word": "di",
+        "start": 4.86,
+        "end": 5.02
+      },
+      {
+        "word": "sekeliling",
+        "start": 5.02,
+        "end": 5.36
+      },
+      {
+        "word": "tangki,",
+        "start": 5.36,
+        "end": 5.94
+      },
+      {
+        "word": "nyedot",
+        "start": 6.04,
+        "end": 6.34
+      },
+      {
+        "word": "panas",
+        "start": 6.34,
+        "end": 6.68
+      },
+      {
+        "word": "air",
+        "start": 6.68,
+        "end": 6.9
+      },
+      {
+        "word": "sampai",
+        "start": 6.9,
+        "end": 7.2
+      },
+      {
+        "word": "dingin",
+        "start": 7.2,
+        "end": 7.52
+      },
+      {
+        "word": "di",
+        "start": 7.52,
+        "end": 7.64
+      },
+      {
+        "word": "kisaran",
+        "start": 7.64,
+        "end": 7.9
+      },
+      {
+        "word": "5",
+        "start": 7.9,
+        "end": 8.3
+      },
+      {
+        "word": "-10",
+        "start": 8.3,
+        "end": 8.96
+      },
+      {
+        "word": "derajat.",
+        "start": 8.96,
+        "end": 9.44
+      }
+    ]
+  },
+  {
+    "line": 12,
+    "dur": 6.4,
+    "globalStart": 66.72,
+    "globalEnd": 73.12,
+    "words": [
+      {
+        "word": "Selamat!",
+        "start": 0.0,
+        "end": 0.54
+      },
+      {
+        "word": "Kamu",
+        "start": 1.04,
+        "end": 1.22
+      },
+      {
+        "word": "sudah",
+        "start": 1.22,
+        "end": 1.34
+      },
+      {
+        "word": "tahu",
+        "start": 1.34,
+        "end": 1.64
+      },
+      {
+        "word": "gimana",
+        "start": 1.64,
+        "end": 2.12
+      },
+      {
+        "word": "dispenser",
+        "start": 2.12,
+        "end": 2.58
+      },
+      {
+        "word": "galon",
+        "start": 2.58,
+        "end": 3.04
+      },
+      {
+        "word": "bawahnya",
+        "start": 3.04,
+        "end": 3.42
+      },
+      {
+        "word": "dot",
+        "start": 3.42,
+        "end": 3.56
+      },
+      {
+        "word": "air,",
+        "start": 3.56,
+        "end": 3.86
+      },
+      {
+        "word": "naik",
+        "start": 4.22,
+        "end": 4.48
+      },
+      {
+        "word": "lalu",
+        "start": 4.48,
+        "end": 4.7
+      },
+      {
+        "word": "bikin",
+        "start": 4.7,
+        "end": 4.96
+      },
+      {
+        "word": "air",
+        "start": 4.96,
+        "end": 5.14
+      },
+      {
+        "word": "jadi",
+        "start": 5.14,
+        "end": 5.38
+      },
+      {
+        "word": "panas",
+        "start": 5.38,
+        "end": 5.76
+      },
+      {
+        "word": "atau",
+        "start": 5.76,
+        "end": 5.88
+      },
+      {
+        "word": "dingin.",
+        "start": 5.88,
+        "end": 6.22
+      }
+    ]
+  }
+]

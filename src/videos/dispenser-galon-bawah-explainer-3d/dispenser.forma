@@ -1,0 +1,165 @@
+units("m")
+# dispenser.forma — Category: object — Bottom-Loading Water Dispenser Cutaway
+# Photo-measured from Sharp SWD-75EHL / Miyako WDP-300 / Sanken HWD: 320 x 360 x 1030 mm
+# Z-up, centered at origin (z: -0.515 .. +0.515). Front cutaway faces -Y (maps to +Z toward Remotion camera).
+
+W = 0.32
+D = 0.36
+H = 1.03
+Z0 = -0.515
+WALL = 0.014
+
+# --- Base_Foot: Matte charcoal rubber plinth ---
+Base_Foot = box(W, D, 0.026)
+  | bevel(all, 0.005, segs=2)
+  | move(0, 0, Z0 + 0.013)
+  | mat("base_rubber", color=(0.22, 0.23, 0.27), metallic=0.05, roughness=0.80)
+
+# --- Shell_Back: Cutaway outer cabinet (back wall + left/right side walls, front open at -Y) ---
+_outer_box = box(W, D, H - 0.056) | bevel(vertical, 0.014, segs=3) | move(0, 0, Z0 + 0.026 + (H - 0.056) / 2)
+_inner_void = box(W - WALL * 2, D - WALL * 2, H - 0.050) | move(0, 0, Z0 + 0.026 + (H - 0.056) / 2)
+_front_cut  = box(W + 0.04, D * 0.56, H + 0.05) | move(0, -D * 0.30, 0)
+Shell_Back = _outer_box
+  | cut(_inner_void)
+  | cut(_front_cut)
+  | mat("outer_steel", color=(0.89, 0.91, 0.93), metallic=0.05, roughness=0.85)
+
+# --- Shell_Front: Removable front lower door + upper dark bezel (peels monotonically in Remotion) ---
+_door_lower = box(W - 0.006, 0.016, 0.528) | bevel(all, 0.004, segs=2) | move(0, -D / 2 + 0.008, Z0 + 0.026 + 0.264)
+_bezel_upper = box(W - 0.006, 0.016, 0.218) | bevel(all, 0.004, segs=2) | move(0, -D / 2 + 0.008, Z0 + 0.780 + 0.109)
+Shell_Front = _door_lower
+  | add(_bezel_upper)
+  | mat("outer_steel_front", color=(0.89, 0.91, 0.93), metallic=0.05, roughness=0.85)
+
+# --- Inner_Shelf: Horizontal chassis divider above gallon cabinet ---
+Inner_Shelf = box(W - WALL * 2, D - WALL * 2, 0.016)
+  | move(0, 0, Z0 + 0.556)
+  | mat("inner_steel", color=(0.84, 0.85, 0.87), metallic=0.05, roughness=0.85)
+
+# --- Top_Cap: Beveled top housing cap ---
+Top_Cap = box(W, D, 0.032)
+  | bevel(all, 0.007, segs=2)
+  | move(0, 0, Z0 + H - 0.016)
+  | mat("top_steel", color=(0.89, 0.91, 0.93), metallic=0.05, roughness=0.85)
+
+# --- Control_Buttons: 3 push-buttons on top front (Hot / Normal / Cold) ---
+_btn_h = box(0.044, 0.042, 0.014) | bevel(all, 0.003, segs=2) | move(-0.072, -0.105, Z0 + H + 0.005)
+_btn_n = box(0.044, 0.042, 0.014) | bevel(all, 0.003, segs=2) | move( 0.000, -0.105, Z0 + H + 0.005)
+_btn_c = box(0.044, 0.042, 0.014) | bevel(all, 0.003, segs=2) | move( 0.072, -0.105, Z0 + H + 0.005)
+Control_Buttons = _btn_h | add(_btn_n) | add(_btn_c)
+  | mat("ctrl_buttons", color=(0.22, 0.23, 0.27), metallic=0.05, roughness=0.72)
+
+# --- Gallon_19L: Standard 19-liter gallon jug (Ø252 mm x H460 mm) sitting upright in lower cabinet ---
+_gal_body = cyl(0.124, 0.330, segs=40) | bevel(bottom_rim, 0.012, segs=2) | move(-0.016, -0.020, Z0 + 0.026 + 0.165)
+_gal_shld = cyl(0.082, 0.074, segs=36) | bevel(top_rim, 0.014, segs=2) | move(-0.016, -0.020, Z0 + 0.026 + 0.362)
+_gal_neck = cyl(0.028, 0.062, segs=28) | move(-0.016, -0.020, Z0 + 0.026 + 0.425)
+_gal_rib1 = torus(0.125, 0.005) | move(-0.016, -0.020, Z0 + 0.140)
+_gal_rib2 = torus(0.125, 0.005) | move(-0.016, -0.020, Z0 + 0.220)
+_gal_rib3 = torus(0.125, 0.005) | move(-0.016, -0.020, Z0 + 0.300)
+Gallon_19L = _gal_body | add(_gal_shld) | add(_gal_neck) | add(_gal_rib1) | add(_gal_rib2) | add(_gal_rib3)
+  | mat("gallon_water", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=0.35)
+
+# --- Gallon_Cap: Sealed probe cap on gallon neck ---
+Gallon_Cap = cyl(0.034, 0.032, segs=28)
+  | bevel(top_rim, 0.004, segs=2)
+  | move(-0.016, -0.020, Z0 + 0.026 + 0.468)
+  | mat("gallon_cap", color=(0.88, 0.95, 0.99), metallic=0.02, roughness=0.50)
+
+# --- Suction_Pipe: Vertical Z-pipe down into gallon + elbow to pump ---
+_sp_vert = cyl(0.009, 0.440, segs=18) | move(-0.016, -0.020, Z0 + 0.065 + 0.220)
+_sp_horiz = cyl(0.009, 0.088, segs=18) | rot(0, 90, 0) | move(0.028, -0.020, Z0 + 0.498)
+Suction_Pipe = _sp_vert | add(_sp_horiz)
+  | mat("suction_pipe", color=(0.88, 0.95, 0.99), metallic=0.0, roughness=0.45)
+
+# --- Water_Pump: 12V DC Electric Diaphragm Pump mounted right of gallon neck ---
+_pump_head = box(0.076, 0.064, 0.072) | bevel(all, 0.007, segs=2) | move(0.092, -0.016, Z0 + 0.478)
+_pump_motor = cyl(0.026, 0.056, segs=24) | rot(90, 0, 0) | move(0.092, 0.036, Z0 + 0.478)
+Water_Pump = _pump_head | add(_pump_motor)
+  | mat("pump_dark", color=(0.22, 0.23, 0.27), metallic=0.08, roughness=0.72)
+
+# --- Check_Valve: One-way valve directly above pump outlet ---
+Check_Valve = cyl(0.016, 0.040, segs=20)
+  | bevel(all, 0.003, segs=2)
+  | move(0.092, -0.016, Z0 + 0.532)
+  | mat("check_valve_green", color=(0.19, 0.64, 0.42), metallic=0.02, roughness=0.65)
+
+# --- Riser_Pipe: Silicone tube carrying pressurized water from check valve up to top reservoir ---
+_rp_up = cyl(0.008, 0.340, segs=18) | move(0.092, -0.016, Z0 + 0.550 + 0.170)
+_rp_in = cyl(0.008, 0.068, segs=18) | rot(0, 90, 0) | move(0.062, -0.016, Z0 + 0.890)
+Riser_Pipe = _rp_up | add(_rp_in)
+  | mat("riser_pipe", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=0.40)
+
+# --- Upper_Reservoir: Top buffer tank feeding both hot & cold tanks ---
+Upper_Reservoir = box(0.200, 0.118, 0.096)
+  | bevel(all, 0.008, segs=2)
+  | move(0, 0.030, Z0 + 0.888)
+  | mat("reservoir_glass", color=(0.88, 0.95, 0.99), metallic=0.0, roughness=0.35)
+
+# --- Float_Switch: Automatic water-level float inside/beside upper reservoir ---
+_fl_stem = cyl(0.005, 0.052, segs=16) | move(0, 0.030, Z0 + 0.908)
+_fl_ball = cyl(0.022, 0.026, segs=24) | bevel(all, 0.006, segs=2) | move(0, 0.030, Z0 + 0.886)
+Float_Switch = _fl_stem | add(_fl_ball)
+  | mat("float_green", color=(0.19, 0.64, 0.42), metallic=0.02, roughness=0.60)
+
+# --- Cold_Tank: Stainless steel cold water tank (left-rear upper middle) ---
+Cold_Tank = cyl(0.062, 0.210, segs=36)
+  | bevel(all, 0.007, segs=2)
+  | move(-0.066, 0.042, Z0 + 0.688)
+  | mat("cold_tank_steel", color=(0.84, 0.85, 0.87), metallic=0.08, roughness=0.78)
+
+# --- Evaporator_Coil: Copper refrigerant coil wrapped around Cold_Tank ---
+_ev1 = torus(0.067, 0.0055) | move(-0.066, 0.042, Z0 + 0.618)
+_ev2 = torus(0.067, 0.0055) | move(-0.066, 0.042, Z0 + 0.653)
+_ev3 = torus(0.067, 0.0055) | move(-0.066, 0.042, Z0 + 0.688)
+_ev4 = torus(0.067, 0.0055) | move(-0.066, 0.042, Z0 + 0.723)
+_ev5 = torus(0.067, 0.0055) | move(-0.066, 0.042, Z0 + 0.758)
+Evaporator_Coil = _ev1 | add(_ev2) | add(_ev3) | add(_ev4) | add(_ev5)
+  | mat("copper_evap", color=(0.90, 0.60, 0.38), metallic=0.15, roughness=0.55)
+
+# --- Compressor: Mini refrigeration compressor at bottom-rear right ---
+Compressor = cyl(0.052, 0.130, segs=32)
+  | bevel(all, 0.010, segs=2)
+  | move(0.084, 0.094, Z0 + 0.026 + 0.065)
+  | mat("compressor_dark", color=(0.17, 0.18, 0.21), metallic=0.10, roughness=0.72)
+
+# --- Condenser_Grid: Rear heat-dissipation wire-tube rack ---
+_cg_l = cyl(0.004, 0.420, segs=12) | move(-0.115, 0.156, Z0 + 0.290)
+_cg_r = cyl(0.004, 0.420, segs=12) | move( 0.115, 0.156, Z0 + 0.290)
+_cg_1 = cyl(0.0035, 0.230, segs=12) | rot(0, 90, 0) | move(0, 0.156, Z0 + 0.130)
+_cg_2 = cyl(0.0035, 0.230, segs=12) | rot(0, 90, 0) | move(0, 0.156, Z0 + 0.210)
+_cg_3 = cyl(0.0035, 0.230, segs=12) | rot(0, 90, 0) | move(0, 0.156, Z0 + 0.290)
+_cg_4 = cyl(0.0035, 0.230, segs=12) | rot(0, 90, 0) | move(0, 0.156, Z0 + 0.370)
+_cg_5 = cyl(0.0035, 0.230, segs=12) | rot(0, 90, 0) | move(0, 0.156, Z0 + 0.450)
+Condenser_Grid = _cg_l | add(_cg_r) | add(_cg_1) | add(_cg_2) | add(_cg_3) | add(_cg_4) | add(_cg_5)
+  | mat("condenser_dark", color=(0.22, 0.23, 0.27), metallic=0.10, roughness=0.75)
+
+# --- Hot_Tank: Stainless steel hot water tank (right-rear upper middle) ---
+Hot_Tank = cyl(0.052, 0.195, segs=36)
+  | bevel(all, 0.006, segs=2)
+  | move(0.066, 0.042, Z0 + 0.680)
+  | mat("hot_tank_steel", color=(0.84, 0.85, 0.87), metallic=0.08, roughness=0.78)
+
+# --- Heating_Element: Band heater collar around lower Hot_Tank ---
+Heating_Element = cyl(0.056, 0.056, segs=36)
+  | move(0.066, 0.042, Z0 + 0.635)
+  | mat("heater_copper", color=(0.90, 0.60, 0.38), metallic=0.15, roughness=0.55)
+
+# --- Thermostat: Bimetal temperature cutoff mounted on Hot_Tank side ---
+Thermostat = box(0.026, 0.030, 0.042)
+  | bevel(all, 0.004, segs=2)
+  | move(0.116, 0.042, Z0 + 0.715)
+  | mat("thermostat_green", color=(0.19, 0.64, 0.42), metallic=0.02, roughness=0.65)
+
+# --- Drip_Tray: Removable front dispensing bay drip tray ---
+Drip_Tray = box(0.230, 0.104, 0.022)
+  | bevel(all, 0.004, segs=2)
+  | move(0, -0.105, Z0 + 0.576)
+  | mat("drip_tray_dark", color=(0.22, 0.23, 0.27), metallic=0.05, roughness=0.75)
+
+# --- Faucet_Assembly: Anchored dispensing bay ceiling manifold + 3 spouts (Hot / Normal / Cold) ---
+_f_bar  = box(0.240, 0.165, 0.018) | bevel(all, 0.003, segs=2) | move(0, -0.068, Z0 + 0.786)
+_f_hot  = cyl(0.011, 0.036, segs=20) | move(-0.064, -0.115, Z0 + 0.760)
+_f_norm = cyl(0.011, 0.036, segs=20) | move( 0.000, -0.115, Z0 + 0.760)
+_f_cold = cyl(0.011, 0.036, segs=20) | move( 0.064, -0.115, Z0 + 0.760)
+Faucet_Assembly = _f_bar | add(_f_hot) | add(_f_norm) | add(_f_cold)
+  | mat("faucets_steel", color=(0.84, 0.85, 0.87), metallic=0.10, roughness=0.70)

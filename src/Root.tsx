@@ -68,6 +68,14 @@ import {
   TEST_KOLAM_OUTDOOR_3D_TOTAL_FRAMES,
   TestKolamOutdoor3D,
 } from "./videos/test-kolam-outdoor-3d/TestKolamOutdoor3D";
+import {
+  DISPENSER_GALON_BAWAH_EXPLAINER_TOTAL_FRAMES,
+  DispenserGalonBawahExplainer,
+} from "./videos/dispenser-galon-bawah-explainer/DispenserGalonBawahExplainer";
+import {
+  DISPENSER_GALON_BAWAH_EXPLAINER_3D_TOTAL_FRAMES,
+  DispenserGalonBawahExplainer3D,
+} from "./videos/dispenser-galon-bawah-explainer-3d/DispenserGalonBawahExplainer3D";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -212,6 +220,22 @@ export const RemotionRoot: React.FC = () => {
         id="test-kolam-outdoor-3d"
         component={TestKolamOutdoor3D}
         durationInFrames={TEST_KOLAM_OUTDOOR_3D_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="dispenser-galon-bawah-explainer"
+        component={DispenserGalonBawahExplainer}
+        durationInFrames={DISPENSER_GALON_BAWAH_EXPLAINER_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="dispenser-galon-bawah-explainer-3d"
+        component={DispenserGalonBawahExplainer3D}
+        durationInFrames={DISPENSER_GALON_BAWAH_EXPLAINER_3D_TOTAL_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}

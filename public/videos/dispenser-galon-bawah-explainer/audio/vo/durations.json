@@ -1,0 +1,98 @@
+[
+  {
+    "line": 1,
+    "file": "line_001.wav",
+    "text": "Galonnya ditaruh di bawah, tapi kok airnya bisa naik ke atas lalu langsung keluar panas atau dingin?",
+    "dur": 5.44,
+    "globalStart": 0.0,
+    "globalEnd": 5.44
+  },
+  {
+    "line": 2,
+    "file": "line_002.wav",
+    "text": "Padahal dispenser biasa cuma ngandelin gravitasi biar airnya jatuh sendiri ke bawah.",
+    "dur": 4.0,
+    "globalStart": 5.44,
+    "globalEnd": 9.44
+  },
+  {
+    "line": 3,
+    "file": "line_003.wav",
+    "text": "Kita bongkar.",
+    "dur": 0.96,
+    "globalStart": 9.44,
+    "globalEnd": 10.4
+  },
+  {
+    "line": 4,
+    "file": "line_004.wav",
+    "text": "Begitu pintu bawah dibuka dan pipa sedot dicelupin ke dasar galon sembilan belas liter, semua kerjaan dimulai dari pompa kecil dua belas volt.",
+    "dur": 7.04,
+    "globalStart": 10.4,
+    "globalEnd": 17.44
+  },
+  {
+    "line": 5,
+    "file": "line_005.wav",
+    "text": "Di dalam pompa ini ada membran karet yang bergetar cepat buat nyiptain ruang hampa, jadi air tersedot naik melawan gravitasi.",
+    "dur": 7.04,
+    "globalStart": 17.44,
+    "globalEnd": 24.48
+  },
+  {
+    "line": 6,
+    "file": "line_006.wav",
+    "text": "Tepat di atas pompa ada katup satu arah yang otomatis nutup, supaya air nggak pernah turun balik lagi ke galon.",
+    "dur": 6.56,
+    "globalStart": 24.48,
+    "globalEnd": 31.04
+  },
+  {
+    "line": 7,
+    "file": "line_007.wav",
+    "text": "Air lalu naik lewat selang silikon menuju tangki penampung di paling atas.",
+    "dur": 4.96,
+    "globalStart": 31.04,
+    "globalEnd": 36.0
+  },
+  {
+    "line": 8,
+    "file": "line_008.wav",
+    "text": "Di dalamnya ada pelampung otomatis yang kerjanya kayak sakelar, begitu air berkurang pelampung turun dan langsung nyalain pompa lagi.",
+    "dur": 6.56,
+    "globalStart": 36.0,
+    "globalEnd": 42.56
+  },
+  {
+    "line": 9,
+    "file": "line_009.wav",
+    "text": "Dari tangki atas inilah air dibagi ke dua jalur terpisah, ke tangki panas dan ke tangki dingin.",
+    "dur": 5.92,
+    "globalStart": 42.56,
+    "globalEnd": 48.48
+  },
+  {
+    "line": 10,
+    "file": "line_010.wav",
+    "text": "Di tangki panas, elemen pemanas sekitar tiga ratus delapan puluh watt manasin air sampai sembilan puluh derajat, lalu termostat otomatis mutus listrik biar nggak kepanasan.",
+    "dur": 8.64,
+    "globalStart": 48.48,
+    "globalEnd": 57.12
+  },
+  {
+    "line": 11,
+    "file": "line_011.wav",
+    "text": "Sementara di tangki dingin, kompresor mini ngalirin freon lewat lilitan pipa tembaga di sekeliling tangki, nyedot panas air sampai dingin di kisaran lima sampai sepuluh derajat.",
+    "dur": 9.6,
+    "globalStart": 57.12,
+    "globalEnd": 66.72
+  },
+  {
+    "line": 12,
+    "file": "line_012.wav",
+    "text": "Selamat! Kamu sudah tahu gimana dispenser galon bawah nyedot air naik lalu bikin air jadi panas atau dingin.",
+    "dur": 6.4,
+    "globalStart": 66.72,
+    "globalEnd": 73.12
+  }
+]
