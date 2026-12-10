@@ -1,0 +1,1119 @@
+[
+  {
+    "line": 1,
+    "dur": 7.52,
+    "globalStart": 0.0,
+    "globalEnd": 7.52,
+    "words": [
+      {
+        "word": "Kalo",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "kamu",
+        "start": 0.32,
+        "end": 0.48
+      },
+      {
+        "word": "gari",
+        "start": 0.48,
+        "end": 0.68
+      },
+      {
+        "word": "lubang",
+        "start": 0.68,
+        "end": 0.9
+      },
+      {
+        "word": "di",
+        "start": 0.9,
+        "end": 1.0
+      },
+      {
+        "word": "halaman,",
+        "start": 1.0,
+        "end": 1.36
+      },
+      {
+        "word": "terus",
+        "start": 1.7,
+        "end": 1.8
+      },
+      {
+        "word": "buang",
+        "start": 1.8,
+        "end": 2.16
+      },
+      {
+        "word": "sisa",
+        "start": 2.16,
+        "end": 2.44
+      },
+      {
+        "word": "dapur",
+        "start": 2.44,
+        "end": 2.8
+      },
+      {
+        "word": "kaya",
+        "start": 2.8,
+        "end": 3.0
+      },
+      {
+        "word": "kulit",
+        "start": 3.0,
+        "end": 3.26
+      },
+      {
+        "word": "buah,",
+        "start": 3.26,
+        "end": 3.64
+      },
+      {
+        "word": "sayuran",
+        "start": 3.76,
+        "end": 4.04
+      },
+      {
+        "word": "layu,",
+        "start": 4.04,
+        "end": 4.68
+      },
+      {
+        "word": "sama",
+        "start": 4.68,
+        "end": 4.92
+      },
+      {
+        "word": "potongan",
+        "start": 4.92,
+        "end": 5.38
+      },
+      {
+        "word": "rumput,",
+        "start": 5.38,
+        "end": 5.8
+      },
+      {
+        "word": "kamu",
+        "start": 6.02,
+        "end": 6.22
+      },
+      {
+        "word": "udah",
+        "start": 6.22,
+        "end": 6.38
+      },
+      {
+        "word": "punya",
+        "start": 6.38,
+        "end": 6.58
+      },
+      {
+        "word": "lubang",
+        "start": 6.58,
+        "end": 6.86
+      },
+      {
+        "word": "kompos.",
+        "start": 6.86,
+        "end": 7.26
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "dur": 6.08,
+    "globalStart": 7.52,
+    "globalEnd": 13.6,
+    "words": [
+      {
+        "word": "Tapi",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": "pas",
+        "start": 0.36,
+        "end": 0.7
+      },
+      {
+        "word": "musim",
+        "start": 0.7,
+        "end": 1.02
+      },
+      {
+        "word": "hujan,",
+        "start": 1.02,
+        "end": 1.46
+      },
+      {
+        "word": "lubangnya",
+        "start": 1.64,
+        "end": 2.08
+      },
+      {
+        "word": "kebanjiran,",
+        "start": 2.08,
+        "end": 2.68
+      },
+      {
+        "word": "becek,",
+        "start": 2.96,
+        "end": 3.52
+      },
+      {
+        "word": "bau",
+        "start": 3.76,
+        "end": 4.06
+      },
+      {
+        "word": "busuk,",
+        "start": 4.06,
+        "end": 4.5
+      },
+      {
+        "word": "dan",
+        "start": 4.56,
+        "end": 4.72
+      },
+      {
+        "word": "lalatnya",
+        "start": 4.72,
+        "end": 5.22
+      },
+      {
+        "word": "di",
+        "start": 5.22,
+        "end": 5.46
+      },
+      {
+        "word": "mana",
+        "start": 5.46,
+        "end": 5.6
+      },
+      {
+        "word": "-mana.",
+        "start": 5.6,
+        "end": 5.82
+      }
+    ]
+  },
+  {
+    "line": 3,
+    "dur": 4.96,
+    "globalStart": 13.6,
+    "globalEnd": 18.56,
+    "words": [
+      {
+        "word": "jadi",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "kamu",
+        "start": 0.24,
+        "end": 0.46
+      },
+      {
+        "word": "bikin",
+        "start": 0.46,
+        "end": 0.76
+      },
+      {
+        "word": "lapisan",
+        "start": 0.76,
+        "end": 1.14
+      },
+      {
+        "word": "di",
+        "start": 1.14,
+        "end": 1.26
+      },
+      {
+        "word": "dasar",
+        "start": 1.26,
+        "end": 1.54
+      },
+      {
+        "word": "lubang",
+        "start": 1.54,
+        "end": 1.92
+      },
+      {
+        "word": "kerikil",
+        "start": 1.92,
+        "end": 2.4
+      },
+      {
+        "word": "kecil",
+        "start": 2.4,
+        "end": 2.62
+      },
+      {
+        "word": "lalu",
+        "start": 2.62,
+        "end": 2.86
+      },
+      {
+        "word": "tanah",
+        "start": 2.86,
+        "end": 3.18
+      },
+      {
+        "word": "biar",
+        "start": 3.18,
+        "end": 3.46
+      },
+      {
+        "word": "air",
+        "start": 3.46,
+        "end": 3.62
+      },
+      {
+        "word": "mengalir",
+        "start": 3.62,
+        "end": 4.06
+      },
+      {
+        "word": "dan",
+        "start": 4.06,
+        "end": 4.18
+      },
+      {
+        "word": "enggak",
+        "start": 4.18,
+        "end": 4.4
+      },
+      {
+        "word": "genangan",
+        "start": 4.4,
+        "end": 4.74
+      }
+    ]
+  },
+  {
+    "line": 4,
+    "dur": 7.68,
+    "globalStart": 18.56,
+    "globalEnd": 26.24,
+    "words": [
+      {
+        "word": "Terus",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "kamu",
+        "start": 0.24,
+        "end": 0.48
+      },
+      {
+        "word": "timbun",
+        "start": 0.48,
+        "end": 0.9
+      },
+      {
+        "word": "sampah",
+        "start": 0.9,
+        "end": 1.3
+      },
+      {
+        "word": "organiknya",
+        "start": 1.3,
+        "end": 1.86
+      },
+      {
+        "word": "berlapis",
+        "start": 1.86,
+        "end": 2.3
+      },
+      {
+        "word": "-lapis,",
+        "start": 2.3,
+        "end": 2.78
+      },
+      {
+        "word": "hijau",
+        "start": 2.88,
+        "end": 3.28
+      },
+      {
+        "word": "sama",
+        "start": 3.28,
+        "end": 3.44
+      },
+      {
+        "word": "coklat,",
+        "start": 3.44,
+        "end": 3.94
+      },
+      {
+        "word": "daun",
+        "start": 4.02,
+        "end": 4.24
+      },
+      {
+        "word": "kering,",
+        "start": 4.24,
+        "end": 4.58
+      },
+      {
+        "word": "serbuk",
+        "start": 4.94,
+        "end": 5.3
+      },
+      {
+        "word": "gergaji",
+        "start": 5.3,
+        "end": 5.8
+      },
+      {
+        "word": "biar",
+        "start": 5.8,
+        "end": 6.32
+      },
+      {
+        "word": "bakteri",
+        "start": 6.32,
+        "end": 6.64
+      },
+      {
+        "word": "kerja",
+        "start": 6.64,
+        "end": 7.0
+      },
+      {
+        "word": "seimbang",
+        "start": 7.0,
+        "end": 7.46
+      }
+    ]
+  },
+  {
+    "line": 5,
+    "dur": 4.8,
+    "globalStart": 26.24,
+    "globalEnd": 31.04,
+    "words": [
+      {
+        "word": "di",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "dalam",
+        "start": 0.34,
+        "end": 0.58
+      },
+      {
+        "word": "yang",
+        "start": 0.58,
+        "end": 0.76
+      },
+      {
+        "word": "hangat",
+        "start": 0.76,
+        "end": 1.14
+      },
+      {
+        "word": "dan",
+        "start": 1.14,
+        "end": 1.26
+      },
+      {
+        "word": "lembab,",
+        "start": 1.26,
+        "end": 1.62
+      },
+      {
+        "word": "bakteri",
+        "start": 1.78,
+        "end": 2.06
+      },
+      {
+        "word": "kecil",
+        "start": 2.06,
+        "end": 2.38
+      },
+      {
+        "word": "makan",
+        "start": 2.38,
+        "end": 2.6
+      },
+      {
+        "word": "sisa",
+        "start": 2.6,
+        "end": 2.92
+      },
+      {
+        "word": "-sisa",
+        "start": 2.92,
+        "end": 3.1
+      },
+      {
+        "word": "tadi",
+        "start": 3.1,
+        "end": 3.4
+      },
+      {
+        "word": "dan",
+        "start": 3.4,
+        "end": 3.58
+      },
+      {
+        "word": "ngebah",
+        "start": 3.58,
+        "end": 3.98
+      },
+      {
+        "word": "jadi",
+        "start": 3.98,
+        "end": 4.14
+      },
+      {
+        "word": "kompos.",
+        "start": 4.14,
+        "end": 4.6
+      }
+    ]
+  },
+  {
+    "line": 6,
+    "dur": 5.44,
+    "globalStart": 31.04,
+    "globalEnd": 36.48,
+    "words": [
+      {
+        "word": "Namanya",
+        "start": 0.0,
+        "end": 0.54
+      },
+      {
+        "word": "Proses",
+        "start": 0.54,
+        "end": 1.02
+      },
+      {
+        "word": "Composting,",
+        "start": 1.02,
+        "end": 1.84
+      },
+      {
+        "word": "bahan",
+        "start": 2.04,
+        "end": 2.58
+      },
+      {
+        "word": "yang",
+        "start": 2.58,
+        "end": 2.7
+      },
+      {
+        "word": "busuk",
+        "start": 2.7,
+        "end": 3.0
+      },
+      {
+        "word": "tadi",
+        "start": 3.0,
+        "end": 3.28
+      },
+      {
+        "word": "berubah",
+        "start": 3.28,
+        "end": 3.68
+      },
+      {
+        "word": "jadi",
+        "start": 3.68,
+        "end": 3.82
+      },
+      {
+        "word": "tanah",
+        "start": 3.82,
+        "end": 4.12
+      },
+      {
+        "word": "hitam",
+        "start": 4.12,
+        "end": 4.46
+      },
+      {
+        "word": "yang",
+        "start": 4.46,
+        "end": 4.94
+      },
+      {
+        "word": "subur.",
+        "start": 4.94,
+        "end": 5.34
+      }
+    ]
+  },
+  {
+    "line": 7,
+    "dur": 3.84,
+    "globalStart": 36.48,
+    "globalEnd": 40.32,
+    "words": [
+      {
+        "word": "Tapi",
+        "start": 0.0,
+        "end": 0.42
+      },
+      {
+        "word": "tiap",
+        "start": 0.42,
+        "end": 0.72
+      },
+      {
+        "word": "kamu",
+        "start": 0.72,
+        "end": 0.96
+      },
+      {
+        "word": "buka",
+        "start": 0.96,
+        "end": 1.24
+      },
+      {
+        "word": "lubang",
+        "start": 1.24,
+        "end": 1.58
+      },
+      {
+        "word": "buat",
+        "start": 1.58,
+        "end": 1.74
+      },
+      {
+        "word": "nambah",
+        "start": 1.74,
+        "end": 2.08
+      },
+      {
+        "word": "sampah,",
+        "start": 2.08,
+        "end": 2.5
+      },
+      {
+        "word": "bau,",
+        "start": 2.56,
+        "end": 2.86
+      },
+      {
+        "word": "dan",
+        "start": 2.96,
+        "end": 3.02
+      },
+      {
+        "word": "alatnya",
+        "start": 3.02,
+        "end": 3.32
+      },
+      {
+        "word": "keluar.",
+        "start": 3.32,
+        "end": 3.58
+      }
+    ]
+  },
+  {
+    "line": 8,
+    "dur": 5.44,
+    "globalStart": 40.32,
+    "globalEnd": 45.76,
+    "words": [
+      {
+        "word": "Makanya",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": "kamu",
+        "start": 0.4,
+        "end": 0.66
+      },
+      {
+        "word": "tutup",
+        "start": 0.66,
+        "end": 0.98
+      },
+      {
+        "word": "lubangnya",
+        "start": 0.98,
+        "end": 1.52
+      },
+      {
+        "word": "dengan",
+        "start": 1.52,
+        "end": 1.68
+      },
+      {
+        "word": "penutup",
+        "start": 1.68,
+        "end": 2.1
+      },
+      {
+        "word": "rapat",
+        "start": 2.1,
+        "end": 2.4
+      },
+      {
+        "word": "atau",
+        "start": 2.4,
+        "end": 2.54
+      },
+      {
+        "word": "terpal",
+        "start": 2.54,
+        "end": 2.98
+      },
+      {
+        "word": "biar",
+        "start": 2.98,
+        "end": 3.3
+      },
+      {
+        "word": "udara",
+        "start": 3.3,
+        "end": 3.54
+      },
+      {
+        "word": "masuk",
+        "start": 3.54,
+        "end": 3.78
+      },
+      {
+        "word": "secukupnya",
+        "start": 3.78,
+        "end": 4.3
+      },
+      {
+        "word": "tapi",
+        "start": 4.3,
+        "end": 4.48
+      },
+      {
+        "word": "bau",
+        "start": 4.48,
+        "end": 4.72
+      },
+      {
+        "word": "nggak",
+        "start": 4.72,
+        "end": 4.88
+      },
+      {
+        "word": "keluar.",
+        "start": 4.88,
+        "end": 5.14
+      }
+    ]
+  },
+  {
+    "line": 9,
+    "dur": 4.0,
+    "globalStart": 45.76,
+    "globalEnd": 49.76,
+    "words": [
+      {
+        "word": "tapi",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "kalau",
+        "start": 0.18,
+        "end": 0.36
+      },
+      {
+        "word": "sampahnya",
+        "start": 0.36,
+        "end": 0.88
+      },
+      {
+        "word": "terlalu",
+        "start": 0.88,
+        "end": 1.22
+      },
+      {
+        "word": "basah,",
+        "start": 1.22,
+        "end": 1.58
+      },
+      {
+        "word": "airnya",
+        "start": 1.72,
+        "end": 2.02
+      },
+      {
+        "word": "menumpuk",
+        "start": 2.02,
+        "end": 2.52
+      },
+      {
+        "word": "dan",
+        "start": 2.52,
+        "end": 2.78
+      },
+      {
+        "word": "prosesnya",
+        "start": 2.78,
+        "end": 3.3
+      },
+      {
+        "word": "jadi",
+        "start": 3.3,
+        "end": 3.5
+      },
+      {
+        "word": "lambat",
+        "start": 3.5,
+        "end": 3.9
+      }
+    ]
+  },
+  {
+    "line": 10,
+    "dur": 4.64,
+    "globalStart": 49.76,
+    "globalEnd": 54.4,
+    "words": [
+      {
+        "word": "Jadi",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "kamu",
+        "start": 0.22,
+        "end": 0.44
+      },
+      {
+        "word": "bikin",
+        "start": 0.44,
+        "end": 0.78
+      },
+      {
+        "word": "saluran",
+        "start": 0.78,
+        "end": 1.14
+      },
+      {
+        "word": "pembuangan",
+        "start": 1.14,
+        "end": 1.6
+      },
+      {
+        "word": "air",
+        "start": 1.6,
+        "end": 1.92
+      },
+      {
+        "word": "di",
+        "start": 1.92,
+        "end": 2.1
+      },
+      {
+        "word": "sisi",
+        "start": 2.1,
+        "end": 2.38
+      },
+      {
+        "word": "bawah",
+        "start": 2.38,
+        "end": 2.62
+      },
+      {
+        "word": "lubang",
+        "start": 2.62,
+        "end": 3.0
+      },
+      {
+        "word": "biar",
+        "start": 3.0,
+        "end": 3.4
+      },
+      {
+        "word": "kelebihan",
+        "start": 3.4,
+        "end": 3.94
+      },
+      {
+        "word": "air",
+        "start": 3.94,
+        "end": 4.12
+      },
+      {
+        "word": "keluar.",
+        "start": 4.12,
+        "end": 4.4
+      }
+    ]
+  },
+  {
+    "line": 11,
+    "dur": 3.68,
+    "globalStart": 54.4,
+    "globalEnd": 58.08,
+    "words": [
+      {
+        "word": "Ampas",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "cairnya",
+        "start": 0.44,
+        "end": 0.84
+      },
+      {
+        "word": "bisa",
+        "start": 0.84,
+        "end": 1.02
+      },
+      {
+        "word": "kamu",
+        "start": 1.02,
+        "end": 1.28
+      },
+      {
+        "word": "tampung",
+        "start": 1.28,
+        "end": 1.8
+      },
+      {
+        "word": "jadi",
+        "start": 1.8,
+        "end": 2.04
+      },
+      {
+        "word": "pupuk",
+        "start": 2.04,
+        "end": 2.42
+      },
+      {
+        "word": "cair",
+        "start": 2.42,
+        "end": 2.8
+      },
+      {
+        "word": "buat",
+        "start": 2.8,
+        "end": 2.98
+      },
+      {
+        "word": "kebun.",
+        "start": 2.98,
+        "end": 3.46
+      }
+    ]
+  },
+  {
+    "line": 12,
+    "dur": 4.48,
+    "globalStart": 58.08,
+    "globalEnd": 62.56,
+    "words": [
+      {
+        "word": "Tapi",
+        "start": 0.0,
+        "end": 0.42
+      },
+      {
+        "word": "ingat,",
+        "start": 0.42,
+        "end": 0.8
+      },
+      {
+        "word": "jangan",
+        "start": 1.06,
+        "end": 1.34
+      },
+      {
+        "word": "masukkan",
+        "start": 1.34,
+        "end": 1.76
+      },
+      {
+        "word": "daging,",
+        "start": 1.76,
+        "end": 2.12
+      },
+      {
+        "word": "tulang",
+        "start": 2.32,
+        "end": 2.76
+      },
+      {
+        "word": "atau",
+        "start": 2.76,
+        "end": 2.94
+      },
+      {
+        "word": "minyak",
+        "start": 2.94,
+        "end": 3.38
+      },
+      {
+        "word": "ke",
+        "start": 3.38,
+        "end": 3.54
+      },
+      {
+        "word": "lubang",
+        "start": 3.54,
+        "end": 3.8
+      },
+      {
+        "word": "kompos.",
+        "start": 3.8,
+        "end": 4.22
+      }
+    ]
+  },
+  {
+    "line": 13,
+    "dur": 4.32,
+    "globalStart": 62.56,
+    "globalEnd": 66.88,
+    "words": [
+      {
+        "word": "Sekarang",
+        "start": 0.0,
+        "end": 0.68
+      },
+      {
+        "word": "sisa",
+        "start": 0.68,
+        "end": 0.9
+      },
+      {
+        "word": "makanan",
+        "start": 0.9,
+        "end": 1.32
+      },
+      {
+        "word": "hari",
+        "start": 1.32,
+        "end": 1.54
+      },
+      {
+        "word": "ini",
+        "start": 1.54,
+        "end": 1.8
+      },
+      {
+        "word": "jadi",
+        "start": 1.8,
+        "end": 2.04
+      },
+      {
+        "word": "pupuk",
+        "start": 2.04,
+        "end": 2.72
+      },
+      {
+        "word": "buat",
+        "start": 2.72,
+        "end": 3.06
+      },
+      {
+        "word": "tomat",
+        "start": 3.06,
+        "end": 3.58
+      },
+      {
+        "word": "minggu",
+        "start": 3.58,
+        "end": 3.9
+      },
+      {
+        "word": "depan.",
+        "start": 3.9,
+        "end": 4.22
+      }
+    ]
+  },
+  {
+    "line": 14,
+    "dur": 3.68,
+    "globalStart": 66.88,
+    "globalEnd": 70.56,
+    "words": [
+      {
+        "word": "Selamat",
+        "start": 0.0,
+        "end": 0.42
+      },
+      {
+        "word": "kamu",
+        "start": 0.42,
+        "end": 0.74
+      },
+      {
+        "word": "udah",
+        "start": 0.74,
+        "end": 0.9
+      },
+      {
+        "word": "punya",
+        "start": 0.9,
+        "end": 1.12
+      },
+      {
+        "word": "lubang",
+        "start": 1.12,
+        "end": 1.42
+      },
+      {
+        "word": "kompos",
+        "start": 1.42,
+        "end": 1.76
+      },
+      {
+        "word": "sendiri,",
+        "start": 1.76,
+        "end": 2.0
+      },
+      {
+        "word": "habis",
+        "start": 2.1,
+        "end": 2.3
+      },
+      {
+        "word": "ini",
+        "start": 2.3,
+        "end": 2.48
+      },
+      {
+        "word": "mau",
+        "start": 2.48,
+        "end": 2.62
+      },
+      {
+        "word": "kita",
+        "start": 2.62,
+        "end": 2.8
+      },
+      {
+        "word": "bikin",
+        "start": 2.8,
+        "end": 3.06
+      },
+      {
+        "word": "apa",
+        "start": 3.06,
+        "end": 3.2
+      },
+      {
+        "word": "lagi?",
+        "start": 3.2,
+        "end": 3.44
+      }
+    ]
+  }
+]

@@ -37,6 +37,10 @@ import {
   KameraZoomHpExplainer3D,
 } from "./videos/kamera-zoom-hp-explainer-3d/KameraZoomHpExplainer3D";
 import {
+  LUBANG_KOMPOS_EXPLAINER_TOTAL_FRAMES,
+  LubangKomposExplainer,
+} from "./videos/lubang-kompos-explainer/LubangKomposExplainer";
+import {
   SABUN_MINYAK_EXPLAINER_TOTAL_FRAMES,
   SabunMinyakExplainer,
 } from "./videos/sabun-minyak-explainer/SabunMinyakExplainer";
@@ -92,6 +96,14 @@ export const RemotionRoot: React.FC = () => {
         id="sabun-minyak-explainer"
         component={SabunMinyakExplainer}
         durationInFrames={SABUN_MINYAK_EXPLAINER_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="lubang-kompos-explainer"
+        component={LubangKomposExplainer}
+        durationInFrames={LUBANG_KOMPOS_EXPLAINER_TOTAL_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}

@@ -1,0 +1,114 @@
+[
+  {
+    "line": 1,
+    "file": "line_001.wav",
+    "text": "Kalau kamu gali lubang di halaman, terus buang sisa dapur kayak kulit buah, sayuran layu, sama potongan rumput, kamu udah punya lubang kompos.",
+    "dur": 7.52,
+    "globalStart": 0.0,
+    "globalEnd": 7.52
+  },
+  {
+    "line": 2,
+    "file": "line_002.wav",
+    "text": "Tapi pas musim hujan, lubangnya kebanjiran, becek, bau busuk, dan lalatnya di mana-mana.",
+    "dur": 6.08,
+    "globalStart": 7.52,
+    "globalEnd": 13.6
+  },
+  {
+    "line": 3,
+    "file": "line_003.wav",
+    "text": "Jadi kamu bikin lapisan di dasar lubang: kerikil kecil lalu tanah, biar air mengalir dan enggak genangan.",
+    "dur": 4.96,
+    "globalStart": 13.6,
+    "globalEnd": 18.56
+  },
+  {
+    "line": 4,
+    "file": "line_004.wav",
+    "text": "Terus kamu timbun sampah organiknya berlapis-lapis, hijau (sisa sayur) sama coklat (daun kering, serbuk gergaji), biar bakteri kerja seimbang.",
+    "dur": 7.68,
+    "globalStart": 18.56,
+    "globalEnd": 26.24
+  },
+  {
+    "line": 5,
+    "file": "line_005.wav",
+    "text": "Di dalam yang hangat dan lembab, bakteri kecil makan sisa-sisa tadi dan ngubah jadi kompos.",
+    "dur": 4.8,
+    "globalStart": 26.24,
+    "globalEnd": 31.04
+  },
+  {
+    "line": 6,
+    "file": "line_006.wav",
+    "text": "Namanya proses komposting. Bahan yang busuk tadi berubah jadi tanah hitam yang subur.",
+    "dur": 5.44,
+    "globalStart": 31.04,
+    "globalEnd": 36.48
+  },
+  {
+    "line": 7,
+    "file": "line_007.wav",
+    "text": "Tapi tiap kamu buka lubang buat nambah sampah, bau dan lalatnya keluar.",
+    "dur": 3.84,
+    "globalStart": 36.48,
+    "globalEnd": 40.32
+  },
+  {
+    "line": 8,
+    "file": "line_008.wav",
+    "text": "Makanya kamu tutup lubangnya dengan penutup rapat atau terpal, biar udara masuk secukupnya tapi bau enggak keluar.",
+    "dur": 5.44,
+    "globalStart": 40.32,
+    "globalEnd": 45.76
+  },
+  {
+    "line": 9,
+    "file": "line_009.wav",
+    "text": "Tapi kalau sampahnya terlalu basah, airnya menumpuk dan prosesnya jadi lambat.",
+    "dur": 4.0,
+    "globalStart": 45.76,
+    "globalEnd": 49.76
+  },
+  {
+    "line": 10,
+    "file": "line_010.wav",
+    "text": "Jadi kamu bikin saluran pembuangan air di sisi bawah lubang, biar kelebihan air keluar.",
+    "dur": 4.64,
+    "globalStart": 49.76,
+    "globalEnd": 54.4
+  },
+  {
+    "line": 11,
+    "file": "line_011.wav",
+    "text": "Ampas cairnya bisa kamu tampung jadi pupuk cair buat kebun.",
+    "dur": 3.68,
+    "globalStart": 54.4,
+    "globalEnd": 58.08
+  },
+  {
+    "line": 12,
+    "file": "line_012.wav",
+    "text": "Tapi ingat, jangan masukin daging, tulang, atau minyak ke lubang kompos.",
+    "dur": 4.48,
+    "globalStart": 58.08,
+    "globalEnd": 62.56
+  },
+  {
+    "line": 13,
+    "file": "line_013.wav",
+    "text": "Sekarang sisa makanan hari ini jadi pupuk buat tomat minggu depan.",
+    "dur": 4.32,
+    "globalStart": 62.56,
+    "globalEnd": 66.88
+  },
+  {
+    "line": 14,
+    "file": "line_014.wav",
+    "text": "Selamat! Kamu udah punya lubang kompos sendiri. Habis ini mau kita bikin apa lagi?",
+    "dur": 3.68,
+    "globalStart": 66.88,
+    "globalEnd": 70.56
+  }
+]
