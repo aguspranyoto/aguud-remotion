@@ -10,7 +10,7 @@ It uses the **exact `kitabedah.id` visual grammar** (`types/explainer/reference.
 | Property | Spec |
 | --- | --- |
 | **Canvas** | Vertical 9:16 (`1080 × 1920`, 30 fps) or Landscape 16:9 (`1920 × 1080`, 30 fps) |
-| **Target Length** | **Portrait: 45–120 s** (≈ 95–130 words, ~10 tight beats; every scene ≤ 5 s / 150 frames per `flow.md`). **Landscape: 8–10 menit**. |
+| **Target Length** | **Portrait: 45–120 s** (≈ 95–130 words, ~10 tight beats; every scene ≤ 7 s / 210 frames per `flow.md`). **Landscape: 8–10 menit**. |
 | **Language** | Casual Indonesian, 1-breath explanations, zero filler |
 | **2D HUD Kit** | `src/kits/explainer/` (`KitabedahStage`, `KitabedahHeader`, `KitabedahHud`, `TelemetryBar`, `PartTag`, `ImpactStamp`, `MicroDataCard`, `CompactChecklistCard`) |
 | **3D Kit** | `forma-3d` (`.forma` → `.glb`) + `src/kits/blender/` (`BlenderScene3D`, `BlenderModel`, `BlenderClip`) |

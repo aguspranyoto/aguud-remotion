@@ -8,7 +8,7 @@ import { Watermark } from "./Watermark";
 
 export type VideoSceneSpec = {
   id: string;
-  /** Duration in frames (must be <= 150 frames / 5s at 30fps per flow.md) */
+  /** Duration in frames (must be <= 210 frames / 7s at 30fps per flow.md) */
   durationInFrames: number;
   render: () => React.ReactNode;
 };
@@ -39,7 +39,7 @@ export type VideoShellProps = {
 /**
  * Standard shell for all aguud-remotion videos:
  * - Frame 0: Thumbnail (1 frame, silent, no caption)
- * - Frame 1+: Sequential scenes (enforces <= 5s rule), VO audio, CaptionBar
+ * - Frame 1+: Sequential scenes (enforces <= 7s rule), VO audio, CaptionBar
  * - Always on top: Watermark
  */
 export const VideoShell: React.FC<VideoShellProps> = ({

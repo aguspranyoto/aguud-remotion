@@ -1,5 +1,5 @@
 export const FPS = 30;
-export const MAX_SCENE_SECONDS = 5;
+export const MAX_SCENE_SECONDS = 7;
 export const MAX_SCENE_FRAMES = MAX_SCENE_SECONDS * FPS;
 
 export type VideoType =

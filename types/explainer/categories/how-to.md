@@ -63,6 +63,6 @@ Pola kalimat (ganti isi sesuai topik, pertahankan urutan fungsi):
 **Aturan naskah:**
 - Satu kalimat = satu baris di `script.txt` (1 baris per 1 kalimat).
 - Gaya kasual Indonesia, 1-breath per kalimat, tanpa filler.
-- Setiap kalimat ≤ ~5 s / 150 frames (per `flow.md`).
+- Setiap kalimat ≤ ~7 s / 210 frames (per `flow.md`).
 - Total durasi target 45–120 s (~10–18 kalimat).
 - Selalu akhiri dengan "Selamat! Kamu udah punya …" dan opsional "Habis ini mau kita bikin apa lagi?"

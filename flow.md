@@ -24,7 +24,7 @@ Every video lives under `src/videos/<slug>-<type>/` with its static media in `pu
 
 ## Core rules (enforced via `src/core/VideoShell.tsx`)
 
-1. **Max 5s per scene:** No scene may exceed `150` frames (5 s at 30 fps). Split longer VO lines across multiple scenes so visuals keep changing.
+1. **Max 7s per scene:** No scene may exceed `210` frames (7 s at 30 fps). Split longer VO lines across multiple scenes so visuals keep changing.
 2. **Thumbnail frame (frame 1):** Every video starts with a dedicated 1-frame `<ThumbnailFrame />` at frame `0` (duration `1` frame, silent, no caption bar). Voice-over audio starts at frame `1` (`from={1}`).
 3. **Watermark (`<Watermark />`):** Drawn last on top of every scene (including frame 1):
    - Bottom-right: `public/brand/aguud-media-blue-on-white.png` (`90 × 90 px` on 1080×1920, 40 px margin)
@@ -134,7 +134,7 @@ Voice-over is **never generated locally on this device**. It runs in Google Cola
    - **`explainer` (2D):** Ubah foto referensi menjadi **2D isometric cutaway design** multi-layer (`Shell_Back`, `Shell_Front`, dan part internal bergerak) dengan warna semantik `kitabedah`, outline `#16171B`, tanpa logo merek, lalu cek sambungan di zoom 4×.
    - **`explainer-3d` (3D `forma-3d`):** Ubah foto referensi menjadi model `.forma` (`forma-3d` + `forma-cad-pro` 3-tier CAD detail) dengan part bernamakan jelas + cutaway solid + warna semantik `kitabedah`, jalankan `npx forma-3d eval --strict --critique --scene --out ... --render ...`, lalu cek 4-view preview & sambungan di zoom 4×.
    - **`storyteller` (2D anatomy, hanya jika ada mekanisme fisik):** Ubah foto referensi menjadi **2D isometric cutaway design** multi-layer (`Shell_Back`, `Shell_Front`, dan part internal bergerak) pakai `src/kits/anatomy/` + `@lucasmarkes/hairline`, warna semantik `kitabedah` + Anatomy Light-Theme Material Palette, outline `#16171B`, tanpa logo merek, lalu cek sambungan di zoom 4×. Hanya untuk topik dengan mekanisme/objek fisik yang dibedah; topik perilaku/nutrisi/mitos tanpa mekanisme pakai kits `storyteller` + diagram/teks (tanpa pipeline ini).
-4. **Scene plan & narration script:** Susun scene plan (≤ 5 s per scene, total 45–120 s) dan tulis naskah ke `public/videos/<slug>-<type>/audio/vo/script.txt` (**one sentence per line**):
+4. **Scene plan & narration script:** Susun scene plan (≤ 7 s per scene, total 45–120 s) dan tulis naskah ke `public/videos/<slug>-<type>/audio/vo/script.txt` (**one sentence per line**):
    - Spell out all numbers as Indonesian words (`delapan dari sepuluh`, not `8/10`; `dua ribu dua puluh enam`, not `2026`).
    - Rewrite English words phonetically in Indonesian (`lowbet`, not `lowbat`; `be pe es`, not `BPS`).
    - Plain text only (no emotion tags or numbering prefixes).
@@ -143,5 +143,5 @@ Voice-over is **never generated locally on this device**. It runs in Google Cola
 
 ### Stage 2 — VO import & final production
 1. User drops the Colab output `.zip` (e.g. `<slug>-<type>.zip`, containing `audio_concat.wav`, `vo/line_XXX.wav`, and `vo/raw_whisper.json`) into `public/videos/<slug>-<type>/audio/` — AI unzips it in place (or accepts already-extracted files).
-2. AI imports `raw_whisper.json` via `parseWhisperLines()` (`src/core/whisper.ts`), computes total frames via `totalFramesFromWhisper()`, syncs scenes (≤ 5 s each), wires `<VideoShell voiceoverSrc="..." words={words} sfxCues={...} />`, and registers the composition in `src/Root.tsx`.
+2. AI imports `raw_whisper.json` via `parseWhisperLines()` (`src/core/whisper.ts`), computes total frames via `totalFramesFromWhisper()`, syncs scenes (≤ 7 s each), wires `<VideoShell voiceoverSrc="..." words={words} sfxCues={...} />`, and registers the composition in `src/Root.tsx`.
 3. Preview in Remotion Studio (`npm run dev`) and render (`npx remotion render <id> out/<slug>-<type>/<slug>-1080p-<type>.mp4`).

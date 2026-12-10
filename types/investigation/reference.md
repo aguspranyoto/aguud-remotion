@@ -22,7 +22,7 @@ Six production-house rules from `flow.md` still apply verbatim:
 5. **AI image generation & asset sourcing flow.** See `flow.md`:
    - Native AI image generation is encouraged for props, objects, textures, and editorial scenes (**strictly NO humans and NO animals**). Prompt for subjects isolated on a flat `#FFFFFF` background with no cast shadow, remove backgrounds offline via Python `rembg` (`uv run --with "rembg[cpu]" --with pillow ...`), and visually QA both PNGs before wiring into Remotion inside `<FoldedPaperReveal />`.
    - Humans and animals are allowed only when sourced from a real news screenshot, Magnific stock asset, or Pixabay clip (`<Video>`).
-6. **Scene duration & SFX.** Every scene **≤ 5 s** (≤ 150 frames at 30 fps). Split longer VO lines across multiple scenes so visuals and camera moves keep changing. Pass `sfxCues` into `<VideoShell />` (`<SfxTrack />`, default volume `0.35`).
+6. **Scene duration & SFX.** Every scene **≤ 7 s** (≤ 210 frames at 30 fps). Split longer VO lines across multiple scenes so visuals and camera moves keep changing. Pass `sfxCues` into `<VideoShell />` (`<SfxTrack />`, default volume `0.35`).
 
 ---
 
@@ -31,7 +31,7 @@ Six production-house rules from `flow.md` still apply verbatim:
 |          |                                                                                                                                      |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Format   | **Vertical 9:16, 1080 × 1920 (primary)**, with a **16:9 (`1920 × 1080`)** native layout — see §5                                     |
-| Length   | **Portrait: ~45–120 s** at 30 fps (~10–24 scenes, each scene ≤ 5 s / ≤ 150 frames). **Landscape: 8–10 menit**.                       |
+| Length   | **Portrait: ~45–120 s** at 30 fps (~10–24 scenes, each scene ≤ 7 s / ≤ 210 frames). **Landscape: 8–10 menit**.                       |
 | Language | Indonesian, casual Jakarta speech                                                                                                    |
 | Genre    | Educational investigation / fact-check / documentary explainer, with on-screen captions read as if spoken                            |
 | Method   | Archival dot-grid paper stage, kinetic camera zoom & side-to-side drags, 3D folded-paper image & text reveals, lime highlighter sweeps, hand-drawn red marker annotations, matte-black stat/quote/comparison cards |
@@ -84,7 +84,7 @@ Six production-house rules from `flow.md` still apply verbatim:
    - **Fast 2× Snappy Zoom Timing & Motion Blur:** Complete zoom-in and zoom-out transitions in **~30–50 frames** followed by a clean reading hold, using `whip` S-curve easing (`Easing.bezier(0.78, 0, 0.22, 1)`) and velocity-coupled motion blur (`maxBlurPx: 3.2`).
    - **Standalone single-scene fallback:** `<DotGridStage />` also uses the infinite faded dot-grid renderer and velocity-coupled motion blur. Never repeat the exact same camera move on adjacent scenes.
 2. **Animate Anything — 12 fps Origami Fold & 15 fps Stepped Ink:**
-    - **Images, news clippings, props & cards (`<FoldedPaperReveal />`):** 12 fps stop-motion origami unfold (closed multi-facet packet → attached triangular flaps sharing exact polygonal opening vertices → jagged `tornEdges` settle + gentle micro-breathing). Mount transparent PNG cutouts on a solid `#F4F3EE` archival sheet so flaps never float over transparency. **Folded-paper animation duration is extended by +2 s on top of the base timing.**
+    - **Images, news clippings, props & cards (`<FoldedPaperReveal />`):** 12 fps stop-motion origami unfold (closed multi-facet packet → attached triangular flaps sharing exact polygonal opening vertices → jagged `tornEdges` settle + gentle micro-breathing). Mount transparent PNG cutouts on a solid `#F4F3EE` archival sheet so flaps never float over transparency. **Folded-paper animation duration is extended by +1 s on top of the base timing.**
    - **All text (`<FoldedTextReveal />`):** 15 fps stepped editorial ink/paper unmask reveal with subtle RGB chromatic fringe — never static text.
    - **Editorial marks (`EditorialMarks.tsx`):** `<HighlighterSweep />` sweeps left-to-right, `<RedMarkerStroke />` and `<DashedGuidePath />` draw on via `strokeDashoffset`, and `<InkLabelStrip />` wipes open.
    - **Reusable 100%-Opacity Accessories (`EditorialAccessories.tsx`):** Render `<EditorialAccessories />` (`<ArchiveHeaderBar />`, `<CropMarks />`, `<SideRulerTicks />`, `<VerticalBarcode />`, `<FadedArchiveStamp />`, `<WashiTapeStrip />`, `<MarginDoodle />`) at bold scale and **`opacity: 1` (100%, never faint)** on every beat. Keep red editorial stamps (`ARSIP`, `VIRAL`, `FAKTA`, `KASUS`, `DATA`, `BUKTI`, `#C81D25`) across beats, and insert the **blue (`#1D4ED8`) circular `@aguud` double-ring stamp** (`showAguudStamp`) **exactly once per video (min 1×, max 1×)**, keeping `y: 1560–1920` clear for `<CaptionBar />` and `<Watermark />`.
