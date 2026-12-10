@@ -8,6 +8,7 @@
  */
 import { spawn } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 const [, , url, outPath, widthArg = "1280", heightArg = "900"] = process.argv;
@@ -28,18 +29,26 @@ function findChrome() {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) stack.push(full);
-        else if (entry.name === "chrome-headless-shell") return full;
+        else if (entry.name === "chrome-headless-shell" || entry.name === "chrome-headless-shell.exe") return full;
       }
     }
   }
-  const macChrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-  if (fs.existsSync(macChrome)) return macChrome;
+  const candidates = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    path.join(os.homedir(), "AppData\\Local\\Google\\Chrome\\Application\\chrome.exe"),
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  ];
+  for (const bin of candidates) {
+    if (fs.existsSync(bin)) return bin;
+  }
   throw new Error("No chrome-headless-shell or Google Chrome binary found.");
 }
 
 const chromeBin = findChrome();
 const port = 9220 + Math.floor(Math.random() * 500);
-const userDataDir = `/tmp/aguud-news-cap-${process.pid}`;
+const userDataDir = path.join(os.tmpdir(), `aguud-news-cap-${process.pid}`);
 
 const proc = spawn(
   chromeBin,
