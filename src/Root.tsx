@@ -13,6 +13,10 @@ import {
   PemudaBatamEtomidateViralCase,
 } from "./videos/pemuda-batam-etomidate-viral-case/PemudaBatamEtomidateViralCase";
 import {
+  CIKANDE_PABRIK_PERMEN_VIRAL_CASE_TOTAL_FRAMES,
+  CikandePabrikPermenViralCase,
+} from "./videos/cikande-pabrik-permen-viral-case/CikandePabrikPermenViralCase";
+import {
   DIMAS_KANJENG_VIRAL_CASE_TOTAL_FRAMES,
   DimasKanjengViralCase,
 } from "./videos/dimas-kanjeng-viral-case/DimasKanjengViralCase";
@@ -100,6 +104,14 @@ export const RemotionRoot: React.FC = () => {
         id="pemuda-batam-etomidate-viral-case"
         component={PemudaBatamEtomidateViralCase}
         durationInFrames={PEMUDA_BATAM_ETOMIDATE_VIRAL_CASE_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="cikande-pabrik-permen-viral-case"
+        component={CikandePabrikPermenViralCase}
+        durationInFrames={CIKANDE_PABRIK_PERMEN_VIRAL_CASE_TOTAL_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}
@@ -243,3 +255,4 @@ export const RemotionRoot: React.FC = () => {
     </>
   );
 };
+

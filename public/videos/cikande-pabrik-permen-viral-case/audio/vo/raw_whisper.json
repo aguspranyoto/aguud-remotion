@@ -1,0 +1,1284 @@
+[
+  {
+    "line": 1,
+    "dur": 4.48,
+    "globalStart": 0.0,
+    "globalEnd": 4.48,
+    "words": [
+      {
+        "word": "Publik",
+        "start": 0.0,
+        "end": 0.48
+      },
+      {
+        "word": "permain",
+        "start": 0.48,
+        "end": 0.82
+      },
+      {
+        "word": "di",
+        "start": 0.82,
+        "end": 0.94
+      },
+      {
+        "word": "Cikande",
+        "start": 0.94,
+        "end": 1.2
+      },
+      {
+        "word": "Terbakar",
+        "start": 1.2,
+        "end": 1.78
+      },
+      {
+        "word": "dan",
+        "start": 1.78,
+        "end": 2.0
+      },
+      {
+        "word": "26",
+        "start": 2.0,
+        "end": 2.42
+      },
+      {
+        "word": "pekerja",
+        "start": 2.42,
+        "end": 3.02
+      },
+      {
+        "word": "tewas",
+        "start": 3.02,
+        "end": 3.36
+      },
+      {
+        "word": "teridentifikasi.",
+        "start": 3.36,
+        "end": 4.34
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "dur": 2.56,
+    "globalStart": 4.48,
+    "globalEnd": 7.04,
+    "words": [
+      {
+        "word": "Kenapa",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "api",
+        "start": 0.38,
+        "end": 0.62
+      },
+      {
+        "word": "bisa",
+        "start": 0.62,
+        "end": 0.76
+      },
+      {
+        "word": "merenggut",
+        "start": 0.76,
+        "end": 1.2
+      },
+      {
+        "word": "puluhan",
+        "start": 1.2,
+        "end": 1.54
+      },
+      {
+        "word": "nyawa",
+        "start": 1.54,
+        "end": 1.8
+      },
+      {
+        "word": "sekaligus?",
+        "start": 1.8,
+        "end": 2.34
+      }
+    ]
+  },
+  {
+    "line": 3,
+    "dur": 9.28,
+    "globalStart": 7.04,
+    "globalEnd": 16.32,
+    "words": [
+      {
+        "word": "kejadiyanya",
+        "start": 0.0,
+        "end": 0.58
+      },
+      {
+        "word": "hari",
+        "start": 0.58,
+        "end": 0.76
+      },
+      {
+        "word": "Sabtu,",
+        "start": 0.76,
+        "end": 1.2
+      },
+      {
+        "word": "21",
+        "start": 1.52,
+        "end": 1.92
+      },
+      {
+        "word": "November,",
+        "start": 1.92,
+        "end": 2.52
+      },
+      {
+        "word": "di",
+        "start": 2.94,
+        "end": 3.04
+      },
+      {
+        "word": "pabrik",
+        "start": 3.04,
+        "end": 3.36
+      },
+      {
+        "word": "perman",
+        "start": 3.36,
+        "end": 3.68
+      },
+      {
+        "word": "PT",
+        "start": 3.68,
+        "end": 3.96
+      },
+      {
+        "word": "Phonusa",
+        "start": 3.96,
+        "end": 4.52
+      },
+      {
+        "word": "Agung",
+        "start": 4.52,
+        "end": 4.76
+      },
+      {
+        "word": "Mulia,",
+        "start": 4.76,
+        "end": 5.18
+      },
+      {
+        "word": "Kawasan",
+        "start": 5.46,
+        "end": 5.82
+      },
+      {
+        "word": "Industri",
+        "start": 5.82,
+        "end": 6.3
+      },
+      {
+        "word": "Pancatama,",
+        "start": 6.3,
+        "end": 6.98
+      },
+      {
+        "word": "Cikande,",
+        "start": 7.3,
+        "end": 7.76
+      },
+      {
+        "word": "Serang,",
+        "start": 8.0,
+        "end": 8.38
+      },
+      {
+        "word": "Banten.",
+        "start": 8.62,
+        "end": 8.98
+      }
+    ]
+  },
+  {
+    "line": 4,
+    "dur": 5.6,
+    "globalStart": 16.32,
+    "globalEnd": 21.92,
+    "words": [
+      {
+        "word": "siang",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": "itu",
+        "start": 0.36,
+        "end": 0.5
+      },
+      {
+        "word": "api",
+        "start": 0.5,
+        "end": 0.8
+      },
+      {
+        "word": "tiba",
+        "start": 0.8,
+        "end": 1.0
+      },
+      {
+        "word": "-tiba",
+        "start": 1.0,
+        "end": 1.2
+      },
+      {
+        "word": "muncul",
+        "start": 1.2,
+        "end": 1.52
+      },
+      {
+        "word": "dari",
+        "start": 1.52,
+        "end": 1.7
+      },
+      {
+        "word": "area",
+        "start": 1.7,
+        "end": 1.94
+      },
+      {
+        "word": "pabrik,",
+        "start": 1.94,
+        "end": 2.46
+      },
+      {
+        "word": "lalu",
+        "start": 2.76,
+        "end": 3.0
+      },
+      {
+        "word": "asap",
+        "start": 3.0,
+        "end": 3.46
+      },
+      {
+        "word": "hitam",
+        "start": 3.46,
+        "end": 3.8
+      },
+      {
+        "word": "pekat",
+        "start": 3.8,
+        "end": 4.24
+      },
+      {
+        "word": "membumbung",
+        "start": 4.24,
+        "end": 5.02
+      },
+      {
+        "word": "tinggi.",
+        "start": 5.02,
+        "end": 5.44
+      }
+    ]
+  },
+  {
+    "line": 5,
+    "dur": 4.16,
+    "globalStart": 21.92,
+    "globalEnd": 26.08,
+    "words": [
+      {
+        "word": "banyak",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "pekerja",
+        "start": 0.38,
+        "end": 0.88
+      },
+      {
+        "word": "yang",
+        "start": 0.88,
+        "end": 0.98
+      },
+      {
+        "word": "berada",
+        "start": 0.98,
+        "end": 1.32
+      },
+      {
+        "word": "di",
+        "start": 1.32,
+        "end": 1.48
+      },
+      {
+        "word": "lantai",
+        "start": 1.48,
+        "end": 1.78
+      },
+      {
+        "word": "2",
+        "start": 1.78,
+        "end": 1.94
+      },
+      {
+        "word": "panik",
+        "start": 1.94,
+        "end": 2.36
+      },
+      {
+        "word": "dan",
+        "start": 2.36,
+        "end": 2.48
+      },
+      {
+        "word": "kesulitan",
+        "start": 2.48,
+        "end": 2.96
+      },
+      {
+        "word": "mencari",
+        "start": 2.96,
+        "end": 3.34
+      },
+      {
+        "word": "jalan",
+        "start": 3.34,
+        "end": 3.62
+      },
+      {
+        "word": "keluar.",
+        "start": 3.62,
+        "end": 3.88
+      }
+    ]
+  },
+  {
+    "line": 6,
+    "dur": 4.32,
+    "globalStart": 26.08,
+    "globalEnd": 30.4,
+    "words": [
+      {
+        "word": "Dugaan",
+        "start": 0.0,
+        "end": 0.58
+      },
+      {
+        "word": "awal,",
+        "start": 0.58,
+        "end": 0.98
+      },
+      {
+        "word": "api",
+        "start": 1.1,
+        "end": 1.36
+      },
+      {
+        "word": "berasal",
+        "start": 1.36,
+        "end": 1.74
+      },
+      {
+        "word": "dari",
+        "start": 1.74,
+        "end": 1.88
+      },
+      {
+        "word": "course",
+        "start": 1.88,
+        "end": 2.14
+      },
+      {
+        "word": "lighting",
+        "start": 2.14,
+        "end": 2.42
+      },
+      {
+        "word": "pada",
+        "start": 2.42,
+        "end": 2.66
+      },
+      {
+        "word": "pendingin",
+        "start": 2.66,
+        "end": 3.12
+      },
+      {
+        "word": "ruangan",
+        "start": 3.12,
+        "end": 3.42
+      },
+      {
+        "word": "di",
+        "start": 3.42,
+        "end": 3.56
+      },
+      {
+        "word": "lantai",
+        "start": 3.56,
+        "end": 3.86
+      },
+      {
+        "word": "2.",
+        "start": 3.86,
+        "end": 4.04
+      }
+    ]
+  },
+  {
+    "line": 7,
+    "dur": 4.96,
+    "globalStart": 30.4,
+    "globalEnd": 35.36,
+    "words": [
+      {
+        "word": "Bahan",
+        "start": 0.0,
+        "end": 0.46
+      },
+      {
+        "word": "baku",
+        "start": 0.46,
+        "end": 0.74
+      },
+      {
+        "word": "seperti",
+        "start": 0.74,
+        "end": 0.88
+      },
+      {
+        "word": "gula",
+        "start": 0.88,
+        "end": 1.3
+      },
+      {
+        "word": "membuat",
+        "start": 1.3,
+        "end": 1.62
+      },
+      {
+        "word": "api",
+        "start": 1.62,
+        "end": 1.94
+      },
+      {
+        "word": "cepat",
+        "start": 1.94,
+        "end": 2.22
+      },
+      {
+        "word": "merambat",
+        "start": 2.22,
+        "end": 2.7
+      },
+      {
+        "word": "dan",
+        "start": 2.7,
+        "end": 2.98
+      },
+      {
+        "word": "baru",
+        "start": 2.98,
+        "end": 3.28
+      },
+      {
+        "word": "padam",
+        "start": 3.28,
+        "end": 3.7
+      },
+      {
+        "word": "setelah",
+        "start": 3.7,
+        "end": 4.06
+      },
+      {
+        "word": "belasan",
+        "start": 4.06,
+        "end": 4.36
+      },
+      {
+        "word": "jam.",
+        "start": 4.36,
+        "end": 4.66
+      }
+    ]
+  },
+  {
+    "line": 8,
+    "dur": 6.08,
+    "globalStart": 35.36,
+    "globalEnd": 41.44,
+    "words": [
+      {
+        "word": "Tim,",
+        "start": 0.0,
+        "end": 0.52
+      },
+      {
+        "word": "CR",
+        "start": 0.72,
+        "end": 1.0
+      },
+      {
+        "word": "gabungan",
+        "start": 1.0,
+        "end": 1.66
+      },
+      {
+        "word": "mengevakuasi",
+        "start": 1.66,
+        "end": 2.38
+      },
+      {
+        "word": "27",
+        "start": 2.38,
+        "end": 2.78
+      },
+      {
+        "word": "kantong",
+        "start": 2.78,
+        "end": 3.48
+      },
+      {
+        "word": "jenazah",
+        "start": 3.48,
+        "end": 3.92
+      },
+      {
+        "word": "ke",
+        "start": 3.92,
+        "end": 4.04
+      },
+      {
+        "word": "rumah",
+        "start": 4.04,
+        "end": 4.2
+      },
+      {
+        "word": "sakit",
+        "start": 4.2,
+        "end": 4.62
+      },
+      {
+        "word": "bayangkara",
+        "start": 4.62,
+        "end": 5.18
+      },
+      {
+        "word": "Polda",
+        "start": 5.18,
+        "end": 5.54
+      },
+      {
+        "word": "Banten.",
+        "start": 5.54,
+        "end": 5.84
+      }
+    ]
+  },
+  {
+    "line": 9,
+    "dur": 3.04,
+    "globalStart": 41.44,
+    "globalEnd": 44.48,
+    "words": [
+      {
+        "word": "Postcom",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "menerima",
+        "start": 0.32,
+        "end": 0.64
+      },
+      {
+        "word": "30",
+        "start": 0.64,
+        "end": 1.12
+      },
+      {
+        "word": "laporan",
+        "start": 1.12,
+        "end": 1.62
+      },
+      {
+        "word": "orang",
+        "start": 1.62,
+        "end": 1.82
+      },
+      {
+        "word": "hilang",
+        "start": 1.82,
+        "end": 2.24
+      },
+      {
+        "word": "dari",
+        "start": 2.24,
+        "end": 2.38
+      },
+      {
+        "word": "keluarga.",
+        "start": 2.38,
+        "end": 2.84
+      }
+    ]
+  },
+  {
+    "line": 10,
+    "dur": 6.4,
+    "globalStart": 44.48,
+    "globalEnd": 50.88,
+    "words": [
+      {
+        "word": "Tim",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "DVI",
+        "start": 0.32,
+        "end": 0.9
+      },
+      {
+        "word": "Polda",
+        "start": 0.9,
+        "end": 1.34
+      },
+      {
+        "word": "Banten",
+        "start": 1.34,
+        "end": 1.72
+      },
+      {
+        "word": "bekerja",
+        "start": 1.72,
+        "end": 2.36
+      },
+      {
+        "word": "maraton",
+        "start": 2.36,
+        "end": 2.84
+      },
+      {
+        "word": "mencocokkan",
+        "start": 2.84,
+        "end": 3.7
+      },
+      {
+        "word": "data",
+        "start": 3.7,
+        "end": 3.96
+      },
+      {
+        "word": "DNA",
+        "start": 3.96,
+        "end": 4.52
+      },
+      {
+        "word": "dan",
+        "start": 4.52,
+        "end": 4.92
+      },
+      {
+        "word": "data",
+        "start": 4.92,
+        "end": 5.28
+      },
+      {
+        "word": "medis",
+        "start": 5.28,
+        "end": 5.76
+      },
+      {
+        "word": "korban.",
+        "start": 5.76,
+        "end": 6.14
+      }
+    ]
+  },
+  {
+    "line": 11,
+    "dur": 5.12,
+    "globalStart": 50.88,
+    "globalEnd": 56.0,
+    "words": [
+      {
+        "word": "Hasilnya",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": "26",
+        "start": 0.62,
+        "end": 1.08
+      },
+      {
+        "word": "jenaza",
+        "start": 1.08,
+        "end": 1.72
+      },
+      {
+        "word": "teridentifikasi,",
+        "start": 1.72,
+        "end": 2.62
+      },
+      {
+        "word": "9",
+        "start": 2.84,
+        "end": 3.18
+      },
+      {
+        "word": "laki",
+        "start": 3.18,
+        "end": 3.46
+      },
+      {
+        "word": "-laki,",
+        "start": 3.46,
+        "end": 3.74
+      },
+      {
+        "word": "dan",
+        "start": 3.88,
+        "end": 3.94
+      },
+      {
+        "word": "17",
+        "start": 3.94,
+        "end": 4.3
+      },
+      {
+        "word": "perempuan.",
+        "start": 4.3,
+        "end": 4.92
+      }
+    ]
+  },
+  {
+    "line": 12,
+    "dur": 4.0,
+    "globalStart": 56.0,
+    "globalEnd": 60.0,
+    "words": [
+      {
+        "word": "Menurut",
+        "start": 0.0,
+        "end": 0.46
+      },
+      {
+        "word": "laporan,",
+        "start": 0.46,
+        "end": 0.94
+      },
+      {
+        "word": "masih",
+        "start": 1.14,
+        "end": 1.32
+      },
+      {
+        "word": "ada",
+        "start": 1.32,
+        "end": 1.52
+      },
+      {
+        "word": "4",
+        "start": 1.52,
+        "end": 1.84
+      },
+      {
+        "word": "orang",
+        "start": 1.84,
+        "end": 2.26
+      },
+      {
+        "word": "yang",
+        "start": 2.26,
+        "end": 2.48
+      },
+      {
+        "word": "dicari",
+        "start": 2.48,
+        "end": 2.88
+      },
+      {
+        "word": "di",
+        "start": 2.88,
+        "end": 3.0
+      },
+      {
+        "word": "bawah",
+        "start": 3.0,
+        "end": 3.26
+      },
+      {
+        "word": "puing",
+        "start": 3.26,
+        "end": 3.46
+      },
+      {
+        "word": "pabrik.",
+        "start": 3.46,
+        "end": 3.8
+      }
+    ]
+  },
+  {
+    "line": 13,
+    "dur": 5.92,
+    "globalStart": 60.0,
+    "globalEnd": 65.92,
+    "words": [
+      {
+        "word": "kementerian",
+        "start": 0.0,
+        "end": 0.54
+      },
+      {
+        "word": "ketenaga",
+        "start": 0.54,
+        "end": 0.96
+      },
+      {
+        "word": "kerjaan",
+        "start": 0.96,
+        "end": 1.4
+      },
+      {
+        "word": "turun",
+        "start": 1.4,
+        "end": 1.64
+      },
+      {
+        "word": "tangan",
+        "start": 1.64,
+        "end": 1.92
+      },
+      {
+        "word": "memberiksa",
+        "start": 1.92,
+        "end": 2.34
+      },
+      {
+        "word": "jalur",
+        "start": 2.34,
+        "end": 2.64
+      },
+      {
+        "word": "evakuasi",
+        "start": 2.64,
+        "end": 3.2
+      },
+      {
+        "word": "alat",
+        "start": 3.2,
+        "end": 3.5
+      },
+      {
+        "word": "pemadam",
+        "start": 3.5,
+        "end": 3.98
+      },
+      {
+        "word": "dan",
+        "start": 3.98,
+        "end": 4.1
+      },
+      {
+        "word": "penerapan",
+        "start": 4.1,
+        "end": 4.6
+      },
+      {
+        "word": "K",
+        "start": 4.6,
+        "end": 4.84
+      },
+      {
+        "word": "-3",
+        "start": 4.84,
+        "end": 5.12
+      },
+      {
+        "word": "perusahaan.",
+        "start": 5.12,
+        "end": 5.78
+      }
+    ]
+  },
+  {
+    "line": 14,
+    "dur": 4.16,
+    "globalStart": 65.92,
+    "globalEnd": 70.08,
+    "words": [
+      {
+        "word": "Polda",
+        "start": 0.0,
+        "end": 0.46
+      },
+      {
+        "word": "Banten",
+        "start": 0.46,
+        "end": 0.76
+      },
+      {
+        "word": "menaikkan",
+        "start": 0.76,
+        "end": 1.2
+      },
+      {
+        "word": "kasus",
+        "start": 1.2,
+        "end": 1.58
+      },
+      {
+        "word": "ini",
+        "start": 1.58,
+        "end": 1.76
+      },
+      {
+        "word": "ke",
+        "start": 1.76,
+        "end": 1.88
+      },
+      {
+        "word": "tahap",
+        "start": 1.88,
+        "end": 2.18
+      },
+      {
+        "word": "penyidikan",
+        "start": 2.18,
+        "end": 2.62
+      },
+      {
+        "word": "karena",
+        "start": 2.62,
+        "end": 2.9
+      },
+      {
+        "word": "ada",
+        "start": 2.9,
+        "end": 3.14
+      },
+      {
+        "word": "dukaan",
+        "start": 3.14,
+        "end": 3.52
+      },
+      {
+        "word": "kelalayan.",
+        "start": 3.52,
+        "end": 3.96
+      }
+    ]
+  },
+  {
+    "line": 15,
+    "dur": 4.8,
+    "globalStart": 70.08,
+    "globalEnd": 74.88,
+    "words": [
+      {
+        "word": "Polisi",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "memeriksa",
+        "start": 0.38,
+        "end": 0.76
+      },
+      {
+        "word": "saksi,",
+        "start": 0.76,
+        "end": 1.06
+      },
+      {
+        "word": "menjitadokumen",
+        "start": 1.32,
+        "end": 1.94
+      },
+      {
+        "word": "K3,",
+        "start": 1.94,
+        "end": 2.38
+      },
+      {
+        "word": "dengar",
+        "start": 2.62,
+        "end": 2.96
+      },
+      {
+        "word": "gedung,",
+        "start": 2.96,
+        "end": 3.34
+      },
+      {
+        "word": "dan",
+        "start": 3.56,
+        "end": 3.62
+      },
+      {
+        "word": "rekaman",
+        "start": 3.62,
+        "end": 4.02
+      },
+      {
+        "word": "CCTV.",
+        "start": 4.02,
+        "end": 4.24
+      }
+    ]
+  },
+  {
+    "line": 16,
+    "dur": 4.64,
+    "globalStart": 74.88,
+    "globalEnd": 79.52,
+    "words": [
+      {
+        "word": "Komisi",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "9",
+        "start": 0.34,
+        "end": 0.68
+      },
+      {
+        "word": "DPR",
+        "start": 0.68,
+        "end": 1.1
+      },
+      {
+        "word": "menemukan",
+        "start": 1.1,
+        "end": 1.46
+      },
+      {
+        "word": "korban",
+        "start": 1.46,
+        "end": 1.98
+      },
+      {
+        "word": "yang",
+        "start": 1.98,
+        "end": 2.14
+      },
+      {
+        "word": "belum",
+        "start": 2.14,
+        "end": 2.3
+      },
+      {
+        "word": "terdaftar",
+        "start": 2.3,
+        "end": 2.88
+      },
+      {
+        "word": "BPJS",
+        "start": 2.88,
+        "end": 3.44
+      },
+      {
+        "word": "ke",
+        "start": 3.44,
+        "end": 3.54
+      },
+      {
+        "word": "tenaga",
+        "start": 3.54,
+        "end": 3.86
+      },
+      {
+        "word": "kerjaan.",
+        "start": 3.86,
+        "end": 4.42
+      }
+    ]
+  },
+  {
+    "line": 17,
+    "dur": 5.44,
+    "globalStart": 79.52,
+    "globalEnd": 84.96,
+    "words": [
+      {
+        "word": "Sekitar",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": "1",
+        "start": 0.62,
+        "end": 0.84
+      },
+      {
+        "word": ".800",
+        "start": 0.84,
+        "end": 1.4
+      },
+      {
+        "word": "buruh",
+        "start": 1.4,
+        "end": 2.02
+      },
+      {
+        "word": "lain",
+        "start": 2.02,
+        "end": 2.24
+      },
+      {
+        "word": "terancam",
+        "start": 2.24,
+        "end": 2.9
+      },
+      {
+        "word": "kehilangan",
+        "start": 2.9,
+        "end": 3.32
+      },
+      {
+        "word": "pekerjaan",
+        "start": 3.32,
+        "end": 3.98
+      },
+      {
+        "word": "karena",
+        "start": 3.98,
+        "end": 4.28
+      },
+      {
+        "word": "pabrik",
+        "start": 4.28,
+        "end": 4.88
+      },
+      {
+        "word": "lumpuh.",
+        "start": 4.88,
+        "end": 5.36
+      }
+    ]
+  },
+  {
+    "line": 18,
+    "dur": 3.52,
+    "globalStart": 84.96,
+    "globalEnd": 88.48,
+    "words": [
+      {
+        "word": "Siapa",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "yang",
+        "start": 0.44,
+        "end": 0.62
+      },
+      {
+        "word": "akhirnya",
+        "start": 0.62,
+        "end": 1.06
+      },
+      {
+        "word": "bertanggung",
+        "start": 1.06,
+        "end": 1.5
+      },
+      {
+        "word": "jawab",
+        "start": 1.5,
+        "end": 1.88
+      },
+      {
+        "word": "atas",
+        "start": 1.88,
+        "end": 2.2
+      },
+      {
+        "word": "puluhan",
+        "start": 2.2,
+        "end": 2.74
+      },
+      {
+        "word": "nyawa",
+        "start": 2.74,
+        "end": 3.08
+      },
+      {
+        "word": "ini?",
+        "start": 3.08,
+        "end": 3.34
+      }
+    ]
+  },
+  {
+    "line": 19,
+    "dur": 3.68,
+    "globalStart": 88.48,
+    "globalEnd": 92.16,
+    "words": [
+      {
+        "word": "Tragedy",
+        "start": 0.0,
+        "end": 0.42
+      },
+      {
+        "word": "cekan",
+        "start": 0.42,
+        "end": 0.72
+      },
+      {
+        "word": "dia",
+        "start": 0.72,
+        "end": 0.78
+      },
+      {
+        "word": "jadi",
+        "start": 0.78,
+        "end": 0.96
+      },
+      {
+        "word": "pengingat",
+        "start": 0.96,
+        "end": 1.32
+      },
+      {
+        "word": "keras",
+        "start": 1.32,
+        "end": 1.54
+      },
+      {
+        "word": "bahwa",
+        "start": 1.54,
+        "end": 1.82
+      },
+      {
+        "word": "keselamatan",
+        "start": 1.82,
+        "end": 2.28
+      },
+      {
+        "word": "kerja",
+        "start": 2.28,
+        "end": 2.58
+      },
+      {
+        "word": "bukan",
+        "start": 2.58,
+        "end": 2.7
+      },
+      {
+        "word": "formalitas.",
+        "start": 2.7,
+        "end": 3.28
+      }
+    ]
+  }
+]
