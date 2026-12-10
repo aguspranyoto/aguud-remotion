@@ -97,6 +97,6 @@ Six production-house rules from `flow.md` still apply verbatim:
   - `y 0 → 100`: Top safe margin (dot-grid + dashed guide paths).
   - `y 110 → 360`: Editorial headline zone (`<HighlighterSweep />` + `<FoldedTextReveal />` serif title / year + `<InkLabelStrip />` kicker).
   - `y 370 → 1540`: Main unfolded documentary stage (`<FoldedPaperReveal />` wrapping `<NewsClipping />`, archival/AI cutouts, `<EditorialStatCard />`, `<FactStackCard />`, `<EditorialQuoteCard />`, or stacked `<SplitCompareBoard />`, annotated with `<RedMarkerStroke />`).
-  - `y 1595 → 1685`: `<CaptionBar />` — see `flow.md`.
-  - `y 1685 → 1920`: Bottom safe margin + `<Watermark />` drawn last.
+  - `y 1585 → 1675`: `<CaptionBar />` — see `flow.md`.
+  - `y 1675 → 1920`: Bottom safe margin + `<Watermark />` drawn last.
 - **Landscape (`16:9`, `1920 × 1080`) — `flex-row` priority:** Prioritize **`flex-row`** side-by-side editorial spreads (headline + photo left, `<FactStackCard />` or `<SplitCompareBoard />` right) with `<CaptionBar />` at `y 890 → 1050`.

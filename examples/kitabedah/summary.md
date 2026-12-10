@@ -113,7 +113,7 @@ Setiap film `kitabedah` punya struktur 4 zona vertikal yang **konsisten dari det
 │   [Dark Pill Callout →]  [STAMP!]       │  ← Callout & Comic Stamp
 │   [Floating Micro-Card (opsional)]      │     muncul tepat di kata VO
 │                                         │
-│          ┌───────────────────┐          │  y ≈ 1595–1685
+│          ┌───────────────────┐          │  y ≈ 1585–1675
 │          │   <CaptionBar />  │          │  ← KEEP punyamu sendiri!
 │          └───────────────────┘          │
 │  [@aguud]                      [Logo]   │  ← KEEP <Watermark />!

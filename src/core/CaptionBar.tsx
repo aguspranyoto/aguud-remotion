@@ -63,9 +63,9 @@ export const CaptionBar: React.FC<CaptionBarProps> = ({
   const wordGap = Math.round(10 * scale);
 
   // Position:
-  // 9:16 -> y ≈ 1595..1685 (bottom ≈ 235px free for platform UI)
+  // 9:16 -> y ≈ 1585..1675 (bottom ≈ 245px free for platform UI)
   // 16:9 -> aligned with bottom watermark baseline (44px margin)
-  const bottomOffset = isLandscape ? 44 : 235;
+  const bottomOffset = isLandscape ? 44 : 245;
 
   return (
     <AbsoluteFill

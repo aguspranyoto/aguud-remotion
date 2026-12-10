@@ -11,7 +11,7 @@ Extends `types/explainer/reference.md`. All core palette, typography, HUD, `<Cap
 
 ## 2. Stage & Framing
 - **Floating Cutaway:** The hero product floats directly on the `#FBFCFA` studio canvas with **no ground slab, no walls, and no surrounding props**.
-- **Safe Zone:** Keep the full silhouette and active cutaway cleanly within `y = 440 → 1520` (9:16), strictly above `<CaptionBar />` (`y ≈ 1595–1685`) and below `<KitabedahHud />`.
+- **Safe Zone:** Keep the full silhouette and active cutaway cleanly within `y = 440 → 1520` (9:16), strictly above `<CaptionBar />` (`y ≈ 1585–1675`) and below `<KitabedahHud />`.
 
 ## 3. Layers & Cutaway Structure
 - **`Base_Cutaway` / `Shell_Back`:** Interior housing & cross-section with solid wall thickness (`#D6D8D6` outer casing, `#C8C9C6` shaded/inner walls, `#16171B` ink outlines).

@@ -67,7 +67,7 @@ Only **two** font families:
    - `<TelemetryBar />` directly underneath: **Left** live tabular counter + unit, **Center** optional real-time sparkline with dotted threshold lines, **Right** semantic `StatusPill` + optional sub-readout/ratio pill.
    - Backed by `<KitabedahStage />`'s crisp vertical `#FBFCFA → transparent` gradient fade (`430 px` tall on 9:16 / `280 px` on 16:9; solid `#FBFCFA` from `0% → 68%`, easing through `rgba(251,252,250,0.42)` at `86%` to `0` at `100%`) so the HUD stays legible without washing out cards or stamps starting at `y ≈ 410–530`. For darkroom/power-outage beats, pass `dimOpacity` (e.g. `0.56`) to `<KitabedahStage />` so the entire stage dims evenly without a white top band.
 2. **Main Object Safe Zone (`y = 440 → 1520`, strictly ABOVE `<CaptionBar />`):**
-   - **NEVER let the main hero object extend under or behind `<CaptionBar />` (`y ≈ 1595–1685`), and NEVER change `<CaptionBar />` position.** Always lift/scale the hero object so its full silhouette (or focal cutaway) sits cleanly in the middle safe zone (`y ≈ 440–1520`) with breathing room above the caption bar.
+   - **NEVER let the main hero object extend under or behind `<CaptionBar />` (`y ≈ 1585–1675`), and NEVER change `<CaptionBar />` position.** Always lift/scale the hero object so its full silhouette (or focal cutaway) sits cleanly in the middle safe zone (`y ≈ 440–1520`) with breathing room above the caption bar.
    - Layered cutaway renders or crisp isometric vector/canvas assemblies with smooth camera push-in, pan, and in-place cutaway reveal.
    - **No-blink cutaway peel:** Saat scene membuka/mencopot casing (`Shell_Front`, `Bus_Front`), langsung tampilkan casing dalam kondisi **transparan sejak frame 0** (mis. `opacity` monotonik `0.22 → 0.0`, **tanpa** mulai dari `1.0` solid dan **tanpa** spring overshoot) agar casing tidak pernah berkedip antara warna solid dan transparan.
    - **Physics-coupled numbers:** Telemetry values are computed from the exact same state variable driving part motion.
@@ -77,7 +77,7 @@ Only **two** font families:
    - `<ImpactStamp />` — tilted thick-outline comic stamp (`NGEEENG!`, `GIGIT!`, `JEGLEK!`, `TANPA INTERNET`, `LEWAT BATAS!`, `PSSST!`) placed in open space, paired with micro `shakePx` on `<KitabedahStage />` and SFX.
    - `<InspectorCard />` / `<MicroDataCard />` / `<CompactChecklistCard />` — used for abstract software/crypto/internal-state data that cannot be drawn on the hardware itself (use `<InspectorCard eyebrow="..." tone="..." verdict="..." />` for rich internal-state modals like `DI DALAM OTAK METERAN`), placed in dedicated empty space (shift the hero down/aside if needed so card and focal hardware never overlap).
 4. **Preserved Repo Core (always on top via `<VideoShell />`):**
-   - `<CaptionBar />` (`y ≈ 1595–1685`) — kept 100% unchanged. **NEVER move `<CaptionBar />`.**
+   - `<CaptionBar />` (`y ≈ 1585–1675`) — kept 100% unchanged. **NEVER move `<CaptionBar />`.**
    - `<Watermark />` (bottom-left `@aguud` + bottom-right logo) — kept 100% unchanged.
 
 ---
