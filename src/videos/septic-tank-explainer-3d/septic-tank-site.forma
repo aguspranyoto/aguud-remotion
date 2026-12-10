@@ -1,0 +1,262 @@
+units("m")
+# septic-tank-site.forma — Category: how-to (outdoor 1:1 full-bleed backyard & neighborhood)
+# Reference: SNI 2398:2017 (2-chamber concrete septic tank + Tee baffles + vent + soakaway trench + >=10m well)
+# Coordinate system: Z-up. Ground surface at z = 0.0.
+# Cutaway face points toward -Y (Three.js +Z toward camera).
+# Main tank + cutaway inspection pit: x in [-1.45..4.15], y in [-2.65..0.85], z in [-1.85..0.0]
+
+# --- Parametric Fastener / Collar Helpers (prefixed with _ so excluded from --scene) ---
+def flange_ring(ro=0.095, ri=0.056, t=0.04) = pipe(ro, ri, t) | rot(0, 90, 0)
+
+def hex_bolt(r=0.018, h=0.024) = cyl(r, h, segs=6)
+
+def tee_pipe_assembly(r_pipe=0.055, drop_len=0.40, stub_len=0.28) = (cyl(r_pipe, stub_len, segs=20, axis=x) | add(cyl(r_pipe * 1.18, 0.095, segs=20, axis=x) | move(stub_len * 0.35, 0, 0)) | add(cyl(r_pipe, drop_len + 0.16, segs=20, axis=z) | move(stub_len * 0.35, 0, -drop_len * 0.5 + 0.04)) | add(cyl(r_pipe * 1.16, 0.05, segs=20, axis=z) | move(stub_len * 0.35, 0, 0.11)))
+
+def pipe_clamp(r_pipe=0.058) = (pipe(r_pipe + 0.022, r_pipe, 0.032, segs=18) | rot(90, 0, 0) | add(box(0.03, 0.08, 0.03) | move(0, 0.05, 0)))
+
+# --- 1. Terrain_Ground (46 x 46 m continuous ground with carved pit + cutaway viewing bay) ---
+_g_left         = box(21.55, 46.00, 1.86) | move(-12.225,  0.00, -0.93)
+_g_right        = box(18.85, 46.00, 1.86) | move( 13.575,  0.00, -0.93)
+_g_back         = box( 5.62, 22.16, 1.86) | move(  1.350, 11.925, -0.93)
+_g_front        = box( 5.62, 20.36, 1.86) | move(  1.350, -12.825, -0.93)
+_g_trench_back  = box( 2.76,  0.42, 1.86) | move(  2.780,  0.65, -0.93)
+_g_trench_floor = box( 2.76,  3.12, 0.52) | move(  2.780, -1.10, -1.60)
+_g_base         = box(46.00, 46.00, 0.52) | move(  0.000,  0.00, -2.10)
+
+Terrain_Ground = _g_left
+  | add(_g_right)
+  | add(_g_back)
+  | add(_g_front)
+  | add(_g_trench_back)
+  | add(_g_trench_floor)
+  | add(_g_base)
+  | mat("terrain_ground", color=(0.85, 0.86, 0.82), metallic=0.0, roughness=0.95)
+
+# Removable front cutaway soil bank in front of tank & soakaway (y in [-2.65..-0.85] & trench front)
+_tf_main   = box(5.58, 1.79, 1.85) | move(1.35, -1.755, -0.925)
+_tf_trench = box(2.74, 0.40, 1.85) | move(2.78, -0.65,  -0.925)
+Terrain_Front_Cutaway = _tf_main
+  | add(_tf_trench)
+  | mat("terrain_front_cutaway", color=(0.85, 0.86, 0.82), metallic=0.0, roughness=0.95)
+
+# --- 2. Surrounding Desaturated Neighborhood Context ---
+Env_Road = box(46.0, 5.50, 0.06)
+  | move(0, 11.20, 0.03)
+  | mat("road_asphalt", color=(0.72, 0.73, 0.71), metallic=0.0, roughness=0.9)
+
+_dash = box(1.80, 0.16, 0.07) | move(0, 11.20, 0.035)
+  | mat("road_dash", color=(0.92, 0.92, 0.90), metallic=0.0, roughness=0.9)
+Env_Road_Dashes = inst(_dash, at=[(-15, 0, 0), (-9, 0, 0), (-3, 0, 0), (3, 0, 0), (9, 0, 0), (15, 0, 0)])
+
+_fence_back  = box(22.0, 0.20, 1.60) | move(-1.5, 6.4, 0.80)
+_fence_cap   = box(22.1, 0.28, 0.08) | move(-1.5, 6.4, 1.64)
+_fence_right = box(0.20, 14.0, 1.60) | move(9.4, -0.5, 0.80)
+Env_Fence = _fence_back
+  | add(_fence_cap)
+  | add(_fence_right)
+  | mat("env_fence", color=(0.89, 0.90, 0.88), metallic=0.0, roughness=0.9)
+
+def utility_pole(px, py) = (cyl(0.14, 7.50, segs=10) | move(px, py, 3.75) | add(box(1.45, 0.14, 0.14) | move(px, py, 7.15)))
+
+_wire1 = tube([(-14.0, 7.8, 7.15), (-5.0, 7.8, 6.75), (4.0, 7.8, 7.15), (13.0, 7.8, 6.75)], r=0.032)
+_wire2 = tube([(-14.0, 7.8, 6.90), (-5.0, 7.8, 6.50), (4.0, 7.8, 6.90), (13.0, 7.8, 6.50)], r=0.032)
+Env_Poles = utility_pole(-14.0, 7.8)
+  | add(utility_pole(-5.0, 7.8))
+  | add(utility_pole(4.0, 7.8))
+  | add(utility_pole(13.0, 7.8))
+  | add(_wire1)
+  | add(_wire2)
+  | mat("utility_pole", color=(0.62, 0.64, 0.62), metallic=0.05, roughness=0.85)
+
+def real_tree(tx, ty, s) = (cyl(0.16 * s, 2.20 * s, segs=10) | move(tx, ty, 1.10 * s) | add(sphere(1.15 * s, segs=14) | move(tx, ty, 2.95 * s)) | add(sphere(0.88 * s, segs=14) | move(tx + 0.55 * s, ty - 0.35 * s, 2.55 * s)))
+
+Env_Trees = real_tree(-6.8, 4.4, 1.05)
+  | add(real_tree(6.8, 4.6, 1.12))
+  | add(real_tree(-2.0, 15.2, 1.00))
+  | add(real_tree(8.4, 14.8, 1.08))
+  | mat("maquette_tree", color=(0.82, 0.85, 0.82), metallic=0.0, roughness=0.9)
+
+# --- 3. Bathroom Source Plinth & Toilet Anchor (left side, x = -4.5..-3.5, so Inlet_House_Pipe connects cleanly) ---
+_bath_plinth = box(1.30, 1.40, 0.24) | bevel(vertical, 0.02, segs=1) | move(-4.15, 0.00, 0.12)
+_bath_wall_b = box(1.30, 0.12, 1.35) | move(-4.15, 0.64, 0.915)
+_bath_wall_l = box(0.12, 1.40, 1.35) | move(-4.74, 0.00, 0.915)
+_toilet_base = cyl(0.20, 0.38, segs=16) | move(-4.15, 0.00, 0.43)
+_toilet_bowl = box(0.46, 0.38, 0.10) | bevel(vertical, 0.08, segs=1) | move(-4.10, 0.00, 0.64)
+_toilet_tank = box(0.20, 0.38, 0.38) | bevel(vertical, 0.03, segs=1) | move(-4.35, 0.00, 0.83)
+_toilet_lid  = box(0.23, 0.41, 0.04) | bevel(vertical, 0.03, segs=1) | move(-4.35, 0.00, 1.03)
+House_Bathroom_Stub = _bath_plinth
+  | add(_bath_wall_b) | add(_bath_wall_l)
+  | add(_toilet_base) | add(_toilet_bowl) | add(_toilet_tank) | add(_toilet_lid)
+  | mat("house_bathroom_stub", color=(0.89, 0.91, 0.93), metallic=0.0, roughness=0.75)
+
+# --- 4. Clean Water Well (Sumur Air Bersih >= 10 m away at x = -11.2, y = 2.0) ---
+_well_ring_outer = cyl(0.62, 1.00, segs=24) | move(-11.2, 2.0, 0.50)
+_well_ring_inner = cyl(0.48, 0.85, segs=24) | move(-11.2, 2.0, 0.60)
+_well_post_l = cyl(0.055, 1.65, segs=10) | move(-11.2, 1.42, 1.35)
+_well_post_r = cyl(0.055, 1.65, segs=10) | move(-11.2, 2.58, 1.35)
+_well_bar    = cyl(0.04, 1.25, segs=10, axis=y) | move(-11.2, 2.0, 2.05)
+_well_roof_a = box(0.95, 1.40, 0.08) | rot(0, 22, 0) | move(-11.55, 2.0, 2.35)
+_well_roof_b = box(0.95, 1.40, 0.08) | rot(0, -22, 0) | move(-10.85, 2.0, 2.35)
+Clean_Well = _well_ring_outer
+  | cut(_well_ring_inner)
+  | add(_well_post_l) | add(_well_post_r) | add(_well_bar)
+  | add(_well_roof_a) | add(_well_roof_b)
+  | mat("clean_well", color=(0.89, 0.91, 0.93), metallic=0.0, roughness=0.85)
+
+Clean_Well_Water = cyl(0.47, 0.25, segs=24)
+  | move(-11.2, 2.0, 0.35)
+  | mat("clean_well_water", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=0.3)
+
+# --- 5. Phased Construction Layers for Septic Tank (SNI 2398:2017: 2.30 x 1.20 x 1.60 m) ---
+# 5a. Yard_Cover: Lawn plug filling pit before excavation
+_yc_main   = box(2.88, 1.68, 1.85) | move(0.00, 0.00, -0.925)
+_yc_trench = box(2.68, 0.88, 1.35) | move(2.78, 0.00, -0.675)
+Yard_Cover = _yc_main
+  | add(_yc_trench)
+  | mat("yard_cover", color=(0.84, 0.86, 0.82), metallic=0.0, roughness=0.92)
+
+# 5b. Raw_Pit_Waste: Unlined cesspit seepage problem (Beat 2)
+_raw_pool  = box(2.50, 1.40, 0.35) | move(0.00, 0.00, -1.62)
+_seep_1    = cyl(0.35, 0.14, segs=16) | move(-1.55, -0.15, -1.66)
+_seep_2    = cyl(0.45, 0.14, segs=16) | move(-2.45, 0.25, -1.68)
+_seep_3    = cyl(0.38, 0.14, segs=16) | move(-3.55, 0.55, -1.70)
+Raw_Pit_Waste = _raw_pool
+  | add(_seep_1) | add(_seep_2) | add(_seep_3)
+  | mat("raw_pit_waste", color=(0.88, 0.28, 0.23), metallic=0.0, roughness=0.7)
+
+# 5c. Tank_Base_Gravel: Compacted gravel + blinding slab (z = -1.85..-1.71)
+Tank_Base_Gravel = box(2.74, 1.64, 0.14)
+  | move(0.00, 0.00, -1.78)
+  | mat("tank_base_gravel", color=(0.68, 0.67, 0.63), metallic=0.0, roughness=0.95)
+
+# 5d. Tank_Back_Shell: 3-wall + floor reinforced concrete cutaway shell (open on -Y face!)
+_shell_back  = box(2.30, 0.12, 1.60) | move(0.00,  0.54, -0.91)
+_shell_left  = box(0.12, 1.20, 1.60) | move(-1.09, 0.00, -0.91)
+_shell_right = box(0.12, 1.20, 1.60) | move( 1.09, 0.00, -0.91)
+_shell_floor = box(2.30, 1.20, 0.12) | move(0.00,  0.00, -1.65)
+_shell_lip_t = box(2.30, 0.10, 0.06) | move(0.00, -0.55, -0.14)
+_in_bore     = cyl(0.062, 0.24, segs=18, axis=x) | move(-1.09, 0.00, -0.40)
+_out_bore    = cyl(0.062, 0.24, segs=18, axis=x) | move( 1.09, 0.00, -0.48)
+Tank_Back_Shell = _shell_back
+  | add(_shell_left)
+  | add(_shell_right)
+  | add(_shell_floor)
+  | add(_shell_lip_t)
+  | cut(_in_bore)
+  | cut(_out_bore)
+  | bevel(vertical, 0.015, segs=1)
+  | mat("tank_back_shell", color=(0.84, 0.85, 0.87), metallic=0.0, roughness=0.88)
+
+# 5e. Tank_Front_Cutaway: Removable front concrete wall
+Tank_Front_Cutaway = box(2.30, 0.11, 1.54)
+  | bevel(vertical, 0.015, segs=1)
+  | move(0.00, -0.545, -0.94)
+  | mat("tank_front_cutaway", color=(0.89, 0.91, 0.93), metallic=0.0, roughness=0.86)
+
+# 5f. Baffle_Wall: 2/3 : 1/3 partition wall (x = +0.34 m) with chamfered mid-depth transfer slot
+_baffle_solid = box(0.12, 1.04, 1.48) | move(0.34, 0.02, -0.85)
+_baffle_slot  = box(0.30, 0.56, 0.28) | move(0.34, 0.02, -0.88)
+_baffle_frame = box(0.16, 0.62, 0.34) | move(0.34, 0.02, -0.88) | cut(box(0.28, 0.52, 0.24) | move(0.34, 0.02, -0.88))
+Baffle_Wall = _baffle_solid
+  | cut(_baffle_slot)
+  | add(_baffle_frame)
+  | mat("baffle_wall", color=(0.76, 0.78, 0.81), metallic=0.0, roughness=0.85)
+
+# 5g. Internal Wastewater Stratified Layers (Sludge, Liquid, Scum)
+_sludge_1 = box(1.31, 0.98, 0.30) | move(-0.375, 0.01, -1.44)
+_sludge_2 = box(0.63, 0.98, 0.14) | move( 0.715, 0.01, -1.52)
+Sludge_Layer = _sludge_1
+  | add(_sludge_2)
+  | mat("sludge_layer", color=(0.35, 0.28, 0.22), metallic=0.0, roughness=0.92)
+
+_liq_1 = box(1.31, 0.98, 0.76) | move(-0.375, 0.01, -0.90)
+_liq_2 = box(0.63, 0.98, 0.92) | move( 0.715, 0.01, -0.98)
+Liquid_Layer = _liq_1
+  | add(_liq_2)
+  | mat("liquid_layer", color=(0.24, 0.39, 0.87), metallic=0.0, roughness=0.35, alpha=0.74)
+
+_scum_1 = box(1.31, 0.98, 0.08) | move(-0.375, 0.01, -0.48)
+_scum_2 = box(0.63, 0.98, 0.03) | move( 0.715, 0.01, -0.505)
+Scum_Layer = _scum_1
+  | add(_scum_2)
+  | mat("scum_layer", color=(0.82, 0.65, 0.38), metallic=0.0, roughness=0.88)
+
+# 5h. Inlet_House_Pipe & Inlet_Gasket (4" PVC from bathroom stub at x = -4.15 to tank inlet at x = -1.12)
+Inlet_House_Pipe = tube([(-4.15, 0.00, 0.10), (-3.80, 0.00, -0.32), (-1.12, 0.00, -0.40)], r=0.055)
+  | mat("inlet_house_pipe", color=(0.89, 0.91, 0.93), metallic=0.0, roughness=0.65)
+
+Inlet_Gasket = flange_ring(ro=0.095, ri=0.056, t=0.045)
+  | move(-1.14, 0.00, -0.40)
+  | mat("inlet_gasket", color=(0.22, 0.23, 0.27), metallic=0.0, roughness=0.85)
+
+# 5i. Inlet_Tee_Pipe & Clamp (Sanitary Tee inside Chamber 1 at z = -0.40, dip tube to z = -0.82)
+_in_tee_body  = tee_pipe_assembly(r_pipe=0.055, drop_len=0.42, stub_len=0.28) | move(-1.00, 0.00, -0.40)
+_in_tee_clamp = pipe_clamp(0.056) | move(-0.90, 0.05, -0.64)
+Inlet_Tee_Pipe = _in_tee_body
+  | add(_in_tee_clamp)
+  | mat("inlet_tee_pipe", color=(0.89, 0.91, 0.93), metallic=0.0, roughness=0.65)
+
+# 5j. Outlet_Tee_Pipe & Gasket (Sanitary Tee inside Chamber 2 at z = -0.48 -> 8 cm LOWER than Inlet per SNI!)
+_out_tee_body  = tee_pipe_assembly(r_pipe=0.055, drop_len=0.40, stub_len=0.28) | rot(0, 0, 180) | move(1.00, 0.00, -0.48)
+_out_tee_clamp = pipe_clamp(0.056) | move(0.90, 0.05, -0.72)
+Outlet_Tee_Pipe = _out_tee_body
+  | add(_out_tee_clamp)
+  | mat("outlet_tee_pipe", color=(0.89, 0.91, 0.93), metallic=0.0, roughness=0.65)
+
+Outlet_Gasket = flange_ring(ro=0.095, ri=0.056, t=0.045)
+  | move(1.14, 0.00, -0.48)
+  | mat("outlet_gasket", color=(0.22, 0.23, 0.27), metallic=0.0, roughness=0.85)
+
+# 5k. Top_Slab_Cover: Reinforced concrete roof slab with 2 stepped circular manhole cutouts
+_slab_body = box(2.34, 1.24, 0.12) | bevel(vertical, 0.02, segs=1) | move(0.00, 0.00, -0.05)
+_mh_cut_1  = cyl(0.22, 0.24, segs=24) | move(-0.42, 0.00, -0.05)
+_mh_cut_2  = cyl(0.22, 0.24, segs=24) | move( 0.70, 0.00, -0.05)
+_vent_cut  = cyl(0.036, 0.24, segs=16) | move(-0.82, 0.25, -0.05)
+Top_Slab_Cover = _slab_body
+  | cut(_mh_cut_1)
+  | cut(_mh_cut_2)
+  | cut(_vent_cut)
+  | mat("top_slab_cover", color=(0.89, 0.91, 0.93), metallic=0.0, roughness=0.85)
+
+# 5l. Manhole_Collars, Manhole_Covers & Anchor Bolts (2 inspection cleanout ports)
+_col_1 = pipe(0.27, 0.21, 0.14, segs=24) | move(-0.42, 0.00, 0.07)
+_col_2 = pipe(0.27, 0.21, 0.14, segs=24) | move( 0.70, 0.00, 0.07)
+Manhole_Collars = _col_1
+  | add(_col_2)
+  | mat("manhole_collars", color=(0.78, 0.80, 0.83), metallic=0.0, roughness=0.85)
+
+def manhole_lid(mx, my) = (cyl(0.285, 0.06, segs=24) | move(mx, my, 0.16) | add(box(0.14, 0.025, 0.035) | move(mx, my, 0.205)) | add(hex_bolt(0.016, 0.024) | move(mx - 0.22, my, 0.19)) | add(hex_bolt(0.016, 0.024) | move(mx + 0.22, my, 0.19)) | add(hex_bolt(0.016, 0.024) | move(mx, my - 0.22, 0.19)) | add(hex_bolt(0.016, 0.024) | move(mx, my + 0.22, 0.19)))
+Manhole_Covers = manhole_lid(-0.42, 0.00)
+  | add(manhole_lid(0.70, 0.00))
+  | mat("manhole_covers", color=(0.22, 0.23, 0.27), metallic=0.05, roughness=0.78)
+
+# 5m. Vent_Pipe_Assembly: 50 mm (2") gas vent riser >= 25 cm above ground with U-bend + mesh cap
+_vent_pipe = tube([(-0.82, 0.25, -0.14), (-0.82, 0.25, 0.62), (-0.64, 0.25, 0.70), (-0.54, 0.25, 0.56)], r=0.034)
+_vent_base = pipe(0.065, 0.035, 0.05, segs=16) | move(-0.82, 0.25, 0.025)
+_vent_cap  = pipe(0.044, 0.028, 0.04, segs=16) | move(-0.54, 0.25, 0.54)
+Vent_Pipe_Assembly = _vent_pipe
+  | add(_vent_base)
+  | add(_vent_cap)
+  | mat("vent_pipe_assembly", color=(0.90, 0.60, 0.38), metallic=0.1, roughness=0.6)
+
+# 5n. Soakaway Trench (Bidang Resapan: x in [1.45..4.00], y in [-0.42..0.42], cutaway front step exposing perforated pipe!)
+_gravel_lower = box(2.55, 0.84, 0.72) | move(2.725, 0.00, -0.99)
+_gravel_upper_b = box(2.55, 0.44, 0.18) | move(2.725, 0.20, -0.54)
+Soakaway_Gravel = _gravel_lower
+  | add(_gravel_upper_b)
+  | mat("soakaway_gravel", color=(0.64, 0.63, 0.60), metallic=0.0, roughness=0.95)
+
+_pebble = sphere(0.055, segs=8) | scale(1.25, 0.8, 0.75)
+  | mat("soakaway_pebble", color=(0.54, 0.53, 0.50), metallic=0.0, roughness=0.92)
+Soakaway_Pebbles = inst(_pebble, at=[(1.62 + i * 0.24, -0.41, -0.84 + sin(i * 1.57) * 0.12) for i in range(10)])
+
+# Geotextile / Ijuk mat (dark charcoal, cut back on -Y so green pipe stays visible) + Sand filter layer
+Soakaway_Sand_Ijuk = (box(2.55, 0.44, 0.09) | move(2.725, 0.20, -0.405))
+  | add(box(2.55, 0.44, 0.12) | move(2.725, 0.20, -0.30))
+  | mat("soakaway_sand_ijuk", color=(0.22, 0.23, 0.27), metallic=0.0, roughness=0.92)
+
+_soak_main = cyl(0.055, 2.75, segs=18, axis=x) | move(2.50, 0.00, -0.50)
+_perf_cut  = cyl(0.018, 0.16, segs=8)
+Soakaway_Pipe = _soak_main
+  | cut(_perf_cut, at=[(1.60 + i * 0.22, 0.0, -0.53) for i in range(9)])
+  | mat("soakaway_pipe", color=(0.19, 0.64, 0.42), metallic=0.0, roughness=0.65)

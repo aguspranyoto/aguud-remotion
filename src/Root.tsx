@@ -80,6 +80,14 @@ import {
   DISPENSER_GALON_BAWAH_EXPLAINER_3D_TOTAL_FRAMES,
   DispenserGalonBawahExplainer3D,
 } from "./videos/dispenser-galon-bawah-explainer-3d/DispenserGalonBawahExplainer3D";
+import {
+  SEPTIC_TANK_EXPLAINER_TOTAL_FRAMES,
+  SepticTankExplainer,
+} from "./videos/septic-tank-explainer/SepticTankExplainer";
+import {
+  SEPTIC_TANK_EXPLAINER_3D_TOTAL_FRAMES,
+  SepticTankExplainer3D,
+} from "./videos/septic-tank-explainer-3d/SepticTankExplainer3D";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -248,6 +256,22 @@ export const RemotionRoot: React.FC = () => {
         id="dispenser-galon-bawah-explainer-3d"
         component={DispenserGalonBawahExplainer3D}
         durationInFrames={DISPENSER_GALON_BAWAH_EXPLAINER_3D_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="septic-tank-explainer"
+        component={SepticTankExplainer}
+        durationInFrames={SEPTIC_TANK_EXPLAINER_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="septic-tank-explainer-3d"
+        component={SepticTankExplainer3D}
+        durationInFrames={SEPTIC_TANK_EXPLAINER_3D_TOTAL_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}
