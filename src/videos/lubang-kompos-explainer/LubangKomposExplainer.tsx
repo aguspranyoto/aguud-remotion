@@ -1,138 +1,281 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { useCurrentFrame } from "remotion";
 import rawWhisper from "../../../public/videos/lubang-kompos-explainer/audio/vo/raw_whisper.json";
-import { VideoSceneSpec, VideoShell } from "../../core/VideoShell";
 import { SfxCue } from "../../core/SfxTrack";
+import { VideoSceneSpec, VideoShell } from "../../core/VideoShell";
 import { parseWhisperLines, RawWhisperLine, totalFramesFromWhisper } from "../../core/whisper";
 import {
+  CompactChecklistCard,
   ImpactStamp,
   KitabedahHeader,
   KitabedahHud,
   KitabedahStage,
+  PartTag,
   TelemetryBar,
 } from "../../kits/explainer";
-import { LubangKomposCutaway2D } from "./LubangKomposCutaway2D";
+import { ANCHOR, camTransform, cameraAt, L, Rain, stateAt, toScreen, World } from "./LubangKomposWorld";
 
 const WHISPER_LINES = rawWhisper as RawWhisperLine[];
 const WORDS = parseWhisperLines(WHISPER_LINES);
 export const LUBANG_KOMPOS_EXPLAINER_TOTAL_FRAMES = totalFramesFromWhisper(WHISPER_LINES);
 
-type SceneProps = {
-  header: string;
-  accent?: string;
-  telemetryValue: string;
-  telemetryUnit?: string;
-  statusLabel: string;
-  statusTone: "red" | "blue" | "green" | "yellow" | "amber";
-  cutawayProgress: number;
-  activeLayer?: "waste-green" | "waste-brown" | "soil-cover" | "drain" | "lid";
-  stamp?: string;
+const FPS = 30;
+type Tone = "red" | "blue" | "green" | "yellow" | "amber";
+type Seg = { text: string; accent?: boolean };
+type Tag = { label: string; at: [number, number]; variant?: "dark" | "blue" | "yellow" | "red"; arrow?: "left" | "right" | "none"; dx?: number; dy?: number; delay?: number };
+
+type BeatDef = {
+  /** scene start in seconds (global VO time) */
+  from: number;
+  to: number;
+  header: Seg[];
+  value: (t: number) => string;
+  unit: string;
+  status: { label: string; tone: Tone };
+  tags?: Tag[];
+  stamp?: { text: string; variant?: "yellow" | "red" | "blue"; y?: number; rot?: number };
+  overlays?: (t: number) => React.ReactNode;
 };
 
-const Scene: React.FC<SceneProps> = ({
-  header,
-  accent,
-  telemetryValue,
-  telemetryUnit,
-  statusLabel,
-  statusTone,
-  cutawayProgress,
-  stamp,
-}) => {
+const Beat: React.FC<{ def: BeatDef; startFrame: number }> = ({ def, startFrame }) => {
   const frame = useCurrentFrame();
-  const scale = interpolate(frame, [0, 120], [0.96, 1.04], { extrapolateRight: "clamp" });
+  const t = (startFrame + frame) / FPS;
+  const st = stateAt(t);
+  const cam = cameraAt(t);
   return (
     <KitabedahStage
       hud={
         <KitabedahHud>
-          <KitabedahHeader
-            segments={accent ? [{ text: header + " " }, { text: accent, accent: true }] : [{ text: header }]}
-          />
-          <TelemetryBar
-            value={telemetryValue}
-            unit={telemetryUnit}
-            status={{ label: statusLabel, tone: statusTone }}
-          />
+          <KitabedahHeader segments={def.header} />
+          <TelemetryBar value={def.value(t)} unit={def.unit} status={def.status} />
         </KitabedahHud>
       }
     >
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transform: `scale(${scale.toFixed(3)})`,
-        }}
-      >
-        <LubangKomposCutaway2D cutawayProgress={cutawayProgress} />
+      <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform: camTransform(cam) }}>
+        <World s={st} />
       </div>
-      {stamp ? <ImpactStamp text={stamp} x={540} y={1540} variant="yellow" rotationDeg={-3} fontSize={52} delayFrames={8} /> : null}
+      <Rain t={t} vis={st.rain} />
+      {def.tags?.map((tg, i) => {
+        const [x, y] = toScreen(cam, tg.at);
+        return (
+          <PartTag
+            key={i}
+            label={tg.label}
+            x={x + (tg.dx ?? 0)}
+            y={y + (tg.dy ?? 0)}
+            variant={tg.variant ?? "dark"}
+            arrow={tg.arrow ?? "right"}
+            delayFrames={tg.delay ?? 10 + i * 8}
+          />
+        );
+      })}
+      {def.overlays ? def.overlays(t) : null}
+      {def.stamp ? (
+        <ImpactStamp
+          text={def.stamp.text}
+          x={540}
+          y={def.stamp.y ?? 520}
+          variant={def.stamp.variant ?? "yellow"}
+          rotationDeg={def.stamp.rot ?? -4}
+          fontSize={64}
+          delayFrames={12}
+        />
+      ) : null}
     </KitabedahStage>
   );
 };
 
-const ThumbnailScene: React.FC = () => (
-  <KitabedahStage
-    hud={
-      <KitabedahHud>
-        <KitabedahHeader segments={[{ text: "Cara bikin " }, { text: "lubang kompos", accent: true }]} />
-        <TelemetryBar value="0" unit="hari" status={{ label: "MULAI", tone: "green" }} />
-      </KitabedahHud>
-    }
-  >
-    <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <LubangKomposCutaway2D cutawayProgress={0.3} />
-    </div>
-    <ImpactStamp text="SELAMAT!" x={540} y={1540} variant="yellow" rotationDeg={-3} fontSize={58} />
-  </KitabedahStage>
-);
+const fmt = (n: number) => String(Math.round(n));
 
-const sceneDefs: { header: string; accent?: string; telemetryValue: string; telemetryUnit?: string; statusLabel: string; statusTone: SceneProps["statusTone"]; cutawayProgress: number; stamp?: string }[] = [
-  { header: "Gali lubang di halaman,", accent: "kamu udah punya lubang kompos", telemetryValue: "1", telemetryUnit: "lubang", statusLabel: "MULAI", statusTone: "green", cutawayProgress: 0.3 },
-  { header: "Musim hujan,", accent: "lubang kebanjiran & bau", telemetryValue: "BANJIR", telemetryUnit: "", statusLabel: "MASALAH", statusTone: "red", cutawayProgress: 0.3, stamp: "BAU BUSUK!" },
-  { header: "Lapisan dasar:", accent: "kerikil + tanah", telemetryValue: "DRAIN", telemetryUnit: "OK", statusLabel: "SOLUSI", statusTone: "blue", cutawayProgress: 0.4 },
-  { header: "Timbun berlapis:", accent: "hijau + coklat", telemetryValue: "2", telemetryUnit: "lapis", statusLabel: "SEIMBANG", statusTone: "green", cutawayProgress: 0.5 },
-  { header: "Bakteri kecil", accent: "ngubah jadi kompos", telemetryValue: "28", telemetryUnit: "°C", statusLabel: "AKTIF", statusTone: "green", cutawayProgress: 0.6 },
-  { header: "Proses komposting:", accent: "tanah hitam subur", telemetryValue: "HITAM", telemetryUnit: "", statusLabel: "KOMPOS", statusTone: "green", cutawayProgress: 0.7, stamp: "SUBUR!" },
-  { header: "Buka lubang,", accent: "bau & lalat keluar", telemetryValue: "BAU", telemetryUnit: "", statusLabel: "MASALAH", statusTone: "red", cutawayProgress: 0.7 },
-  { header: "Tutup rapat:", accent: "udara cukup, bau terkunci", telemetryValue: "TUTUP", telemetryUnit: "OK", statusLabel: "SOLUSI", statusTone: "blue", cutawayProgress: 0.75 },
-  { header: "Terlalu basah,", accent: "proses lambat", telemetryValue: "BASAH", telemetryUnit: "", statusLabel: "LAMBAT", statusTone: "amber", cutawayProgress: 0.75 },
-  { header: "Saluran pembuangan air", accent: "di sisi bawah", telemetryValue: "DRAIN", telemetryUnit: "OK", statusLabel: "SOLUSI", statusTone: "blue", cutawayProgress: 0.8 },
-  { header: "Ampas cair", accent: "jadi pupuk cair", telemetryValue: "PUPUK", telemetryUnit: "CAIR", statusLabel: "BYPRODUCT", statusTone: "green", cutawayProgress: 0.85, stamp: "PUPUK CAIR!" },
-  { header: "Jangan masukin", accent: "daging, tulang, minyak", telemetryValue: "X", telemetryUnit: "", statusLabel: "PERINGATAN", statusTone: "red", cutawayProgress: 0.85 },
-  { header: "Sisa makanan hari ini", accent: "jadi pupuk tomat", telemetryValue: "TOMAT", telemetryUnit: "OK", statusLabel: "VERDICT", statusTone: "green", cutawayProgress: 0.9, stamp: "SUBUR!" },
-  { header: "Selamat!", accent: "kamu udah punya lubang kompos", telemetryValue: "100", telemetryUnit: "%", statusLabel: "SELESAI", statusTone: "green", cutawayProgress: 1.0, stamp: "SELAMAT!" },
+const BEATS: BeatDef[] = [
+  {
+    from: L[0], to: 3.8,
+    header: [{ text: "Gali lubang di halaman,\n" }, { text: "bahannya cuma sekop", accent: true }],
+    value: (t) => fmt(Math.min(1, t / 3.4) * 80), unit: "cm dalam",
+    status: { label: "MENGGALI", tone: "yellow" },
+    tags: [{ label: "TANAH GALIAN", at: ANCHOR.pitCut(0.4, -0.3), variant: "dark", arrow: "right", dx: -150, dy: -40 }],
+  },
+  {
+    from: 3.8, to: L[1],
+    header: [{ text: "Buang sisa dapur,\n" }, { text: "udah jadi lubang kompos", accent: true }],
+    value: (t) => fmt(Math.min(1, (t - 3.8) / 2.8) * 3), unit: "kg sisa",
+    status: { label: "MULAI", tone: "green" },
+    tags: [{ label: "KULIT BUAH + SAYUR", at: ANCHOR.pitCut(-3.4, 0.5), variant: "yellow", arrow: "left", dx: 190 }],
+  },
+  {
+    from: L[1], to: L[2],
+    header: [{ text: "Musim hujan,\n" }, { text: "lubang kebanjiran & bau", accent: true }],
+    value: (t) => (t > L[1] + 1 ? "BANJIR" : "HUJAN"), unit: "",
+    status: { label: "MASALAH", tone: "red" },
+    stamp: { text: "BECEK & BAU!", variant: "red", y: 560 },
+    tags: [{ label: "AIR GENANG", at: ANCHOR.pitCut(-2.6, 0.5), variant: "blue", arrow: "left", dx: 170 }],
+  },
+  {
+    from: L[2], to: L[3],
+    header: [{ text: "Lapisan dasar:\n" }, { text: "kerikil, lalu tanah", accent: true }],
+    value: (t) => fmt(Math.min(1, (t - L[2]) / 3.5) * 10), unit: "cm tebal",
+    status: { label: "DRAINASE", tone: "blue" },
+    tags: [
+      { label: "KERIKIL", at: ANCHOR.pitCut(-3.95, 0.5), variant: "dark", arrow: "left", dx: 150 },
+      { label: "TANAH", at: ANCHOR.pitCut(-3.5, 0.5), variant: "dark", arrow: "left", dx: 150, dy: -10 },
+    ],
+  },
+  {
+    from: L[3], to: L[3] + 3.84,
+    header: [{ text: "Timbun berlapis:\n" }, { text: "hijau dulu", accent: true }],
+    value: (t) => (t > L[3] + 1.75 ? "2" : "1"), unit: "lapis",
+    status: { label: "SELANG-SELING", tone: "green" },
+    tags: [{ label: "HIJAU = SISA SAYUR", at: ANCHOR.pitCut(-2.8, 0.5), variant: "dark", arrow: "left", dx: 210 }],
+  },
+  {
+    from: L[3] + 3.84, to: L[4],
+    header: [{ text: "Lalu coklat,\n" }, { text: "biar bakteri seimbang", accent: true }],
+    value: (t) => (t > L[3] + 5.25 ? "4" : "3"), unit: "lapis",
+    status: { label: "SEIMBANG", tone: "green" },
+    tags: [{ label: "COKLAT = DAUN KERING", at: ANCHOR.pitCut(-2.2, 0.5), variant: "yellow", arrow: "left", dx: 230 }],
+  },
+  {
+    from: L[4], to: L[5],
+    header: [{ text: "Hangat & lembab,\n" }, { text: "bakteri mulai makan", accent: true }],
+    value: (t) => fmt(26 + Math.min(1, (t - L[4]) / 3) * 8), unit: "°C",
+    status: { label: "AKTIF", tone: "green" },
+    tags: [{ label: "BAKTERI", at: ANCHOR.pitCut(-2.0, 0.35), variant: "yellow", arrow: "left", dx: 190 }],
+  },
+  {
+    from: L[5], to: L[6],
+    header: [{ text: "Namanya komposting:\n" }, { text: "busuk jadi tanah subur", accent: true }],
+    value: (t) => fmt(Math.min(1, (t - L[5]) / 4.2) * 100), unit: "% matang",
+    status: { label: "KOMPOS", tone: "green" },
+    stamp: { text: "TANAH HITAM!", variant: "yellow", y: 560 },
+    tags: [{ label: "KOMPOS MATANG", at: ANCHOR.pitCut(-2.6, 0.5), variant: "dark", arrow: "left", dx: 210 }],
+  },
+  {
+    from: L[6], to: L[7],
+    header: [{ text: "Tiap buka lubang,\n" }, { text: "bau & lalat keluar", accent: true }],
+    value: () => "BAU", unit: "",
+    status: { label: "MASALAH", tone: "red" },
+    tags: [{ label: "LUBANG TERBUKA", at: ANCHOR.pitCut(0.2, 0.5), variant: "red", arrow: "left", dx: 200, dy: -20 }],
+  },
+  {
+    from: L[7], to: L[8],
+    header: [{ text: "Tutup rapat,\n" }, { text: "udara cukup, bau terkunci", accent: true }],
+    value: (t) => (t > L[7] + 1.7 ? "TUTUP" : "..."), unit: "",
+    status: { label: "SOLUSI", tone: "blue" },
+    stamp: { text: "BAU TERKUNCI!", variant: "blue", y: 560 },
+    tags: [{ label: "TUTUP + LUBANG UDARA", at: ANCHOR.lid, variant: "blue", arrow: "left", dx: 260, dy: -40, delay: 30 }],
+  },
+  {
+    from: L[8], to: L[9],
+    header: [{ text: "Terlalu basah,\n" }, { text: "prosesnya jadi lambat", accent: true }],
+    value: (t) => fmt(20 + Math.min(1, (t - L[8]) / 2.5) * 60), unit: "% air",
+    status: { label: "LAMBAT", tone: "amber" },
+    tags: [{ label: "AIR MENUMPUK", at: ANCHOR.pitCut(-3.2, 0.5), variant: "blue", arrow: "left", dx: 180 }],
+  },
+  {
+    from: L[9], to: L[10],
+    header: [{ text: "Saluran air\n" }, { text: "di sisi bawah lubang", accent: true }],
+    value: (t) => fmt(Math.min(1, (t - L[9]) / 3.5) * 100), unit: "% terbuang",
+    status: { label: "SOLUSI", tone: "blue" },
+    tags: [{ label: "PIPA DRAIN", at: ANCHOR.pipe, variant: "blue", arrow: "right", dx: -170, dy: -90 }],
+  },
+  {
+    from: L[10], to: L[11],
+    header: [{ text: "Ampas cair\n" }, { text: "jadi pupuk cair", accent: true }],
+    value: (t) => (Math.min(1, (t - L[9] - 2.4) / 4.5) * 5).toFixed(1), unit: "liter",
+    status: { label: "BONUS", tone: "green" },
+    stamp: { text: "PUPUK CAIR!", variant: "blue", y: 560 },
+    tags: [{ label: "TAMPUNGAN", at: ANCHOR.tank, variant: "yellow", arrow: "right", dx: -170, dy: -60 }],
+  },
+  {
+    from: L[11], to: L[12],
+    header: [{ text: "Tapi ingat,\n" }, { text: "jangan masukin ini", accent: true }],
+    value: () => "3", unit: "dilarang",
+    status: { label: "PERINGATAN", tone: "red" },
+    overlays: () => (
+      <CompactChecklistCard title="JANGAN MASUK LUBANG" items={["✕ Daging", "✕ Tulang", "✕ Minyak"]} x={290} y={470} delayFrames={6} staggerFrames={16} />
+    ),
+  },
+  {
+    from: L[12], to: L[13],
+    header: [{ text: "Sisa makanan hari ini,\n" }, { text: "pupuk tomat minggu depan", accent: true }],
+    value: (t) => fmt(Math.min(1, (t - L[12]) / 3.6) * 7), unit: "hari",
+    status: { label: "VERDICT", tone: "green" },
+    stamp: { text: "SUBUR!", variant: "yellow", y: 560 },
+    tags: [{ label: "KEBUN TOMAT", at: ANCHOR.bed, variant: "dark", arrow: "right", dx: -200, dy: -150 }],
+  },
+  {
+    from: L[13], to: 99,
+    header: [{ text: "Selamat!\n" }, { text: "Kamu udah punya lubang kompos", accent: true }],
+    value: () => "100", unit: "%",
+    status: { label: "SELESAI", tone: "green" },
+    stamp: { text: "SELAMAT!", variant: "yellow", y: 560 },
+  },
 ];
 
-const DURATIONS = [149, 77, 149, 34, 149, 149, 82, 144, 149, 15, 116, 149, 15, 120, 140, 111, 135, 130, 112];
+const ThumbnailScene: React.FC = () => {
+  const t = 72;
+  const st = stateAt(t);
+  const cam = cameraAt(t);
+  return (
+    <KitabedahStage
+      hud={
+        <KitabedahHud>
+          <KitabedahHeader segments={[{ text: "Cara bikin\n" }, { text: "lubang kompos sendiri", accent: true }]} />
+          <TelemetryBar value="100" unit="% jadi" status={{ label: "SIAP", tone: "green" }} />
+        </KitabedahHud>
+      }
+    >
+      <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform: camTransform(cam) }}>
+        <World s={st} />
+      </div>
+      {[
+        { label: "TUTUP RAPAT", at: ANCHOR.lid, v: "blue" as const, dx: 270, dy: -60 },
+        { label: "KOMPOS", at: ANCHOR.pitCut(-2.3, 0.5), v: "yellow" as const, dx: 230, dy: 0 },
+        { label: "PIPA DRAIN", at: ANCHOR.pipe, v: "blue" as const, dx: -190, dy: -90 },
+      ].map((tg) => {
+        const [x, y] = toScreen(cam, tg.at);
+        return <PartTag key={tg.label} label={tg.label} x={x + tg.dx} y={y + tg.dy} variant={tg.v} arrow="left" instant />;
+      })}
+    </KitabedahStage>
+  );
+};
 
-const builtScenes: VideoSceneSpec[] = [];
-let di = 0;
-sceneDefs.forEach((def) => {
-  // determine how many chunks this def takes: lines 1,2,4,6,8 (0-based 0,1,3,5,7) split into 2
-  const split = [0, 1, 3, 5, 7].includes(di);
-  const n = split ? 2 : 1;
-  for (let k = 0; k < n; k++) {
-    const dur = DURATIONS.shift() as number;
-    builtScenes.push({
-      id: `scene-${di + 1}${n > 1 ? (k === 0 ? "a" : "b") : ""}`,
-      durationInFrames: dur,
-      render: () => <Scene {...def} />,
-    });
-  }
-  di++;
+// Scenes: one per beat, boundaries snapped to frames; last extends to the end of the VO tail.
+const frameOf = (sec: number) => Math.round(sec * FPS);
+const lastFrame = LUBANG_KOMPOS_EXPLAINER_TOTAL_FRAMES - 1;
+const scenes: VideoSceneSpec[] = BEATS.map((def, i) => {
+  const a = frameOf(def.from);
+  const b = def.to >= 99 ? lastFrame : frameOf(def.to);
+  return {
+    id: `beat-${i + 1}`,
+    durationInFrames: b - a,
+    render: () => <Beat def={def} startFrame={a} />,
+  };
 });
 
-const SFX_CUES: SfxCue[] = [];
+const SFX_DIR = "videos/kamera-zoom-hp-explainer-3d/audio/sfx";
+const SFX_CUES: SfxCue[] = [
+  { src: `${SFX_DIR}/whoosh-open.wav`, atSec: 0.6, volume: 0.3 },
+  { src: `${SFX_DIR}/alert-pop.wav`, atSec: L[1] + 0.8, volume: 0.35 },
+  { src: `${SFX_DIR}/rf-ping.wav`, atSec: L[2] + 0.3, volume: 0.3 },
+  { src: `${SFX_DIR}/rf-ping.wav`, atSec: L[3] + 0.2, volume: 0.28 },
+  { src: `${SFX_DIR}/lock-chime.wav`, atSec: L[5] + 3.5, volume: 0.32 },
+  { src: `${SFX_DIR}/alert-pop.wav`, atSec: L[6] + 0.5, volume: 0.33 },
+  { src: `${SFX_DIR}/whoosh-open.wav`, atSec: L[7] + 0.3, volume: 0.34 },
+  { src: `${SFX_DIR}/lock-chime.wav`, atSec: L[7] + 1.7, volume: 0.34 },
+  { src: `${SFX_DIR}/clock-tick.wav`, atSec: L[8] + 0.5, volume: 0.3 },
+  { src: `${SFX_DIR}/rf-ping.wav`, atSec: L[9] + 0.3, volume: 0.3 },
+  { src: `${SFX_DIR}/alert-pop.wav`, atSec: L[11] + 0.4, volume: 0.35 },
+  { src: `${SFX_DIR}/lock-chime.wav`, atSec: L[13] + 0.2, volume: 0.36 },
+];
 
 export const LubangKomposExplainer: React.FC = () => (
   <VideoShell
     thumbnail={<ThumbnailScene />}
-    scenes={builtScenes}
+    scenes={scenes}
     words={WORDS}
     voiceoverSrc="videos/lubang-kompos-explainer/audio/audio_concat.wav"
     sfxCues={SFX_CUES}
   />
 );
+
