@@ -80,6 +80,10 @@ import {
   DISPENSER_GALON_BAWAH_EXPLAINER_3D_TOTAL_FRAMES,
   DispenserGalonBawahExplainer3D,
 } from "./videos/dispenser-galon-bawah-explainer-3d/DispenserGalonBawahExplainer3D";
+import {
+  KORUPSI_KUOTA_HAJI_INVESTIGATION_TOTAL_FRAMES,
+  KorupsiKuotaHajiInvestigation,
+} from "./videos/korupsi-kuota-haji-investigation/KorupsiKuotaHajiInvestigation";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -248,6 +252,14 @@ export const RemotionRoot: React.FC = () => {
         id="dispenser-galon-bawah-explainer-3d"
         component={DispenserGalonBawahExplainer3D}
         durationInFrames={DISPENSER_GALON_BAWAH_EXPLAINER_3D_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="korupsi-kuota-haji-investigation"
+        component={KorupsiKuotaHajiInvestigation}
+        durationInFrames={KORUPSI_KUOTA_HAJI_INVESTIGATION_TOTAL_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}

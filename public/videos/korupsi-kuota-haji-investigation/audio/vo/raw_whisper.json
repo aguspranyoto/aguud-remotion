@@ -1,0 +1,1660 @@
+[
+  {
+    "line": 1,
+    "dur": 5.12,
+    "globalStart": 0.0,
+    "globalEnd": 5.12,
+    "words": [
+      {
+        "word": "Lebih",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": "dari",
+        "start": 0.36,
+        "end": 0.52
+      },
+      {
+        "word": "5",
+        "start": 0.52,
+        "end": 0.84
+      },
+      {
+        "word": ",5",
+        "start": 0.84,
+        "end": 1.3
+      },
+      {
+        "word": "juta",
+        "start": 1.3,
+        "end": 1.68
+      },
+      {
+        "word": "orang",
+        "start": 1.68,
+        "end": 1.82
+      },
+      {
+        "word": "Indonesia",
+        "start": 1.82,
+        "end": 2.32
+      },
+      {
+        "word": "lagi",
+        "start": 2.32,
+        "end": 2.56
+      },
+      {
+        "word": "entre",
+        "start": 2.56,
+        "end": 2.84
+      },
+      {
+        "word": "haji",
+        "start": 2.84,
+        "end": 3.2
+      },
+      {
+        "word": "dengan",
+        "start": 3.2,
+        "end": 3.4
+      },
+      {
+        "word": "rata",
+        "start": 3.4,
+        "end": 3.7
+      },
+      {
+        "word": "-rata",
+        "start": 3.7,
+        "end": 3.94
+      },
+      {
+        "word": "tunggu",
+        "start": 3.94,
+        "end": 4.2
+      },
+      {
+        "word": "26",
+        "start": 4.2,
+        "end": 4.64
+      },
+      {
+        "word": "tahun.",
+        "start": 4.64,
+        "end": 4.94
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "dur": 5.44,
+    "globalStart": 5.12,
+    "globalEnd": 10.56,
+    "words": [
+      {
+        "word": "Tapi",
+        "start": 0.0,
+        "end": 0.12
+      },
+      {
+        "word": "pas",
+        "start": 0.12,
+        "end": 0.3
+      },
+      {
+        "word": "Arap",
+        "start": 0.3,
+        "end": 0.52
+      },
+      {
+        "word": "Saudi",
+        "start": 0.52,
+        "end": 0.86
+      },
+      {
+        "word": "kasih",
+        "start": 0.86,
+        "end": 0.98
+      },
+      {
+        "word": "tambahan",
+        "start": 0.98,
+        "end": 1.4
+      },
+      {
+        "word": "20",
+        "start": 1.4,
+        "end": 1.64
+      },
+      {
+        "word": "ribu",
+        "start": 1.64,
+        "end": 1.96
+      },
+      {
+        "word": "kuota",
+        "start": 1.96,
+        "end": 2.24
+      },
+      {
+        "word": "di",
+        "start": 2.24,
+        "end": 2.38
+      },
+      {
+        "word": "tahun",
+        "start": 2.38,
+        "end": 2.52
+      },
+      {
+        "word": "2024,",
+        "start": 2.52,
+        "end": 3.32
+      },
+      {
+        "word": "jatahnya",
+        "start": 3.6,
+        "end": 3.94
+      },
+      {
+        "word": "malah",
+        "start": 3.94,
+        "end": 4.2
+      },
+      {
+        "word": "jadi",
+        "start": 4.2,
+        "end": 4.34
+      },
+      {
+        "word": "kasus",
+        "start": 4.34,
+        "end": 4.72
+      },
+      {
+        "word": "korupsi.",
+        "start": 4.72,
+        "end": 5.26
+      }
+    ]
+  },
+  {
+    "line": 3,
+    "dur": 7.68,
+    "globalStart": 10.56,
+    "globalEnd": 18.24,
+    "words": [
+      {
+        "word": "Menurut",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": "undang",
+        "start": 0.4,
+        "end": 0.66
+      },
+      {
+        "word": "-undang",
+        "start": 0.66,
+        "end": 0.92
+      },
+      {
+        "word": "nomor",
+        "start": 0.92,
+        "end": 1.18
+      },
+      {
+        "word": "8",
+        "start": 1.18,
+        "end": 1.44
+      },
+      {
+        "word": "tahun",
+        "start": 1.44,
+        "end": 1.76
+      },
+      {
+        "word": "2019,",
+        "start": 1.76,
+        "end": 2.52
+      },
+      {
+        "word": "kuatah",
+        "start": 2.94,
+        "end": 3.24
+      },
+      {
+        "word": "haji",
+        "start": 3.24,
+        "end": 3.4
+      },
+      {
+        "word": "wajib",
+        "start": 3.4,
+        "end": 3.78
+      },
+      {
+        "word": "dibagi",
+        "start": 3.78,
+        "end": 4.16
+      },
+      {
+        "word": "92",
+        "start": 4.16,
+        "end": 4.7
+      },
+      {
+        "word": "%",
+        "start": 4.7,
+        "end": 5.14
+      },
+      {
+        "word": "reguler",
+        "start": 5.14,
+        "end": 5.84
+      },
+      {
+        "word": "dan",
+        "start": 5.84,
+        "end": 6.08
+      },
+      {
+        "word": "8",
+        "start": 6.08,
+        "end": 6.38
+      },
+      {
+        "word": "%",
+        "start": 6.38,
+        "end": 6.7
+      },
+      {
+        "word": "haji",
+        "start": 6.7,
+        "end": 7.02
+      },
+      {
+        "word": "khusus.",
+        "start": 7.02,
+        "end": 7.46
+      }
+    ]
+  },
+  {
+    "line": 4,
+    "dur": 5.12,
+    "globalStart": 18.24,
+    "globalEnd": 23.36,
+    "words": [
+      {
+        "word": "Harusnya",
+        "start": 0.0,
+        "end": 0.52
+      },
+      {
+        "word": "18",
+        "start": 0.52,
+        "end": 0.82
+      },
+      {
+        "word": ".400",
+        "start": 0.82,
+        "end": 1.76
+      },
+      {
+        "word": "jema",
+        "start": 1.76,
+        "end": 2.08
+      },
+      {
+        "word": "regular",
+        "start": 2.08,
+        "end": 2.48
+      },
+      {
+        "word": "yang",
+        "start": 2.48,
+        "end": 2.76
+      },
+      {
+        "word": "maju",
+        "start": 2.76,
+        "end": 3.02
+      },
+      {
+        "word": "anteriannya,",
+        "start": 3.02,
+        "end": 3.66
+      },
+      {
+        "word": "bukan",
+        "start": 3.78,
+        "end": 3.96
+      },
+      {
+        "word": "cuma",
+        "start": 3.96,
+        "end": 4.2
+      },
+      {
+        "word": "10",
+        "start": 4.2,
+        "end": 4.48
+      },
+      {
+        "word": ".000",
+        "start": 4.48,
+        "end": 4.86
+      }
+    ]
+  },
+  {
+    "line": 5,
+    "dur": 9.44,
+    "globalStart": 23.36,
+    "globalEnd": 32.8,
+    "words": [
+      {
+        "word": "Nyatanya,",
+        "start": 0.0,
+        "end": 0.52
+      },
+      {
+        "word": "kementerian",
+        "start": 0.68,
+        "end": 1.38
+      },
+      {
+        "word": "agama",
+        "start": 1.38,
+        "end": 1.8
+      },
+      {
+        "word": "saat",
+        "start": 1.8,
+        "end": 1.96
+      },
+      {
+        "word": "itu",
+        "start": 1.96,
+        "end": 2.26
+      },
+      {
+        "word": "membagi",
+        "start": 2.26,
+        "end": 2.72
+      },
+      {
+        "word": "kuota",
+        "start": 2.72,
+        "end": 3.02
+      },
+      {
+        "word": "tambahan",
+        "start": 3.02,
+        "end": 3.5
+      },
+      {
+        "word": "jadi",
+        "start": 3.5,
+        "end": 3.72
+      },
+      {
+        "word": "50",
+        "start": 3.72,
+        "end": 4.16
+      },
+      {
+        "word": "banding",
+        "start": 4.16,
+        "end": 4.62
+      },
+      {
+        "word": "50,",
+        "start": 4.62,
+        "end": 4.98
+      },
+      {
+        "word": "sehingga",
+        "start": 5.32,
+        "end": 5.9
+      },
+      {
+        "word": "8",
+        "start": 5.9,
+        "end": 6.22
+      },
+      {
+        "word": ".400",
+        "start": 6.22,
+        "end": 6.88
+      },
+      {
+        "word": "porsi",
+        "start": 6.88,
+        "end": 7.5
+      },
+      {
+        "word": "reguler",
+        "start": 7.5,
+        "end": 7.92
+      },
+      {
+        "word": "berpindah",
+        "start": 7.92,
+        "end": 8.44
+      },
+      {
+        "word": "ke",
+        "start": 8.44,
+        "end": 8.54
+      },
+      {
+        "word": "haji",
+        "start": 8.54,
+        "end": 8.84
+      },
+      {
+        "word": "khusus.",
+        "start": 8.84,
+        "end": 9.3
+      }
+    ]
+  },
+  {
+    "line": 6,
+    "dur": 9.76,
+    "globalStart": 32.8,
+    "globalEnd": 42.56,
+    "words": [
+      {
+        "word": "Akibatnya,",
+        "start": 0.0,
+        "end": 0.58
+      },
+      {
+        "word": "8",
+        "start": 0.92,
+        "end": 1.4
+      },
+      {
+        "word": ".400",
+        "start": 1.4,
+        "end": 2.34
+      },
+      {
+        "word": "calon",
+        "start": 2.34,
+        "end": 2.82
+      },
+      {
+        "word": "jemaah",
+        "start": 2.82,
+        "end": 3.2
+      },
+      {
+        "word": "reguler",
+        "start": 3.2,
+        "end": 3.6
+      },
+      {
+        "word": "tertunda",
+        "start": 3.6,
+        "end": 4.1
+      },
+      {
+        "word": "berangkat",
+        "start": 4.1,
+        "end": 4.66
+      },
+      {
+        "word": "bahkan",
+        "start": 4.66,
+        "end": 5.26
+      },
+      {
+        "word": "jaksa",
+        "start": 5.26,
+        "end": 5.66
+      },
+      {
+        "word": "KPK",
+        "start": 5.66,
+        "end": 6.12
+      },
+      {
+        "word": "mencatat",
+        "start": 6.12,
+        "end": 6.62
+      },
+      {
+        "word": "32",
+        "start": 6.62,
+        "end": 7.06
+      },
+      {
+        "word": "orang",
+        "start": 7.06,
+        "end": 7.6
+      },
+      {
+        "word": "di",
+        "start": 7.6,
+        "end": 7.8
+      },
+      {
+        "word": "antaranya",
+        "start": 7.8,
+        "end": 8.3
+      },
+      {
+        "word": "wafat",
+        "start": 8.3,
+        "end": 8.7
+      },
+      {
+        "word": "saat",
+        "start": 8.7,
+        "end": 8.88
+      },
+      {
+        "word": "masih",
+        "start": 8.88,
+        "end": 9.22
+      },
+      {
+        "word": "menunggu.",
+        "start": 9.22,
+        "end": 9.66
+      }
+    ]
+  },
+  {
+    "line": 7,
+    "dur": 6.4,
+    "globalStart": 42.56,
+    "globalEnd": 48.96,
+    "words": [
+      {
+        "word": "Dari",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": "celah",
+        "start": 0.36,
+        "end": 0.7
+      },
+      {
+        "word": "kuota",
+        "start": 0.7,
+        "end": 1.02
+      },
+      {
+        "word": "khusus",
+        "start": 1.02,
+        "end": 1.4
+      },
+      {
+        "word": "itulah",
+        "start": 1.4,
+        "end": 1.86
+      },
+      {
+        "word": "KPK",
+        "start": 1.86,
+        "end": 2.56
+      },
+      {
+        "word": "menemukan",
+        "start": 2.56,
+        "end": 3.08
+      },
+      {
+        "word": "dukaan",
+        "start": 3.08,
+        "end": 3.56
+      },
+      {
+        "word": "praktik",
+        "start": 3.56,
+        "end": 4.0
+      },
+      {
+        "word": "jual",
+        "start": 4.0,
+        "end": 4.28
+      },
+      {
+        "word": "beli",
+        "start": 4.28,
+        "end": 4.6
+      },
+      {
+        "word": "kuota",
+        "start": 4.6,
+        "end": 4.96
+      },
+      {
+        "word": "lewat",
+        "start": 4.96,
+        "end": 5.36
+      },
+      {
+        "word": "biru",
+        "start": 5.36,
+        "end": 5.66
+      },
+      {
+        "word": "travel.",
+        "start": 5.66,
+        "end": 5.98
+      }
+    ]
+  },
+  {
+    "line": 8,
+    "dur": 8.64,
+    "globalStart": 48.96,
+    "globalEnd": 57.6,
+    "words": [
+      {
+        "word": "ada",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": "penghutan",
+        "start": 0.34,
+        "end": 0.84
+      },
+      {
+        "word": "uang",
+        "start": 0.84,
+        "end": 1.14
+      },
+      {
+        "word": "percepatan",
+        "start": 1.14,
+        "end": 1.76
+      },
+      {
+        "word": "mulai",
+        "start": 1.76,
+        "end": 2.06
+      },
+      {
+        "word": "dari",
+        "start": 2.06,
+        "end": 2.24
+      },
+      {
+        "word": "2",
+        "start": 2.24,
+        "end": 2.48
+      },
+      {
+        "word": ".600",
+        "start": 2.48,
+        "end": 3.24
+      },
+      {
+        "word": "sampai",
+        "start": 3.24,
+        "end": 3.96
+      },
+      {
+        "word": "7",
+        "start": 3.96,
+        "end": 4.26
+      },
+      {
+        "word": ".000",
+        "start": 4.26,
+        "end": 4.62
+      },
+      {
+        "word": "dolar",
+        "start": 4.62,
+        "end": 4.98
+      },
+      {
+        "word": "Amerika",
+        "start": 4.98,
+        "end": 5.4
+      },
+      {
+        "word": "Perkuata",
+        "start": 5.4,
+        "end": 6.1
+      },
+      {
+        "word": "biar",
+        "start": 6.1,
+        "end": 6.58
+      },
+      {
+        "word": "bisa",
+        "start": 6.58,
+        "end": 6.82
+      },
+      {
+        "word": "langsung",
+        "start": 6.82,
+        "end": 7.24
+      },
+      {
+        "word": "berangkat",
+        "start": 7.24,
+        "end": 7.7
+      },
+      {
+        "word": "tanpa",
+        "start": 7.7,
+        "end": 8.08
+      },
+      {
+        "word": "entre.",
+        "start": 8.08,
+        "end": 8.32
+      }
+    ]
+  },
+  {
+    "line": 9,
+    "dur": 8.96,
+    "globalStart": 57.6,
+    "globalEnd": 66.56,
+    "words": [
+      {
+        "word": "Menurut",
+        "start": 0.0,
+        "end": 0.7
+      },
+      {
+        "word": "audit",
+        "start": 0.7,
+        "end": 0.9
+      },
+      {
+        "word": "resmi,",
+        "start": 0.9,
+        "end": 1.32
+      },
+      {
+        "word": "badan",
+        "start": 1.48,
+        "end": 1.72
+      },
+      {
+        "word": "pemeriksa",
+        "start": 1.72,
+        "end": 2.18
+      },
+      {
+        "word": "keuangan",
+        "start": 2.18,
+        "end": 2.56
+      },
+      {
+        "word": "di",
+        "start": 2.56,
+        "end": 2.8
+      },
+      {
+        "word": "persidangan",
+        "start": 2.8,
+        "end": 3.28
+      },
+      {
+        "word": "tahun",
+        "start": 3.28,
+        "end": 3.52
+      },
+      {
+        "word": "2026,",
+        "start": 3.52,
+        "end": 4.52
+      },
+      {
+        "word": "total",
+        "start": 4.98,
+        "end": 5.4
+      },
+      {
+        "word": "kerugian",
+        "start": 5.4,
+        "end": 5.88
+      },
+      {
+        "word": "negaranya",
+        "start": 5.88,
+        "end": 6.38
+      },
+      {
+        "word": "mencapai",
+        "start": 6.38,
+        "end": 6.86
+      },
+      {
+        "word": "622",
+        "start": 6.86,
+        "end": 7.82
+      },
+      {
+        "word": "miliar",
+        "start": 7.82,
+        "end": 8.42
+      },
+      {
+        "word": "rupiah.",
+        "start": 8.42,
+        "end": 8.78
+      }
+    ]
+  },
+  {
+    "line": 10,
+    "dur": 7.52,
+    "globalStart": 66.56,
+    "globalEnd": 74.08,
+    "words": [
+      {
+        "word": "Terus",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "duit",
+        "start": 0.38,
+        "end": 0.78
+      },
+      {
+        "word": "setoran",
+        "start": 0.78,
+        "end": 1.22
+      },
+      {
+        "word": "awal",
+        "start": 1.22,
+        "end": 1.58
+      },
+      {
+        "word": "25",
+        "start": 1.58,
+        "end": 1.98
+      },
+      {
+        "word": "juta",
+        "start": 1.98,
+        "end": 2.48
+      },
+      {
+        "word": "milik",
+        "start": 2.48,
+        "end": 2.76
+      },
+      {
+        "word": "jemaah",
+        "start": 2.76,
+        "end": 3.14
+      },
+      {
+        "word": "yang",
+        "start": 3.14,
+        "end": 3.3
+      },
+      {
+        "word": "totalnya",
+        "start": 3.3,
+        "end": 3.8
+      },
+      {
+        "word": "menembus",
+        "start": 3.8,
+        "end": 4.2
+      },
+      {
+        "word": "188",
+        "start": 4.2,
+        "end": 5.46
+      },
+      {
+        "word": "triliun",
+        "start": 5.46,
+        "end": 5.92
+      },
+      {
+        "word": "rupiah",
+        "start": 5.92,
+        "end": 6.28
+      },
+      {
+        "word": "sebenarnya",
+        "start": 6.28,
+        "end": 6.72
+      },
+      {
+        "word": "lari",
+        "start": 6.72,
+        "end": 7.0
+      },
+      {
+        "word": "kemana.",
+        "start": 7.0,
+        "end": 7.3
+      }
+    ]
+  },
+  {
+    "line": 11,
+    "dur": 10.88,
+    "globalStart": 74.08,
+    "globalEnd": 84.96,
+    "words": [
+      {
+        "word": "Pertama,",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": "beda",
+        "start": 0.66,
+        "end": 1.06
+      },
+      {
+        "word": "pintu,",
+        "start": 1.06,
+        "end": 1.52
+      },
+      {
+        "word": "dana",
+        "start": 1.84,
+        "end": 2.0
+      },
+      {
+        "word": "pokok",
+        "start": 2.0,
+        "end": 2.28
+      },
+      {
+        "word": "jema",
+        "start": 2.28,
+        "end": 2.54
+      },
+      {
+        "word": "haji",
+        "start": 2.54,
+        "end": 2.92
+      },
+      {
+        "word": "reguler",
+        "start": 2.92,
+        "end": 3.42
+      },
+      {
+        "word": "tidak",
+        "start": 3.42,
+        "end": 3.64
+      },
+      {
+        "word": "dikelola",
+        "start": 3.64,
+        "end": 4.16
+      },
+      {
+        "word": "kementerian",
+        "start": 4.16,
+        "end": 4.74
+      },
+      {
+        "word": "agama,",
+        "start": 4.74,
+        "end": 5.2
+      },
+      {
+        "word": "melayankan",
+        "start": 5.44,
+        "end": 6.0
+      },
+      {
+        "word": "disimpan",
+        "start": 6.0,
+        "end": 6.52
+      },
+      {
+        "word": "dan",
+        "start": 6.52,
+        "end": 6.66
+      },
+      {
+        "word": "diinvestasikan",
+        "start": 6.66,
+        "end": 7.52
+      },
+      {
+        "word": "oleh",
+        "start": 7.52,
+        "end": 7.78
+      },
+      {
+        "word": "badan",
+        "start": 7.78,
+        "end": 8.24
+      },
+      {
+        "word": "pengelola",
+        "start": 8.24,
+        "end": 8.72
+      },
+      {
+        "word": "keuangan",
+        "start": 8.72,
+        "end": 9.12
+      },
+      {
+        "word": "haji",
+        "start": 9.12,
+        "end": 9.56
+      },
+      {
+        "word": "atau",
+        "start": 9.56,
+        "end": 9.86
+      },
+      {
+        "word": "BPKH.",
+        "start": 9.86,
+        "end": 10.6
+      }
+    ]
+  },
+  {
+    "line": 12,
+    "dur": 7.52,
+    "globalStart": 84.96,
+    "globalEnd": 92.48,
+    "words": [
+      {
+        "word": "Sekitar",
+        "start": 0.0,
+        "end": 0.74
+      },
+      {
+        "word": "80",
+        "start": 0.74,
+        "end": 1.16
+      },
+      {
+        "word": "persen",
+        "start": 1.16,
+        "end": 1.56
+      },
+      {
+        "word": "dana",
+        "start": 1.56,
+        "end": 1.84
+      },
+      {
+        "word": "itu",
+        "start": 1.84,
+        "end": 2.08
+      },
+      {
+        "word": "ditaruh",
+        "start": 2.08,
+        "end": 2.48
+      },
+      {
+        "word": "di",
+        "start": 2.48,
+        "end": 2.56
+      },
+      {
+        "word": "instrument",
+        "start": 2.56,
+        "end": 2.96
+      },
+      {
+        "word": "syariah",
+        "start": 2.96,
+        "end": 3.52
+      },
+      {
+        "word": "seperti",
+        "start": 3.52,
+        "end": 3.82
+      },
+      {
+        "word": "surat",
+        "start": 3.82,
+        "end": 4.32
+      },
+      {
+        "word": "berharga",
+        "start": 4.32,
+        "end": 4.76
+      },
+      {
+        "word": "syariah",
+        "start": 4.76,
+        "end": 5.14
+      },
+      {
+        "word": "negara",
+        "start": 5.14,
+        "end": 5.56
+      },
+      {
+        "word": "dan",
+        "start": 5.56,
+        "end": 5.94
+      },
+      {
+        "word": "sisanya",
+        "start": 5.94,
+        "end": 6.36
+      },
+      {
+        "word": "di",
+        "start": 6.36,
+        "end": 6.48
+      },
+      {
+        "word": "perbankan",
+        "start": 6.48,
+        "end": 6.96
+      },
+      {
+        "word": "syariah.",
+        "start": 6.96,
+        "end": 7.4
+      }
+    ]
+  },
+  {
+    "line": 13,
+    "dur": 11.36,
+    "globalStart": 92.48,
+    "globalEnd": 103.84,
+    "words": [
+      {
+        "word": "keuntungan",
+        "start": 0.0,
+        "end": 0.54
+      },
+      {
+        "word": "investasinya,",
+        "start": 0.54,
+        "end": 1.32
+      },
+      {
+        "word": "atau",
+        "start": 1.62,
+        "end": 1.86
+      },
+      {
+        "word": "nilai",
+        "start": 1.86,
+        "end": 2.18
+      },
+      {
+        "word": "manfaat,",
+        "start": 2.18,
+        "end": 2.72
+      },
+      {
+        "word": "dipakai",
+        "start": 2.88,
+        "end": 3.46
+      },
+      {
+        "word": "buat",
+        "start": 3.46,
+        "end": 3.6
+      },
+      {
+        "word": "mensubsi",
+        "start": 3.6,
+        "end": 4.12
+      },
+      {
+        "word": "di",
+        "start": 4.12,
+        "end": 4.22
+      },
+      {
+        "word": "biaya",
+        "start": 4.22,
+        "end": 4.5
+      },
+      {
+        "word": "haji.",
+        "start": 4.5,
+        "end": 4.88
+      },
+      {
+        "word": "Jadi",
+        "start": 5.18,
+        "end": 5.42
+      },
+      {
+        "word": "dari",
+        "start": 5.42,
+        "end": 5.64
+      },
+      {
+        "word": "biaya",
+        "start": 5.64,
+        "end": 5.96
+      },
+      {
+        "word": "real",
+        "start": 5.96,
+        "end": 6.24
+      },
+      {
+        "word": "sekitar",
+        "start": 6.24,
+        "end": 6.56
+      },
+      {
+        "word": "87",
+        "start": 6.56,
+        "end": 7.12
+      },
+      {
+        "word": "juta",
+        "start": 7.12,
+        "end": 7.62
+      },
+      {
+        "word": "rupiah,",
+        "start": 7.62,
+        "end": 8.04
+      },
+      {
+        "word": "jemaah",
+        "start": 8.32,
+        "end": 8.72
+      },
+      {
+        "word": "rata",
+        "start": 8.72,
+        "end": 8.86
+      },
+      {
+        "word": "-rata",
+        "start": 8.86,
+        "end": 9.08
+      },
+      {
+        "word": "cukup",
+        "start": 9.08,
+        "end": 9.44
+      },
+      {
+        "word": "melunasi",
+        "start": 9.44,
+        "end": 9.86
+      },
+      {
+        "word": "54",
+        "start": 9.86,
+        "end": 10.48
+      },
+      {
+        "word": "juta",
+        "start": 10.48,
+        "end": 10.82
+      },
+      {
+        "word": "saja.",
+        "start": 10.82,
+        "end": 11.08
+      }
+    ]
+  },
+  {
+    "line": 14,
+    "dur": 4.48,
+    "globalStart": 103.84,
+    "globalEnd": 108.32,
+    "words": [
+      {
+        "word": "Sisanya",
+        "start": 0.0,
+        "end": 0.52
+      },
+      {
+        "word": "masuk",
+        "start": 0.52,
+        "end": 0.76
+      },
+      {
+        "word": "krekening",
+        "start": 0.76,
+        "end": 1.3
+      },
+      {
+        "word": "virtual",
+        "start": 1.3,
+        "end": 1.76
+      },
+      {
+        "word": "masing",
+        "start": 1.76,
+        "end": 2.12
+      },
+      {
+        "word": "-masing",
+        "start": 2.12,
+        "end": 2.32
+      },
+      {
+        "word": "jemaah",
+        "start": 2.32,
+        "end": 2.74
+      },
+      {
+        "word": "tunggu",
+        "start": 2.74,
+        "end": 3.02
+      },
+      {
+        "word": "buat",
+        "start": 3.02,
+        "end": 3.22
+      },
+      {
+        "word": "bantu",
+        "start": 3.22,
+        "end": 3.52
+      },
+      {
+        "word": "pelunasan",
+        "start": 3.52,
+        "end": 3.92
+      },
+      {
+        "word": "nanti.",
+        "start": 3.92,
+        "end": 4.28
+      }
+    ]
+  },
+  {
+    "line": 15,
+    "dur": 12.64,
+    "globalStart": 108.32,
+    "globalEnd": 120.96,
+    "words": [
+      {
+        "word": "Jadi",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "secara",
+        "start": 0.26,
+        "end": 0.6
+      },
+      {
+        "word": "sistem,",
+        "start": 0.6,
+        "end": 0.98
+      },
+      {
+        "word": "dana",
+        "start": 1.38,
+        "end": 1.6
+      },
+      {
+        "word": "tabungan",
+        "start": 1.6,
+        "end": 2.04
+      },
+      {
+        "word": "jemaah",
+        "start": 2.04,
+        "end": 2.46
+      },
+      {
+        "word": "di",
+        "start": 2.46,
+        "end": 2.6
+      },
+      {
+        "word": "BPKH",
+        "start": 2.6,
+        "end": 3.48
+      },
+      {
+        "word": "punya",
+        "start": 3.48,
+        "end": 3.94
+      },
+      {
+        "word": "pos",
+        "start": 3.94,
+        "end": 4.22
+      },
+      {
+        "word": "pengelolaan",
+        "start": 4.22,
+        "end": 4.9
+      },
+      {
+        "word": "sendiri",
+        "start": 4.9,
+        "end": 5.16
+      },
+      {
+        "word": "yang",
+        "start": 5.16,
+        "end": 5.4
+      },
+      {
+        "word": "di",
+        "start": 5.4,
+        "end": 5.54
+      },
+      {
+        "word": "audit.",
+        "start": 5.54,
+        "end": 6.02
+      },
+      {
+        "word": "Sementara",
+        "start": 6.14,
+        "end": 6.84
+      },
+      {
+        "word": "kebocoran",
+        "start": 6.84,
+        "end": 7.42
+      },
+      {
+        "word": "2022",
+        "start": 7.42,
+        "end": 8.02
+      },
+      {
+        "word": "miliar",
+        "start": 8.02,
+        "end": 8.78
+      },
+      {
+        "word": "tadi",
+        "start": 8.78,
+        "end": 9.16
+      },
+      {
+        "word": "terjadi",
+        "start": 9.16,
+        "end": 9.88
+      },
+      {
+        "word": "di",
+        "start": 9.88,
+        "end": 10.06
+      },
+      {
+        "word": "permainan",
+        "start": 10.06,
+        "end": 10.54
+      },
+      {
+        "word": "kuota",
+        "start": 10.54,
+        "end": 10.96
+      },
+      {
+        "word": "dan",
+        "start": 10.96,
+        "end": 11.16
+      },
+      {
+        "word": "jalur",
+        "start": 11.16,
+        "end": 11.5
+      },
+      {
+        "word": "travel",
+        "start": 11.5,
+        "end": 11.86
+      },
+      {
+        "word": "khusus.",
+        "start": 11.86,
+        "end": 12.46
+      }
+    ]
+  },
+  {
+    "line": 16,
+    "dur": 9.12,
+    "globalStart": 120.96,
+    "globalEnd": 130.08,
+    "words": [
+      {
+        "word": "Tapi",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "word": "mau",
+        "start": 0.2,
+        "end": 0.4
+      },
+      {
+        "word": "sekokoh",
+        "start": 0.4,
+        "end": 0.88
+      },
+      {
+        "word": "apapun",
+        "start": 0.88,
+        "end": 1.46
+      },
+      {
+        "word": "sistem",
+        "start": 1.46,
+        "end": 1.7
+      },
+      {
+        "word": "keuangannya,",
+        "start": 1.7,
+        "end": 2.48
+      },
+      {
+        "word": "begitu",
+        "start": 2.84,
+        "end": 3.18
+      },
+      {
+        "word": "pembahagian",
+        "start": 3.18,
+        "end": 3.72
+      },
+      {
+        "word": "kota",
+        "start": 3.72,
+        "end": 4.04
+      },
+      {
+        "word": "dimainkan,",
+        "start": 4.04,
+        "end": 4.9
+      },
+      {
+        "word": "yang",
+        "start": 4.92,
+        "end": 5.12
+      },
+      {
+        "word": "paling",
+        "start": 5.12,
+        "end": 5.42
+      },
+      {
+        "word": "rugi",
+        "start": 5.42,
+        "end": 5.8
+      },
+      {
+        "word": "tetap",
+        "start": 5.8,
+        "end": 6.08
+      },
+      {
+        "word": "jemaah",
+        "start": 6.08,
+        "end": 6.42
+      },
+      {
+        "word": "biasa",
+        "start": 6.42,
+        "end": 6.78
+      },
+      {
+        "word": "yang",
+        "start": 6.78,
+        "end": 6.92
+      },
+      {
+        "word": "sudah",
+        "start": 6.92,
+        "end": 7.1
+      },
+      {
+        "word": "menabung",
+        "start": 7.1,
+        "end": 7.64
+      },
+      {
+        "word": "dan",
+        "start": 7.64,
+        "end": 7.78
+      },
+      {
+        "word": "antre",
+        "start": 7.78,
+        "end": 8.16
+      },
+      {
+        "word": "puluhan",
+        "start": 8.16,
+        "end": 8.52
+      },
+      {
+        "word": "tahun.",
+        "start": 8.52,
+        "end": 8.78
+      }
+    ]
+  }
+]
