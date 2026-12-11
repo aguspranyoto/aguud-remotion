@@ -1,6 +1,10 @@
 import { Composition } from "remotion";
 import { FPS } from "./core/types";
 import {
+  MUTILASI_MAHASISWA_UMY_SLEMAN_VIRAL_CASE_TOTAL_FRAMES,
+  MutilasiMahasiswaUmySlemanViralCase,
+} from "./videos/mutilasi-mahasiswa-umy-sleman-viral-case/MutilasiMahasiswaUmySlemanViralCase";
+import {
   BOM_BALI_2002_VIRAL_CASE_TOTAL_FRAMES,
   BomBali2002ViralCase,
 } from "./videos/bom-bali-2002-viral-case/BomBali2002ViralCase";
@@ -88,6 +92,14 @@ import {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="mutilasi-mahasiswa-umy-sleman-viral-case"
+        component={MutilasiMahasiswaUmySlemanViralCase}
+        durationInFrames={MUTILASI_MAHASISWA_UMY_SLEMAN_VIRAL_CASE_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="bom-bali-2002-viral-case"
         component={BomBali2002ViralCase}
