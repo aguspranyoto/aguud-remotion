@@ -64,9 +64,7 @@ import {
   TOKEN_LISTRIK_EXPLAINER_3D_TOTAL_FRAMES,
   TokenListrikExplainer3D,
 } from "./videos/token-listrik-explainer-3d/TokenListrikExplainer3D";
-import {
-  TestTumblerObject3D,
-} from "./videos/test-tumbler-object-3d/TestTumblerObject3D";
+import { TestTumblerObject3D } from "./videos/test-tumbler-object-3d/TestTumblerObject3D";
 import { TestTumblerAnatomy3D } from "./videos/test-tumbler-anatomy-3d/TestTumblerAnatomy3D";
 import {
   TEST_KIPAS_INDOOR_3D_TOTAL_FRAMES,
@@ -88,6 +86,15 @@ import {
   KORUPSI_KUOTA_HAJI_INVESTIGATION_TOTAL_FRAMES,
   KorupsiKuotaHajiInvestigation,
 } from "./videos/korupsi-kuota-haji-investigation/KorupsiKuotaHajiInvestigation";
+
+import {
+  SEPTIC_TANK_EXPLAINER_TOTAL_FRAMES,
+  SepticTankExplainer,
+} from "./videos/septic-tank-explainer/SepticTankExplainer";
+import {
+  SEPTIC_TANK_EXPLAINER_3D_TOTAL_FRAMES,
+  SepticTankExplainer3D,
+} from "./videos/septic-tank-explainer-3d/SepticTankExplainer3D";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -276,7 +283,22 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      <Composition
+        id="septic-tank-explainer"
+        component={SepticTankExplainer}
+        durationInFrames={SEPTIC_TANK_EXPLAINER_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="septic-tank-explainer-3d"
+        component={SepticTankExplainer3D}
+        durationInFrames={SEPTIC_TANK_EXPLAINER_3D_TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };
-

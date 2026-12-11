@@ -1,0 +1,122 @@
+[
+  {
+    "line": 1,
+    "file": "line_001.wav",
+    "text": "Kalau kamu gali lubang di halaman, terus alirin pipa dari kloset langsung ke lubang itu, kamu udah punya pembuangan sederhana.",
+    "dur": 6.88,
+    "globalStart": 0.0,
+    "globalEnd": 6.88
+  },
+  {
+    "line": 2,
+    "file": "line_002.wav",
+    "text": "Tapi lama-lama air kotornya merembes ke tanah, bikin bau menyengat, dan nyemarin air sumur di rumah.",
+    "dur": 4.8,
+    "globalStart": 6.88,
+    "globalEnd": 11.68
+  },
+  {
+    "line": 3,
+    "file": "line_003.wav",
+    "text": "Jadi kamu gali lubang berjarak minimal sepuluh meter dari sumur, lalu bangun kotak beton kedap air di dalamnya.",
+    "dur": 6.08,
+    "globalStart": 11.68,
+    "globalEnd": 17.76
+  },
+  {
+    "line": 4,
+    "file": "line_004.wav",
+    "text": "Di tengah kotak itu kamu pasang dinding sekat berlubang di tengah, jadi ruang pertama dua pertiga dan ruang kedua sepertiga.",
+    "dur": 6.56,
+    "globalStart": 17.76,
+    "globalEnd": 24.32
+  },
+  {
+    "line": 5,
+    "file": "line_005.wav",
+    "text": "Di dalam ruang gelap tanpa oksigen ini, bakteri baik bernama bakteri anaerob makan kotoran padat sampai hancur jadi lumpur.",
+    "dur": 7.36,
+    "globalStart": 24.32,
+    "globalEnd": 31.68
+  },
+  {
+    "line": 6,
+    "file": "line_006.wav",
+    "text": "Tapi tiap air disiram dari kloset, kotorannya bisa nyipratin kerak atas dan baunya naik balik ke kamar mandi.",
+    "dur": 6.08,
+    "globalStart": 31.68,
+    "globalEnd": 37.76
+  },
+  {
+    "line": 7,
+    "file": "line_007.wav",
+    "text": "Makanya kamu pasang sambungan pipa huruf te di pintu masuk yang ujungnya tercelup ke dalam air.",
+    "dur": 5.12,
+    "globalStart": 37.76,
+    "globalEnd": 42.88
+  },
+  {
+    "line": 8,
+    "file": "line_008.wav",
+    "text": "Tapi bakteri tadi terus ngeluarin gas metana yang bisa bikin tekanan di dalam tangki naik berbahaya.",
+    "dur": 5.28,
+    "globalStart": 42.88,
+    "globalEnd": 48.16
+  },
+  {
+    "line": 9,
+    "file": "line_009.wav",
+    "text": "Jadi kamu pasang pipa udara dari atap tangki menjulang ke atas dengan ujung berjaring biar gasnya keluar aman.",
+    "dur": 6.24,
+    "globalStart": 48.16,
+    "globalEnd": 54.4
+  },
+  {
+    "line": 10,
+    "file": "line_010.wav",
+    "text": "Tapi cairan di ruang kedua masih bisa kebawa ampas mengapung atau lumpur dasar kalau keluar sembarangan.",
+    "dur": 4.8,
+    "globalStart": 54.4,
+    "globalEnd": 59.2
+  },
+  {
+    "line": 11,
+    "file": "line_011.wav",
+    "text": "Jadi kamu pasang pipa te lagi di sisi keluar yang posisinya lebih rendah lima sampai sepuluh senti biar cuma air jernih yang lolos.",
+    "dur": 6.88,
+    "globalStart": 59.2,
+    "globalEnd": 66.08
+  },
+  {
+    "line": 12,
+    "file": "line_012.wav",
+    "text": "Air jernih tadi lalu kamu alirin lewat pipa berlubang ke parit resapan berisi kerikil, ijuk, dan pasir supaya tersaring bersih sebelum masuk tanah.",
+    "dur": 8.0,
+    "globalStart": 66.08,
+    "globalEnd": 74.08
+  },
+  {
+    "line": 13,
+    "file": "line_013.wav",
+    "text": "Terakhir, tutup tangki pakai cor beton dengan dua lubang kontrol rapat, dan ingat untuk sedot lumpurnya tiap dua sampai tiga tahun.",
+    "dur": 7.36,
+    "globalStart": 74.08,
+    "globalEnd": 81.44
+  },
+  {
+    "line": 14,
+    "file": "line_014.wav",
+    "text": "Sekarang limbah rumah tangga diolah rapi tanpa bau, dan air sumur kamu tetap bersih aman diminum.",
+    "dur": 4.96,
+    "globalStart": 81.44,
+    "globalEnd": 86.4
+  },
+  {
+    "line": 15,
+    "file": "line_015.wav",
+    "text": "Selamat! Kamu udah punya septik teng sendiri yang aman dan sesuai standar. Habis ini mau kita bikin apa lagi?",
+    "dur": 4.96,
+    "globalStart": 86.4,
+    "globalEnd": 91.36
+  }
+]
